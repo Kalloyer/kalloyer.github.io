@@ -6,7 +6,9 @@ Site pessoal bilíngue (PT-BR padrão, EN-US na mesma URL), página única, prev
 
 ## Estado
 
-Etapa 10.4A: repositório criado com a documentação de design e os assets autorizados. **Ainda não há código do site, dependências, build nem publicação.** GitHub Pages está desabilitado.
+Etapas 10.4A e 10.4A.1: repositório público criado com a documentação de design e os assets autorizados. **Ainda não há código do site, dependências nem build.**
+
+**GitHub Pages:** o GitHub habilitou o serviço automaticamente ao primeiro push (repositórios `usuário.github.io`) e não permite desativá-lo. A configuração foi corrigida para a fonte **GitHub Actions** e a publicação inicial foi retirada (Unpublish site); o domínio não serve conteúdo. O serviço continua existente. Não há workflow de deploy; a publicação definitiva fica condicionada à etapa 10.7.
 
 ## Estrutura
 
@@ -40,4 +42,4 @@ O conteúdo editorial aprovado, o protótipo e as evidências de desenvolvimento
 
 ## Licenças
 
-Nenhuma licença foi escolhida para o código e o conteúdo autorais: todos os direitos reservados até decisão do autor. Materiais de terceiros mantêm suas licenças; veja [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). O logo e os currículos são do autor, sem licença de reuso.
+Decisão do autor: sem licença de reutilização por enquanto. O código e o conteúdo autorais ficam com todos os direitos reservados até nova decisão; o repositório público não concede permissão de reuso. Materiais de terceiros mantêm suas licenças; veja [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). O logo e os currículos são do autor, sem licença de reuso.

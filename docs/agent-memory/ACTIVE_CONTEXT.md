@@ -14,5 +14,5 @@ Estado atual de trabalho.
 ## Bloqueios e pendências
 
 - Confirmar regras de marca de Kubernetes e Helm antes de versionar os ícones.
-- Escolha de licença do código autoral; habilitar Pages; instalar Astro e Tailwind: aguardam aprovação.
+- Pages com fonte Actions e sem publicação; workflow de deploy só na 10.7. Licença do código: sem licença por enquanto. Instalar Astro e Tailwind aguarda aprovação.
 - Homologações humanas futuras: 10.5B.H, 10.5D.H, 10.5H.H, 10.5I.H, 10.6.H, 10.7.H, 10.9.H.

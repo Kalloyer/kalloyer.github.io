@@ -40,7 +40,7 @@ O proprietário aprova cada item antes de a próxima fase depender dele: 10.5B.H
 - Sem CDN, sem fontes remotas, sem scripts de terceiros. Ícones e fontes auto-hospedados (`DESIGN.md` seções 3.1 e 11.1).
 - Não atualizar Node nem ferramentas globais. Sem Quarto, LaTeX ou instalações para renderizar os currículos sem autorização.
 - Manter `THIRD_PARTY_NOTICES.md` em dia a cada material de terceiros. Kubernetes e Helm só entram após confirmação das regras de marca.
-- Não escolher licença do código autoral nem ativar GitHub Pages, deploy ou workflows sem aprovação.
+- Não escolher licença do código autoral nem publicar no GitHub Pages, criar deploy ou workflows sem aprovação (a fonte do Pages está em GitHub Actions, sem publicação, até a 10.7).
 
 ## Git
 

@@ -6,7 +6,7 @@
 
 ## Não executado de propósito
 
-- Instalação de Astro, Tailwind ou Lucide; componentes; CI; Pages; licença do código.
+- Instalação de Astro, Tailwind ou Lucide; componentes; CI; workflow de deploy (10.7); licença do código.
 
 ## Próximos passos
 

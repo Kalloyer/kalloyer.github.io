@@ -5,7 +5,8 @@ Memória estável do projeto. Atualize só com informação durável e confirmad
 ## Projeto
 
 - Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), página única, Astro estático planejado, sem backend.
-- Repositório público `Kalloyer/kalloyer.github.io`, branch `main`. GitHub Pages desabilitado até autorização.
+- Repositório público `Kalloyer/kalloyer.github.io`, branch `main`. Pages: o serviço foi habilitado automaticamente pelo GitHub e não pode ser desativado; está configurado para a fonte GitHub Actions e a publicação inicial foi retirada. Sem workflow de deploy; publicação definitiva só na etapa 10.7, com autorização.
+- Licença: sem licença de reutilização por enquanto (decisão do autor); preservar avisos e licenças de terceiros (`THIRD_PARTY_NOTICES.md`).
 - Stack planejada (não instalada): Astro, Tailwind, componentes próprios, Lucide (interface), Simple Icons (marcas).
 
 ## Fontes de verdade
