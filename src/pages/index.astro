@@ -1,0 +1,37 @@
+---
+import Sun from '@lucide/astro/icons/sun';
+import Moon from '@lucide/astro/icons/moon';
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Verificação técnica da stack</title>
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="min-h-screen bg-background text-text">
+    <main
+      class="mx-auto w-[min(var(--container),100%_-_2*var(--gutter))] py-16"
+      data-stack-check
+    >
+      <h1 class="font-sans text-4xl font-bold tracking-tight" id="font-sans-sample">
+        Verificação técnica da stack
+      </h1>
+      <p class="mt-4 max-w-[68ch] text-reading">
+        Página temporária de validação do build: Astro, Tailwind, Lucide e fontes
+        auto-hospedadas. A interface definitiva ainda não foi implementada.
+      </p>
+      <p class="mt-6 font-mono text-sm font-medium text-muted" id="font-mono-sample">
+        ção ã é ü ç ñ — Astro / Tailwind / Lucide
+      </p>
+      <p class="mt-6 flex items-center gap-3 text-accent" data-icons>
+        <Sun size={24} aria-hidden="true" />
+        <Moon size={24} aria-hidden="true" />
+      </p>
+    </main>
+  </body>
+</html>

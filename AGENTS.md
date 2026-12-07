@@ -4,7 +4,7 @@ Regras permanentes para agentes de código neste repositório. Contexto dinâmic
 
 ## Objetivo e escopo
 
-Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), com foco em Engenharia de Dados e Engenharia de Soluções. Página única, Astro estático, Tailwind e componentes próprios, sem backend. Esta etapa (10.4A) criou apenas o repositório e a documentação: não há código do site, dependências nem publicação.
+Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), com foco em Engenharia de Dados e Engenharia de Soluções. Página única, Astro estático, Tailwind e componentes próprios, sem backend. Até a 10.4B o repositório tem documentação, assets e a stack configurada com uma página técnica de validação; a interface definitiva ainda não existe e não há publicação.
 
 ## Fontes de verdade
 
@@ -36,7 +36,8 @@ O proprietário aprova cada item antes de a próxima fase depender dele: 10.5B.H
 
 ## Dependências
 
-- Nenhuma dependência instalada nesta etapa. Instalar Astro, Tailwind, Lucide, fontes ou qualquer pacote só na rodada correspondente, com versão fixa, lockfile e licença verificada.
+- Dependências diretas atuais: astro, typescript, @astrojs/check, tailwindcss, @tailwindcss/vite e @lucide/astro, em versões exatas, com `package-lock.json` versionado. Qualquer outro pacote (React, Motion, testes, lint) só na rodada correspondente, com versão fixa, licença verificada e `npm audit` revisado; nunca `npm audit fix --force`.
+- Node via `.nvmrc`; não alterar o Node padrão global.
 - Sem CDN, sem fontes remotas, sem scripts de terceiros. Ícones e fontes auto-hospedados (`DESIGN.md` seções 3.1 e 11.1).
 - Não atualizar Node nem ferramentas globais. Sem Quarto, LaTeX ou instalações para renderizar os currículos sem autorização.
 - Manter `THIRD_PARTY_NOTICES.md` em dia a cada material de terceiros. Kubernetes e Helm só entram após confirmação das regras de marca.

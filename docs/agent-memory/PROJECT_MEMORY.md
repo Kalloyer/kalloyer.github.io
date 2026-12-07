@@ -7,7 +7,9 @@ Memória estável do projeto. Atualize só com informação durável e confirmad
 - Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), página única, Astro estático planejado, sem backend.
 - Repositório público `Kalloyer/kalloyer.github.io`, branch `main`. Pages: o serviço foi habilitado automaticamente pelo GitHub e não pode ser desativado; está configurado para a fonte GitHub Actions e a publicação inicial foi retirada. Sem workflow de deploy; publicação definitiva só na etapa 10.7, com autorização.
 - Licença: sem licença de reutilização por enquanto (decisão do autor); preservar avisos e licenças de terceiros (`THIRD_PARTY_NOTICES.md`).
-- Stack planejada (não instalada): Astro, Tailwind, componentes próprios, Lucide (interface), Simple Icons (marcas).
+- Stack instalada (10.4B, versões exatas): Astro 7.4.14, TypeScript 6.0.3 (strict), @astrojs/check 0.9.12, Tailwind CSS 4.3.5 via @tailwindcss/vite, @lucide/astro 1.88.0; Simple Icons para marcas (SVGs locais). Node 26.13.1 (`.nvmrc`; mínimo 22.23.4), npm 11.20.0.
+- Fontes auto-hospedadas em `public/fonts/` (Hanken Grotesk variável; JetBrains Mono Regular e Medium estáticos), OFL-1.1; origem e hashes em `THIRD_PARTY_NOTICES.md`.
+- Comandos: `npm ci`, `npm run check` (astro check e tokens), `npm run build`, `npm run dev`, `npm run preview`. Telemetria do Astro: usar `ASTRO_TELEMETRY_DISABLED=1`.
 
 ## Fontes de verdade
 
@@ -23,5 +25,6 @@ Memória estável do projeto. Atualize só com informação durável e confirmad
 
 ## Regras críticas
 
-- Sem materiais privados, sem dependências e sem publicação sem autorização (ver `AGENTS.md`).
+- Sem materiais privados, sem novas dependências e sem publicação sem autorização (ver `AGENTS.md`).
+- `src/styles/global.css` espelha `design-tokens.json`; `npm run check` falha se divergirem.
 - Pendências de design: A1 a A10 e A13 (`DESIGN.md` seção 12).

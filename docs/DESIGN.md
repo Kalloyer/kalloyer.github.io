@@ -130,10 +130,9 @@ Ambas são **OFL-1.1**: a API do GitHub confirma `OFL-1.1` nos repositórios `ma
 
 No protótipo homologado, Hanken Grotesk não estava instalada e as capturas usam Inter como substituta; JetBrains Mono estava instalada. As quebras de linha e as larguras podem mudar com a fonte real, por isso todas as resoluções devem ser revalidadas na implementação (A5).
 
-Auto-hospedagem: os pacotes `@fontsource-variable/hanken-grotesk` e `@fontsource-variable/jetbrains-mono` (versão 5.3.1 no registro em 2026-12-07) servem arquivos `woff2` para copiar ao projeto, sem CDN. Nada foi instalado nesta rodada. Na implementação:
+Auto-hospedagem (adotada na 10.4B, sem CDN): `public/fonts/hanken-grotesk/HankenGrotesk-Variable.woff2` (WOFF2 variável, eixo `wght`) e `public/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2` e `JetBrainsMono-Medium.woff2`, copiados sem alteração dos repositórios oficiais (origem, versões e SHA-256 em `THIRD_PARTY_NOTICES.md`). O JetBrains Mono oficial não distribui WOFF2 variável, por isso usa os pesos estáticos 400 e 500 (os únicos que os tokens usam em mono). As fontes não foram subconjuntadas. Nos arquivos de `public/fonts/` ficam o texto da OFL e o aviso de copyright. Pendente: `size-adjust` dos fallbacks, preload e a homologação visual (10.5).
 
-- Incluir o texto da OFL e o aviso de copyright em `public/fonts/`.
-- Subconjunto latino (cobre PT-BR e EN-US); `font-display: swap`; preload só da fonte de texto regular e do peso do título.
+- `font-display: swap` (configurado). Subconjunto latino e preload só da fonte de texto regular e do peso do título: a avaliar na 10.5.
 - Fallbacks: `system-ui, sans-serif` e `ui-monospace, monospace`, com `size-adjust` para reduzir o salto de layout (a prototipar).
 
 ### 3.2 Hierarquia responsiva (definitivo, usada no protótipo; valores em `font.size`)
@@ -322,7 +321,7 @@ Verificações na 10.3C: os seis arquivos de então eram idênticos aos usados n
 
 ### 11.1 Política de ícones (decisão da etapa 10.4A)
 
-- **Ícones genéricos da interface** (menu, tema, ampliação, seta, fechar): **Lucide**. Nada é instalado nesta etapa. Antes de adotar, verificar a licença da versão então vigente (hoje ISC, com partes derivadas do Feather sob MIT) e copiar para o projeto somente os SVGs usados, sem CDN, com `currentColor`.
+- **Ícones genéricos da interface** (menu, tema, ampliação, seta, fechar): **Lucide**, pelo pacote oficial `@lucide/astro` 1.88.0 (ISC, com ícones derivados do Feather sob MIT, avisos em `THIRD_PARTY_NOTICES.md`), importando um ícone por vez (`@lucide/astro/icons/<nome>`), renderizados no build como SVG local com `currentColor`, sem React e sem CDN. Ao adotar uma nova versão, reverificar a licença.
 - **Marcas de tecnologia autorizadas**: **Simple Icons**, apenas as da tabela acima, como SVGs locais.
 - **Todos os SVGs**: locais, monocromáticos (`currentColor`), sem CDN e sem script ou referência externa.
 - **Bash e Git**: etiquetas textuais, sem ícone.

@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+
+/*
+ * Tokens de docs/design/design-tokens.json (fonte de verdade). Não crie valores
+ * novos aqui: `npm run check` compara este arquivo com o JSON.
+ * Escuro é o padrão; o claro entra com data-theme="light" (a troca é da 10.5).
+ */
+
+@font-face {
+  font-family: 'Hanken Grotesk Variable';
+  src: url('/fonts/hanken-grotesk/HankenGrotesk-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono/JetBrainsMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --c-background: #0B0F14;
+  --c-surface: #12181F;
+  --c-surfaceAlt: #161D26;
+  --c-text: #E8EEF4;
+  --c-muted: #9AA7B4;
+  --c-accent: #00AAFC;
+  --c-border: #1F2933;
+  --c-accentHover: #33BCFF;
+  --c-accentActive: #0094DB;
+  --c-onAccent: #0B0F14;
+  --c-focusRing: #00AAFC;
+  --c-borderStrong: #2A3745;
+  --c-reading: #C9D3DD;
+  --c-headerBg: rgba(11,15,20,0.88);
+  --c-dots: rgba(154,167,180,0.22);
+  --c-sheen: rgba(232,238,244,0.045);
+  --c-tint: rgba(0,170,252,0.1);
+  --c-tintActive: rgba(0,170,252,0.16);
+  --c-zoomBg: rgba(11,15,20,0.88);
+  --c-logoInk: #FFFFFF;
+  --c-haloOpacity: 1;
+  --container: 1280px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --c-background: #F6F7F5;
+  --c-surface: #FFFFFF;
+  --c-text: #0B0F14;
+  --c-muted: #4A5663;
+  --c-accent: #005A9E;
+  --c-surfaceAlt: #EEF0ED;
+  --c-border: #D3D9D5;
+  --c-accentHover: #004A82;
+  --c-accentActive: #003B69;
+  --c-onAccent: #FFFFFF;
+  --c-focusRing: #005A9E;
+  --c-borderStrong: #BCC5C0;
+  --c-reading: #1F2933;
+  --c-headerBg: rgba(246,247,245,0.9);
+  --c-dots: rgba(11,15,20,0.16);
+  --c-sheen: rgba(11,15,20,0.03);
+  --c-tint: rgba(0,90,158,0.08);
+  --c-tintActive: rgba(0,90,158,0.14);
+  --c-zoomBg: #FFFFFF;
+  --c-logoInk: #0B0F14;
+  --c-haloOpacity: 0.5;
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --color-background: var(--c-background);
+  --color-surface: var(--c-surface);
+  --color-surface-alt: var(--c-surfaceAlt);
+  --color-text: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-border: var(--c-border);
+  --color-border-strong: var(--c-borderStrong);
+  --color-reading: var(--c-reading);
+  --color-on-accent: var(--c-onAccent);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+}
+
+@layer base {
+  html {
+    background: var(--c-background);
+    color: var(--c-text);
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: var(--focus-width) solid var(--c-focusRing);
+    outline-offset: var(--focus-offset);
+  }
+}

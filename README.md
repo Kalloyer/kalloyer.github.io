@@ -6,7 +6,7 @@ Site pessoal bilíngue (PT-BR padrão, EN-US na mesma URL), página única, prev
 
 ## Estado
 
-Etapas 10.4A e 10.4A.1: repositório público criado com a documentação de design e os assets autorizados. **Ainda não há código do site, dependências nem build.**
+Etapa 10.4B: stack técnica configurada (Astro, TypeScript, Tailwind CSS 4, Lucide e fontes auto-hospedadas), com uma página técnica mínima que valida o build. **A interface definitiva ainda não foi implementada.**
 
 **GitHub Pages:** o GitHub habilitou o serviço automaticamente ao primeiro push (repositórios `usuário.github.io`) e não permite desativá-lo. A configuração foi corrigida para a fonte **GitHub Actions** e a publicação inicial foi retirada (Unpublish site); o domínio não serve conteúdo. O serviço continua existente. Não há workflow de deploy; a publicação definitiva fica condicionada à etapa 10.7.
 
@@ -14,6 +14,11 @@ Etapas 10.4A e 10.4A.1: repositório público criado com a documentação de des
 
 ```text
 AGENTS.md                 regras permanentes para agentes de código
+package.json              dependências (versões exatas) e scripts; package-lock.json versionado
+astro.config.mjs          Astro estático, site https://kalloyer.github.io/, base /
+src/                      página técnica (src/pages) e src/styles/global.css (tokens)
+scripts/check-tokens.mjs  confere global.css contra design-tokens.json
+.nvmrc                    versão do Node
 CLAUDE.md                 integração com Claude Code (aponta para AGENTS.md)
 THIRD_PARTY_NOTICES.md    origem e licenças de materiais de terceiros
 docs/
@@ -24,16 +29,43 @@ docs/
   resume-src/             fontes dos currículos (Quarto/Typst)
   agent-memory/           memória operacional dos agentes
 public/
+  fonts/                  Hanken Grotesk e JetBrains Mono (WOFF2) com as licenças OFL
   brand/                  logo K Pipeline, favicons
   icons/tech/             ícones de tecnologia (Simple Icons)
   images/cases/           imagens dos quatro cases, em PT-BR e EN-US
   resume/                 currículos públicos em PDF
 ```
 
+## Ambiente e comandos
+
+Requisitos: Node `>=22.23.4` (exigência do Astro 7); versão adotada no projeto: **26.13.1** (LTS, `.nvmrc`) com npm 11.20.0. Com nvm: `nvm use` na raiz.
+
+```bash
+npm ci            # instalação reproduzível a partir do package-lock.json
+npm run dev       # servidor de desenvolvimento (a porta fixa fica para a etapa 10.4C)
+npm run check     # astro check (TypeScript strict) e conferência dos tokens
+npm run build     # gera dist/ estático
+npm run preview   # serve dist/ localmente
+```
+
+O Astro envia telemetria anônima por padrão; para desativar só na sessão: `ASTRO_TELEMETRY_DISABLED=1`.
+
+## Stack (versões exatas)
+
+| Pacote | Versão | Licença |
+|---|---|---|
+| astro | 7.4.14 | MIT |
+| typescript | 6.0.3 | Apache-2.0 |
+| @astrojs/check | 0.9.12 | MIT |
+| tailwindcss, @tailwindcss/vite | 4.3.5 | MIT |
+| @lucide/astro | 1.88.0 | ISC |
+
+Limitações verificadas: TypeScript 7 ainda não é aceito pelo `@astrojs/check` (peer `^5 || ^6`), por isso o 6.0.3; o JetBrains Mono oficial não publica WOFF2 variável, então usa-se Regular (400) e Medium (500) estáticos; as fontes completas não foram subconjuntadas. A homologação visual das fontes é da etapa 10.5. Licenças e hashes em [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
 ## Decisões principais
 
 - Idioma: `?lang=pt` e `?lang=en`; o parâmetro válido prevalece sobre a preferência salva e não a altera; só os controles PT e EN gravam a preferência.
-- Ícones: Lucide para a interface (ainda não instalado), Simple Icons para marcas autorizadas, SVGs locais e monocromáticos; Bash e Git são texto.
+- Ícones: Lucide (`@lucide/astro`, importação por ícone) para a interface, Simple Icons para marcas autorizadas, SVGs locais e monocromáticos; Bash e Git são texto.
 - Detalhes em [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ## Conteúdo e privacidade

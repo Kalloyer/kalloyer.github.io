@@ -25,3 +25,15 @@ Impacto: critério AC-I8 em `DESIGN.md` seção 9.
 Decisão: Pages com fonte GitHub Actions e publicação inicial retirada; sem workflow de deploy até a 10.7. Sem licença de reutilização por enquanto, preservando as licenças de terceiros.
 Motivo: o GitHub habilita e não permite desativar o Pages em repositórios `usuário.github.io`.
 Impacto: README, PROJECT_MEMORY e AGENTS.md.
+
+## 2026-12-07: versões da stack
+
+Decisão: Node 26.13.1 (LTS instalada), Astro 7.4.14, TypeScript 6.0.3, Tailwind 4.3.5 com @tailwindcss/vite, @lucide/astro 1.88.0, versões exatas e lockfile.
+Motivo: Astro 7 exige Node >=22.23.4; @astrojs/check aceita TypeScript ^5 ou ^6 (não o 7); a integração legada @astrojs/tailwind não é usada.
+Impacto: README, `.nvmrc` e `package.json`.
+
+## 2026-12-07: fontes
+
+Decisão: fontes copiadas dos repositórios oficiais; Hanken Grotesk variável e JetBrains Mono estático (Regular e Medium), sem subconjunto.
+Motivo: o JetBrains Mono oficial não publica WOFF2 variável; não há ferramenta de subconjunto instalada.
+Impacto: `public/fonts/` e `THIRD_PARTY_NOTICES.md`; homologação visual na 10.5.
