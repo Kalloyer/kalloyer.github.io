@@ -1,0 +1,18 @@
+# Identidade editorial: fundo branco, texto grafite e um único destaque discreto.
+meta:
+  name: Portfólio profissional
+color:
+  palette:
+    white: "#ffffff"
+    ink: "#1f2328"
+    muted: "#4b5563"
+    rule: "#d0d7de"
+    accent: "#1f4e79"
+  foreground: ink
+  background: white
+  primary: accent
+  secondary: muted
+  link: accent
+# Tipografia: declarada por formato (família Arial; Liberation Sans/Arimo, de métricas
+# idênticas, onde Arial não existe): CSS em styles.css, Typst em _quarto.yml (mainfont)
+# e DOCX em docx/reference.docx. Evita o aviso de fonte inexistente no Typst.

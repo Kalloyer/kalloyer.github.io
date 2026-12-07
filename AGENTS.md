@@ -1,0 +1,60 @@
+# AGENTS.md
+
+Regras permanentes para agentes de código neste repositório. Contexto dinâmico fica em `docs/agent-memory/`.
+
+## Objetivo e escopo
+
+Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), com foco em Engenharia de Dados e Engenharia de Soluções. Página única, Astro estático, Tailwind e componentes próprios, sem backend. Esta etapa (10.4A) criou apenas o repositório e a documentação: não há código do site, dependências nem publicação.
+
+## Fontes de verdade
+
+1. `docs/DESIGN.md` e `docs/design/design-tokens.json` (tokens, componentes, ajustes A1 a A13, decisões de idioma e navegação). Divergência entre os dois é erro.
+2. `docs/design/IMAGE_INVENTORY.md` e `public/images/cases/` (imagens autorizadas, com SHA-256).
+3. `public/brand/` (logo e favicons oficiais) e `public/resume/` (currículos públicos; fontes em `docs/resume-src/`).
+4. O conteúdo editorial aprovado (textos PT-BR e EN-US, 251 chaves por idioma) é fornecido pelo proprietário fora deste repositório e convertido em dados bilíngues na implementação. Não existe aqui e não deve ser recriado de memória.
+
+Não invente fatos, números, datas, resultados ou responsabilidades. Diferencie contribuição individual, trabalho em equipe e resultado coletivo, e código desenvolvido de validado, publicado ou usado em produção. Data Automation Architecture é sempre proposta de arquitetura.
+
+## Fluxo de implementação e validação
+
+- Uma rodada por vez, na ordem do roadmap do proprietário (10.4B em diante). Não avance sem pedido explícito.
+- Antes de editar, mapear só a área da tarefa. Alterações pequenas, validação mínima relevante após cada uma.
+- Validar sempre: `git diff --check`, referências locais, valores de `design-tokens.json` iguais ao `DESIGN.md`, SHA-256 dos assets inalterados, e (com a implementação) build, acessibilidade, `prefers-reduced-motion` e as sete larguras de `DESIGN.md` seção 5.2, nos dois temas e idiomas.
+- A validação automatizada não substitui a homologação humana.
+
+## Homologações humanas obrigatórias
+
+O proprietário aprova cada item antes de a próxima fase depender dele: 10.5B.H, 10.5D.H, 10.5H.H, 10.5I.H, 10.6.H, 10.7.H e 10.9.H (mapeadas aos ajustes em `DESIGN.md` seção 12). Já concedidas: 10.3A.1.H, 10.3B.H e 10.3.Z.1.H. Nunca declare uma homologação como concedida sem registro do proprietário.
+
+## Privacidade
+
+- Não ler nem versionar `.env`, credenciais, tokens, chaves, cookies ou arquivos de autenticação.
+- Não versionar código corporativo privado, dados pessoais ou reais, capturas internas, documentos restritos, e-mail ou telefone pessoais. Nomes de empregadores podem constar; clientes e produtos restritos ficam generalizados.
+- Ficam fora do repositório: conteúdo editorial bilíngue e seus inventários, notas e capturas do protótipo, mockups de referência, BRAG, matriz, evidências e contatos. Não os copie para o checkout, mesmo que ignorados pelo `.gitignore`: o histórico do Git é público e permanente.
+- Antes de cada commit, conferir candidatos, arquivos ignorados e o diff staged, e executar a verificação de termos restritos do proprietário (lista mantida fora do repositório; nunca imprimir os termos).
+- Não incluir caminhos pessoais do ambiente de trabalho em documentos versionados.
+
+## Dependências
+
+- Nenhuma dependência instalada nesta etapa. Instalar Astro, Tailwind, Lucide, fontes ou qualquer pacote só na rodada correspondente, com versão fixa, lockfile e licença verificada.
+- Sem CDN, sem fontes remotas, sem scripts de terceiros. Ícones e fontes auto-hospedados (`DESIGN.md` seções 3.1 e 11.1).
+- Não atualizar Node nem ferramentas globais. Sem Quarto, LaTeX ou instalações para renderizar os currículos sem autorização.
+- Manter `THIRD_PARTY_NOTICES.md` em dia a cada material de terceiros. Kubernetes e Helm só entram após confirmação das regras de marca.
+- Não escolher licença do código autoral nem ativar GitHub Pages, deploy ou workflows sem aprovação.
+
+## Git
+
+- Somente `main`. Sem branches auxiliares, WIPs, stashes, worktrees, `.bak`, logs ou `tmp` no projeto.
+- Commit, push, PR e merge somente com pedido ou autorização explícita da rodada. Sem force push e sem contornar hooks.
+- Mensagem: `PREFIXO: Descrição objetiva em português` (FEAT, FIX, PERF, REFACTOR, DOCS, TEST, CHORE, CI, BUILD, STYLE, REVERT). Quando autorizado por agente, terminar com a linha `Co-Authored-By` do modelo usado.
+- Identidade local: e-mail noreply do GitHub da conta, sem alterar configuração global.
+- Adicionar por caminho explícito (nunca `git add .`) e revisar o diff staged.
+- Cada rodada autorizada termina com commit, push normal e auditoria pós-push: SHA local igual ao remoto, árvore limpa, `main` sincronizada, visibilidade, identidade noreply, conteúdo remoto no escopo, nenhum material privado no histórico e Pages desabilitado até autorização.
+
+## Auditoria e limpeza
+
+Ao fim de cada etapa: auditar o repositório e os arquivos locais sem remover nada (`AUDIT ONLY`), relatar, obter aprovação humana e só então limpar por caminhos exatos. Nunca apagar originais, assets homologados nem arquivos do proprietário. Temporários ficam em diretório fora do projeto e são removidos ao final.
+
+## Estilo e entrega
+
+Respostas diretas, em português. Entrega final compacta: feito, arquivos alterados, validações, não executado, riscos, pendências, commit e push.

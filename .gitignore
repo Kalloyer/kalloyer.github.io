@@ -1,0 +1,34 @@
+# Dependências e build (futuro: Astro)
+node_modules/
+dist/
+.astro/
+.cache/
+coverage/
+
+# Segredos e ambiente
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs, temporários e backups
+*.log
+*.tmp
+*.bak
+*.old
+*.swp
+.DS_Store
+Thumbs.db
+
+# Ferramentas locais de agentes
+.claude/settings.local.json
+.claude/worktrees/
+.plans/
+
+# Materiais privados: nunca versionar (defesa extra; não os copie para este checkout)
+docs/content/
+docs/design/prototypes/
+docs/design/references/
+**/PROTOTYPE_NOTES.md
+**/CONTENT_*.md

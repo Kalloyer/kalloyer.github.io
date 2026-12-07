@@ -1,0 +1,1099 @@
+{
+  "$description": "Tokens do site de Kalleu Ribeiro, consolidados na rodada 10.3C a partir do protótipo homologado (10.3A.1.H desktop; 10.3B.H mobile, tablet e tema claro). $status: 'homologado' = definido e homologado na 10.1D; 'homologado-prototipo' = usado no protótipo homologado; 'pendente-implementacao' = ajuste ainda a resolver. Os ajustes pendentes estão em implementationAdjustments. DESIGN.md é o texto correspondente; divergência entre os dois é erro.",
+  "color": {
+    "brand": {
+      "cyan": {
+        "$type": "color",
+        "$value": "#00AAFC",
+        "$description": "Ciano original da logo. Marca e decoração; texto sobre fundo claro usa color.light.accent."
+      },
+      "ink": {
+        "$type": "color",
+        "$value": "#0B0F14"
+      },
+      "white": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Segmentos brancos da logo no tema escuro."
+      },
+      "glow": {
+        "$type": "color",
+        "$value": "#00AAFC",
+        "$status": "homologado-prototipo",
+        "$description": "Brilho dos pulsos do pipeline; decoração em ambos os temas."
+      }
+    },
+    "dark": {
+      "background": {
+        "$type": "color",
+        "$value": "#0B0F14",
+        "$status": "homologado"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#12181F",
+        "$status": "homologado"
+      },
+      "surfaceAlt": {
+        "$type": "color",
+        "$value": "#161D26",
+        "$status": "homologado"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#E8EEF4",
+        "$status": "homologado"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#9AA7B4",
+        "$status": "homologado"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "#00AAFC",
+        "$status": "homologado"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#1F2933",
+        "$status": "homologado"
+      },
+      "accentHover": {
+        "$type": "color",
+        "$value": "#33BCFF",
+        "$status": "homologado-prototipo"
+      },
+      "accentActive": {
+        "$type": "color",
+        "$value": "#0094DB",
+        "$status": "homologado-prototipo"
+      },
+      "onAccent": {
+        "$type": "color",
+        "$value": "#0B0F14",
+        "$status": "homologado-prototipo"
+      },
+      "focusRing": {
+        "$type": "color",
+        "$value": "#00AAFC",
+        "$status": "homologado-prototipo"
+      },
+      "borderStrong": {
+        "$type": "color",
+        "$value": "#2A3745",
+        "$status": "homologado-prototipo",
+        "$description": "Divisores e contornos de componentes (nós, chips, molduras). Decorativo."
+      },
+      "reading": {
+        "$type": "color",
+        "$value": "#C9D3DD",
+        "$status": "homologado-prototipo",
+        "$description": "Texto de leitura longa (Sobre, cargos)."
+      },
+      "headerBg": {
+        "$type": "color",
+        "$value": "rgba(11,15,20,0.88)",
+        "$status": "homologado-prototipo"
+      },
+      "dots": {
+        "$type": "color",
+        "$value": "rgba(154,167,180,0.22)",
+        "$status": "homologado-prototipo",
+        "$description": "Grade pontilhada do hero."
+      },
+      "sheen": {
+        "$type": "color",
+        "$value": "rgba(232,238,244,0.045)",
+        "$status": "homologado-prototipo",
+        "$description": "Brilho diagonal sutil (hero e cartões)."
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "rgba(0,170,252,0.1)",
+        "$status": "homologado-prototipo",
+        "$description": "Fundo do botão secundário em hover."
+      },
+      "tintActive": {
+        "$type": "color",
+        "$value": "rgba(0,170,252,0.16)",
+        "$status": "homologado-prototipo",
+        "$description": "Fundo do botão secundário ativo."
+      },
+      "zoomBg": {
+        "$type": "color",
+        "$value": "rgba(11,15,20,0.88)",
+        "$status": "homologado-prototipo"
+      },
+      "logoInk": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$status": "homologado-prototipo",
+        "$description": "Segmentos do K no tema escuro."
+      },
+      "haloOpacity": {
+        "$type": "number",
+        "$value": 1,
+        "$status": "homologado-prototipo"
+      }
+    },
+    "light": {
+      "background": {
+        "$type": "color",
+        "$value": "#F6F7F5",
+        "$status": "homologado"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$status": "homologado"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#0B0F14",
+        "$status": "homologado"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#4A5663",
+        "$status": "homologado"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "#005A9E",
+        "$status": "homologado"
+      },
+      "surfaceAlt": {
+        "$type": "color",
+        "$value": "#EEF0ED",
+        "$status": "homologado-prototipo"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#D3D9D5",
+        "$status": "homologado-prototipo"
+      },
+      "accentHover": {
+        "$type": "color",
+        "$value": "#004A82",
+        "$status": "homologado-prototipo"
+      },
+      "accentActive": {
+        "$type": "color",
+        "$value": "#003B69",
+        "$status": "homologado-prototipo"
+      },
+      "onAccent": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$status": "homologado-prototipo"
+      },
+      "focusRing": {
+        "$type": "color",
+        "$value": "#005A9E",
+        "$status": "homologado-prototipo"
+      },
+      "borderStrong": {
+        "$type": "color",
+        "$value": "#BCC5C0",
+        "$status": "homologado-prototipo",
+        "$description": "Divisores e contornos decorativos (contraste 1,64 com o fundo; nenhum controle depende dele)."
+      },
+      "reading": {
+        "$type": "color",
+        "$value": "#1F2933",
+        "$status": "homologado-prototipo",
+        "$description": "Texto de leitura longa."
+      },
+      "headerBg": {
+        "$type": "color",
+        "$value": "rgba(246,247,245,0.9)",
+        "$status": "homologado-prototipo"
+      },
+      "dots": {
+        "$type": "color",
+        "$value": "rgba(11,15,20,0.16)",
+        "$status": "homologado-prototipo"
+      },
+      "sheen": {
+        "$type": "color",
+        "$value": "rgba(11,15,20,0.03)",
+        "$status": "homologado-prototipo"
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "rgba(0,90,158,0.08)",
+        "$status": "homologado-prototipo"
+      },
+      "tintActive": {
+        "$type": "color",
+        "$value": "rgba(0,90,158,0.14)",
+        "$status": "homologado-prototipo"
+      },
+      "zoomBg": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$status": "homologado-prototipo"
+      },
+      "logoInk": {
+        "$type": "color",
+        "$value": "#0B0F14",
+        "$status": "homologado-prototipo",
+        "$description": "Segmentos do K no tema claro (logo-light.svg)."
+      },
+      "haloOpacity": {
+        "$type": "number",
+        "$value": 0.5,
+        "$status": "homologado-prototipo"
+      }
+    },
+    "frame": {
+      "$description": "Moldura dos diagramas e das telas demonstrativas: fundo escuro nos dois temas; as imagens não são recoloridas.",
+      "background": {
+        "$type": "color",
+        "$value": "#0B0F14",
+        "$status": "homologado-prototipo"
+      }
+    },
+    "state": {
+      "$description": "Estados do cartão de case no protótipo.",
+      "cardBorderActive": {
+        "$value": "accent a 55% (color-mix)",
+        "$status": "homologado-prototipo"
+      },
+      "cardTopBar": {
+        "$value": "88px x 2px em accent; escala em X de 0 a 1",
+        "$status": "homologado-prototipo"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": [
+          "Hanken Grotesk Variable",
+          "Hanken Grotesk",
+          "system-ui",
+          "sans-serif"
+        ]
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": [
+          "JetBrains Mono Variable",
+          "JetBrains Mono",
+          "ui-monospace",
+          "monospace"
+        ]
+      },
+      "$description": "Hanken Grotesk não estava instalada no protótipo; as capturas homologadas usam Inter como substituta. Revalidar com a fonte real (implementationAdjustments, A5).",
+      "$status": "homologado"
+    },
+    "weight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700
+      }
+    },
+    "size": {
+      "display": {
+        "$value": "clamp(2.75rem, 1.5rem + 5.5vw, 5.5rem)",
+        "lineHeight": 0.95,
+        "letterSpacing": "-0.04em",
+        "weight": 700,
+        "$status": "homologado-prototipo"
+      },
+      "h2": {
+        "$value": "clamp(1.75rem, 1.2rem + 2vw, 2.75rem)",
+        "lineHeight": 1.1,
+        "letterSpacing": "-0.03em",
+        "weight": 700,
+        "$status": "homologado-prototipo"
+      },
+      "h3": {
+        "$value": "clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem)",
+        "lineHeight": 1.2,
+        "letterSpacing": "-0.02em",
+        "weight": 600,
+        "$status": "homologado-prototipo"
+      },
+      "lead": {
+        "$value": "clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem)",
+        "lineHeight": 1.5,
+        "letterSpacing": "-0.01em",
+        "weight": 400,
+        "$status": "homologado-prototipo"
+      },
+      "body": {
+        "$value": "1rem",
+        "lineHeight": 1.65,
+        "letterSpacing": "0",
+        "weight": 400,
+        "$status": "homologado-prototipo"
+      },
+      "small": {
+        "$value": "0.875rem",
+        "lineHeight": 1.5,
+        "letterSpacing": "0",
+        "weight": 400,
+        "$status": "homologado-prototipo"
+      },
+      "label": {
+        "$value": "0.75rem",
+        "lineHeight": 1.4,
+        "letterSpacing": "0.08em",
+        "weight": 500,
+        "family": "mono",
+        "textTransform": "uppercase",
+        "$status": "homologado-prototipo"
+      },
+      "aboutLead": {
+        "$value": "clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem)",
+        "lineHeight": 1.4,
+        "letterSpacing": "-0.015em",
+        "weight": 500,
+        "$status": "homologado-prototipo"
+      },
+      "jobTitle": {
+        "$value": "clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem)",
+        "lineHeight": 1.15,
+        "letterSpacing": "-0.02em",
+        "weight": 700,
+        "$status": "homologado-prototipo"
+      },
+      "bodyCompact": {
+        "$value": "0.9375rem",
+        "lineHeight": 1.6,
+        "letterSpacing": "0",
+        "weight": 400,
+        "$status": "homologado-prototipo",
+        "$description": "Listas, navegação, botões e textos secundários."
+      },
+      "caption": {
+        "$value": "0.8125rem",
+        "lineHeight": 1.5,
+        "letterSpacing": "0",
+        "weight": 400,
+        "$status": "homologado-prototipo",
+        "$description": "Legendas de imagem e notas do rodapé."
+      },
+      "chip": {
+        "$value": "0.78rem",
+        "lineHeight": 1.4,
+        "letterSpacing": "0",
+        "weight": 400,
+        "family": "mono",
+        "$status": "homologado-prototipo",
+        "$description": "Etiquetas de tecnologia nos cases; 0,72rem em Competências no desktop; 0,75rem em todas até 760px."
+      }
+    },
+    "measure": {
+      "$type": "dimension",
+      "$value": "68ch",
+      "$status": "homologado-prototipo",
+      "case": {
+        "$type": "dimension",
+        "$value": "74ch",
+        "$description": "Largura máxima de parágrafos e listas dentro dos cases (valor usado no protótipo homologado)."
+      },
+      "$description": "Alvo de leitura; textos de destaque usam 44 a 60ch."
+    }
+  },
+  "space": {
+    "4": {
+      "$type": "dimension",
+      "$value": "0.25rem"
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "0.5rem"
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "0.75rem"
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "1rem"
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": "1.5rem"
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": "2rem"
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": "3rem"
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": "4rem"
+    },
+    "96": {
+      "$type": "dimension",
+      "$value": "6rem"
+    },
+    "128": {
+      "$type": "dimension",
+      "$value": "8rem"
+    }
+  },
+  "layout": {
+    "container": {
+      "$type": "dimension",
+      "$value": "1280px",
+      "$status": "homologado-prototipo",
+      "$description": "Fluido: min(1280px, 100% - 2 * gutter). Substitui 1120px (10.1D) após a 10.3A.1.H."
+    },
+    "gutter": {
+      "$type": "dimension",
+      "$value": "clamp(16px, 4vw, 48px)",
+      "$status": "homologado-prototipo"
+    },
+    "labelColumn": {
+      "$value": "4fr",
+      "$status": "homologado-prototipo",
+      "$description": "Duas colunas somente acima de 900px."
+    },
+    "contentColumn": {
+      "$value": "8fr",
+      "$status": "homologado-prototipo"
+    },
+    "breakpoint": {
+      "$status": "homologado-prototipo",
+      "$description": "Valores em max-width, definidos pelo conteúdo e validados no protótipo. Substituem 480/768/1024/1280 (10.1D).",
+      "heroReflow": "1279px",
+      "navGap": "1099px",
+      "cardIcon": "1100px",
+      "sectionSingleColumn": "900px",
+      "menuCollapsed": "860px",
+      "cardsSingleColumn": "760px",
+      "containerQueries": {
+        "$description": "Consultas de contêiner (largura do próprio bloco, max-width).",
+        "sectionContent": [
+          "679px",
+          "639px"
+        ],
+        "jobBody": [
+          "559px"
+        ],
+        "caseBlock": [
+          "619px",
+          "519px"
+        ]
+      },
+      "validatedViewports": [
+        "320x720",
+        "390x844",
+        "430x932",
+        "768x1024",
+        "1024x768",
+        "1440x900",
+        "1920x1080"
+      ]
+    },
+    "section": {
+      "paddingY": {
+        "$value": "88px",
+        "$status": "homologado-prototipo"
+      },
+      "paddingYCompact": {
+        "$value": "clamp(56px, 9vw, 80px)",
+        "$description": "Até 900px.",
+        "$status": "homologado-prototipo"
+      },
+      "contentIndent": {
+        "$value": "clamp(32px, 4vw, 56px)",
+        "$description": "Recuo do conteúdo ao lado do rótulo (acima de 900px).",
+        "$status": "homologado-prototipo"
+      }
+    },
+    "header": {
+      "height": {
+        "$value": "64px",
+        "$description": "Em todas as larguras (a proposta de 56px abaixo de 768px não foi adotada).",
+        "$status": "homologado-prototipo"
+      },
+      "scrollOffset": {
+        "$value": "16px",
+        "$description": "scroll-padding-top = altura do header + 16px.",
+        "$status": "homologado-prototipo"
+      }
+    },
+    "hero": {
+      "columns": {
+        "$value": "184px 1px minmax(0, 1fr) minmax(0, 520px)",
+        "$description": "Acima de 1279px. Até 1279px: 184px 1px minmax(0, 1fr), com o pipeline na linha seguinte (máx. 560px). Até 760px: uma coluna.",
+        "$status": "homologado-prototipo"
+      },
+      "logoWidth": {
+        "$value": "184px",
+        "$description": "84px até 760px.",
+        "$status": "homologado-prototipo"
+      },
+      "paddingTop": {
+        "$value": "calc(header + 80px)",
+        "$description": "calc(header + 36px) até 760px.",
+        "$status": "homologado-prototipo"
+      },
+      "paddingBottom": {
+        "$value": "96px",
+        "$description": "56px até 760px.",
+        "$status": "homologado-prototipo"
+      },
+      "pipelineMaxWidth": {
+        "$value": "520px",
+        "$description": "560px entre 761 e 1279px; 340px (versão compacta) até 760px.",
+        "$status": "homologado-prototipo"
+      }
+    },
+    "timeline": {
+      "periodColumn": {
+        "$value": "150px",
+        "$status": "homologado-prototipo"
+      },
+      "nodeSize": {
+        "$value": "12px",
+        "$status": "homologado-prototipo"
+      },
+      "columnGap": {
+        "$value": "24px",
+        "$description": "16px quando o contêiner tem menos de 640px (período acima do cargo).",
+        "$status": "homologado-prototipo"
+      }
+    },
+    "case": {
+      "gridGap": {
+        "$value": "28px",
+        "$description": "20px até 1100px.",
+        "$status": "homologado-prototipo"
+      },
+      "padding": {
+        "$value": "30px 32px 8px",
+        "$description": "22px 20px 6px até 760px.",
+        "$status": "homologado-prototipo"
+      },
+      "iconWidth": {
+        "$value": "160px",
+        "$description": "104px (acima do texto) até 1100px; 84px à direita até 760px.",
+        "$status": "homologado-prototipo"
+      },
+      "labelColumn": {
+        "$value": "200px",
+        "$description": "Rótulos dos blocos; empilhados até 760px.",
+        "$status": "homologado-prototipo"
+      }
+    },
+    "skillRow": {
+      "columns": {
+        "$value": "36px 210px minmax(0, 1fr)",
+        "$description": "Empilhado quando o contêiner tem menos de 680px.",
+        "$status": "homologado-prototipo"
+      }
+    }
+  },
+  "radius": {
+    "sm": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "$status": "homologado-prototipo"
+  },
+  "border": {
+    "width": {
+      "$type": "dimension",
+      "$value": "1px"
+    },
+    "chamfer": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$status": "homologado-prototipo",
+      "$description": "Duas camadas com clip-path (externa de 1px de borda, interna com corte de 16px + 0,41px)."
+    },
+    "strong": {
+      "$value": "color.<tema>.borderStrong",
+      "$status": "homologado-prototipo"
+    }
+  },
+  "focus": {
+    "width": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$status": "homologado-prototipo"
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "3px",
+      "$status": "homologado-prototipo"
+    },
+    "offsetInset": {
+      "$type": "dimension",
+      "$value": "-4px",
+      "$status": "homologado-prototipo",
+      "$description": "Controles de 44px sem espaço externo (idioma, tema, menu); -2px em summary."
+    }
+  },
+  "target": {
+    "min": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$status": "homologado-prototipo"
+    },
+    "exception": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$status": "homologado-prototipo",
+      "$description": "Dois links de texto na Dadosfera no desktop (WCAG 2.5.8 exige 24px). Abaixo de 1100px têm 44px."
+    }
+  },
+  "motion": {
+    "duration": {
+      "instant": "0ms",
+      "fast": "120ms",
+      "base": "200ms",
+      "slow": "360ms",
+      "entrance": "600ms",
+      "underline": "250ms",
+      "chevron": "300ms",
+      "menu": "220ms",
+      "expand": "400ms",
+      "cardBar": "400ms",
+      "$status": "homologado-prototipo"
+    },
+    "easing": {
+      "out": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "distance": {
+      "reveal": "14px",
+      "logoSegment": "36px",
+      "text": "12px",
+      "$description": "reveal: seções (14px); logoSegment: deslocamento de entrada dos segmentos do K (36px, na diagonal); text: entrada do texto do hero (12px)."
+    },
+    "stagger": {
+      "logo": "80ms",
+      "reveal": "60ms"
+    },
+    "reducedMotion": "Sem animação nem transição, rolagem instantânea, conteúdo visível desde o primeiro quadro, sem revelação por rolagem; o marcador 'js' não é aplicado.",
+    "hero": {
+      "$status": "homologado-prototipo",
+      "$description": "Sequência de entrada (segundos após o carregamento) e pulsos do pipeline.",
+      "logo": "segmentos em 0,05; 0,13; 0,21; 0,29 (600ms cada)",
+      "divider": "0,35",
+      "name": "0,45 e 0,52",
+      "text": "posicionamento 0,62; cargo 0,67; descrição 0,72; pilha 0,77; botões 0,82",
+      "pipeline": "nós esquerdos 0,7; linhas 0,85; núcleo 0,95; nós direitos 1,1",
+      "beams": "entrada a partir de 1,7s e saída a partir de 2,4s; ciclo de 3,6s; 2 passadas; depois repouso",
+      "currentJobRing": "2 pulsos"
+    },
+    "reveal": {
+      "$status": "homologado-prototipo",
+      "observer": "IntersectionObserver, threshold 0,05, margem inferior de -8%",
+      "fallbackMs": 4000,
+      "$description": "Classe html.js só quando não há movimento reduzido; reforço de 4s revela tudo."
+    }
+  },
+  "accessibility": {
+    "contrastPairs": [
+      {
+        "theme": "dark",
+        "pair": "text on bg",
+        "foreground": "#E8EEF4",
+        "background": "#0B0F14",
+        "ratio": 16.44
+      },
+      {
+        "theme": "dark",
+        "pair": "muted on bg",
+        "foreground": "#9AA7B4",
+        "background": "#0B0F14",
+        "ratio": 7.83
+      },
+      {
+        "theme": "dark",
+        "pair": "accent on bg",
+        "foreground": "#00AAFC",
+        "background": "#0B0F14",
+        "ratio": 7.46
+      },
+      {
+        "theme": "dark",
+        "pair": "text on surface",
+        "foreground": "#E8EEF4",
+        "background": "#12181F",
+        "ratio": 15.28
+      },
+      {
+        "theme": "dark",
+        "pair": "muted on surface",
+        "foreground": "#9AA7B4",
+        "background": "#12181F",
+        "ratio": 7.28
+      },
+      {
+        "theme": "dark",
+        "pair": "accent on surface",
+        "foreground": "#00AAFC",
+        "background": "#12181F",
+        "ratio": 6.93
+      },
+      {
+        "theme": "dark",
+        "pair": "text on alt",
+        "foreground": "#E8EEF4",
+        "background": "#161D26",
+        "ratio": 14.51
+      },
+      {
+        "theme": "dark",
+        "pair": "muted on alt",
+        "foreground": "#9AA7B4",
+        "background": "#161D26",
+        "ratio": 6.92
+      },
+      {
+        "theme": "dark",
+        "pair": "accent on alt",
+        "foreground": "#00AAFC",
+        "background": "#161D26",
+        "ratio": 6.59
+      },
+      {
+        "theme": "dark",
+        "pair": "primary button: ink on accent",
+        "foreground": "#0B0F14",
+        "background": "#00AAFC",
+        "ratio": 7.46
+      },
+      {
+        "theme": "dark",
+        "pair": "primary button hover",
+        "foreground": "#0B0F14",
+        "background": "#33BCFF",
+        "ratio": 8.95
+      },
+      {
+        "theme": "dark",
+        "pair": "primary button active",
+        "foreground": "#0B0F14",
+        "background": "#0094DB",
+        "ratio": 5.73
+      },
+      {
+        "theme": "dark",
+        "pair": "border vs bg (decorativa)",
+        "foreground": "#1F2933",
+        "background": "#0B0F14",
+        "ratio": 1.3
+      },
+      {
+        "theme": "light",
+        "pair": "text on bg",
+        "foreground": "#0B0F14",
+        "background": "#F6F7F5",
+        "ratio": 17.88
+      },
+      {
+        "theme": "light",
+        "pair": "muted on bg",
+        "foreground": "#4A5663",
+        "background": "#F6F7F5",
+        "ratio": 6.97
+      },
+      {
+        "theme": "light",
+        "pair": "accent on bg",
+        "foreground": "#005A9E",
+        "background": "#F6F7F5",
+        "ratio": 6.61
+      },
+      {
+        "theme": "light",
+        "pair": "text on surface",
+        "foreground": "#0B0F14",
+        "background": "#FFFFFF",
+        "ratio": 19.22
+      },
+      {
+        "theme": "light",
+        "pair": "muted on surface",
+        "foreground": "#4A5663",
+        "background": "#FFFFFF",
+        "ratio": 7.49
+      },
+      {
+        "theme": "light",
+        "pair": "accent on surface",
+        "foreground": "#005A9E",
+        "background": "#FFFFFF",
+        "ratio": 7.1
+      },
+      {
+        "theme": "light",
+        "pair": "text on alt",
+        "foreground": "#0B0F14",
+        "background": "#EEF0ED",
+        "ratio": 16.77
+      },
+      {
+        "theme": "light",
+        "pair": "muted on alt",
+        "foreground": "#4A5663",
+        "background": "#EEF0ED",
+        "ratio": 6.54
+      },
+      {
+        "theme": "light",
+        "pair": "accent on alt",
+        "foreground": "#005A9E",
+        "background": "#EEF0ED",
+        "ratio": 6.2
+      },
+      {
+        "theme": "light",
+        "pair": "primary button: branco on accent",
+        "foreground": "#FFFFFF",
+        "background": "#005A9E",
+        "ratio": 7.1
+      },
+      {
+        "theme": "light",
+        "pair": "primary button hover",
+        "foreground": "#FFFFFF",
+        "background": "#004A82",
+        "ratio": 9.12
+      },
+      {
+        "theme": "light",
+        "pair": "primary button active",
+        "foreground": "#FFFFFF",
+        "background": "#003B69",
+        "ratio": 11.48
+      },
+      {
+        "theme": "light",
+        "pair": "ciano da marca on bg (so decoracao)",
+        "foreground": "#00AAFC",
+        "background": "#F6F7F5",
+        "ratio": 2.4
+      },
+      {
+        "theme": "light",
+        "pair": "ciano da marca on surface",
+        "foreground": "#00AAFC",
+        "background": "#FFFFFF",
+        "ratio": 2.57
+      },
+      {
+        "theme": "light",
+        "pair": "border vs bg (decorativa)",
+        "foreground": "#D3D9D5",
+        "background": "#F6F7F5",
+        "ratio": 1.33
+      },
+      {
+        "theme": "dark",
+        "pair": "reading on bg",
+        "foreground": "#C9D3DD",
+        "background": "#0B0F14",
+        "ratio": 12.67
+      },
+      {
+        "theme": "dark",
+        "pair": "reading on surface",
+        "foreground": "#C9D3DD",
+        "background": "#12181F",
+        "ratio": 11.77
+      },
+      {
+        "theme": "dark",
+        "pair": "border strong vs bg (decorativa)",
+        "foreground": "#2A3745",
+        "background": "#0B0F14",
+        "ratio": 1.58
+      },
+      {
+        "theme": "light",
+        "pair": "reading on surface",
+        "foreground": "#1F2933",
+        "background": "#FFFFFF",
+        "ratio": 14.76
+      },
+      {
+        "theme": "light",
+        "pair": "reading on bg",
+        "foreground": "#1F2933",
+        "background": "#F6F7F5",
+        "ratio": 13.73
+      },
+      {
+        "theme": "light",
+        "pair": "border strong vs bg (decorativa)",
+        "foreground": "#BCC5C0",
+        "background": "#F6F7F5",
+        "ratio": 1.64
+      },
+      {
+        "theme": "light",
+        "pair": "focus ring on bg",
+        "foreground": "#005A9E",
+        "background": "#F6F7F5",
+        "ratio": 6.61
+      }
+    ]
+  },
+  "icon": {
+    "tech": {
+      "size": "14px",
+      "gap": "6px",
+      "color": "currentColor",
+      "directory": "public/icons/tech/",
+      "files": [
+        "typescript.svg",
+        "modelcontextprotocol.svg",
+        "fastapi.svg",
+        "kubernetes.svg",
+        "helm.svg"
+      ],
+      "$status": "homologado-prototipo",
+      "$description": "Ícones monocromáticos embutidos, aria-hidden; o nome da tecnologia continua em texto. Bash, Git e as demais tecnologias ficam como texto (o ícone do Bash foi removido na 10.3.Z.2)."
+    },
+    "skill": {
+      "size": "28px",
+      "$description": "24px quando o contêiner tem menos de 680px; traço 1,5px, linhas arredondadas.",
+      "$status": "homologado-prototipo"
+    }
+  },
+  "implementationAdjustments": {
+    "$description": "Itens obrigatórios da implementação, não executados na 10.3C. Cada um vincula a rodada de implementação e a homologação humana correspondente (as rodadas 10.5x e 10.6 a 10.9 são as do roadmap do autor). A validação automatizada não substitui a aprovação humana.",
+    "items": [
+      {
+        "id": "A1",
+        "origin": "lista da 10.3C",
+        "adjustment": "Melhorar o contraste dos nós e das conexões inativas do pipeline no tema claro (hoje borderStrong de 1,64 sobre o fundo).",
+        "implementationRound": "10.5B",
+        "humanApproval": "10.5B.H",
+        "status": "pendente-implementacao"
+      },
+      {
+        "id": "A2",
+        "origin": "lista da 10.3C",
+        "adjustment": "Indicar a rolagem horizontal interna dos diagramas no mobile (dica visível e nome acessível; chave img.scroll.hint).",
+        "implementationRound": "10.5D",
+        "humanApproval": "10.5D.H",
+        "status": "pendente-implementacao"
+      },
+      {
+        "id": "A3",
+        "origin": "lista da 10.3C",
+        "adjustment": "Tornar evidente o controle para reduzir imagens ampliadas (hoje o mesmo botão de 44px troca só o ícone).",
+        "implementationRound": "10.5D",
+        "humanApproval": "10.5D.H",
+        "status": "pendente-implementacao"
+      },
+      {
+        "id": "A4",
+        "origin": "lista da 10.3C",
+        "adjustment": "Adicionar ação de recolhimento ao final dos cases longos (chaves case.collapse e a11y.case_collapse).",
+        "implementationRound": "10.5D",
+        "humanApproval": "10.5D.H",
+        "status": "pendente-implementacao"
+      },
+      {
+        "id": "A5",
+        "origin": "lista da 10.3C",
+        "adjustment": "Revalidar todas as resoluções com Hanken Grotesk real (protótipo usou Inter); primeira conferência visual no hero.",
+        "implementationRound": "10.5I (verificação inicial em 10.5B)",
+        "humanApproval": "10.5B.H e 10.5I.H",
+        "status": "pendente-implementacao"
+      },
+      {
+        "id": "A6",
+        "origin": "lista da 10.3C",
+        "adjustment": "Manter consistência visual entre etiquetas de tecnologia com e sem ícone (cinco têm ícone; as demais, inclusive Bash e Git, são texto).",
+        "implementationRound": "10.5D (cases) e 10.5I",
+        "humanApproval": "10.5D.H e 10.5I.H",
+        "status": "pendente-implementacao"
+      },
+      {
+        "id": "A7",
+        "origin": "lista da 10.3C",
+        "adjustment": "Validar as animações em execução real (o protótipo foi avaliado por capturas e medições; o quadro a quadro não substitui a avaliação em movimento).",
+        "implementationRound": "10.5H",
+        "humanApproval": "10.5H.H",
+        "status": "pendente-implementacao"
+      },
+      {
+        "id": "A8",
+        "origin": "lista da 10.3C",
+        "adjustment": "Validar em dispositivos físicos quando disponíveis (o protótipo usou a largura da janela do Chromium).",
+        "implementationRound": "10.6",
+        "humanApproval": "10.6.H e 10.9.H",
+        "status": "pendente-implementacao"
+      },
+      {
+        "id": "A9",
+        "origin": "identificado na consolidação 10.3C",
+        "adjustment": "Navegação mobile sem JavaScript: no protótipo o menu fica oculto até 860px mesmo sem script; a arquitetura exige a lista visível (aprimoramento progressivo).",
+        "implementationRound": "10.5B",
+        "humanApproval": "10.5B.H",
+        "status": "pendente-implementacao"
+      },
+      {
+        "id": "A10",
+        "origin": "identificado na consolidação 10.3C",
+        "adjustment": "Provar que o header fixo não cobre elemento focado por Tab (AC-N5); não foi testado em todas as seções.",
+        "implementationRound": "10.5I",
+        "humanApproval": "10.5I.H",
+        "status": "pendente-implementacao"
+      },
+      {
+        "id": "A11",
+        "origin": "identificado na consolidação 10.3C",
+        "adjustment": "Precedência do idioma, decidida na 10.3.Z.2: parâmetro ?lang válido (en ou pt) na URL, depois a preferência salva, depois PT-BR. Parâmetro ausente ou inválido é ignorado. Parâmetro não grava preferência; só a seleção explícita nos controles grava. Resta implementar e verificar (critério AC-I8, descrito em DESIGN.md, seção 9).",
+        "implementationRound": "10.5 (i18n), verificação AC-I8",
+        "humanApproval": "10.5I.H",
+        "status": "encerrada-decisao-documental"
+      },
+      {
+        "id": "A12",
+        "origin": "identificado na consolidação 10.3C",
+        "adjustment": "Encerrada na 10.3.Z.2: o ícone do Bash (Free Art License 1.3, FSF) foi removido do projeto e o Bash passa a etiqueta textual; não há obrigação de crédito..",
+        "implementationRound": "n/a",
+        "humanApproval": "n/a",
+        "status": "encerrada-ativo-removido"
+      },
+      {
+        "id": "A13",
+        "origin": "identificado na consolidação 10.3C",
+        "adjustment": "Mapear valores de espaçamento fora da escala (28, 30, 36, 40, 44, 52, 56, 88px) para tokens nomeados ou escala.",
+        "implementationRound": "primeira rodada de CSS (antes de 10.5B)",
+        "humanApproval": "10.5B.H",
+        "status": "pendente-implementacao"
+      }
+    ]
+  }
+}

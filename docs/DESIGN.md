@@ -1,0 +1,355 @@
+# DESIGN.md: identidade visual e design system inicial
+
+Site profissional de Kalleu Ribeiro, página única, bilíngue (PT-BR padrão, EN-US na mesma URL), Astro estático, sem backend inicial.
+
+Fonte de verdade do design system, consolidada sobre a identidade homologada e o protótipo homologado (desktop 10.3A.1.H; mobile, tablet e tema claro 10.3B.H). O protótipo, as capturas e os mockups de desenvolvimento não são versionados neste repositório. Os valores em `docs/design/design-tokens.json` são a fonte dos tokens; qualquer divergência entre os dois é erro. Onde o protótipo homologado difere de uma especificação anterior, vale o protótipo. Os identificadores de rodada (10.5B, A1 etc.) pertencem ao roadmap do autor e são explicados na seção 12.
+
+**Legenda de status**
+
+- **Definitivo**: homologado pelo proprietário (10.1D) ou usado no protótipo homologado (10.3A.1.H e 10.3B.H).
+- **Pendente de implementação**: ajuste ou verificação que ainda falta; a lista com a rodada de implementação e a homologação humana de cada item está na seção 12 e em `design-tokens.json > implementationAdjustments`.
+
+Homologações já concedidas: 10.3A.1.H (desktop) e 10.3B.H (mobile, tablet e tema claro). A validação automatizada não substitui a aprovação humana das rodadas futuras (seção 12).
+
+## 1. Identidade da marca
+
+### 1.1 Logo K Pipeline (definitivo)
+
+Quatro segmentos geométricos: três brancos (haste superior, braço diagonal, haste inferior) e um ciano `#00AAFC` (o segmento "pipeline", estágio ativo). A geometria foi reconstruída à mão a partir do PNG original, com ângulos de 45° e coordenadas inteiras. O `potrace` foi usado só para conferir.
+
+Referência de coordenadas (`viewBox="0 0 644 747"`):
+
+| Segmento | Classe CSS | Pontos |
+|---|---|---|
+| Haste superior | `k-stem-top` | 0,149 149,0 149,267 0,416 |
+| Braço diagonal | `k-arm` | 444,27 643,27 269,401 70,401 |
+| Haste inferior | `k-stem-bottom` | 72,402 108,438 108,638 0,746 0,474 |
+| Pipeline (ciano) | `k-pipeline` | 101,431 291,431 592,730 399,730 |
+
+Conferência por sobreposição com o original (IoU, 4x supersampling): segmentos brancos 0,998; segmento ciano 0,997. A diferença restante vem de irregularidades do próprio PNG original (bordas com resíduo de alfa 1 e variação de 1 a 2 px).
+
+### 1.2 Arquivos e uso
+
+| Arquivo | Uso | Observação |
+|---|---|---|
+| `public/brand/logo-dark.svg` | Fundos escuros (tema padrão) | Segmentos `#FFFFFF`, ciano `#00AAFC` |
+| `public/brand/logo-light.svg` | Fundos claros | Segmentos `#0B0F14`, ciano `#00AAFC` |
+| `public/brand/logo-monochrome.svg` | Uma cor só (impressão, marca d'água, fundo ciano) | Tudo em `#0B0F14` |
+| `public/brand/logo.png` | Preview social, documentos | 1024x1188, transparente, variante escura (segmentos brancos somem em fundo claro) |
+| `public/brand/favicon.svg` | Aba do navegador | Fundo próprio `#0B0F14`, frestas adaptadas |
+| `public/brand/favicon.ico` | Fallback | 16, 32 e 48 px, PNG embutido |
+| `public/brand/apple-touch-icon.png` | iOS | 180x180, opaco, sem cantos arredondados (o iOS arredonda) |
+
+Regras:
+
+- Não recolorir segmentos além das variantes acima. O ciano nunca vira texto sobre fundo claro (contraste 2,40 a 2,57); use `color.light.accent`.
+- Espaço livre mínimo: 25% da altura do logo em todos os lados.
+- Altura mínima do logo completo: 24 px. Abaixo disso usar o favicon.
+- Embutir como SVG inline quando houver animação (um `<img>` não anima segmentos). Ao embutir mais de uma vez na página, as classes não colidem; os arquivos não usam `id`.
+- No protótipo, o K usa `currentColor` com a cor do tema (`#FFFFFF` no escuro, `#0B0F14` no claro) e o segmento ciano fixo, equivalente a `logo-dark.svg` e `logo-light.svg`. Aparece em três tamanhos: header (32 px de altura), hero (184 px de largura; 84 px até 760 px) e rodapé (28 px).
+
+### 1.3 Favicon (definitivo)
+
+Nos tamanhos pequenos as frestas originais (menos de 1 px em 16 px) desaparecem. O favicon usa a mesma geometria com três ajustes: haste inferior cortada abaixo do braço, segmento ciano deslocado para baixo e para a direita, e K ocupando 84% do quadrado. Conferido em 16, 32 e 48 px: o K é reconhecível e o segmento ciano aparece desde 16 px; nesse tamanho as frestas entre os brancos viram antialiasing, e a leitura dos quatro segmentos separados só é nítida a partir de 32 px.
+
+## 2. Cor
+
+Estratégia: Restrained no conteúdo (neutros tintados mais um acento) e Committed na marca (o ciano carrega a identidade nos pontos de ação e no pipeline). Valores em `design-tokens.json > color`.
+
+### 2.1 Tema escuro (padrão)
+
+| Token | Valor | Status |
+|---|---|---|
+| background | `#0B0F14` | Definitivo |
+| surface | `#12181F` | Definitivo |
+| surfaceAlt | `#161D26` | Definitivo |
+| text | `#E8EEF4` | Definitivo |
+| muted | `#9AA7B4` | Definitivo |
+| accent | `#00AAFC` | Definitivo |
+| border | `#1F2933` | Definitivo |
+| accentHover | `#33BCFF` | Definitivo (usado no protótipo) |
+| accentActive | `#0094DB` | Definitivo (usado no protótipo) |
+| onAccent | `#0B0F14` | Definitivo (usado no protótipo) |
+| focusRing | `#00AAFC` | Definitivo (usado no protótipo) |
+| borderStrong | `#2A3745` | Definitivo (usado no protótipo; divisores e contornos) |
+| reading | `#C9D3DD` | Definitivo (usado no protótipo; texto de leitura longa) |
+
+### 2.2 Tema claro (alternativa)
+
+| Token | Valor | Status |
+|---|---|---|
+| background | `#F6F7F5` | Definitivo |
+| surface | `#FFFFFF` | Definitivo |
+| text | `#0B0F14` | Definitivo |
+| muted | `#4A5663` | Definitivo |
+| accent | `#005A9E` | Definitivo |
+| surfaceAlt | `#EEF0ED` | Definitivo (usado no protótipo) |
+| border | `#D3D9D5` | Definitivo (usado no protótipo) |
+| accentHover | `#004A82` | Definitivo (usado no protótipo) |
+| accentActive | `#003B69` | Definitivo (usado no protótipo) |
+| onAccent | `#FFFFFF` | Definitivo (usado no protótipo) |
+| focusRing | `#005A9E` | Definitivo (usado no protótipo) |
+| borderStrong | `#BCC5C0` | Definitivo (usado no protótipo; decoração, contraste 1,64) |
+| reading | `#1F2933` | Definitivo (usado no protótipo; texto de leitura longa) |
+
+O ciano original `#00AAFC` fica reservado à marca e à decoração no tema claro (segmento do logo, linhas e pulsos do pipeline, triângulo do contato). Textos, links, foco e botões usam `accent` (`#005A9E`). Não é uma inversão de cores: fundo, superfície e bordas do tema claro são tintados em verde-cinza (`#F6F7F5`, `#EEF0ED`, `#D3D9D5`). Diagramas e telas demonstrativas mantêm moldura escura e as cores originais nos dois temas.
+
+Tokens de superfície e estado que não são uma das cores nomeadas (brilho, grade pontilhada, fundo do header, matizes de hover e ativo, fundo do botão de ampliação) estão em `design-tokens.json > color.<tema>`.
+
+### 2.3 Contraste (WCAG 2.x, calculado)
+
+Texto normal exige 4,5:1; texto grande e componentes de interface, 3:1.
+
+| Tema | Par | Razão |
+|---|---|---|
+| Escuro | text sobre background / surface / surfaceAlt | 16,44 / 15,28 / 14,51 |
+| Escuro | muted sobre background / surface / surfaceAlt | 7,83 / 7,28 / 6,92 |
+| Escuro | accent sobre background / surface / surfaceAlt | 7,46 / 6,93 / 6,59 |
+| Escuro | botão primário: onAccent sobre accent / hover / active | 7,46 / 8,95 / 5,73 |
+| Claro | text sobre background / surface / surfaceAlt | 17,88 / 19,22 / 16,77 |
+| Claro | muted sobre background / surface / surfaceAlt | 6,97 / 7,49 / 6,54 |
+| Claro | accent sobre background / surface / surfaceAlt | 6,61 / 7,10 / 6,20 |
+| Claro | botão primário: onAccent sobre accent / hover / active | 7,10 / 9,12 / 11,48 |
+| Claro | ciano da marca sobre background / surface | 2,40 / 2,57 (só decoração) |
+| Escuro | reading sobre background / surface | 12,67 / 11,77 |
+| Claro | reading sobre surface / background | 14,76 / 13,73 |
+| Claro | foco (`accent`) sobre background | 6,61 |
+
+As bordas (`border`) têm contraste de 1,30 (escuro) e 1,33 (claro) com o fundo, e `borderStrong` de 1,58 (escuro) e 1,64 (claro). São decorativas: separam seções e cartões, mas nenhum controle depende delas para ser identificado. Botões secundários e links usam `accent` (6,6 a 7,5). Verificação em página nos dois temas, em PT-BR e EN-US, em sete larguras (10.3B): nenhum texto abaixo de 4,5:1 (3:1 em texto grande), exceto o separador decorativo "/" do seletor de idioma (`aria-hidden`).
+
+Pendente de implementação: o contraste dos nós e das conexões inativas do pipeline no tema claro é decorativo e baixo (A1, seção 12).
+
+## 3. Tipografia
+
+### 3.1 Famílias e licenças (definitivo, licenças verificadas)
+
+- **Hanken Grotesk** para títulos e texto.
+- **JetBrains Mono** para rótulos, números de seção, nomes técnicos e códigos.
+
+Ambas são **OFL-1.1**: a API do GitHub confirma `OFL-1.1` nos repositórios `marcologous/hanken-grotesk` e `JetBrains/JetBrainsMono`, o `OFL.txt` do JetBrains Mono foi lido, e o npm declara `OFL-1.1` nos quatro pacotes Fontsource. A OFL permite uso em site e auto-hospedagem; exige manter o aviso de licença junto da distribuição.
+
+No protótipo homologado, Hanken Grotesk não estava instalada e as capturas usam Inter como substituta; JetBrains Mono estava instalada. As quebras de linha e as larguras podem mudar com a fonte real, por isso todas as resoluções devem ser revalidadas na implementação (A5).
+
+Auto-hospedagem: os pacotes `@fontsource-variable/hanken-grotesk` e `@fontsource-variable/jetbrains-mono` (versão 5.3.1 no registro em 2026-12-07) servem arquivos `woff2` para copiar ao projeto, sem CDN. Nada foi instalado nesta rodada. Na implementação:
+
+- Incluir o texto da OFL e o aviso de copyright em `public/fonts/`.
+- Subconjunto latino (cobre PT-BR e EN-US); `font-display: swap`; preload só da fonte de texto regular e do peso do título.
+- Fallbacks: `system-ui, sans-serif` e `ui-monospace, monospace`, com `size-adjust` para reduzir o salto de layout (a prototipar).
+
+### 3.2 Hierarquia responsiva (definitivo, usada no protótipo; valores em `font.size`)
+
+| Papel | Tamanho | Linha | Tracking | Peso |
+|---|---|---|---|---|
+| display (nome no hero) | `clamp(2.75rem, 1.5rem + 5.5vw, 5.5rem)` | 0,95 | -0,04em | 700 |
+| h2 (título de seção) | `clamp(1.75rem, 1.2rem + 2vw, 2.75rem)` | 1,10 | -0,03em | 700 |
+| h3 (título de case) | `clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem)` | 1,20 | -0,02em | 600 |
+| lead (posicionamento) | `clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem)` | 1,50 | -0,01em | 400 |
+| body | 1rem | 1,65 | 0 | 400 |
+| small | 0,875rem | 1,50 | 0 | 400 |
+| label (mono, caixa alta) | 0,75rem | 1,40 | 0,08em | 500 |
+| aboutLead (primeira frase do Sobre) | `clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem)` | 1,40 | -0,015em | 500 |
+| jobTitle (empresa na linha do tempo) | `clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem)` | 1,15 | -0,02em | 700 |
+| bodyCompact (listas, navegação, botões) | 0,9375rem | 1,60 | 0 | 400 |
+| caption (legendas, notas do rodapé) | 0,8125rem | 1,50 | 0 | 400 |
+| chip (etiquetas de tecnologia, mono) | 0,78rem (0,72rem em Competências no desktop; 0,75rem até 760 px) | 1,40 | 0 | 400 |
+
+Largura de leitura: alvo de 68ch; parágrafos e listas dos cases chegam a 74ch; frases de destaque ficam entre 44 e 60ch. Passos principais com razão acima de 1,25. Texto corrido nunca abaixo de 14 px; legendas de 13 px e o rótulo mono de 12 px só em caixa alta curta ou texto de apoio.
+
+## 4. Espaçamento, layout, superfícies
+
+- **Escala (base de 4 px)**: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 (`space.*`). O protótipo também usa valores fora da escala (28, 30, 36, 40, 44, 52, 56, 88 px); mapeá-los para tokens nomeados é o ajuste A13.
+- **Container**: fluido, `min(1280px, 100% - 2 * gutter)`, com gutter `clamp(16px, 4vw, 48px)`. A 1440 px sobram 80 px de cada lado; a 1920 px o conteúdo fica centrado. Substitui os 1120 px da 10.1D.
+- **Header**: 64 px em todas as larguras, fixo no topo; `scroll-padding-top` igual à altura mais 16 px.
+- **Seção**: acima de 900 px, duas colunas (`4fr` rótulo com número `01` e título; `8fr` conteúdo) separadas por uma linha vertical de 1 px, com o rótulo fixo ao rolar (exceto em Contato); até 900 px, coluna única, sem a linha vertical e com o título acima do conteúdo. Espaçamento vertical de 88 px, ou `clamp(56px, 9vw, 80px)` até 900 px.
+- **Raios**: 2, 4 e 8 px. Nada de pílulas. Botões e etiquetas usam 4 px; molduras de imagem, 8 px.
+- **Superfícies**: `background`, `surface` e `surfaceAlt` separadas por borda de 1 px; sem sombras grandes e sem glassmorphism (o header usa fundo translúcido do próprio tema com desfoque leve; o painel do menu mobile tem uma sombra curta).
+- **Cartões de case chanfrados (definitivo)**: corte a 45° de 16 px no canto superior direito. Técnica homologada: duas camadas com `clip-path`; a externa pinta a borda (`borderStrong`, ou `accent` a 55% em hover, foco e aberto) e a interna recorta o mesmo chanfro com 0,41 px a mais, de modo que a borda diagonal tenha a mesma espessura. Barra de 88 x 2 px em `accent` no topo cresce em hover, foco e aberto.
+- Evitar listras laterais coloridas, texto com gradiente, cartões idênticos em série sem hierarquia e cartões aninhados.
+
+## 5. Interação, foco, responsividade
+
+### 5.1 Estados (definitivos, usados no protótipo)
+
+| Elemento | Repouso | Hover | Active | Foco (`:focus-visible`) | Desabilitado |
+|---|---|---|---|---|---|
+| Botão primário | fundo `accent`, texto `onAccent` | `accentHover` | `accentActive` | anel 2 px `focusRing`, offset 3 px | n/a no protótipo |
+| Botão secundário | borda 1 px `accent`, texto `text` | fundo `tint` (accent a 10%; 8% no claro) | fundo `tintActive` (16%; 14% no claro) | idem | n/a no protótipo |
+| Link de texto | `accent`, sublinhado 1 px | sublinhado 2 px | n/a | idem | n/a |
+| Item de navegação | `muted` | `text` + sublinhado animado | n/a | idem | n/a |
+| Item ativo da navegação | `text`, sublinhado de 2 px em `accent`; no menu mobile, marcador "/" | n/a | n/a | idem | n/a |
+| Cartão de case | borda `borderStrong` | borda `accent` a 55%, barra superior, ícone desloca 4 px e ganha brilho | n/a | idem, no cartão inteiro | n/a |
+| Resumo (`summary`) do case | `accent`, seta para baixo | `accentHover`, seta desce 2 px | n/a | anel interno (offset -2 px) | n/a |
+
+Alvos de toque de 44 px no mínimo (`target.min`), validados do mobile ao desktop em todos os controles; a exceção são dois links de texto de contribuição na Dadosfera no desktop (32 px, acima do mínimo de 24 px do WCAG 2.5.8), que passam a 44 px abaixo de 1100 px. O foco nunca depende só de cor: o anel tem 2 px; controles de 44 px sem espaço externo (idioma, tema, menu) usam anel interno de -4 px. Estados desabilitados não ocorrem no protótipo; a especificação anterior (40% de opacidade, sem hover) permanece para uso futuro.
+
+### 5.2 Responsividade (definitivo, validada no protótipo)
+
+Os pontos de quebra seguem o conteúdo, não aparelhos. Valores em `max-width`; aplicam-se de baixo para cima nesta ordem:
+
+| Largura | Mudança | Motivo |
+|---|---|---|
+| até 1279 px | Hero em duas linhas: logo, divisor e texto na primeira; pipeline (máx. 560 px) na segunda | Quatro colunas deixariam o texto abaixo de 400 px |
+| até 1100 px | Cartões de case com o ícone acima do texto (104 px) | A duas colunas o cartão tem de 340 a 460 px |
+| até 1099 px | Navegação com 24 px entre itens e 8 px entre controles; links de contribuição com alvo de 44 px | Caber em uma linha |
+| até 900 px | Seções em coluna única | Texto e rótulo deixam de caber lado a lado |
+| até 860 px | Menu recolhido: botão de 44 px; painel fixo sob o header com as cinco âncoras (alvo de 52 px) | "Experiência" e "Competências" mais as ferramentas não cabem em uma linha |
+| até 760 px | Cartões em coluna única, ícone de 84 px à direita do texto, rótulos dos blocos empilhados; hero em coluna com logo de 84 px; pipeline compacto (SVG próprio de 300 x 150, mesmos nós, rota ativa e pulsos); botões do hero e do contato em largura cheia; rodapé em pilha; diagramas com rolagem interna | Largura útil de 288 a 358 px |
+
+**Consultas de contêiner** (largura do próprio bloco, mantidas porque o conteúdo as justifica): Sobre e Competências empilham quando o conteúdo da seção tem menos de 680 px; a linha do tempo põe o período acima do cargo abaixo de 640 px; as duas listas da Dadosfera empilham abaixo de 560 px; os três e dois grupos de contribuição empilham abaixo de 620 px; as galerias de imagens passam a uma coluna abaixo de 720 px (três imagens) ou 520 px (duas). Assim 1024 e 1440 px não ficam estreitos nem mudam.
+
+**Resoluções de homologação (as sete)**: 320x720, 390x844, 430x932, 768x1024, 1024x768, 1440x900 e 1920x1080, nos dois temas e nos dois idiomas. Em todas: sem rolagem horizontal da página, inclusive com os quatro cases abertos.
+
+**Header e menu**: logo, âncoras, PT/EN e tema; abaixo de 860 px as âncoras vão para o painel e o botão de menu entra na faixa de ferramentas. O painel abre com o foco no primeiro link, fecha ao navegar, com Esc (o foco volta ao botão) e ao passar de 860 px; `aria-expanded` e `aria-controls`; sem modal e sem bloqueio de rolagem. A 320 px logo, idioma, tema e menu cabem em 44 px cada.
+
+**Hero**: logo, nome, posicionamento, cargo, descrição, tecnologias, botões e pipeline sempre presentes; o pipeline mobile é a versão compacta, e a decoração não ocupa mais espaço que o conteúdo.
+
+**Projetos**: duas colunas acima de 760 px (ícone acima do texto até 1100 px); uma coluna até 760 px; expansão inline em largura completa. O grid é formado por dois pares de cartões; quando um cartão abre, o par vira coluna única (seletor `:has`), então o aberto e o vizinho ocupam a largura inteira, na ordem do DOM, sem lacunas (o outro par permanece em duas colunas). Sem suporte a `:has`, o cartão aberto permanece na coluna.
+
+**Competências**: cinco categorias com ícone de 28 px (24 px no contêiner estreito), nome, texto e etiquetas; no contêiner estreito texto e etiquetas ocupam a largura toda.
+
+**Diagramas e telas no mobile**: o diagrama mantém largura mínima de 720 px dentro da moldura, com rolagem horizontal só na moldura (focável, `role="region"`); ampliado, 1100 px. Telas demonstrativas ampliadas chegam a 200% da moldura, com rolagem na moldura; cores e proporção originais. Pendente: indicar a rolagem ao usuário (A2).
+
+## 6. Movimento
+
+Princípios: o movimento explica estrutura (algo entrou, algo está ativo), nunca decora em loop contínuo. Só `transform` e `opacity` nas animações próprias, exceto a altura da expansão dos cases (`::details-content` com `interpolate-size`) e o `stroke-dashoffset` dos pulsos do pipeline. Um único easing exponencial.
+
+| Token | Valor |
+|---|---|
+| duration.fast / base / slow / entrance | 120 / 200 / 360 / 600 ms |
+| duration.underline / chevron / menu / expand / cardBar | 250 / 300 / 220 / 400 / 400 ms |
+| easing.out | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| distance.reveal / text / logoSegment | 14 / 12 / 36 px |
+| stagger.logo / stagger.reveal | 80 / 60 ms |
+
+Sequência do hero (segundos após o carregamento): segmentos do K em 0,05, 0,13, 0,21 e 0,29; divisor 0,35; nome 0,45 e 0,52; texto de 0,62 a 0,82; pipeline de 0,7 a 1,1. Os pulsos do pipeline percorrem as entradas (a partir de 1,7 s) e depois as saídas (a partir de 2,4 s), em ciclos de 3,6 s, **duas passadas no total e depois repouso**. O nó do cargo atual pulsa duas vezes.
+
+### 6.1 `prefers-reduced-motion` (definitivo)
+
+Com `prefers-reduced-motion: reduce`: sem animação nem transição, rolagem instantânea, sem revelação por rolagem, sem pulsos; o estado final aparece desde o primeiro quadro (o marcador `js` da revelação não é aplicado); trocas de tema e idioma são instantâneas. Nenhuma informação pode depender de movimento. O mesmo vale quando o JavaScript falha: o conteúdo deve estar visível no HTML e a animação é aprimoramento progressivo. Verificado no protótipo (nome de animação `none` e conteúdo visível).
+
+Pendente: validar as animações em execução real, não só em capturas (A7).
+
+## 7. Componentes e animações (especificação própria)
+
+O 21st.dev serve só como referência visual. Nenhum componente foi instalado e nenhum código de terceiros foi copiado; tudo abaixo é implementação própria, em CSS, SVG e JavaScript nativo (o protótipo usa cerca de 70 linhas de JavaScript). React e Motion só entram se uma interação concreta provar necessidade.
+
+| Componente | Comportamento (definitivo, como no protótipo) | Reduced motion |
+|---|---|---|
+| Entrada do logo | Os quatro polígonos entram da diagonal (36 px) com opacidade, 600 ms cada, em sequência de 80 ms: haste superior, braço, haste inferior; o ciano por último. Roda uma vez | Logo estático |
+| Logo no header | Hover e foco deslocam o segmento ciano na diagonal (18 unidades do `viewBox`, cerca de 1 px a 32 px de altura) em 120 ms | Sem deslocamento |
+| Navegação | Sublinhado de 2 px em `accent` escala de 0 a 1 em `scaleX` (250 ms); item ativo é a última seção cujo topo passou de 35% da altura da janela (escuta de rolagem passiva), com Contato forçado no fim da página; a regra de 35% fica sujeita à validação do header fixo (A10); somente o link ativo recebe `aria-current="location"` e os demais não recebem o atributo; no mobile, as âncoras ficam no painel recolhido | Sublinhado sem transição |
+| Entrada do nome e do texto | Cada linha sobe 12 px com opacidade (500 ms); texto íntegro no DOM, sem dividir em caracteres | Texto estático |
+| Revelação de seções | Experiência, Projetos, Competências e Contato ganham opacidade e sobem 14 px uma vez ao entrar (600 ms); reforço de 4 s revela tudo | Sem efeito |
+| Pipeline do hero | SVG próprio: três entradas, núcleo, três saídas, rota ativa fixa em ciano, pulsos de luz (Animated Beam como referência, sem código de terceiros); versão compacta até 760 px | Pipeline estático completo |
+| Cartões de case chanfrados | Borda, barra superior, ícone e seta conforme a seção 5.1; expansão com altura animada em 400 ms; `details`/`summary` nativos, um por case, independentes | Troca instantânea |
+| Linha do tempo | Período em mono `accent`; nó de 12 px (cheio e com pulso para o cargo atual; vazado para os anteriores; losango cinza para formação e idiomas); filete vertical | Sem pulso |
+| Ampliação de imagem | Botão de 44 px fora da moldura; a figura se expande na própria página até a largura inteira; Esc reduz e o foco permanece no botão; sem modal e sem rota | Sem transição |
+| Diagramas dos cases (ícones) | Quatro ícones próprios (camadas, funil, barras, hub) em SVG, traço de 1,5 px, com as cores do tema | Estático |
+| Etiquetas de tecnologia | Mono, borda `borderStrong`; cinco têm ícone monocromático (seção 11); Bash e Git são texto | n/a |
+| Botões e links | Transição de cor de 120 ms; a seta do botão desloca 2 px | Sem transição |
+| Tema | Botão de 44 px com `aria-pressed`; sol no escuro e lua no claro; escolha salva no armazenamento local | Troca instantânea |
+
+Os efeitos gráficos dos mockups (grade pontilhada do hero, brilho nos nós, triângulos) entraram de forma estática e discreta: grade pontilhada com máscara no hero, brilho no núcleo do pipeline e triângulo ciano no contato.
+
+## 8. Composição da página única
+
+Direção visual: **Tech Geométrico em Ciano**. Incorpora o pipeline do mockup **Neon** e a simplicidade editorial do mockup **Minimalista**. Os mockups são referências de desenvolvimento, não versionadas: o logo desenhado neles é uma ilustração e difere do SVG oficial, que prevalece. Os textos de descrição dos cases nos mockups não valem (seção 8.1).
+
+1. **Header**: logo, âncoras (Sobre, Experiência, Projetos, Competências, Contato; EN: About, Experience, Work, Skills, Contact), seletor PT/EN e alternância de tema; menu recolhido até 860 px. Barra fixa de 64 px, sublinhado animado.
+2. **Hero**: logo grande à esquerda, divisor vertical fino, nome em `display`, posicionamento "Data Engineering & Solutions Engineering", cargo formal, descrição, tecnologias em mono, botões "Ver projetos" (primário) e "Currículo" (secundário, link do idioma ativo). À direita, o pipeline animado.
+3. **Sobre** (`01`): primeira frase em destaque; quatro parágrafos em duas colunas com filete superior; destaques separados por filete.
+4. **Experiência** (`02`): linha do tempo vertical minimalista (Dadosfera com as duas frentes lado a lado, Confi, Sicoob Arenito; formação e idiomas ao final). Empregadores nomeados; clientes e produtos restritos generalizados.
+5. **Projetos selecionados** (`03`): quatro cartões chanfrados em grade 2x2 no desktop; detalhes por expansão inline em largura completa, sem lacunas.
+6. **Competências técnicas** (`04`): cinco categorias (Data Pipelines, Data Modeling, System Integration, Solution Architecture, Automation) com ícone de categoria e etiquetas de tecnologia.
+7. **Contato** (`05`): frase de convite e três botões (LinkedIn, GitHub, showcase); sem e-mail nem formulário.
+8. **Rodapé**: logo pequeno, nome, posicionamento, filete com um nó de pipeline, notas de transparência e direitos.
+
+### 8.1 Cases homologados
+
+| Case | Enquadramento homologado | Ícone de diagrama |
+|---|---|---|
+| Real Estate Data Platform | Desenvolvimento e remodelagem de dashboards, com contribuições na modelagem | camadas empilhadas |
+| Healthcare Data Product | Desenvolvimento de produto de dados, com atuação predominante na implementação | fontes convergindo para um nó |
+| Analytics Assistant | Implementação de componentes gráficos e integração coletiva | barras de análise |
+| Data Automation Architecture | Discovery, desenho e proposta de arquitetura, sem implementação produtiva comprovada | hub de nós |
+
+O enquadramento acima define o status que cada cartão declara e o limite do que pode ser afirmado. Os textos finais, em PT-BR e EN-US, são mantidos fora deste repositório e serão convertidos nos dados bilíngues na implementação. Data Automation é sempre uma proposta: rótulo "Proposta de arquitetura" no cartão, bloco "Limite" no início do detalhe, cartão visualmente igual aos demais.
+
+Os textos de descrição que aparecem nos mockups **não refletem esse enquadramento** e não devem ser reaproveitados. Exemplos de divergência: o mockup descreve o Real Estate como plataforma que integra múltiplas fontes, o Healthcare como produto que integra e organiza dados, o Analytics Assistant como assistente que simplifica o acesso à informação, e o Data Automation Architecture como arquitetura que reduz trabalho manual e aumenta a confiabilidade operacional, o que sugere resultado obtido. Apenas os títulos dos quatro cases são homologados nos mockups.
+
+Regras de conteúdo (ver também `AGENTS.md`):
+
+- Não inventar fatos, números, datas, resultados ou responsabilidades.
+- Cada cartão declara seu status de forma honesta, conforme o enquadramento. O Data Automation Architecture é sempre apresentado como proposta de arquitetura: sem verbos de implementação, sem resultados alegados e sem linguagem de produção. O Analytics Assistant distingue a parte individual (componentes gráficos) da integração coletiva.
+- Nomes de clientes e produtos restritos ficam generalizados; sem código corporativo privado, dados reais ou capturas internas.
+- Diferenciar contribuição individual, trabalho em equipe e resultado coletivo.
+
+## 9. Idiomas e tema
+
+PT-BR é o padrão; EN-US na mesma URL, sem novas rotas. Requisitos: `lang` correto no `<html>` e nos trechos alternados, seletor com `aria-pressed`, conteúdo PT no HTML inicial, fragmentos de navegação (`#about`, `#work-...`) preservados. Limitação conhecida da URL única: mecanismos de busca tendem a indexar apenas o idioma inicial. Os textos PT-BR e EN-US estão homologados e mantidos fora deste repositório, e as imagens por idioma estão em `public/images/cases/`; as imagens e telas demonstrativas conservam as cores e a composição originais, sem recolorir pela paleta do site.
+
+- **O1 (encerrada)**: tema escuro no primeiro acesso; a preferência de tema salva pela pessoa prevalece. Não se segue `prefers-color-scheme` no primeiro acesso.
+- **O3 (encerrada)**: PT-BR padrão; `?lang=en` seleciona EN-US; sem novas rotas; os fragmentos de navegação são preservados. A detecção automática pelo idioma do navegador não faz parte da decisão. Precedência (A11, decidida na 10.3.Z.2): parâmetro `?lang` válido (`en` ou `pt`) na URL; depois a preferência salva; depois PT-BR. Parâmetro ausente ou inválido é ignorado. A implementação é verificada pelo critério AC-I8 (abaixo).
+
+- **Parâmetros aceitos (decisão da etapa 10.4A)**: `?lang=pt` e `?lang=en`. Uma URL com parâmetro válido prevalece sobre a preferência salva. O parâmetro não grava preferência: só a seleção explícita nos controles PT e EN grava.
+- **AC-I8 (critério de aceite)**: com preferência salva em PT, `?lang=en` abre em EN-US; com preferência salva em EN, `?lang=pt` abre em PT-BR; `?lang=xx` (inválido) é ignorado e vale a preferência salva ou, na falta dela, PT-BR; nenhuma rota nova; abrir uma URL com parâmetro não altera o valor salvo; clicar em PT ou EN grava o novo valor.
+
+O protótipo validou os dois textos com dois arquivos de estado e não é incorporado; a persistência e a troca no mesmo documento são da implementação.
+
+## 10. Decisões consolidadas
+
+**Definitivo**: página única com âncoras; Tech Geométrico em Ciano com pipeline animado e simplicidade editorial; container fluido de até 1280 px; Hanken Grotesk e JetBrains Mono auto-hospedadas (revalidar com a fonte real); logo K Pipeline oficial em SVG; ciano `#00AAFC`; favicon adaptado; linha do tempo profissional minimalista; cartões chanfrados em grade 2x2 no desktop com expansão inline em largura completa e sem lacunas; categorias de Competências com ícones autorizados (seção 11) e Bash e Git como etiquetas textuais; tema escuro padrão com alternativa clara; navegação responsiva com menu recolhido até 860 px; animações moderadas e `prefers-reduced-motion`; componentes próprios inspirados no 21st.dev; PT-BR padrão e EN-US na mesma URL; quatro cases na mesma página; Astro estático e sem backend inicialmente; o enquadramento dos quatro cases (seção 8.1).
+
+**Pendente de implementação**: os onze itens da seção 12 ainda aplicáveis (A1 a A10 e A13); A11 e A12 foram encerradas na 10.3.Z.2.
+
+## 11. Ícones de tecnologia
+
+Decisão: ícones apenas das tecnologias confirmadas no conteúdo e com origem, licença e permissão de tratamento monocromático verificadas; as demais ficam como texto. SVGs locais em `public/icons/tech/`, sem biblioteca e sem CDN; um único `path` de 24 x 24 por arquivo, embutido em linha com `currentColor` e `aria-hidden` (o nome continua em texto); 14 px com 6 px de espaço. Os arquivos são cópias sem alteração de Simple Icons (caminhos CC0 1.0), revisão `51aa779cf8c16e1a902f543be406688d22fa7db9`. As marcas pertencem aos titulares; o uso identifica a tecnologia e não sugere endosso.
+
+| Arquivo | Tecnologia | Origem upstream (declarada em Simple Icons) | Licença e condições | SHA-256 |
+|---|---|---|---|---|
+| `typescript.svg` | TypeScript | typescriptlang.org/branding | Variante de uma cor com o "TS" vazado prevista nas diretrizes oficiais; vedado alterar a forma, integrar ao logotipo de produto ou sugerir endosso | `7f023e8d1e767370…` |
+| `modelcontextprotocol.svg` | MCP | modelcontextprotocol/docs, `logo/light.svg` (commit `573dc60c2e7aab2605b29d0bf27194aa7b02e4fb`) | Repositório sob MIT, © Anthropic, PBC e colaboradores | `4796bc576053cf2a…` |
+| `fastapi.svg` | FastAPI | tiangolo/fastapi, `docs/en/docs/img/icon-white.svg` (commit `ffb4f77a11f83132b521ba0aac6c95792c19e797`) | Repositório sob MIT, © 2018 Sebastián Ramírez; variante monocromática do próprio projeto | `af0bdd5fd3f16a49…` |
+| `kubernetes.svg` | Kubernetes | kubernetes/kubernetes, pasta `logo` (commit `cac53883f4714452f3084a22e4be20d042a9df33`) | Marca da Linux Foundation; o CNCF publica variantes preta e branca no cncf/artwork; uso sujeito à política de marcas da Linux Foundation. A página de diretrizes do projeto não estava acessível (404) | `ceee2f4e87fa1533…` |
+| `helm.svg` | Helm | helm.sh | Marca da Linux Foundation; variantes preta e branca no cncf/artwork; a página do projeto só traz o aviso de marcas | `966f1f065a688194…` |
+
+Verificações na 10.3C: os seis arquivos de então eram idênticos aos usados no protótipo; XML válido; um `path` cada; sem `script`, `href`, `xlink`, imagem, estilo embutido ou referência externa além do `xmlns`. Condição residual: confirmar a política de marcas da Linux Foundation para Kubernetes e Helm antes da publicação (10.6).
+
+**Bash removido (10.3.Z.2):** o logotipo do Bash está sob Free Art License 1.3 e exigiria crédito; o ícone e a obrigação foram retirados e o Bash é etiqueta textual.
+
+**Fora dos ícones (texto)**: Bash; Git (o ícone é CC BY 3.0, Jason Long, e exigiria crédito visível); Python, Snowflake, Docker, GitHub Actions, Metabase, React e Vite (diretrizes sem permissão explícita de tratamento monocromático ou página inacessível); dbt, AWS (S3, ECR, Secrets Manager), OData, Orchest, SQL, Snowpark, Tailwind CSS e JavaScript (sem asset verificado escolhido). Esta lista não reabre a decisão: uma tecnologia entra só com origem e licença verificadas.
+
+### 11.1 Política de ícones (decisão da etapa 10.4A)
+
+- **Ícones genéricos da interface** (menu, tema, ampliação, seta, fechar): **Lucide**. Nada é instalado nesta etapa. Antes de adotar, verificar a licença da versão então vigente (hoje ISC, com partes derivadas do Feather sob MIT) e copiar para o projeto somente os SVGs usados, sem CDN, com `currentColor`.
+- **Marcas de tecnologia autorizadas**: **Simple Icons**, apenas as da tabela acima, como SVGs locais.
+- **Todos os SVGs**: locais, monocromáticos (`currentColor`), sem CDN e sem script ou referência externa.
+- **Bash e Git**: etiquetas textuais, sem ícone.
+- **Kubernetes e Helm**: os SVGs não são versionados neste repositório até a confirmação das regras de uso das marcas (Linux Foundation); as linhas da tabela registram a origem e a condição.
+
+## 12. Ajustes obrigatórios da implementação
+
+Não executados na 10.3C. As rodadas 10.5x e 10.6 a 10.9 são as do roadmap do autor. A validação automatizada não substitui a aprovação humana. Valores completos em `design-tokens.json > implementationAdjustments`.
+
+| Id | Ajuste | Rodada | Homologação humana |
+|---|---|---|---|
+| A1 | Contraste dos nós e conexões inativas do pipeline no tema claro | 10.5B | 10.5B.H |
+| A2 | Indicar a rolagem horizontal interna dos diagramas no mobile | 10.5D | 10.5D.H |
+| A3 | Tornar evidente o controle para reduzir imagens ampliadas | 10.5D | 10.5D.H |
+| A4 | Ação de recolhimento ao final dos cases longos | 10.5D | 10.5D.H |
+| A5 | Revalidar todas as resoluções com Hanken Grotesk | 10.5I (conferência inicial em 10.5B) | 10.5B.H e 10.5I.H |
+| A6 | Consistência visual entre etiquetas com e sem ícone | 10.5D e 10.5I | 10.5D.H e 10.5I.H |
+| A7 | Validar as animações em execução real | 10.5H | 10.5H.H |
+| A8 | Validar em dispositivos físicos, quando disponíveis | 10.6 | 10.6.H e 10.9.H |
+| A9 | Navegação mobile sem JavaScript (lista visível) | 10.5B | 10.5B.H |
+| A10 | Provar que o header fixo não cobre elemento focado | 10.5I | 10.5I.H |
+| A11 | Precedência entre idioma salvo e `?lang` (**encerrada na 10.3.Z.2**: parâmetro válido, preferência salva, PT-BR; verificar com AC-I8) | 10.5 (i18n) | 10.5I.H |
+| A12 | Crédito da Free Art License do logotipo do Bash (**encerrada na 10.3.Z.2**: ícone removido, sem obrigação de crédito) | n/a | n/a |
+| A13 | Mapear valores de espaçamento fora da escala | primeira rodada de CSS | 10.5B.H |
+
+A9 a A13 foram identificados na consolidação e não constavam na lista de oito itens da rodada. Pendências aplicáveis após a 10.3.Z.2: A1 a A10 e A13.
+
+## 13. Materiais fora deste repositório
+
+O conteúdo editorial bilíngue, os inventários de conteúdo, as notas e as capturas do protótipo, os mockups de referência e as evidências profissionais ficam fora do repositório público. A implementação consome o conteúdo aprovado como dados bilíngues fornecidos pelo proprietário; nada disso é versionado aqui.

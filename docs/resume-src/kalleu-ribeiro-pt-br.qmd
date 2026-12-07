@@ -1,0 +1,67 @@
+---
+title: "Kalleu Ribeiro"
+subtitle: "Engenharia de Dados e Engenharia de Soluções"
+author: "Kalleu Ribeiro"
+lang: pt-BR
+format:
+  typst:
+    papersize: a4
+    margin: { x: 20mm, y: 20mm }
+    mainfont: Liberation Sans
+    fontsize: 10.5pt
+    toc: false
+    include-in-header: styles/typst-header.typ
+    include-before-body: [styles/typst-body.typ, styles/typst-curriculo.typ]
+---
+
+LinkedIn: <https://www.linkedin.com/in/kalleu-ribeiro/> \
+GitHub: <https://github.com/Kalloyer> \
+Showcase de engenharia de dados (em inglês): <https://github.com/Kalloyer/data-engineering-showcase>
+
+## Resumo
+
+Trainee em Engenharia de Soluções na Dadosfera, com experiência prática em engenharia de dados e em aplicações analíticas de ponta a ponta: ingestão, ETL e ELT, modelagem em camadas, qualidade, orquestração, consumo, aplicações e segurança. Trabalho com Python, SQL, Snowflake, dbt e Orchest para levar dados de fontes instáveis a dashboards e Data Apps confiáveis. Bacharel em Sistemas de Informação; antes, atuei com análise de dados, BI e suporte técnico a clientes B2B.
+
+## Experiência profissional
+
+### Trainee em Engenharia de Soluções, Dadosfera, Belo Horizonte, MG (remoto)
+
+Nov/2025 - atual
+
+- Operação imobiliária: contribuí com a modelagem em camadas (Bronze, Silver e Gold) com Python, SQL, Snowflake, dbt e Orchest, sob orientação técnica do time, e participei da migração do pipeline. Dashboards: dois desenvolvidos individualmente (por unidade; de corretores e líderes) e quatro remodelados.
+- Participei da auditoria das planilhas de origem, com persistência histórica idempotente e rastreável da qualidade dos dados, e reescrevi a rotina de carga de CSV para o Snowflake, com foco em desempenho e persistência transacional.
+- Participei da integração de APIs e arquivos (regras de coleta, atribuição e deduplicação na integração de leads) e da reorganização do DAG do pipeline, separando dependências reais de artificiais sem alterar regras nem dados.
+- Em um Data App executivo (back end FastAPI, front end HTML, CSS e JavaScript), implementei o filtro visual por usuário, com testes e CI, e participei dos componentes de interface e da integração.
+- Produto de dados de saúde (CNES e CFM), em produção: fui o responsável predominante pelo desenvolvimento, da ingestão à aplicação. Modelagem em camadas, enriquecimento das bases, dez novas entidades do CNES, visão consolidada do médico, ingestão parametrizada, API em FastAPI e interface em React e TypeScript.
+- Snapshots de dados versionados e auditáveis no S3, com proveniência própria e independentes do deploy da aplicação. Pull requests de hardening de segurança, release e promoção entre ambientes (Docker, Kubernetes, AWS e GitHub Actions). Participei da validação da coleta do CFM e da migração dos pipelines. Registros sem correspondência oficial ficam como exceção rastreável.
+- Engenharia de soluções: participei de discovery e desenho de solução com clientes, elaborei documentação técnica e participei de uma prova de conceito de assistente conversacional sobre dados com OData e MCP. Implementei componentes de gráfico para um assistente analítico, com integração coletiva ao código. Desenhei e redigi uma proposta de arquitetura de automação de fontes heterogêneas (discovery, desenho e proposta, sem implementação). Preparei e conduzi um treinamento técnico sobre aplicações de dados.
+
+{{< pagebreak >}}
+
+### Analista de Suporte N1, Confi (AfterSale), São Paulo, SP (remoto)
+
+Ago/2023 - nov/2025
+
+- Análise de dados com SQL Server, Excel, Looker Studio e Power BI; dashboards e relatórios B2B com indicadores de atendimento (FRT, backlog, SLA, NPS e FCR).
+- Testes de API com Postman, monitoramento com Sentry, Kibana e Grafana, escalonamento a N2 com evidências e novo fluxo de triagem no chatbot HubSpot.
+
+### Assistente de Negócios, Sicoob Arenito, Umuarama, PR
+
+Abr/2022 - jun/2023
+
+- Atendimento e suporte digital, produtos financeiros e análises em Excel para reativação e encerramento de contas.
+
+## Competências
+
+- Engenharia de dados: Python, SQL, Snowflake, Snowpark, dbt, Orchest, modelagem Bronze, Silver e Gold, ETL e ELT, integração de APIs e arquivos, qualidade e auditoria de dados, snapshots versionados.
+- Aplicações e segurança: FastAPI, React, TypeScript, RLS, autenticação e autorização, testes automatizados.
+- Nuvem e DevOps: CI/CD, GitHub Actions, AWS (S3, ECR, Secrets Manager), Docker, Kubernetes, Helm, Git, Bash.
+- BI e observabilidade: Metabase, Looker Studio, Power BI, Excel, Sentry, Kibana, Grafana, Postman.
+
+## Formação
+
+Bacharelado em Sistemas de Informação, Universidade Paranaense (UNIPAR), Umuarama, PR, dezembro de 2024.
+
+## Idiomas
+
+Português: nativo. Inglês: avançado.

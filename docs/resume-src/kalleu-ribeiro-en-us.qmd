@@ -1,0 +1,67 @@
+---
+title: "Kalleu Ribeiro"
+subtitle: "Data Engineering and Solutions Engineering"
+author: "Kalleu Ribeiro"
+lang: en-US
+format:
+  typst:
+    papersize: us-letter
+    margin: { x: 20mm, y: 20mm }
+    mainfont: Liberation Sans
+    fontsize: 10.5pt
+    toc: false
+    include-in-header: styles/typst-header.typ
+    include-before-body: [styles/typst-body.typ, styles/typst-curriculo.typ]
+---
+
+LinkedIn: <https://www.linkedin.com/in/kalleu-ribeiro/> \
+GitHub: <https://github.com/Kalloyer> \
+Data engineering showcase (in English): <https://github.com/Kalloyer/data-engineering-showcase>
+
+## Summary
+
+Solutions Engineering Trainee at Dadosfera with hands-on experience in data engineering and end-to-end analytics applications: ingestion, ETL and ELT, layered modeling, data quality, orchestration, consumption, applications and security. I work with Python, SQL, Snowflake, dbt and Orchest to take data from unreliable sources to trustworthy dashboards and data apps. Bachelor's degree in Information Systems; previously worked in data analysis, BI and B2B technical support.
+
+## Professional experience
+
+### Solutions Engineering Trainee, Dadosfera, Belo Horizonte, MG, Brazil (remote)
+
+Nov 2025 - Present
+
+- Real estate operation: contributed to the layered data modeling (Bronze, Silver and Gold) with Python, SQL, Snowflake, dbt and Orchest, under the team's technical guidance, and took part in the pipeline migration. Dashboards: two developed individually (by unit; for brokers and team leaders) and four remodeled.
+- Took part in auditing the source spreadsheets, with idempotent, traceable historical storage of data quality results, and rewrote the CSV load routine into Snowflake, focused on performance and transactional persistence.
+- Took part in integrating APIs and files (collection, attribution and deduplication rules in a lead integration) and in reorganizing the pipeline DAG, separating real dependencies from artificial ones without changing rules or data.
+- In an executive data app (FastAPI back end; HTML, CSS and JavaScript front end), implemented the per-user visual filter, with tests and CI, and took part in the interface and integration components.
+- Healthcare data product (CNES and CFM), in production: primary developer, from ingestion to the application. Layered modeling, enrichment of the datasets, ten new CNES entities, a consolidated physician view, parameterized ingestion, a FastAPI API and a React and TypeScript interface.
+- Versioned, auditable data snapshots in S3, with their own provenance and independent of the application deployment. Pull requests for security hardening, release and promotion between environments (Docker, Kubernetes, AWS and GitHub Actions). Took part in validating the CFM collection and in the pipeline migration. Records without an official match are kept as a traceable exception.
+- Solutions engineering: took part in discovery and solution design with clients, wrote technical documentation and took part in a proof of concept for a conversational assistant over data, using OData and MCP. Implemented chart components for an analytics assistant, with collective integration into the codebase. Designed and wrote an architecture proposal for automating heterogeneous sources (discovery, design and proposal, no implementation). Prepared and delivered a technical training session on data applications.
+
+{{< pagebreak >}}
+
+### Level 1 Support Analyst, Confi (AfterSale), São Paulo, SP, Brazil (remote)
+
+Aug 2023 - Nov 2025
+
+- Data analysis with SQL Server, Excel, Looker Studio and Power BI; B2B dashboards and reports with service indicators (FRT, backlog, SLA, NPS and FCR).
+- API testing with Postman, monitoring with Sentry, Kibana and Grafana, escalation to L2 with evidence, and a new triage flow in the HubSpot chatbot.
+
+### Business Assistant, Sicoob Arenito, Umuarama, PR, Brazil
+
+Apr 2022 - Jun 2023
+
+- Customer service and digital support, financial products, and data analysis using Excel for account reactivation and closure.
+
+## Skills
+
+- Data engineering: Python, SQL, Snowflake, Snowpark, dbt, Orchest, Bronze, Silver and Gold modeling, ETL and ELT, API and file integration, data quality and auditing, versioned snapshots.
+- Applications and security: FastAPI, React, TypeScript, row-level security, authentication and authorization, automated testing.
+- Cloud and DevOps: CI/CD, GitHub Actions, AWS (S3, ECR, Secrets Manager), Docker, Kubernetes, Helm, Git, Bash.
+- BI and observability: Metabase, Looker Studio, Power BI, Excel, Sentry, Kibana, Grafana, Postman.
+
+## Education
+
+Bachelor's degree in Information Systems, Universidade Paranaense (UNIPAR), Umuarama, PR, Brazil, December 2024.
+
+## Languages
+
+Portuguese: native. English: advanced.

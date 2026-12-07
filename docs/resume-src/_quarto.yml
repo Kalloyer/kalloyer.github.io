@@ -1,0 +1,9 @@
+# Fontes dos currículos públicos sanitizados (PDF via Typst). Fontes dos PDFs de `public/resume/`.
+# Reproduzir (exige Quarto com Typst; fonte Liberation Sans). Renderize numa cópia
+# temporária fora do projeto e remova-a ao terminar:
+#   T=$(mktemp -d) && cp -r docs/resume-src/. "$T"/ && (cd "$T" && quarto render kalleu-ribeiro-pt-br.qmd --to typst && quarto render kalleu-ribeiro-en-us.qmd --to typst) ; echo "$T"
+project:
+  type: default
+  output-dir: _out
+
+brand: _brand.yml
