@@ -6,7 +6,7 @@ Site pessoal bilíngue (PT-BR padrão, EN-US na mesma URL), página única, prev
 
 ## Estado
 
-Etapas 10.4B e 10.4C: stack técnica e operação local (Makefile, porta 5177) configuradas (Astro, TypeScript, Tailwind CSS 4, Lucide e fontes auto-hospedadas), com uma página técnica mínima que valida o build. **A interface definitiva ainda não foi implementada.**
+Etapas 10.4B a 10.4D: stack técnica, operação local (Makefile, porta 5177) e infraestrutura de testes e validação configuradas (Astro, TypeScript, Tailwind CSS 4, Lucide e fontes auto-hospedadas), com uma página técnica mínima que valida o build. **A interface definitiva ainda não foi implementada.**
 
 **GitHub Pages:** o GitHub habilitou o serviço automaticamente ao primeiro push (repositórios `usuário.github.io`) e não permite desativá-lo. A configuração foi corrigida para a fonte **GitHub Actions** e a publicação inicial foi retirada (Unpublish site); o domínio não serve conteúdo. O serviço continua existente. Não há workflow de deploy; a publicação definitiva fica condicionada à etapa 10.7.
 
@@ -55,11 +55,27 @@ make check      # astro check (strict) e conferência dos tokens
 make build      # gera dist/ estático
 make preview    # build e dist/ em http://127.0.0.1:4177/ (segundo plano)
 make preview-down
+make test      # build e testes: unitários (node:test) e de navegador (Playwright, porta 4178)
+make validate  # check, build, testes, npm audit, bash -n/ShellCheck e git diff --check
 ```
 
 **Desenvolvimento (5177) e preview (4177) são independentes.** O dev serve `src/` com hot reload (o Astro recarrega a página ao salvar); o preview serve o `dist/` já gerado, sem hot reload: use-o para inspecionar o resultado do build. Os dois escutam só em `127.0.0.1` e rodam em segundo plano; os logs ficam em `.astro/dev.log` e `.astro/preview.log` (ignorados pelo Git). `npm run dev` e `npm run preview` continuam disponíveis em primeiro plano.
 
 **Segurança dos processos.** `make up` é idempotente. `make down` e `make preview-down` só encerram o processo cujo PID consta no arquivo de controle do Astro (`.astro/dev.json`) **e** que tem o diretório do projeto como diretório de trabalho, comando `astro` e é o dono da porta; um PID obsoleto é apenas limpo. A porta é estrita (`strictPort`): se 5177 ou 4177 estiver ocupada por outro processo, `make up` falha com o dono da porta identificado e nada é encerrado. Diagnóstico de conflito: `ss -ltnp 'sport = :5177'`; `make status` informa o dono quando visível.
+
+## Testes e validação (10.4D)
+
+`make test` gera o `dist/` e roda `npm test`: `node --test tests/unit/` (tokens, assets, política, `devctl`) e `playwright test` (specs em `tests/e2e/`, com servidor estático próprio em `127.0.0.1:4178`, distinto do dev e do preview). `make validate` encadeia check, build, testes, `npm audit`, `bash -n` e ShellCheck (se instalado) em `scripts/*.sh` e `git diff --check`; qualquer falha interrompe com código de saída diferente de zero e só uma execução completa imprime `validate: OK`.
+
+Cobertura atual (só a página técnica; não há testes de componentes da 10.5):
+
+- tokens: `global.css` e as tabelas 2.1 e 2.2 do `DESIGN.md` iguais a `design-tokens.json`;
+- assets: manifesto SHA-256 (`tests/fixtures/assets.sha256`), hashes do inventário de imagens e de fontes, ausência de Kubernetes, Helm e Bash/GNU;
+- política: Astro estático sem adapter, versões exatas, sem workflows, sem material privado, caminhos locais, e-mails ou credenciais versionados;
+- `devctl.sh`: estados parado, obsoleto, terceiro, sem posse da porta, comprovado, com o diretório de estado e as portas injetados para nunca tocar o servidor real;
+- navegador: carga 200, só requisições locais (hosts externos abortados e contados), sem falhas, 4xx ou erros de console, fontes locais, ícones Lucide, tokens e contraste nos dois temas, sete larguras do `DESIGN.md` sem rolagem horizontal, `prefers-reduced-motion` (a página técnica não tem animações; o teste confirma que nenhuma roda).
+
+Limitações: o Playwright usa o Google Chrome do sistema (`channel: 'chrome'`; `CHROME_PATH` aponta outro executável), pois nenhum navegador é baixado; a varredura de termos restritos só roda com a variável `RESTRICTED_TERMS_FILE` apontando para a lista privada (nunca versionada; só a contagem é impressa); a prova de identidade do `devctl.sh` tem uma janela residual (TOCTOU) entre a verificação e o sinal, minimizada por refazer a prova antes de cada sinal; o stop nativo do Astro não é usado, só sinais próprios (TERM, depois KILL) com a prova refeita antes de cada um. O modo de teste do `devctl.sh` exige `DEVCTL_STATE_DIR` e a porta do tipo juntos e recusa as portas 5177 e 4177 e o diretório `.astro`.
 
 ## Stack (versões exatas)
 
@@ -68,6 +84,7 @@ make preview-down
 | astro | 7.4.14 | MIT |
 | typescript | 6.0.3 | Apache-2.0 |
 | @astrojs/check | 0.9.12 | MIT |
+| @playwright/test (dev) | 1.65.2 | Apache-2.0 |
 | tailwindcss, @tailwindcss/vite | 4.3.5 | MIT |
 | @lucide/astro | 1.88.0 | ISC |
 

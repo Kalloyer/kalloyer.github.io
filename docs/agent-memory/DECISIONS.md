@@ -40,6 +40,12 @@ Impacto: `public/fonts/` e `THIRD_PARTY_NOTICES.md`; homologação visual na 10.
 
 ## 2026-12-07: operação local
 
-Decisão: o Makefile usa o modo `--background` nativo do Astro 7 (`astro dev|preview --background`, com `.astro/*.json` e `.astro/*.log`) e `scripts/devctl.sh` acrescenta a verificação de identidade antes de encerrar; dev na 5177 e preview na 4177, ambos em loopback e com `strictPort`.
+Decisão: o Makefile usa o modo `--background` nativo do Astro 7 (`astro dev|preview --background`, com `.astro/*.json` e `.astro/*.log`) e `scripts/devctl.sh` acrescenta a verificação de identidade antes de encerrar (a partir da 10.4D sem o stop nativo, só sinais verificados); dev na 5177 e preview na 4177, ambos em loopback e com `strictPort`.
 Motivo: evitar gerenciar PID próprio e nunca matar processos de terceiros; o Astro já limpa locks obsoletos.
 Impacto: README e `Makefile`; sem resíduos versionados (`.astro/` já é ignorado).
+
+## 2026-12-07: testes e controle de processos
+
+Decisão: testes com `node:test` (unitários) e `@playwright/test` 1.65.2 usando o Chrome do sistema, com servidor estático próprio na porta 4178; `devctl.sh` só sinaliza um PID que comprove cwd, comando `astro`, posse da porta e mesmo instante de início, refazendo a prova antes de cada sinal e falhando de forma segura quando não comprova.
+Motivo: nenhum navegador baixado, nenhuma interferência no servidor real, e nenhum processo de terceiros encerrado por engano.
+Impacto: `Makefile`, `package.json`, `playwright.config.mjs`, `tests/`, `scripts/devctl.sh`. Limitações: só a página técnica; janela residual de TOCTOU; termos restritos só com `RESTRICTED_TERMS_FILE`.

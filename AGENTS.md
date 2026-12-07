@@ -4,7 +4,7 @@ Regras permanentes para agentes de código neste repositório. Contexto dinâmic
 
 ## Objetivo e escopo
 
-Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), com foco em Engenharia de Dados e Engenharia de Soluções. Página única, Astro estático, Tailwind e componentes próprios, sem backend. Até a 10.4B o repositório tem documentação, assets e a stack configurada com uma página técnica de validação; a interface definitiva ainda não existe e não há publicação.
+Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), com foco em Engenharia de Dados e Engenharia de Soluções. Página única, Astro estático, Tailwind e componentes próprios, sem backend. Até a 10.4D o repositório tem documentação, assets e a stack configurada com uma página técnica de validação e a infraestrutura de testes; a interface definitiva ainda não existe e não há publicação.
 
 ## Fontes de verdade
 
@@ -19,8 +19,9 @@ Não invente fatos, números, datas, resultados ou responsabilidades. Diferencie
 
 - Uma rodada por vez, na ordem do roadmap do proprietário (10.4B em diante). Não avance sem pedido explícito.
 - Antes de editar, mapear só a área da tarefa. Alterações pequenas, validação mínima relevante após cada uma.
-- Operação local por `make` (`make help`): `make up` (dev em 127.0.0.1:5177), `make check`, `make build`, `make preview` (127.0.0.1:4177). Nunca encerre processos de terceiros pela porta; use `make down`.
+- Operação local por `make` (`make help`): `make up` (dev em 127.0.0.1:5177), `make check`, `make build`, `make test`, `make validate`, `make preview` (127.0.0.1:4177). Nunca encerre processos de terceiros pela porta; use `make down`.
 - Validar sempre: `git diff --check`, referências locais, valores de `design-tokens.json` iguais ao `DESIGN.md`, SHA-256 dos assets inalterados, e (com a implementação) build, acessibilidade, `prefers-reduced-motion` e as sete larguras de `DESIGN.md` seção 5.2, nos dois temas e idiomas.
+- `make validate` antes de versionar; para a varredura de termos restritos, `RESTRICTED_TERMS_FILE=<lista privada> make test`. Testes usam o Chrome do sistema, porta 4178 e diretório de estado temporário; não toque o servidor real nem baixe navegadores.
 - A validação automatizada não substitui a homologação humana.
 
 ## Homologações humanas obrigatórias
@@ -37,7 +38,7 @@ O proprietário aprova cada item antes de a próxima fase depender dele: 10.5B.H
 
 ## Dependências
 
-- Dependências diretas atuais: astro, typescript, @astrojs/check, tailwindcss, @tailwindcss/vite e @lucide/astro, em versões exatas, com `package-lock.json` versionado. Qualquer outro pacote (React, Motion, testes, lint) só na rodada correspondente, com versão fixa, licença verificada e `npm audit` revisado; nunca `npm audit fix --force`.
+- Dependências diretas atuais: astro, typescript, @astrojs/check, tailwindcss, @tailwindcss/vite, @lucide/astro e, de desenvolvimento, @playwright/test (10.4D), em versões exatas, com `package-lock.json` versionado. Qualquer outro pacote (React, Motion, lint) só na rodada correspondente, com versão fixa, licença verificada e `npm audit` revisado; nunca `npm audit fix --force`.
 - Node via `.nvmrc`; não alterar o Node padrão global.
 - Sem CDN, sem fontes remotas, sem scripts de terceiros. Ícones e fontes auto-hospedados (`DESIGN.md` seções 3.1 e 11.1).
 - Não atualizar Node nem ferramentas globais. Sem Quarto, LaTeX ou instalações para renderizar os currículos sem autorização.

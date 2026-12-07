@@ -5,7 +5,7 @@ NODE   := ./scripts/with-node.sh
 DEVCTL := ./scripts/devctl.sh
 
 .DEFAULT_GOAL := help
-.PHONY: help setup up down restart status logs check build preview preview-down
+.PHONY: help setup up down restart status logs check build test test-run validate preview preview-down
 
 help: ## Lista os comandos
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-13s %s\n", $$1, $$2}'
@@ -34,6 +34,22 @@ check: ## Valida o código (astro check) e os tokens
 
 build: ## Gera o site estático em dist/
 	@$(NODE) npm run build
+
+test: build ## Gera o build e roda os testes (unitários e de navegador, Chrome do sistema)
+	@$(MAKE) --no-print-directory test-run
+
+test-run:
+	@$(NODE) npm test; rc=$$?; rm -rf -- /tmp/kalloyer-playwright-results; exit $$rc
+
+validate: ## Validação consolidada: check, build, testes, auditoria npm, shell e git diff --check
+	@echo "== 1/6 check"; $(NODE) npm run check
+	@echo "== 2/6 build"; $(NODE) npm run build
+	@echo "== 3/6 testes"; $(MAKE) --no-print-directory test-run
+	@echo "== 4/6 npm audit"; $(NODE) npm audit
+	@echo "== 5/6 shell (bash -n e ShellCheck, se disponível)"; for f in scripts/*.sh; do bash -n "$$f" || exit 1; done; \
+		if command -v shellcheck >/dev/null 2>&1; then shellcheck scripts/*.sh || exit 1; else echo "shellcheck ausente: apenas bash -n"; fi
+	@echo "== 6/6 git diff --check"; if git rev-parse --git-dir >/dev/null 2>&1; then git diff --check && git diff --cached --check; else echo "fora de um repositório Git: ignorado"; fi
+	@if [ -n "$$RESTRICTED_TERMS_FILE" ]; then echo "validate: OK"; else echo "validate: OK (SEM varredura de termos restritos: defina RESTRICTED_TERMS_FILE antes de versionar)"; fi
 
 preview: build ## Gera o build e serve o dist/ em http://127.0.0.1:4177/ (segundo plano)
 	@$(DEVCTL) preview up
