@@ -9,7 +9,8 @@ Memória estável do projeto. Atualize só com informação durável e confirmad
 - Licença: sem licença de reutilização por enquanto (decisão do autor); preservar avisos e licenças de terceiros (`THIRD_PARTY_NOTICES.md`).
 - Stack instalada (10.4B, versões exatas): Astro 7.4.14, TypeScript 6.0.3 (strict), @astrojs/check 0.9.12, Tailwind CSS 4.3.5 via @tailwindcss/vite, @lucide/astro 1.88.0; Simple Icons para marcas (SVGs locais). Node 26.13.1 (`.nvmrc`; mínimo 22.23.4), npm 11.20.0.
 - Fontes auto-hospedadas em `public/fonts/` (Hanken Grotesk variável; JetBrains Mono Regular e Medium estáticos), OFL-1.1; origem e hashes em `THIRD_PARTY_NOTICES.md`.
-- Comandos: `npm ci`, `npm run check` (astro check e tokens), `npm run build`, `npm run dev`, `npm run preview`. Telemetria do Astro: usar `ASTRO_TELEMETRY_DISABLED=1`.
+- Operação local (10.4C): `make setup|up|down|restart|status|logs|check|build|preview|preview-down`. Dev em `http://127.0.0.1:5177/` (strictPort, loopback, segundo plano, logs em `.astro/dev.log`); preview em `http://127.0.0.1:4177/`. Node da `.nvmrc` via `scripts/with-node.sh`, telemetria do Astro desligada. `make down` só encerra o processo verificado como do projeto (PID do `.astro/dev.json`, cwd, comando e dono da porta); nunca mata terceiros pela porta.
+- `make test` e `make validate` ficam para a 10.4D.
 
 ## Fontes de verdade
 

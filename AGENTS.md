@@ -19,6 +19,7 @@ Não invente fatos, números, datas, resultados ou responsabilidades. Diferencie
 
 - Uma rodada por vez, na ordem do roadmap do proprietário (10.4B em diante). Não avance sem pedido explícito.
 - Antes de editar, mapear só a área da tarefa. Alterações pequenas, validação mínima relevante após cada uma.
+- Operação local por `make` (`make help`): `make up` (dev em 127.0.0.1:5177), `make check`, `make build`, `make preview` (127.0.0.1:4177). Nunca encerre processos de terceiros pela porta; use `make down`.
 - Validar sempre: `git diff --check`, referências locais, valores de `design-tokens.json` iguais ao `DESIGN.md`, SHA-256 dos assets inalterados, e (com a implementação) build, acessibilidade, `prefers-reduced-motion` e as sete larguras de `DESIGN.md` seção 5.2, nos dois temas e idiomas.
 - A validação automatizada não substitui a homologação humana.
 

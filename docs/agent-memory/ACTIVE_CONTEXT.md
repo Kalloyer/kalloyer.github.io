@@ -4,8 +4,8 @@ Estado atual de trabalho.
 
 ## Branch e fase
 
-- `main`. Etapa 10.4B (stack tecnológica) concluída: Astro, Tailwind 4, Lucide e fontes, com página técnica de validação.
-- Próxima: 10.4C (porta 5177 e comandos operacionais), somente com pedido explícito do proprietário.
+- `main`. Etapas 10.4B (stack) e 10.4C (Makefile, porta 5177, hot reload) concluídas.
+- Próxima: 10.4D (`make test` e `make validate`), somente com pedido explícito do proprietário.
 
 ## Arquivos relevantes
 

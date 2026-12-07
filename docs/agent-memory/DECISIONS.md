@@ -37,3 +37,9 @@ Impacto: README, `.nvmrc` e `package.json`.
 Decisão: fontes copiadas dos repositórios oficiais; Hanken Grotesk variável e JetBrains Mono estático (Regular e Medium), sem subconjunto.
 Motivo: o JetBrains Mono oficial não publica WOFF2 variável; não há ferramenta de subconjunto instalada.
 Impacto: `public/fonts/` e `THIRD_PARTY_NOTICES.md`; homologação visual na 10.5.
+
+## 2026-12-07: operação local
+
+Decisão: o Makefile usa o modo `--background` nativo do Astro 7 (`astro dev|preview --background`, com `.astro/*.json` e `.astro/*.log`) e `scripts/devctl.sh` acrescenta a verificação de identidade antes de encerrar; dev na 5177 e preview na 4177, ambos em loopback e com `strictPort`.
+Motivo: evitar gerenciar PID próprio e nunca matar processos de terceiros; o Astro já limpa locks obsoletos.
+Impacto: README e `Makefile`; sem resíduos versionados (`.astro/` já é ignorado).

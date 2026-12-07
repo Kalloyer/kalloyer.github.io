@@ -6,7 +6,7 @@ Site pessoal bilíngue (PT-BR padrão, EN-US na mesma URL), página única, prev
 
 ## Estado
 
-Etapa 10.4B: stack técnica configurada (Astro, TypeScript, Tailwind CSS 4, Lucide e fontes auto-hospedadas), com uma página técnica mínima que valida o build. **A interface definitiva ainda não foi implementada.**
+Etapas 10.4B e 10.4C: stack técnica e operação local (Makefile, porta 5177) configuradas (Astro, TypeScript, Tailwind CSS 4, Lucide e fontes auto-hospedadas), com uma página técnica mínima que valida o build. **A interface definitiva ainda não foi implementada.**
 
 **GitHub Pages:** o GitHub habilitou o serviço automaticamente ao primeiro push (repositórios `usuário.github.io`) e não permite desativá-lo. A configuração foi corrigida para a fonte **GitHub Actions** e a publicação inicial foi retirada (Unpublish site); o domínio não serve conteúdo. O serviço continua existente. Não há workflow de deploy; a publicação definitiva fica condicionada à etapa 10.7.
 
@@ -18,6 +18,9 @@ package.json              dependências (versões exatas) e scripts; package-loc
 astro.config.mjs          Astro estático, site https://kalloyer.github.io/, base /
 src/                      página técnica (src/pages) e src/styles/global.css (tokens)
 scripts/check-tokens.mjs  confere global.css contra design-tokens.json
+scripts/with-node.sh      executa comandos com o Node da .nvmrc (telemetria desligada)
+scripts/devctl.sh         controle seguro dos servidores de dev e preview
+Makefile                  comandos de operação local
 .nvmrc                    versão do Node
 CLAUDE.md                 integração com Claude Code (aponta para AGENTS.md)
 THIRD_PARTY_NOTICES.md    origem e licenças de materiais de terceiros
@@ -38,17 +41,25 @@ public/
 
 ## Ambiente e comandos
 
-Requisitos: Node `>=22.23.4` (exigência do Astro 7); versão adotada no projeto: **26.13.1** (LTS, `.nvmrc`) com npm 11.20.0. Com nvm: `nvm use` na raiz.
+Pré-requisitos: GNU make, nvm com o Node da `.nvmrc` já instalado (**26.13.1**, LTS; mínimo exigido pelo Astro 7: 22.23.4) e npm 11.20.0. Nada é instalado nem atualizado pelo Makefile. Todos os comandos usam o Node da `.nvmrc`, mesmo que a shell esteja em outra versão, sem alterar o Node padrão, e rodam com a telemetria do Astro desligada.
 
 ```bash
-npm ci            # instalação reproduzível a partir do package-lock.json
-npm run dev       # servidor de desenvolvimento (a porta fixa fica para a etapa 10.4C)
-npm run check     # astro check (TypeScript strict) e conferência dos tokens
-npm run build     # gera dist/ estático
-npm run preview   # serve dist/ localmente
+make help       # lista os comandos
+make setup      # npm ci, exatamente como o package-lock.json
+make up         # dev em http://127.0.0.1:5177/ (segundo plano, hot reload)
+make status     # estado do dev (5177) e do preview (4177)
+make logs       # últimas 50 linhas do log (FOLLOW=1 acompanha; LINES_N=100)
+make restart    # down e up
+make down       # encerra o servidor de dev do projeto
+make check      # astro check (strict) e conferência dos tokens
+make build      # gera dist/ estático
+make preview    # build e dist/ em http://127.0.0.1:4177/ (segundo plano)
+make preview-down
 ```
 
-O Astro envia telemetria anônima por padrão; para desativar só na sessão: `ASTRO_TELEMETRY_DISABLED=1`.
+**Desenvolvimento (5177) e preview (4177) são independentes.** O dev serve `src/` com hot reload (o Astro recarrega a página ao salvar); o preview serve o `dist/` já gerado, sem hot reload: use-o para inspecionar o resultado do build. Os dois escutam só em `127.0.0.1` e rodam em segundo plano; os logs ficam em `.astro/dev.log` e `.astro/preview.log` (ignorados pelo Git). `npm run dev` e `npm run preview` continuam disponíveis em primeiro plano.
+
+**Segurança dos processos.** `make up` é idempotente. `make down` e `make preview-down` só encerram o processo cujo PID consta no arquivo de controle do Astro (`.astro/dev.json`) **e** que tem o diretório do projeto como diretório de trabalho, comando `astro` e é o dono da porta; um PID obsoleto é apenas limpo. A porta é estrita (`strictPort`): se 5177 ou 4177 estiver ocupada por outro processo, `make up` falha com o dono da porta identificado e nada é encerrado. Diagnóstico de conflito: `ss -ltnp 'sport = :5177'`; `make status` informa o dono quando visível.
 
 ## Stack (versões exatas)
 
