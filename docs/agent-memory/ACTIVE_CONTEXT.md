@@ -4,8 +4,8 @@ Estado atual de trabalho.
 
 ## Branch e fase
 
-- `main`. Etapas 10.4B (stack), 10.4C (Makefile, porta 5177, hot reload) e 10.4D (testes e validação) concluídas.
-- Próxima: 10.5 (interface definitiva), somente com pedido explícito do proprietário.
+- `main`. Etapas 10.4B (stack), 10.4C (Makefile, porta 5177, hot reload) 10.4D (testes e validação) e 10.5A (fundação visual: tipografia, espaçamento A13, primitivas) concluídas.
+- Próxima: 10.5B (header, hero e pipeline), somente com pedido explícito do proprietário.
 
 ## Arquivos relevantes
 

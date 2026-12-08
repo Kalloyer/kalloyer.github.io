@@ -133,6 +133,7 @@ No protótipo homologado, Hanken Grotesk não estava instalada e as capturas usa
 Auto-hospedagem (adotada na 10.4B, sem CDN): `public/fonts/hanken-grotesk/HankenGrotesk-Variable.woff2` (WOFF2 variável, eixo `wght`) e `public/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2` e `JetBrainsMono-Medium.woff2`, copiados sem alteração dos repositórios oficiais (origem, versões e SHA-256 em `THIRD_PARTY_NOTICES.md`). O JetBrains Mono oficial não distribui WOFF2 variável, por isso usa os pesos estáticos 400 e 500 (os únicos que os tokens usam em mono). As fontes não foram subconjuntadas. Nos arquivos de `public/fonts/` ficam o texto da OFL e o aviso de copyright. Pendente: `size-adjust` dos fallbacks, preload e a homologação visual (10.5).
 
 - `font-display: swap` (configurado). Subconjunto latino e preload só da fonte de texto regular e do peso do título: a avaliar na 10.5.
+- O JetBrains Mono é o estático Regular e Medium (o JSON lista `JetBrains Mono` sem o sufixo Variable).
 - Fallbacks: `system-ui, sans-serif` e `ui-monospace, monospace`, com `size-adjust` para reduzir o salto de layout (a prototipar).
 
 ### 3.2 Hierarquia responsiva (definitivo, usada no protótipo; valores em `font.size`)
@@ -156,7 +157,20 @@ Largura de leitura: alvo de 68ch; parágrafos e listas dos cases chegam a 74ch; 
 
 ## 4. Espaçamento, layout, superfícies
 
-- **Escala (base de 4 px)**: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 (`space.*`). O protótipo também usa valores fora da escala (28, 30, 36, 40, 44, 52, 56, 88 px); mapeá-los para tokens nomeados é o ajuste A13.
+- **Escala (base de 4 px)**: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 (`space.*`). O protótipo também usa valores fora da escala (28, 30, 36, 40, 44, 52, 56, 88 px); o ajuste A13 os mapeia para tokens nomeados (**implementado na 10.5A, aguardando a homologação humana 10.5B.H**), sem aproximá-los da escala de 4 px:
+
+| Valor | Token (`space.component.*`, variável `--space-*`) | Origem |
+|---|---|---|
+| 28 px | `caseGap` | espaço entre cartões de case |
+| 30 px | `casePadding` (`30px 32px 8px`) | preenchimento do cartão |
+| 36 px | `heroPaddingTopCompact`, `skillIconColumn` | hero até 760 px; primeira coluna de Competências |
+| 40 px | sem token | não consta neste documento nem no JSON; localizar o uso no protótipo ou descartar na 10.5B.H |
+| 44 px | `touchTarget` (alias de `target.min`) | alvo mínimo de toque |
+| 52 px | `menuLinkTarget` | âncoras do painel do menu (até 860 px) |
+| 56 px | `heroPaddingBottomCompact`; mínimo de `sectionYCompact`; máximo de `sectionIndent` | hero até 760 px; seções |
+| 88 px | `sectionY` (alias de `layout.section.paddingY`) | espaçamento vertical das seções |
+
+Os tokens que apontam para outro token reaproveitam o valor existente, sem duplicá-lo. Larguras de leitura: `layout.measure.*` (`--measure-*`). Na 10.5A o `global.css` expõe, além disso, os estilos `.type-*` (um por papel da seção 3.2) e as primitivas `.container-page`, `.section-y` e `.measure-*`; `npm run check` e os testes comparam tudo com o JSON.
 - **Container**: fluido, `min(1280px, 100% - 2 * gutter)`, com gutter `clamp(16px, 4vw, 48px)`. A 1440 px sobram 80 px de cada lado; a 1920 px o conteúdo fica centrado. Substitui os 1120 px da 10.1D.
 - **Header**: 64 px em todas as larguras, fixo no topo; `scroll-padding-top` igual à altura mais 16 px.
 - **Seção**: acima de 900 px, duas colunas (`4fr` rótulo com número `01` e título; `8fr` conteúdo) separadas por uma linha vertical de 1 px, com o rótulo fixo ao rolar (exceto em Contato); até 900 px, coluna única, sem a linha vertical e com o título acima do conteúdo. Espaçamento vertical de 88 px, ou `clamp(56px, 9vw, 80px)` até 900 px.
@@ -299,7 +313,7 @@ O protótipo validou os dois textos com dois arquivos de estado e não é incorp
 
 **Definitivo**: página única com âncoras; Tech Geométrico em Ciano com pipeline animado e simplicidade editorial; container fluido de até 1280 px; Hanken Grotesk e JetBrains Mono auto-hospedadas (revalidar com a fonte real); logo K Pipeline oficial em SVG; ciano `#00AAFC`; favicon adaptado; linha do tempo profissional minimalista; cartões chanfrados em grade 2x2 no desktop com expansão inline em largura completa e sem lacunas; categorias de Competências com ícones autorizados (seção 11) e Bash e Git como etiquetas textuais; tema escuro padrão com alternativa clara; navegação responsiva com menu recolhido até 860 px; animações moderadas e `prefers-reduced-motion`; componentes próprios inspirados no 21st.dev; PT-BR padrão e EN-US na mesma URL; quatro cases na mesma página; Astro estático e sem backend inicialmente; o enquadramento dos quatro cases (seção 8.1).
 
-**Pendente de implementação**: os onze itens da seção 12 ainda aplicáveis (A1 a A10 e A13); A11 e A12 foram encerradas na 10.3.Z.2.
+**Pendente de implementação**: A1 a A10 (seção 12); A13 está implementada (10.5A) e aguarda a homologação 10.5B.H; A11 e A12 foram encerradas na 10.3.Z.2.
 
 ## 11. Ícones de tecnologia
 
@@ -345,9 +359,9 @@ Não executados na 10.3C. As rodadas 10.5x e 10.6 a 10.9 são as do roadmap do a
 | A10 | Provar que o header fixo não cobre elemento focado | 10.5I | 10.5I.H |
 | A11 | Precedência entre idioma salvo e `?lang` (**encerrada na 10.3.Z.2**: parâmetro válido, preferência salva, PT-BR; verificar com AC-I8) | 10.5 (i18n) | 10.5I.H |
 | A12 | Crédito da Free Art License do logotipo do Bash (**encerrada na 10.3.Z.2**: ícone removido, sem obrigação de crédito) | n/a | n/a |
-| A13 | Mapear valores de espaçamento fora da escala | primeira rodada de CSS | 10.5B.H |
+| A13 | Mapear valores de espaçamento fora da escala (**implementado na 10.5A; aguarda a homologação humana**; o 40 px segue sem origem) | 10.5A | 10.5B.H |
 
-A9 a A13 foram identificados na consolidação e não constavam na lista de oito itens da rodada. Pendências aplicáveis após a 10.3.Z.2: A1 a A10 e A13.
+A9 a A13 foram identificados na consolidação e não constavam na lista de oito itens da rodada. Pendências aplicáveis após a 10.3.Z.2: A1 a A10; A13 implementada na 10.5A, com aprovação humana pendente (10.5B.H).
 
 ## 13. Materiais fora deste repositório
 

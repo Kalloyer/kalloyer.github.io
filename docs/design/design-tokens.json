@@ -281,11 +281,11 @@
       "mono": {
         "$type": "fontFamily",
         "$value": [
-          "JetBrains Mono Variable",
           "JetBrains Mono",
           "ui-monospace",
           "monospace"
-        ]
+        ],
+        "$description": "Estático (Regular 400 e Medium 500), pois o JetBrains Mono oficial não publica WOFF2 variável (10.4B)."
       },
       "$description": "Hanken Grotesk não estava instalada no protótipo; as capturas homologadas usam Inter como substituta. Revalidar com a fonte real (implementationAdjustments, A5).",
       "$status": "homologado"
@@ -452,6 +452,54 @@
     "128": {
       "$type": "dimension",
       "$value": "8rem"
+    },
+    "component": {
+      "$description": "Tokens semânticos de espaçamento por componente (A13). Os que apontam para outro token (`{caminho}`) reaproveitam o valor já existente, sem duplicá-lo; os com `$value` próprio estavam só em texto (descrições, DESIGN.md) e passam a ter nome. Os valores homologados não foram aproximados da escala de 4 px.",
+      "$status": "implementado-aguardando-homologacao",
+      "sectionY": {
+        "$value": "{layout.section.paddingY}",
+        "$description": "88px: espaçamento vertical das seções acima de 900px."
+      },
+      "sectionYCompact": {
+        "$value": "{layout.section.paddingYCompact}",
+        "$description": "clamp(56px, 9vw, 80px): seções até 900px."
+      },
+      "sectionIndent": {
+        "$value": "{layout.section.contentIndent}",
+        "$description": "clamp(32px, 4vw, 56px): recuo do conteúdo ao lado do rótulo."
+      },
+      "caseGap": {
+        "$value": "{layout.case.gridGap}",
+        "$description": "28px: espaço entre cartões de case (20px até 1100px)."
+      },
+      "casePadding": {
+        "$value": "{layout.case.padding}",
+        "$description": "30px 32px 8px: preenchimento do cartão de case (22px 20px 6px até 760px)."
+      },
+      "heroPaddingBottom": {
+        "$value": "{layout.hero.paddingBottom}",
+        "$description": "96px: base do hero no desktop."
+      },
+      "touchTarget": {
+        "$value": "{target.min}",
+        "$description": "44px: alvo mínimo de toque."
+      },
+      "heroPaddingTopCompact": {
+        "$value": "36px",
+        "$description": "Hero até 760px: calc(header + 36px). Antes só em texto em layout.hero.paddingTop."
+      },
+      "heroPaddingBottomCompact": {
+        "$value": "56px",
+        "$description": "Hero até 760px. Antes só em texto em layout.hero.paddingBottom."
+      },
+      "skillIconColumn": {
+        "$value": "36px",
+        "$description": "Primeira coluna de layout.skillRow.columns (36px 210px 1fr)."
+      },
+      "menuLinkTarget": {
+        "$value": "52px",
+        "$description": "Alvo das âncoras no painel do menu recolhido (até 860px), conforme DESIGN.md seção 5.2."
+      }
     }
   },
   "layout": {
@@ -605,6 +653,26 @@
         "$value": "36px 210px minmax(0, 1fr)",
         "$description": "Empilhado quando o contêiner tem menos de 680px.",
         "$status": "homologado-prototipo"
+      }
+    },
+    "measure": {
+      "$description": "Largura de leitura (DESIGN.md seção 3.2), antes só em texto.",
+      "$status": "homologado-prototipo",
+      "reading": {
+        "$value": "68ch",
+        "$description": "Alvo para parágrafos."
+      },
+      "long": {
+        "$value": "74ch",
+        "$description": "Máximo em parágrafos e listas dos cases."
+      },
+      "highlightMin": {
+        "$value": "44ch",
+        "$description": "Frases de destaque: mínimo."
+      },
+      "highlightMax": {
+        "$value": "60ch",
+        "$description": "Frases de destaque: máximo."
       }
     }
   },
@@ -1092,7 +1160,19 @@
         "adjustment": "Mapear valores de espaçamento fora da escala (28, 30, 36, 40, 44, 52, 56, 88px) para tokens nomeados ou escala.",
         "implementationRound": "primeira rodada de CSS (antes de 10.5B)",
         "humanApproval": "10.5B.H",
-        "status": "pendente-implementacao"
+        "status": "implementado-aguardando-homologacao",
+        "implementedIn": "10.5A",
+        "mapping": {
+          "28": "space.component.caseGap",
+          "30": "space.component.casePadding (30px 32px 8px)",
+          "36": "space.component.heroPaddingTopCompact; space.component.skillIconColumn",
+          "40": null,
+          "44": "space.component.touchTarget",
+          "52": "space.component.menuLinkTarget",
+          "56": "space.component.heroPaddingBottomCompact; mínimo de space.component.sectionYCompact; máximo de space.component.sectionIndent",
+          "88": "space.component.sectionY"
+        },
+        "unmapped": "40px: o valor não aparece no DESIGN.md nem neste JSON, então não recebeu token (não foi inventado); localizar o uso no protótipo homologado e nomeá-lo na 10.5B.H, ou confirmar que deixou de existir."
       }
     ]
   }

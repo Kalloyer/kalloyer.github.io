@@ -49,3 +49,9 @@ Impacto: README e `Makefile`; sem resíduos versionados (`.astro/` já é ignora
 Decisão: testes com `node:test` (unitários) e `@playwright/test` 1.65.2 usando o Chrome do sistema, com servidor estático próprio na porta 4178; `devctl.sh` só sinaliza um PID que comprove cwd, comando `astro`, posse da porta e mesmo instante de início, refazendo a prova antes de cada sinal e falhando de forma segura quando não comprova.
 Motivo: nenhum navegador baixado, nenhuma interferência no servidor real, e nenhum processo de terceiros encerrado por engano.
 Impacto: `Makefile`, `package.json`, `playwright.config.mjs`, `tests/`, `scripts/devctl.sh`. Limitações: só a página técnica; janela residual de TOCTOU; termos restritos só com `RESTRICTED_TERMS_FILE`.
+
+## 2026-12-08: fundação visual e A13
+
+Decisão: A13 resolvida com tokens semânticos `space.component.*` no JSON, que apontam por alias para os valores existentes (88, 44, 28, 30 e 56 em `layout`/`target`) e só nomeiam os que estavam em texto (36, 52, 56 compacto); a escala de 4 px não foi alterada. O 40 px não consta em nenhuma fonte, então não recebeu token. `global.css` ganhou variáveis, classes `.type-*` e primitivas geradas do JSON; a verificação de `npm run check` e os testes comparam CSS e a tabela 3.2 do DESIGN.md com o JSON. A família mono do JSON passou a `JetBrains Mono` (estático).
+Motivo: preservar os valores homologados sem criar segunda fonte de verdade.
+Impacto: `design-tokens.json`, `DESIGN.md`, `src/styles/global.css`, `scripts/lib/tokens.mjs`, `tests/`. A13 só é homologada na 10.5B.H.

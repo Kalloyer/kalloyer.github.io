@@ -39,7 +39,38 @@ export function checkCssAgainstTokens(root = '.') {
   for (const [name, value] of pairs) {
     if (!blocks.dark.includes(`${name}: ${value};`)) errors.push(`${name}: esperado ${value}`);
   }
+  for (const [name, value] of expectedVars(tokens)) {
+    if (!blocks.dark.includes(`${name}: ${value};`)) errors.push(`${name}: esperado ${value}`);
+  }
   return errors;
+}
+
+const kebab = (s) => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+
+/** Resolve um alias DTCG `{caminho.do.token}` até o valor final. */
+export function resolveToken(tokens, value) {
+  const m = /^\{(.+)\}$/.exec(value);
+  if (!m) return value;
+  let node = tokens;
+  for (const key of m[1].split('.')) node = node?.[key];
+  if (!node || !('$value' in node)) throw new Error(`alias sem destino: ${value}`);
+  return resolveToken(tokens, node.$value);
+}
+
+const leaves = (group) => Object.entries(group).filter(([, t]) => t && typeof t === 'object' && '$value' in t);
+
+/** Variáveis CSS esperadas (nome, valor) para espaçamento, medidas de leitura e tipografia. */
+export function expectedVars(tokens) {
+  const out = [];
+  for (const [k, t] of leaves(tokens.space)) out.push([`--space-${k}`, t.$value]);
+  for (const [k, t] of leaves(tokens.space.component)) out.push([`--space-${kebab(k)}`, resolveToken(tokens, t.$value)]);
+  for (const [k, t] of leaves(tokens.layout.measure)) out.push([`--measure-${kebab(k)}`, t.$value]);
+  for (const [k, t] of leaves(tokens.font.size)) {
+    const n = kebab(k);
+    out.push([`--text-${n}-size`, t.$value], [`--text-${n}-lh`, String(t.lineHeight)]);
+    out.push([`--text-${n}-ls`, t.letterSpacing], [`--text-${n}-weight`, String(t.weight)]);
+  }
+  return out;
 }
 
 /** Compara as tabelas de cor das seções 2.1 e 2.2 do DESIGN.md com o JSON. */
@@ -61,6 +92,28 @@ export function checkDesignAgainstTokens(root = '.') {
         errors.push(`${theme}.${name}: DESIGN.md ${hex} difere do JSON ${token.$value}`);
       }
     }
+  }
+  return errors;
+}
+
+/** Compara a tabela 3.2 (hierarquia tipográfica) do DESIGN.md com font.size do JSON. */
+export function checkTypographyAgainstTokens(root = '.') {
+  const tokens = loadTokens(root);
+  const design = readFileSync(join(root, 'docs/DESIGN.md'), 'utf8');
+  const section = design.slice(design.indexOf('### 3.2'), design.indexOf('## 4.'));
+  const num = (v) => String(Number(v.replace(',', '.')));
+  const errors = [];
+  const rows = [...section.matchAll(/^\| (\w+)[^|]*\| ([^|]+) \| ([\d,]+) \| (-?[\d,]+(?:em)?) \| (\d+) \|$/gm)];
+  const byName = new Map(rows.map((r) => [r[1], r]));
+  for (const [key, t] of leaves(tokens.font.size)) {
+    const row = byName.get(key);
+    if (!row) { errors.push(`font.size.${key}: ausente na tabela 3.2`); continue; }
+    const size = row[2].trim().replace(/^`|`$/g, '');
+    if (key !== 'chip' && size.replace(',', '.') !== t.$value.replace(',', '.')) errors.push(`${key}: tamanho ${size} difere de ${t.$value}`);
+    if (num(row[3]) !== String(t.lineHeight)) errors.push(`${key}: linha ${row[3]} difere de ${t.lineHeight}`);
+    const ls = row[4] === '0' ? '0' : `${num(row[4].replace('em', ''))}em`;
+    if (ls !== t.letterSpacing) errors.push(`${key}: tracking ${row[4]} difere de ${t.letterSpacing}`);
+    if (Number(row[5]) !== t.weight) errors.push(`${key}: peso ${row[5]} difere de ${t.weight}`);
   }
   return errors;
 }

@@ -4,6 +4,8 @@
  * Tokens de docs/design/design-tokens.json (fonte de verdade). Não crie valores
  * novos aqui: `npm run check` compara este arquivo com o JSON.
  * Escuro é o padrão; o claro entra com data-theme="light" (a troca é da 10.5).
+ * 10.5A: escala e tokens semânticos de espaçamento (A13), larguras de leitura e
+ * tipografia saem do JSON; só as famílias Hanken Grotesk e JetBrains Mono auto-hospedadas.
  */
 
 @font-face {
@@ -59,6 +61,83 @@
   --radius-lg: 8px;
   --focus-width: 2px;
   --focus-offset: 3px;
+  /* Escala de espaçamento (space.*) */
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --space-96: 6rem;
+  --space-128: 8rem;
+  /* Espaçamento semântico por componente (space.component.*; A13) */
+  --space-section-y: 88px;
+  --space-section-y-compact: clamp(56px, 9vw, 80px);
+  --space-section-indent: clamp(32px, 4vw, 56px);
+  --space-case-gap: 28px;
+  --space-case-padding: 30px 32px 8px;
+  --space-hero-padding-bottom: 96px;
+  --space-touch-target: 44px;
+  --space-hero-padding-top-compact: 36px;
+  --space-hero-padding-bottom-compact: 56px;
+  --space-skill-icon-column: 36px;
+  --space-menu-link-target: 52px;
+  /* Largura de leitura (layout.measure.*) */
+  --measure-reading: 68ch;
+  --measure-long: 74ch;
+  --measure-highlight-min: 44ch;
+  --measure-highlight-max: 60ch;
+  /* Tipografia (font.size.*): tamanho, entrelinha, tracking e peso */
+  --text-display-size: clamp(2.75rem, 1.5rem + 5.5vw, 5.5rem);
+  --text-display-lh: 0.95;
+  --text-display-ls: -0.04em;
+  --text-display-weight: 700;
+  --text-h2-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  --text-h2-lh: 1.1;
+  --text-h2-ls: -0.03em;
+  --text-h2-weight: 700;
+  --text-h3-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --text-h3-lh: 1.2;
+  --text-h3-ls: -0.02em;
+  --text-h3-weight: 600;
+  --text-lead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-lead-lh: 1.5;
+  --text-lead-ls: -0.01em;
+  --text-lead-weight: 400;
+  --text-body-size: 1rem;
+  --text-body-lh: 1.65;
+  --text-body-ls: 0;
+  --text-body-weight: 400;
+  --text-small-size: 0.875rem;
+  --text-small-lh: 1.5;
+  --text-small-ls: 0;
+  --text-small-weight: 400;
+  --text-label-size: 0.75rem;
+  --text-label-lh: 1.4;
+  --text-label-ls: 0.08em;
+  --text-label-weight: 500;
+  --text-about-lead-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+  --text-about-lead-lh: 1.4;
+  --text-about-lead-ls: -0.015em;
+  --text-about-lead-weight: 500;
+  --text-job-title-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  --text-job-title-lh: 1.15;
+  --text-job-title-ls: -0.02em;
+  --text-job-title-weight: 700;
+  --text-body-compact-size: 0.9375rem;
+  --text-body-compact-lh: 1.6;
+  --text-body-compact-ls: 0;
+  --text-body-compact-weight: 400;
+  --text-caption-size: 0.8125rem;
+  --text-caption-lh: 1.5;
+  --text-caption-ls: 0;
+  --text-caption-weight: 400;
+  --text-chip-size: 0.78rem;
+  --text-chip-lh: 1.4;
+  --text-chip-ls: 0;
+  --text-chip-weight: 400;
   color-scheme: dark;
 }
 
@@ -110,9 +189,144 @@
     background: var(--c-background);
     color: var(--c-text);
     font-family: var(--font-sans);
+    /* Só os pesos carregados: sem negrito ou itálico sintéticos. */
+    font-synthesis: none;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-lh);
+    letter-spacing: var(--text-body-ls);
+    font-weight: var(--text-body-weight);
+  }
+  h1 {
+    font-size: var(--text-display-size);
+    line-height: var(--text-display-lh);
+    letter-spacing: var(--text-display-ls);
+    font-weight: var(--text-display-weight);
+  }
+  h2 {
+    font-size: var(--text-h2-size);
+    line-height: var(--text-h2-lh);
+    letter-spacing: var(--text-h2-ls);
+    font-weight: var(--text-h2-weight);
+  }
+  h3 {
+    font-size: var(--text-h3-size);
+    line-height: var(--text-h3-lh);
+    letter-spacing: var(--text-h3-ls);
+    font-weight: var(--text-h3-weight);
   }
   :focus-visible {
     outline: var(--focus-width) solid var(--c-focusRing);
     outline-offset: var(--focus-offset);
+  }
+}
+
+/* Estilos tipográficos nomeados (DESIGN.md seção 3.2) e primitivas de layout. */
+@layer components {
+  .type-display {
+    font-size: var(--text-display-size);
+    line-height: var(--text-display-lh);
+    letter-spacing: var(--text-display-ls);
+    font-weight: var(--text-display-weight);
+  }
+  .type-h2 {
+    font-size: var(--text-h2-size);
+    line-height: var(--text-h2-lh);
+    letter-spacing: var(--text-h2-ls);
+    font-weight: var(--text-h2-weight);
+  }
+  .type-h3 {
+    font-size: var(--text-h3-size);
+    line-height: var(--text-h3-lh);
+    letter-spacing: var(--text-h3-ls);
+    font-weight: var(--text-h3-weight);
+  }
+  .type-lead {
+    font-size: var(--text-lead-size);
+    line-height: var(--text-lead-lh);
+    letter-spacing: var(--text-lead-ls);
+    font-weight: var(--text-lead-weight);
+  }
+  .type-body {
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-lh);
+    letter-spacing: var(--text-body-ls);
+    font-weight: var(--text-body-weight);
+  }
+  .type-small {
+    font-size: var(--text-small-size);
+    line-height: var(--text-small-lh);
+    letter-spacing: var(--text-small-ls);
+    font-weight: var(--text-small-weight);
+  }
+  .type-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label-size);
+    line-height: var(--text-label-lh);
+    letter-spacing: var(--text-label-ls);
+    font-weight: var(--text-label-weight);
+    text-transform: uppercase;
+  }
+  .type-about-lead {
+    font-size: var(--text-about-lead-size);
+    line-height: var(--text-about-lead-lh);
+    letter-spacing: var(--text-about-lead-ls);
+    font-weight: var(--text-about-lead-weight);
+  }
+  .type-job-title {
+    font-size: var(--text-job-title-size);
+    line-height: var(--text-job-title-lh);
+    letter-spacing: var(--text-job-title-ls);
+    font-weight: var(--text-job-title-weight);
+  }
+  .type-body-compact {
+    font-size: var(--text-body-compact-size);
+    line-height: var(--text-body-compact-lh);
+    letter-spacing: var(--text-body-compact-ls);
+    font-weight: var(--text-body-compact-weight);
+  }
+  .type-caption {
+    font-size: var(--text-caption-size);
+    line-height: var(--text-caption-lh);
+    letter-spacing: var(--text-caption-ls);
+    font-weight: var(--text-caption-weight);
+  }
+  .type-chip {
+    font-family: var(--font-mono);
+    font-size: var(--text-chip-size);
+    line-height: var(--text-chip-lh);
+    letter-spacing: var(--text-chip-ls);
+    font-weight: var(--text-chip-weight);
+  }
+
+  /* Contêiner fluido: min(1280px, 100% - 2 * gutter), centrado. */
+  .container-page {
+    width: min(var(--container), 100% - 2 * var(--gutter));
+    margin-inline: auto;
+  }
+  /* Espaçamento vertical de seção (acima de 900px; o compacto vale até 900px). */
+  .section-y {
+    padding-block: var(--space-section-y);
+  }
+  @media (max-width: 900px) {
+    .section-y {
+      padding-block: var(--space-section-y-compact);
+    }
+  }
+  /* Larguras de leitura. */
+  .measure-reading {
+    max-width: var(--measure-reading);
+  }
+  .measure-long {
+    max-width: var(--measure-long);
+  }
+  .measure-highlight {
+    max-width: var(--measure-highlight-max);
   }
 }
