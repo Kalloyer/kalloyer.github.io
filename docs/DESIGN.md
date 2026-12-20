@@ -164,12 +164,15 @@ Largura de leitura: alvo de 68ch; parágrafos e listas dos cases chegam a 74ch; 
 
 | Valor | Token (`space.component.*`, variável `--space-*`) | Origem |
 |---|---|---|
-| 20 px | `buttonPaddingX` | espaço lateral dos botões de ação (acrescentado na 10.5B.2) |
+| 6 px | `chipPadding` (vertical); base de `casePaddingCompact` | etiquetas de tecnologia e cartão de case até 760 px (acrescentados na 10.5D; o preenchimento das etiquetas é inferido) |
+| 10 px | `caseFigurePadding`; lateral de `chipPadding` | moldura das imagens dos cases e etiquetas (10.5D, inferidos) |
+| 20 px | `buttonPaddingX`, `caseGapCompact`, `caseLimitPaddingX`; lateral de `casePaddingCompact` | espaço lateral dos botões de ação (acrescentado na 10.5B.2); espaço entre os cartões até 1100 px, preenchimento lateral do bloco "Limite" (inferido) e do cartão até 760 px (10.5D) |
+| 22 px | topo de `casePaddingCompact` | cartão de case até 760 px (10.5D) |
 | 28 px | `caseGap`, `heroRowGapCompact`, `sectionLabelRule`, `aboutFactsGap` | espaço entre cartões de case; entre os botões e o pipeline compacto até 760 px (acrescentado na 10.5B.3); filete do rótulo de seção e espaço dos destaques do Sobre (acrescentados na 10.5C.1) |
 | 30 px | `casePadding` (`30px 32px 8px`) | preenchimento do cartão |
 | 36 px | `heroPaddingTopCompact`, `skillIconColumn`, `navItemGap`, `heroColumnGapCompact` | hero até 760 px; primeira coluna de Competências; espaço entre os itens da navegação acima de 1099 px (acrescentado na 10.5B.1); espaço entre as colunas do hero de 761 a 1279 px (acrescentado na 10.5B.2) |
 | 40 px | `space.component.heroRowGap` | provável origem localizada na 10.5B.3: espaço entre o texto e o pipeline de 761 a 1279 px, medido na captura de 1024; decisão definitiva na HV.02 |
-| 44 px | `touchTarget` (alias de `target.min`), `aboutLeadGap` | alvo mínimo de toque; espaço depois da primeira frase do Sobre (acrescentado na 10.5C.1) |
+| 44 px | `touchTarget` (alias de `target.min`), `aboutLeadGap`; máximo de `caseBlockGap` | alvo mínimo de toque; espaço depois da primeira frase do Sobre (acrescentado na 10.5C.1); espaço entre rótulo e valor nos detalhes dos cases, `clamp(24px, 3vw, 44px)` medido a 1440 e 768 (10.5D) |
 | 52 px | `menuLinkTarget` | âncoras do painel do menu (até 860 px) |
 | 56 px | `heroPaddingBottomCompact`; mínimo de `sectionYCompact`; máximo de `sectionIndent` | hero até 760 px; seções |
 | 80 px | `heroPaddingTop` | espaço do hero abaixo do header acima de 760 px (`calc(header + 80px)`; acrescentado na 10.5B.2) |
@@ -259,11 +262,11 @@ O 21st.dev serve só como referência visual. Nenhum componente foi instalado e 
 | Entrada do nome e do texto | Cada linha sobe 12 px com opacidade (500 ms); texto íntegro no DOM, sem dividir em caracteres | Texto estático |
 | Revelação de seções | Experiência, Projetos, Competências e Contato ganham opacidade e sobem 14 px uma vez ao entrar (600 ms); reforço de 4 s revela tudo. Implementado na 10.5C.2 (`data-reveal` e `src/scripts/reveal.ts`): na Experiência, o texto de abertura e cada item da linha do tempo, com 60 ms entre os que entram juntos; o reforço de 4 s também existe em CSS, e sem `data-js` o conteúdo aparece direto | Sem efeito |
 | Pipeline do hero | SVG próprio: três entradas, núcleo, três saídas, rota ativa fixa em ciano, pulsos de luz (Animated Beam como referência, sem código de terceiros); versão compacta até 760 px. Implementado na 10.5B.3: nós entram inteiros com opacidade e escala discreta, o resto só com opacidade; pulsos curtos nas seis conexões, só com JavaScript, duas passadas e repouso; percurso de 0,7 s e pulso de 18% de cada conexão inferidos, a homologar no A7 | Pipeline estático completo (também sem JavaScript) |
-| Cartões de case chanfrados | Borda, barra superior, ícone e seta conforme a seção 5.1; expansão com altura animada em 400 ms; `details`/`summary` nativos, um por case, independentes | Troca instantânea |
+| Cartões de case chanfrados | Borda, barra superior, ícone e seta conforme a seção 5.1; expansão com altura animada em 400 ms; `details`/`summary` nativos, um por case, independentes. Implementado na 10.5D (`Case.astro`, `Work.astro`, `src/scripts/cases.ts`): chanfro de 16 px em duas camadas de `clip-path`; altura animada por `::details-content` e `interpolate-size` (melhoria progressiva: sem suporte, a troca é instantânea); ao abrir, o par vira coluna única; abertura por fragmento (`#work-<slug>`) na carga, na mudança de fragmento e pelos links, com o case sob o header, sem mudar a URL ao abrir ou fechar manualmente (P3); "Recolher detalhes" ao final (A4), só com JavaScript; ícone sobe 4 px com brilho no hover e no foco, borda em `accent` a 55% (valores inferidos, A7) | Troca instantânea |
 | Linha do tempo | Período em mono `accent`; nó de 12 px (cheio e com pulso para o cargo atual; vazado para os anteriores; losango cinza para formação e idiomas); filete vertical. Implementado na 10.5C.2: pulso inferido (anel de 1 a 2,5 vezes, 1200 ms, duas vezes depois da revelação; A7), halo de repouso de 4 px em `tintActive`, nó vazado com borda de 2 px | Sem pulso |
-| Ampliação de imagem | Botão de 44 px fora da moldura; a figura se expande na própria página até a largura inteira; Esc reduz e o foco permanece no botão; sem modal e sem rota | Sem transição |
-| Diagramas dos cases (ícones) | Quatro ícones próprios (camadas, funil, barras, hub) em SVG, traço de 1,5 px, com as cores do tema | Estático |
-| Etiquetas de tecnologia | Mono, borda `borderStrong`; cinco têm ícone monocromático (seção 11); Bash e Git são texto | n/a |
+| Ampliação de imagem | Botão de 44 px fora da moldura; a figura se expande na própria página até a largura inteira; Esc reduz e o foco permanece no botão; sem modal e sem rota. Implementado na 10.5D (`CaseFigure.astro`): ampliada, o botão mostra "Reduzir imagem" com o ícone (A3); diagrama a 1100 px dentro da moldura; tela demonstrativa a 200% até 619 px de largura do valor, com a moldura focável enquanto ampliada; botão oculto sem JavaScript. Dica de rolagem (ícone e texto) só quando a moldura é mais estreita que o diagrama (A2) e, desde a 10.5D.R1, nas telas ampliadas que transbordam, com texto próprio ("Role para os lados para ver a imagem inteira" / "Scroll sideways to see the whole image") | Sem transição |
+| Diagramas dos cases (ícones) | Quatro ícones próprios (camadas, funil, barras, hub) em SVG, traço de 1,5 px, com as cores do tema. Implementados na 10.5D (`CaseIcon.astro`): geometria medida nas capturas de 1440; tons (texto suave, `accent`, `borderStrong`) inferidos | Estático |
+| Etiquetas de tecnologia | Mono, borda `borderStrong`; cinco têm ícone monocromático (seção 11); Bash e Git são texto. Nos cases (10.5D, A6): mesma caixa com e sem ícone; FastAPI e TypeScript com ícone local; Kubernetes e Helm como texto até a confirmação das regras de marca; no Analytics Assistant as tecnologias são uma frase | n/a |
 | Botões e links | Transição de cor de 120 ms; a seta do botão desloca 2 px | Sem transição |
 | Rolagem por âncora | Suave só nas âncoras do header e do hero (D1, 2026-12-20) | Instantânea |
 | Foco em contêineres | `main` e seções com `tabindex="-1"` têm indicador discreto (1 px tracejado, interno) quando o foco é visível; controles mantêm o anel de 2 px (D4, 2026-12-20). Desenhado pelo `FocusFrame`, com o topo parando abaixo do header fixo em qualquer rolagem (10.5B.4.R1) | Igual |
@@ -355,11 +358,11 @@ Não executados na 10.3C. As rodadas 10.5x e 10.6 a 10.9 são as do roadmap do a
 | Id | Ajuste | Rodada | Homologação humana |
 |---|---|---|---|
 | A1 | Contraste dos nós e conexões inativas do pipeline no tema claro (**implementado na 10.5B.3 com `pipelineInactive`, `#838E92`; aguarda a homologação humana**) | 10.5B | HV.04 e HV.08 (transferida da 10.5B.H) |
-| A2 | Indicar a rolagem horizontal interna dos diagramas no mobile | 10.5D | 10.5D.H |
-| A3 | Tornar evidente o controle para reduzir imagens ampliadas | 10.5D | 10.5D.H |
-| A4 | Ação de recolhimento ao final dos cases longos | 10.5D | 10.5D.H |
+| A2 | Indicar a rolagem horizontal interna dos diagramas no mobile (**implementado na 10.5D**: ícone e texto só quando há rolagem; na 10.5D.R1, o mesmo padrão nas telas ampliadas que transbordam, com `img.scroll.hint.image`; aguarda a homologação humana) | 10.5D | HV.06, HV.12 e HV.13 (transferida da 10.5D.H) |
+| A3 | Tornar evidente o controle para reduzir imagens ampliadas (**implementado na 10.5D**: "Reduzir imagem" junto ao ícone; aguarda a homologação humana) | 10.5D | HV.06 e HV.13 (transferida da 10.5D.H) |
+| A4 | Ação de recolhimento ao final dos cases longos (**implementado na 10.5D**: "Recolher detalhes" nos quatro cases, foco devolvido ao summary; aguarda a homologação humana) | 10.5D | HV.06 e HV.13 (transferida da 10.5D.H) |
 | A5 | Revalidar todas as resoluções com Hanken Grotesk | 10.5I (conferência inicial em 10.5B) | 10.5I.H e HV.02 (conferência inicial transferida da 10.5B.H) |
-| A6 | Consistência visual entre etiquetas com e sem ícone | 10.5D e 10.5I | 10.5D.H e 10.5I.H |
+| A6 | Consistência visual entre etiquetas com e sem ícone (**implementado nos cases na 10.5D**; Competências na 10.5I; aguarda a homologação humana) | 10.5D e 10.5I | HV.06 (cases, transferida da 10.5D.H) e 10.5I.H |
 | A7 | Validar as animações em execução real | 10.5H | 10.5H.H |
 | A8 | Validar em dispositivos físicos, quando disponíveis | 10.6 | 10.6.H e 10.9.H |
 | A9 | Navegação mobile sem JavaScript (lista visível) (**implementado na 10.5B.1; aguarda a homologação humana**) | 10.5B | HV.03 e HV.13 (transferida da 10.5B.H) |

@@ -69,8 +69,17 @@ test.describe('carregamento e recursos locais', () => {
   test('o HTML não referencia hosts externos (fontes, ícones, scripts, estilos)', async ({ page }) => {
     await openPage(page);
     const html = await page.content();
-    const hosts = [...html.matchAll(/(?:src|href)="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
-    expect(hosts).toEqual([]);
+    // Recursos externos: nenhum. Links de navegação externos: só os quatro cases do showcase
+    // público aprovados no conteúdo (CONTENT_ARCHITECTURE 4.4), abertos pelo usuário.
+    const resources = await page.evaluate(() =>
+      [...document.querySelectorAll('[src], link[href], script[src], img[srcset], source[srcset]')]
+        .map((el) => el.getAttribute('src') ?? el.getAttribute('href') ?? el.getAttribute('srcset'))
+        .filter((u) => /^(https?:)?\/\//.test(u)),
+    );
+    expect(resources).toEqual([]);
+    const showcase = 'https://github.com/Kalloyer/data-engineering-showcase/blob/main/cases/';
+    const links = [...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
+    expect(links).toEqual(['01-real-estate-data-platform.md', '02-healthcare-data-product.md', '03-analytics-assistant.md', '04-data-automation-architecture.md'].map((f) => showcase + f));
   });
 });
 
@@ -112,10 +121,13 @@ test.describe('fontes auto-hospedadas e ícones', () => {
     await openPage(page);
     // Quatro do header (sol, lua, menu, fechar), três dos botões do hero (seta e o par do
     // currículo), 14 do pipeline (sete por SVG, dentro de um bloco aria-hidden) e as duas setas
-    // dos links dos cases na Experiência (10.5C.2).
+    // dos links dos cases na Experiência (10.5C.2). Cases (10.5D), 39: por case, a seta do
+    // summary, a do recolher e a do link do showcase (12); por imagem, ampliar e reduzir (18);
+    // por imagem, a dica de rolagem (9: diagramas desde a 10.5D, telas desde a 10.5D.R1).
+    // Total 23 + 39 = 62.
     const icons = page.locator('svg.lucide');
-    await expect(icons).toHaveCount(23);
-    for (let i = 0; i < 23; i++) {
+    await expect(icons).toHaveCount(62);
+    for (let i = 0; i < 62; i++) {
       await expect(icons.nth(i)).toHaveAttribute('stroke', 'currentColor');
       const hidden = await icons.nth(i).evaluate((el) => el.getAttribute('aria-hidden') === 'true' || !!el.closest('[aria-hidden="true"]'));
       expect(hidden, `ícone ${i}`).toBe(true);

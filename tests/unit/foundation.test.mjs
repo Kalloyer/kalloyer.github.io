@@ -29,7 +29,7 @@ test('os 12 estilos tipográficos nomeados têm as quatro variáveis e uma class
   // 10 da escala + 18 de componente (navItemGap na 10.5B.1; buttonPaddingX, heroPaddingTop,
   // heroColumnGap e heroColumnGapCompact na 10.5B.2; heroRowGap e heroRowGapCompact na 10.5B.3)
   // + 4 medidas + 12 estilos x 4.
-  assert.equal(expectedVars(tokens).length, 10 + 21 + 4 + 12 * 4);
+  assert.equal(expectedVars(tokens).length, 10 + 27 + 4 + 12 * 4);
 });
 
 // Cópia mínima do projeto em diretório temporário, para provar que a verificação falha.
@@ -63,7 +63,8 @@ test('a verificação falha quando espaçamento, tipografia ou DESIGN.md diverge
 
 // 20 (buttonPaddingX) e 80 (heroPaddingTop) entraram na 10.5B.2; o 40 (heroRowGap) e o 28
 // (heroRowGapCompact) ganharam token na 10.5B.3, pelo mesmo método.
-const NUMBERS = [20, 28, 30, 36, 40, 44, 52, 56, 80, 88];
+// 6, 10 e 22 entraram com os cases (10.5D), pelo mesmo método.
+const NUMBERS = [6, 10, 20, 22, 28, 30, 36, 40, 44, 52, 56, 80, 88];
 
 test('A13: cada valor fora da escala aponta para um token nomeado (o 40, com origem provável a homologar)', () => {
   const a13 = tokens.implementationAdjustments.items.find((i) => i.id === 'A13');

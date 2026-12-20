@@ -1,0 +1,62 @@
+---
+// Projetos selecionados (#work, 03): introdução e nota na coluna de conteúdo; os quatro cases
+// abaixo, na largura inteira do contêiner (mockups de 1440, 768 e 390; DESIGN.md 6 e 8).
+// Grade de dois pares: acima de 760px cada par tem duas colunas e, quando um case do par
+// abre, o par vira coluna única (o aberto e o vizinho na largura inteira, na ordem do DOM,
+// sem lacunas); o outro par continua em duas colunas. Sem :has, o case aberto fica na coluna.
+// Espaço entre os cartões de 28px (20px até 1100px, caseGap). Revelação por rolagem (DESIGN.md 7)
+// na introdução, na nota e em cada case, como na Experiência.
+import Section from './Section.astro';
+import T from './T.astro';
+import Case from './Case.astro';
+import { PAIRS } from '../data/cases';
+---
+
+<Section id="work" number="03" titleKey="work.title">
+  <p class="work__intro type-body" data-reveal><T k="work.intro" /></p>
+  <p class="work__note type-body-compact" data-reveal><T k="work.note" /></p>
+  <div slot="wide" class="cases">
+    {
+      PAIRS.map((pair) => (
+        <div class="cases__pair">
+          {pair.map((c) => (
+            <Case data={c} />
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</Section>
+
+<style>
+  .work__intro {
+    margin: 0;
+    color: var(--c-text);
+  }
+  .work__note {
+    margin: var(--space-16) 0 0;
+    color: var(--c-muted);
+  }
+  .cases {
+    display: grid;
+    gap: var(--space-case-gap);
+  }
+  .cases__pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-case-gap);
+  }
+  .cases__pair:has(:global(.case__details[open])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (max-width: 1100px) {
+    .cases {
+      --space-case-gap: var(--space-case-gap-compact);
+    }
+  }
+  @media (max-width: 760px) {
+    .cases__pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

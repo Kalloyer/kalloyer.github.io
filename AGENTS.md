@@ -4,7 +4,7 @@ Regras permanentes para agentes de código neste repositório. Contexto dinâmic
 
 ## Objetivo e escopo
 
-Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), com foco em Engenharia de Dados e Engenharia de Soluções. Página única, Astro estático, Tailwind e componentes próprios, sem backend. Até a 10.5A o repositório tem documentação, assets, a stack configurada, a infraestrutura de testes, a fundação visual (tokens, tipografia e primitivas de layout) e uma página técnica de validação. A 10.5B.1 acrescentou o header definitivo (navegação, idiomas, tema, menu e A9) a 10.5B.2, o hero, a 10.5B.3, o pipeline e as decorações do hero, e a 10.5B.4 integrou os três (10.5B encerrada em 2026-12-20); a 10.5C acrescentou Sobre e Experiência; as demais seções vêm a partir da 10.5D, e não há publicação.
+Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), com foco em Engenharia de Dados e Engenharia de Soluções. Página única, Astro estático, Tailwind e componentes próprios, sem backend. Até a 10.5A o repositório tem documentação, assets, a stack configurada, a infraestrutura de testes, a fundação visual (tokens, tipografia e primitivas de layout) e uma página técnica de validação. A 10.5B.1 acrescentou o header definitivo (navegação, idiomas, tema, menu e A9) a 10.5B.2, o hero, a 10.5B.3, o pipeline e as decorações do hero, e a 10.5B.4 integrou os três (10.5B encerrada em 2026-12-20); a 10.5C acrescentou Sobre e Experiência e a 10.5D, Projetos e cases; as demais seções vêm a partir da 10.5E, e não há publicação.
 
 ## Fontes de verdade
 
@@ -27,7 +27,7 @@ Não invente fatos, números, datas, resultados ou responsabilidades. Diferencie
 
 ## Homologações humanas obrigatórias
 
-O proprietário aprova cada item antes de a próxima fase depender dele: 10.5D.H, 10.5H.H, 10.5I.H, 10.6.H, 10.7.H e 10.9.H (mapeadas aos ajustes em `DESIGN.md` seção 12), e a homologação visual final HV.01 a HV.15, após a implementação completa e antes do deploy da 10.7 (`docs/HOMOLOGACAO_VISUAL_FINAL.md`). Já concedidas: 10.3A.1.H, 10.3B.H e 10.3.Z.1.H. A 10.5B.H foi encerrada por transferência em 2026-12-20: composição geral aprovada, itens A1, A5, A9 e A13 não homologados e transferidos (`DESIGN.md` seção 12). Nunca declare uma homologação como concedida sem registro do proprietário.
+O proprietário aprova cada item antes de a próxima fase depender dele: 10.5H.H, 10.5I.H, 10.6.H, 10.7.H e 10.9.H (mapeadas aos ajustes em `DESIGN.md` seção 12), e a homologação visual final HV.01 a HV.15, após a implementação completa e antes do deploy da 10.7 (`docs/HOMOLOGACAO_VISUAL_FINAL.md`). Já concedidas: 10.3A.1.H, 10.3B.H e 10.3.Z.1.H. A 10.5B.H foi encerrada por transferência em 2026-12-20: composição geral aprovada, itens A1, A5, A9 e A13 não homologados e transferidos (`DESIGN.md` seção 12). A 10.5D.H também foi encerrada por transferência em 2026-12-20: A2, A3, A4, A6 e a composição dos cases seguem pendentes nas subetapas HV (`docs/HOMOLOGACAO_VISUAL_FINAL.md`). Nunca declare uma homologação como concedida sem registro do proprietário.
 
 ## Privacidade
 

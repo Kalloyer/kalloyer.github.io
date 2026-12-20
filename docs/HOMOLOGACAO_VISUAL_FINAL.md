@@ -1,6 +1,6 @@
 # Homologação visual humana final (HV)
 
-Etapa do roadmap do proprietário, incluída em 2026-12-20. Acontece depois da implementação completa do site e antes do deploy da 10.7. A posição exata em relação à 10.6 segue o roadmap do proprietário. Não substitui as homologações intermediárias (10.5D.H, 10.5H.H, 10.5I.H, 10.6.H, 10.7.H e 10.9.H; a 10.5B.H foi encerrada por transferência em 2026-12-20), que continuam valendo. Só o proprietário homologa, e testes automatizados não substituem a avaliação visual.
+Etapa do roadmap do proprietário, incluída em 2026-12-20. Acontece depois da implementação completa do site e antes do deploy da 10.7. A posição exata em relação à 10.6 segue o roadmap do proprietário. Não substitui as homologações intermediárias (10.5H.H, 10.5I.H, 10.6.H, 10.7.H e 10.9.H; a 10.5B.H e a 10.5D.H foram encerradas por transferência em 2026-12-20), que continuam valendo. Só o proprietário homologa, e testes automatizados não substituem a avaliação visual.
 
 ## Subetapas
 
@@ -69,7 +69,7 @@ Sobre e Experiência implementados na 10.5C a partir das capturas homologadas de
 |---|---|---|
 | A13: `sectionLabelRule` (28 px), `aboutLeadGap` (44 px) e `aboutFactsGap` (28 px), medidos nas capturas | Implementado, não homologado | HV.02 |
 | A7: pulso do nó do cargo atual (anel de 1 a 2,5 vezes, 1200 ms, duas vezes depois da revelação) e unidades de revelação da Experiência (texto de abertura e cada item, 60 ms entre os que entram juntos) | Implementado, não homologado | 10.5H.H e HV.04 |
-| Links dos cases na Experiência: sem destino até a 10.5D | Critério de aceite da 10.5D | 10.5D.H |
+| Links dos cases na Experiência | Resolvido na 10.5D: os dois links abrem os cases correspondentes sob o header (teste ativo em `sections.spec.mjs`) | HV.05 e HV.06 (transferido da 10.5D.H) |
 
 ### Refinamentos estéticos a avaliar
 
@@ -78,3 +78,30 @@ Sobre e Experiência implementados na 10.5C a partir das capturas homologadas de
 3. Linha do tempo: o cargo em `body` (16 px) contra cerca de 18 px no protótipo, mesma escolha do cargo no hero; marcador "/" das listas em mono, peso 500 (inferido para aproximar o traço da captura); borda de 2 px do nó vazado e halo de 4 px do nó atual, medidos aproximadamente.
 4. Colunas das seções de 901 a cerca de 1050 px: o título da Experiência não cabe na coluna 4fr e o rótulo alarga até 30 px, com o filete vertical alguns pixels à direita do filete do Sobre. Decisão transferida pelo proprietário para a HV.10 e a HV.11 em 2026-12-20, sem mudar o ponto de quebra de 900 px nem hifenizar.
 5. Links dos cases: seta de 20 px (glifo de cerca de 10 px na captura), sublinhado a 0,25em do texto; abaixo de 1100 px, com o alvo de 44 px, o espaço até o cargo seguinte conta a partir da caixa do link (cerca de 8 px a mais que no protótipo a 390 px).
+
+## Pendências trazidas da 10.5D
+
+Projetos e cases implementados na 10.5D e na rodada complementar 10.5D.R1, a partir das capturas homologadas de 1440, 768 e 390 (cartões fechados e abertos, tema claro e ampliação). Em 2026-12-20 o proprietário encerrou a 10.5D.H por transferência: as homologações visuais específicas seguem pendentes nas subetapas abaixo. Nada abaixo está aprovado.
+
+### Homologação específica ainda não decidida
+
+| Item | Situação | Subetapa sugerida |
+|---|---|---|
+| A2: dica de rolagem dos diagramas (ícone e texto, só quando há rolagem) | Implementado, não homologado (transferido da 10.5D.H) | HV.06, HV.12 e HV.13 |
+| Dica nas telas ampliadas que transbordam (10.5D.R1, chave `img.scroll.hint.image`) | Implementado, não homologado | HV.06, HV.09, HV.12 e HV.13 |
+| A3: "Reduzir imagem" junto ao ícone, com `aria-expanded` | Implementado, não homologado (transferido da 10.5D.H) | HV.06 e HV.13 |
+| A4: "Recolher detalhes" ao final dos quatro cases | Implementado, não homologado (transferido da 10.5D.H) | HV.06 e HV.13 |
+| A6: etiquetas com e sem ícone nos cases | Implementado nos cases, não homologado (transferido da 10.5D.H); Competências na 10.5I | HV.06 e 10.5I.H |
+| Composição dos cartões e dos detalhes (grade dos pares, ícones, figuras, molduras) nos dois temas, idiomas e larguras | Implementado, não homologado (transferido da 10.5D.H) | HV.06, HV.08, HV.09, HV.10, HV.11 e HV.12 |
+| A13: `caseGapCompact`, `casePaddingCompact` e `caseBlockGap`, medidos; `caseLimitPaddingX`, `caseFigurePadding` e `chipPadding`, inferidos | Implementado, não homologado | HV.02 |
+| A7: altura animada dos cases (400 ms), ícone do cartão subindo 4 px com brilho, transição da borda, giro dos chevrons, revelação dos cases | Implementado, não homologado | 10.5H.H e HV.04 |
+| Larguras das figuras (900 px a principal de uma galeria, 820 px a única) e largura mínima do valor (619 px) abaixo da qual galeria e grupos viram coluna única | Inferidas, não homologadas | HV.10 e HV.11 |
+
+### Refinamentos estéticos a avaliar
+
+1. Ícones dos cartões: desenho próprio medido nas capturas de 1440; tons (texto suave a 60%, `accent`, `accent` a 75%, `borderStrong`) inferidos.
+2. Fundo do cartão: gradiente diagonal de texto a 4% sobre a superfície, amostrado na captura; borda em `accent` a 55% no hover, no foco e aberto.
+3. "Recolher detalhes" acrescenta uma linha de 48 px ao final do case aberto, ausente nos mockups (A4).
+4. Texto interno dos diagramas SVG: carregados como `<img>`, usam as fontes do sistema, não as fontes do site.
+5. Etiquetas de Kubernetes e Helm só com texto até a confirmação das regras de marca (seção 11 do `DESIGN.md`); o Analytics Assistant lista as tecnologias em frase, sem etiquetas.
+6. Até 760 px, o ícone do cartão fica ao lado do título (84 px); de 761 a 1100 px, acima do texto (104 px).

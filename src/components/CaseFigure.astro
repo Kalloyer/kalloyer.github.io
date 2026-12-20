@@ -1,0 +1,214 @@
+---
+// Imagem de case (CONTENT_ARCHITECTURE 4.3 e 4.6; IMAGE_INVENTORY 5; PROTOTYPE_NOTES 4.2 e 4.8).
+// - Uma imagem por idioma, em par (data-l), com carregamento preguiçoso: a do idioma inativo
+//   fica fora da renderização e não é baixada; dentro do case fechado nenhuma é baixada.
+// - Moldura escura nos dois temas (color.frame), borda borderStrong, raio de 8px, 10px de
+//   respiro; as telas conservam cores e composição.
+// - Diagramas: largura mínima de 720px dentro da moldura, que rola na horizontal e é uma
+//   região focável com o nome do tipo; a dica de rolagem (A2) só aparece quando a moldura é
+//   mais estreita que o diagrama (consulta de contêiner, sem script).
+// - Telas e mockup: a mesma dica, com texto próprio (img.scroll.hint.image, 10.5D.R1), só
+//   ampliadas e quando transbordam (200% até 619px de largura do valor; regra em Case.astro).
+//   Sem JavaScript não há ampliação, logo a dica não aparece.
+// - Ampliação na página (sem modal): botão de 44px oculto sem JavaScript (atributo hidden,
+//   retirado por src/scripts/cases.ts); ampliado, mostra "Reduzir imagem" ao lado do ícone (A3).
+import Maximize2 from '@lucide/astro/icons/maximize-2';
+import Minimize2 from '@lucide/astro/icons/minimize-2';
+import MoveHorizontal from '@lucide/astro/icons/move-horizontal';
+import T from './T.astro';
+import { pair, LANG_TAG, type Lang } from '../i18n';
+import { imageSrc, type CaseImage } from '../data/cases';
+
+interface Props {
+  caseKey: string;
+  image: CaseImage;
+  /** Primeira figura de uma galeria (diagrama de abertura, até 900px) ou figura única (820px). */
+  lead?: boolean;
+}
+const { caseKey, image, lead = false } = Astro.props;
+const base = `img.${caseKey}.${image.id}`;
+const frameId = `fig-${caseKey}-${image.id}`;
+const typeId = `${frameId}-type`;
+const diagram = image.kind === 'diagram';
+const alt = pair(`${base}.alt`);
+---
+
+<figure
+  class:list={['case-figure', `case-figure--${image.kind}`, { 'case-figure--lead': lead }]}
+  data-case-figure
+>
+  <p class="case-figure__hint type-caption">
+    <MoveHorizontal size={16} aria-hidden="true" />
+    <T k={diagram ? 'img.scroll.hint' : 'img.scroll.hint.image'} />
+  </p>
+  <div
+    id={frameId}
+    class="case-figure__frame"
+    data-figure-frame
+    role={diagram ? 'region' : undefined}
+    tabindex={diagram ? '0' : undefined}
+    aria-labelledby={diagram ? typeId : undefined}
+  >
+    {
+      (['pt', 'en'] as Lang[]).map((lang) => (
+        <img
+          class="case-figure__img"
+          data-l={lang}
+          lang={LANG_TAG[lang]}
+          src={imageSrc(image, lang)}
+          alt={alt[lang]}
+          width={image.width}
+          height={image.height}
+          loading="lazy"
+          decoding="async"
+        />
+      ))
+    }
+  </div>
+  <figcaption class="case-figure__caption">
+    <span class="case-figure__text">
+      <span id={typeId} class="case-figure__type type-label"><T k={`${base}.type`} /></span>
+      <span class="case-figure__legend type-caption"><T k={`${base}.caption`} /></span>
+    </span>
+    <button
+      type="button"
+      class="case-figure__zoom"
+      data-figure-zoom
+      aria-expanded="false"
+      aria-controls={frameId}
+      hidden
+    >
+      <Maximize2 class="case-figure__zoom-in" size={18} aria-hidden="true" />
+      <Minimize2 class="case-figure__zoom-out" size={18} aria-hidden="true" />
+      <span class="case-figure__zoom-label case-figure__zoom-label--in sr-only"><T k="img.zoom" /></span>
+      <span class="case-figure__zoom-label case-figure__zoom-label--out type-body-compact"><T k="img.zoom.close" /></span>
+    </button>
+  </figcaption>
+</figure>
+
+<style>
+  .case-figure {
+    container-type: inline-size;
+    margin: 0;
+    max-width: var(--case-figure-max);
+    min-width: 0;
+  }
+  .case-figure--lead {
+    max-width: var(--case-figure-lead-max);
+  }
+  /* A2: dica visível só quando a moldura é mais estreita que o diagrama (720px + respiro). */
+  .case-figure__hint {
+    display: none;
+    align-items: center;
+    gap: var(--space-8);
+    margin: 0 0 var(--space-12);
+    color: var(--c-muted);
+  }
+  @container (max-width: 741px) {
+    .case-figure--diagram .case-figure__hint {
+      display: flex;
+    }
+  }
+  .case-figure__frame {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: var(--space-case-figure-padding);
+    border: 1px solid var(--c-borderStrong);
+    border-radius: var(--radius-lg);
+    background: var(--c-frame);
+  }
+  .case-figure__frame:focus-visible {
+    outline: var(--focus-width) solid var(--c-focusRing);
+    outline-offset: var(--focus-offset);
+  }
+  .case-figure__img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .case-figure--diagram .case-figure__img {
+    min-width: var(--case-diagram-min);
+  }
+  .case-figure__caption {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-16);
+    margin-top: var(--space-12);
+  }
+  .case-figure__text {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+  .case-figure__type {
+    color: var(--c-accent);
+  }
+  .case-figure__legend {
+    color: var(--c-muted);
+  }
+
+  /* Controle de ampliação: 44px; ampliado, ganha o texto "Reduzir imagem" (A3). */
+  .case-figure__zoom {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-8);
+    min-width: var(--space-touch-target);
+    min-height: var(--space-touch-target);
+    padding-inline: var(--space-12);
+    border: 1px solid var(--c-borderStrong);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--c-text);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      color var(--duration-fast) var(--easing-out),
+      border-color var(--duration-fast) var(--easing-out);
+  }
+  .case-figure__zoom-label--out {
+    font-weight: 600;
+  }
+  .case-figure__zoom[hidden] {
+    display: none;
+  }
+  .case-figure__zoom:hover {
+    border-color: var(--c-accent);
+    color: var(--c-accent);
+  }
+  .case-figure__zoom-out,
+  .case-figure__zoom-label--out {
+    display: none;
+  }
+  .case-figure.is-zoomed .case-figure__zoom {
+    border-color: var(--c-accent);
+    color: var(--c-accent);
+  }
+  .case-figure.is-zoomed .case-figure__zoom-in,
+  .case-figure.is-zoomed .case-figure__zoom-label--in {
+    display: none;
+  }
+  .case-figure.is-zoomed .case-figure__zoom-out,
+  .case-figure.is-zoomed .case-figure__zoom-label--out {
+    display: inline;
+  }
+
+  /*
+   * Ampliada: a figura ocupa a largura inteira do conteúdo do case. Diagramas passam a 1100px
+   * e telas a 200% quando a galeria tem uma coluna; a moldura rola na horizontal.
+   */
+  .case-figure.is-zoomed {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+  .case-figure--diagram.is-zoomed .case-figure__img {
+    min-width: var(--case-diagram-zoom);
+  }
+  @container (max-width: 1121px) {
+    .case-figure--diagram.is-zoomed .case-figure__hint {
+      display: flex;
+    }
+  }
+</style>

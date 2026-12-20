@@ -122,6 +122,12 @@
   --space-section-label-rule: 28px;
   --space-about-lead-gap: 44px;
   --space-about-facts-gap: 28px;
+  --space-case-gap-compact: 20px;
+  --space-case-padding-compact: 22px 20px 6px;
+  --space-case-block-gap: clamp(24px, 3vw, 44px);
+  --space-case-limit-padding-x: 20px;
+  --space-case-figure-padding: 10px;
+  --space-chip-padding: 6px 10px;
   /* Colunas das seções acima de 900px (layout.labelColumn e layout.contentColumn). */
   --section-label-column: 4fr;
   --section-content-column: 8fr;
@@ -129,6 +135,20 @@
   --timeline-period: 150px;
   --timeline-node: 12px;
   --timeline-gap: 24px;
+  /* Cases (layout.case; border.chamfer; icon.tech; color.frame). */
+  --case-label-column: 200px;
+  --case-icon-width: 160px;
+  --case-icon-width-stacked: 104px;
+  --case-icon-width-compact: 84px;
+  --case-bar-width: 88px;
+  --case-diagram-min: 720px;
+  --case-diagram-zoom: 1100px;
+  --case-figure-max: 820px;
+  --case-figure-lead-max: 900px;
+  --border-chamfer: 16px;
+  --icon-tech-size: 14px;
+  --icon-tech-gap: 6px;
+  --c-frame: #0B0F14;
   /* Largura de leitura (layout.measure.*) */
   --measure-reading: 68ch;
   --measure-long: 74ch;

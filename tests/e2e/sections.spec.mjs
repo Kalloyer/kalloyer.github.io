@@ -42,7 +42,7 @@ test.describe('estrutura compartilhada das seções', () => {
     await expect(page.getByRole('region', { name: 'Sobre' })).toHaveCount(1);
     expect(await visibleText(page, '#about h2')).toBe('Sobre');
     // Ordem dos marcos: hero antes do Sobre, ids únicos.
-    expect(await page.evaluate(() => [...document.querySelectorAll('main > section')].map((s) => s.id))).toEqual(['home', 'about', 'experience']);
+    expect(await page.evaluate(() => [...document.querySelectorAll('main > section')].map((s) => s.id))).toEqual(['home', 'about', 'experience', 'work']);
     expect(await page.locator('[id="about"]').count()).toBe(1);
   });
 
@@ -243,9 +243,9 @@ test.describe('Experiência (10.5C.2)', () => {
       nodesHidden: [...el.querySelectorAll('.tl-node')].every((n) => n.getAttribute('aria-hidden') === 'true'),
     }));
     expect(s).toEqual({ labelledby: 'experience-title', tabindex: '-1', lastIsFrame: true, number: '02', items: 5, h3: 3, nodesHidden: true });
-    expect(await page.evaluate(() => [...document.querySelectorAll('main > section')].map((x) => x.id))).toEqual(['home', 'about', 'experience']);
-    // Hierarquia: um h1, dois h2 (Sobre, Experiência) e os h3 dos cargos abaixo do h2 da seção.
-    expect(await page.evaluate(() => [...document.querySelectorAll('h1, h2, h3')].map((h) => h.tagName))).toEqual(['H1', 'H2', 'H2', 'H3', 'H3', 'H3']);
+    expect(await page.evaluate(() => [...document.querySelectorAll('main > section')].map((x) => x.id))).toEqual(['home', 'about', 'experience', 'work']);
+    // Hierarquia: um h1; h2 de Sobre, Experiência e Projetos; h3 dos cargos e dos cases abaixo do h2 da seção.
+    expect(await page.evaluate(() => [...document.querySelectorAll('h1, h2, h3')].map((h) => h.tagName))).toEqual(['H1', 'H2', 'H2', 'H3', 'H3', 'H3', 'H2', 'H3', 'H3', 'H3', 'H3']);
   });
 
   for (const lang of ['pt', 'en']) {
@@ -420,12 +420,30 @@ test.describe('Experiência (10.5C.2)', () => {
     expect(m).toEqual({ period: true, line: true, diamond: true, role: true });
   });
 
-  // Critério obrigatório de aceite da 10.5D (decisão do proprietário, 2026-12-20): ativar
-  // quando os cases existirem.
-  test.fixme('10.5D: os links da Experiência levam aos cases correspondentes e os abrem', async ({ page }) => {
+  // Critério obrigatório de aceite da 10.5D (decisão do proprietário, 2026-12-20), ativado na
+  // 10.5D: os dois links levam aos cases e os abrem, por clique e por teclado, sem perder o foco.
+  test('10.5D: os links da Experiência levam aos cases correspondentes e os abrem', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
-    await page.locator('.tl-links a[href="#work-real-estate"]').click();
-    await expect(page.locator('#work-real-estate')).toBeInViewport();
+    for (const slug of ['real-estate', 'healthcare']) {
+      const link = page.locator(`.tl-links a[href="#work-${slug}"]`);
+      await link.click();
+      await expect(page.locator(`#work-${slug} details`)).toHaveAttribute('open', '');
+      await expect(page.locator(`#work-${slug}`)).toBeInViewport();
+      // Sob o header: topo do case a 64 + 16px.
+      await expect.poll(() => page.locator(`#work-${slug}`).evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBe(80);
+      expect(await page.evaluate(() => location.hash)).toBe(`#work-${slug}`);
+    }
+    // Teclado: Enter no link abre o case (mesmo fechado antes) e o Tab seguinte vai ao summary dele.
+    await page.locator('#work-real-estate summary').click();
+    await expect(page.locator('#work-real-estate details')).not.toHaveAttribute('open', '');
+    const link = page.locator('.tl-links a[href="#work-real-estate"]');
+    await link.focus();
+    await link.press('Enter');
+    await expect(page.locator('#work-real-estate details')).toHaveAttribute('open', '');
+    await expect.poll(() => page.locator('#work-real-estate').evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBe(80);
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#work-real-estate summary')).toBeFocused();
   });
 
   test('sem JavaScript e com movimento reduzido: tudo visível desde o início, sem pulso', async ({ browser }) => {
@@ -559,7 +577,7 @@ test.describe('integração das seções (10.5C.3)', () => {
     }
   });
 
-  test('seção ativa: Sobre e depois Experiência ao rolar; no fim da página, a última seção existente', async ({ page }) => {
+  test('seção ativa: Sobre, Experiência e Projetos ao rolar; no fim da página, a última seção existente', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
     const active = () => page.evaluate(() => document.querySelector('.site-nav__link[aria-current]')?.getAttribute('href') ?? null);
@@ -568,7 +586,9 @@ test.describe('integração das seções (10.5C.3)', () => {
     await expect.poll(active).toBe('#about');
     await page.evaluate(() => window.scrollTo(0, document.getElementById('experience').offsetTop - 100));
     await expect.poll(active).toBe('#experience');
+    await page.evaluate(() => window.scrollTo(0, document.getElementById('work').offsetTop - 100));
+    await expect.poll(active).toBe('#work');
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect.poll(active).toBe('#experience');
+    await expect.poll(active).toBe('#work');
   });
 });

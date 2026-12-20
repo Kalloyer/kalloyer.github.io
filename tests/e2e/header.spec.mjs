@@ -83,8 +83,8 @@ test.describe('estrutura e ordem de foco', () => {
   test('no topo, nenhum link fica ativo e um fragmento inexistente não gera erro', async ({ page }) => {
     const errors = await open(page, '/#inexistente');
     await expect(page.locator('[aria-current]')).toHaveCount(0);
-    // #work ainda não existe (10.5D): a navegação nativa não rola e nada fica ativo.
-    await page.evaluate(() => { location.hash = '#work'; });
+    // #skills ainda não existe (10.5E): a navegação nativa não rola e nada fica ativo.
+    await page.evaluate(() => { location.hash = '#skills'; });
     await expect(page.locator('[aria-current]')).toHaveCount(0);
     expect(errors).toEqual([]);
   });
@@ -348,18 +348,18 @@ test.describe('foco ao navegar pelo menu', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page);
     await page.evaluate(() => {
-      const s = Object.assign(document.createElement('section'), { id: 'work' });
+      const s = Object.assign(document.createElement('section'), { id: 'skills' });
       s.style.height = '1600px';
       document.querySelector('main').append(s);
     });
     await page.locator('[data-menu-toggle]').click();
-    await page.locator('.site-nav__link[href="#work"]').press('Enter');
+    await page.locator('.site-nav__link[href="#skills"]').press('Enter');
     await expect(page.locator('[data-menu-toggle]')).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.locator('section#work')).toBeFocused();
-    await expect(page.locator('section#work')).toHaveAttribute('tabindex', '-1');
-    expect(await page.evaluate(() => location.hash)).toBe('#work');
+    await expect(page.locator('section#skills')).toBeFocused();
+    await expect(page.locator('section#skills')).toHaveAttribute('tabindex', '-1');
+    expect(await page.evaluate(() => location.hash)).toBe('#skills');
     // O topo da seção fica abaixo do header (scroll-padding-top de 80px), ao fim da rolagem suave (D1).
-    await expect.poll(() => page.evaluate(() => Math.round(document.getElementById('work').getBoundingClientRect().top))).toBe(80);
+    await expect.poll(() => page.evaluate(() => Math.round(document.getElementById('skills').getBoundingClientRect().top))).toBe(80);
   });
 
   test('sem a seção de destino, a navegação segue a do navegador e o foco volta ao botão de menu', async ({ page }) => {
@@ -428,7 +428,8 @@ test.describe('foco ao navegar pelo menu', () => {
   test('no desktop, clicar num link não move o foco (comportamento nativo)', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
-    const link = page.locator('.site-nav__link').nth(2);
+    // Link para uma seção ainda inexistente (#skills): o header não move o foco.
+    const link = page.locator('.site-nav__link[href="#skills"]');
     await link.focus();
     await link.press('Enter');
     await expect(link).toBeFocused();

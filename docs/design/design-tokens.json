@@ -551,6 +551,32 @@
       "aboutFactsGap": {
         "$value": "{layout.about.factsGap}",
         "$description": "Sobre: acima e entre as colunas dos destaques (10.5C.1)."
+      },
+      "caseGapCompact": {
+        "$value": "20px",
+        "$description": "Espaço entre cartões de case até 1100px (layout.case.gridGap; homologado no protótipo).",
+        "$status": "homologado-prototipo"
+      },
+      "casePaddingCompact": {
+        "$value": "{layout.case.paddingCompact}",
+        "$description": "22px 20px 6px: preenchimento do cartão até 760px (10.5D)."
+      },
+      "caseBlockGap": {
+        "$value": "{layout.case.blockGap}",
+        "$description": "Entre o rótulo e o conteúdo dos blocos do case (10.5D)."
+      },
+      "caseLimitPaddingX": {
+        "$value": "20px",
+        "$description": "Recuo horizontal da caixa Limite (Data Automation), medido na captura de 1440; o vertical é space.16 (10.5D; HV.02).",
+        "$status": "implementado-aguardando-homologacao"
+      },
+      "caseFigurePadding": {
+        "$value": "{layout.case.figurePadding}",
+        "$description": "Respiro da moldura das imagens (10.5D)."
+      },
+      "chipPadding": {
+        "$value": "{layout.chip.padding}",
+        "$description": "Preenchimento das etiquetas de tecnologia (10.5D)."
       }
     }
   },
@@ -740,6 +766,56 @@
         "$value": "200px",
         "$description": "Rótulos dos blocos; empilhados até 760px.",
         "$status": "homologado-prototipo"
+      },
+      "paddingCompact": {
+        "$value": "22px 20px 6px",
+        "$description": "Preenchimento do cartão até 760px (padding).",
+        "$status": "homologado-prototipo"
+      },
+      "iconWidthStacked": {
+        "$value": "104px",
+        "$description": "Ícone acima do texto, até 1100px (iconWidth).",
+        "$status": "homologado-prototipo"
+      },
+      "iconWidthCompact": {
+        "$value": "84px",
+        "$description": "Ícone à direita do texto, até 760px (iconWidth).",
+        "$status": "homologado-prototipo"
+      },
+      "barWidth": {
+        "$value": "88px",
+        "$description": "Barra superior do cartão (color.state.cardTopBar).",
+        "$status": "homologado-prototipo"
+      },
+      "diagramMinWidth": {
+        "$value": "720px",
+        "$description": "Largura mínima do diagrama dentro da moldura, que rola na horizontal (DESIGN.md 6; PROTOTYPE_NOTES 4.8).",
+        "$status": "homologado-prototipo"
+      },
+      "diagramZoomWidth": {
+        "$value": "1100px",
+        "$description": "Largura do diagrama ampliado (PROTOTYPE_NOTES 4.2).",
+        "$status": "homologado-prototipo"
+      },
+      "blockGap": {
+        "$value": "clamp(24px, 3vw, 44px)",
+        "$description": "Espaço entre o rótulo (200px) e o conteúdo dos blocos do case: 43px a 1440 e cerca de 24px a 768 nas capturas homologadas (10.5D, método do A13; confirmar na HV.02).",
+        "$status": "implementado-aguardando-homologacao"
+      },
+      "figureMax": {
+        "$value": "820px",
+        "$description": "Largura máxima da figura única do case (Analytics Assistant e Data Automation), medida na captura de 1440 (10.5D; HV.02).",
+        "$status": "implementado-aguardando-homologacao"
+      },
+      "figureLeadMax": {
+        "$value": "900px",
+        "$description": "Largura máxima do diagrama de abertura dos cases com galeria (Real Estate e Healthcare), medida na captura de 1440 (10.5D; HV.02).",
+        "$status": "implementado-aguardando-homologacao"
+      },
+      "figurePadding": {
+        "$value": "10px",
+        "$description": "Respiro entre a moldura e a imagem, medido na captura de 1440 (10.5D, método do A13; HV.02).",
+        "$status": "implementado-aguardando-homologacao"
       }
     },
     "skillRow": {
@@ -767,6 +843,13 @@
       "highlightMax": {
         "$value": "60ch",
         "$description": "Frases de destaque: máximo."
+      }
+    },
+    "chip": {
+      "padding": {
+        "$value": "6px 10px",
+        "$description": "Preenchimento das etiquetas de tecnologia dos cases, medido na captura de 1440 (10.5D, método do A13; HV.02). Competências (10.5E) reutiliza.",
+        "$status": "implementado-aguardando-homologacao"
       }
     }
   },
@@ -1168,24 +1251,33 @@
         "origin": "lista da 10.3C",
         "adjustment": "Indicar a rolagem horizontal interna dos diagramas no mobile (dica visível e nome acessível; chave img.scroll.hint).",
         "implementationRound": "10.5D",
-        "humanApproval": "10.5D.H",
-        "status": "pendente-implementacao"
+        "humanApproval": "HV.06, HV.12 e HV.13",
+        "transfer": "10.5D.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
+        "implementedIn": "10.5D",
+        "implementation": "Dica com ícone move-horizontal e texto img.scroll.hint acima da moldura, só quando a moldura é mais estreita que o diagrama (consulta de contêiner; 720px, 1100px ampliado); moldura focável com role=region e nome da legenda (decisão do proprietário de 2026-12-20). Na 10.5D.R1, o mesmo padrão nas telas ampliadas que transbordam, com a chave img.scroll.hint.image.",
+        "status": "implementado-aguardando-homologacao"
       },
       {
         "id": "A3",
         "origin": "lista da 10.3C",
         "adjustment": "Tornar evidente o controle para reduzir imagens ampliadas (hoje o mesmo botão de 44px troca só o ícone).",
         "implementationRound": "10.5D",
-        "humanApproval": "10.5D.H",
-        "status": "pendente-implementacao"
+        "humanApproval": "HV.06 e HV.13",
+        "transfer": "10.5D.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
+        "implementedIn": "10.5D",
+        "implementation": "Ampliada, o botão mostra o texto img.zoom.close (\"Reduzir imagem\") junto ao ícone minimize-2; aria-expanded e Esc reduzem e devolvem o foco ao botão (decisão do proprietário de 2026-12-20).",
+        "status": "implementado-aguardando-homologacao"
       },
       {
         "id": "A4",
         "origin": "lista da 10.3C",
         "adjustment": "Adicionar ação de recolhimento ao final dos cases longos (chaves case.collapse e a11y.case_collapse).",
         "implementationRound": "10.5D",
-        "humanApproval": "10.5D.H",
-        "status": "pendente-implementacao"
+        "humanApproval": "HV.06 e HV.13",
+        "transfer": "10.5D.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
+        "implementedIn": "10.5D",
+        "implementation": "\"Recolher detalhes\" ao final dos quatro cases; fecha o case e devolve o foco ao summary correspondente; oculto sem JavaScript (decisão do proprietário de 2026-12-20).",
+        "status": "implementado-aguardando-homologacao"
       },
       {
         "id": "A5",
@@ -1202,8 +1294,11 @@
         "origin": "lista da 10.3C",
         "adjustment": "Manter consistência visual entre etiquetas de tecnologia com e sem ícone (cinco têm ícone; as demais, inclusive Bash e Git, são texto).",
         "implementationRound": "10.5D (cases) e 10.5I",
-        "humanApproval": "10.5D.H e 10.5I.H",
-        "status": "pendente-implementacao"
+        "humanApproval": "HV.06 (cases) e 10.5I.H",
+        "transfer": "10.5D.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
+        "implementedIn": "10.5D (cases)",
+        "implementation": "Nos cases, etiquetas com e sem ícone com a mesma altura, borda e preenchimento (chipPadding); FastAPI e TypeScript com ícone local; Kubernetes e Helm como texto até a confirmação das regras de marca; Analytics Assistant com tecnologias em frase. Revisão da seção Competências na 10.5I.",
+        "status": "implementado-aguardando-homologacao"
       },
       {
         "id": "A7",
@@ -1212,7 +1307,7 @@
         "implementationRound": "10.5H",
         "humanApproval": "10.5H.H",
         "status": "pendente-implementacao",
-        "inferredValues": "10.5B.2 e 10.5B.3 (a homologar): segmentos do K entram do canto superior esquerdo, 36 unidades do viewBox; divisor em scaleY a partir do topo; nós do pipeline com opacidade e escala de 0,94, 500ms; linhas, anéis e brilho só com opacidade; pulsos com percurso de 0,7s e 18% do comprimento de cada conexão. 10.5C.2 (a homologar): pulso do nó do cargo atual como anel que cresce de 1 a 2,5 vezes e some (opacidade de 0,5 a 0), 1200ms, duas vezes, 600ms depois da revelação do item; halo de repouso de 4px em tintActive; blocos revelados na Experiência: o texto de abertura e cada item da linha do tempo, com 60ms entre os que entram juntos; o rótulo da seção não é revelado."
+        "inferredValues": "10.5B.2 e 10.5B.3 (a homologar): segmentos do K entram do canto superior esquerdo, 36 unidades do viewBox; divisor em scaleY a partir do topo; nós do pipeline com opacidade e escala de 0,94, 500ms; linhas, anéis e brilho só com opacidade; pulsos com percurso de 0,7s e 18% do comprimento de cada conexão. 10.5C.2 (a homologar): pulso do nó do cargo atual como anel que cresce de 1 a 2,5 vezes e some (opacidade de 0,5 a 0), 1200ms, duas vezes, 600ms depois da revelação do item; halo de repouso de 4px em tintActive; blocos revelados na Experiência: o texto de abertura e cada item da linha do tempo, com 60ms entre os que entram juntos; o rótulo da seção não é revelado. 10.5D: ícone do case sobe 4px e ganha brilho (drop-shadow de 6px em accent a 45%, 200ms) em hover e foco; borda do cartão com transição de 200ms; altura do case animada em 400ms (duration.expand) só onde há ::details-content e interpolate-size; seta do summary gira 180° (300ms) e desce 2px em hover; a do recolher sobe 2px; tons dos ícones (muted a 60%, accent a 75%) e fundo do cartão (text a 4% sobre surface no canto superior esquerdo, até 45%) inferidos das capturas."
       },
       {
         "id": "A8",
@@ -1260,7 +1355,7 @@
       {
         "id": "A13",
         "origin": "identificado na consolidação 10.3C",
-        "adjustment": "Mapear valores de espaçamento fora da escala (28, 30, 36, 40, 44, 52, 56, 88px; 20 e 80px acrescentados na 10.5B.2; 28 e 44px reaparecem em Sobre na 10.5C.1) para tokens nomeados ou escala.",
+        "adjustment": "Mapear valores de espaçamento fora da escala (28, 30, 36, 40, 44, 52, 56, 88px; 20 e 80px acrescentados na 10.5B.2; 28 e 44px reaparecem em Sobre na 10.5C.1; 6, 10, 20, 22 e 44px nos cases na 10.5D) para tokens nomeados ou escala.",
         "implementationRound": "primeira rodada de CSS (antes de 10.5B)",
         "humanApproval": "HV.02",
         "transfer": "10.5B.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado; a decisão definitiva dos 40px também fica para a HV.02",
@@ -1271,12 +1366,15 @@
           "30": "space.component.casePadding (30px 32px 8px)",
           "36": "space.component.heroPaddingTopCompact; space.component.skillIconColumn; space.component.navItemGap; space.component.heroColumnGapCompact",
           "40": "space.component.heroRowGap",
-          "44": "space.component.touchTarget; space.component.aboutLeadGap",
+          "44": "space.component.touchTarget; space.component.aboutLeadGap; máximo de space.component.caseBlockGap",
           "52": "space.component.menuLinkTarget",
-          "20": "space.component.buttonPaddingX",
+          "20": "space.component.buttonPaddingX; space.component.caseGapCompact; space.component.caseLimitPaddingX; horizontal de space.component.casePaddingCompact",
           "80": "space.component.heroPaddingTop",
           "56": "space.component.heroPaddingBottomCompact; mínimo de space.component.sectionYCompact; máximo de space.component.sectionIndent",
-          "88": "space.component.sectionY"
+          "88": "space.component.sectionY",
+          "6": "space.component.chipPadding (vertical); inferior de space.component.casePaddingCompact",
+          "10": "space.component.caseFigurePadding; horizontal de space.component.chipPadding",
+          "22": "superior de space.component.casePaddingCompact"
         },
         "unmapped": "40px: provável origem localizada na 10.5B.3 (espaço entre o texto e o pipeline a 1024px, space.component.heroRowGap); a origem e o valor continuam sujeitos à homologação na HV.02 (decisão definitiva pendente)."
       }

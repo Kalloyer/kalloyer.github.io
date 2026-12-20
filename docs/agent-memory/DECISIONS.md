@@ -167,3 +167,38 @@ Colunas de 901 a cerca de 1050px: o título "Experiência profissional" (EN "Pro
 Decisão do proprietário (opção A): o layout atual de 901 a 1050px fica como está e a decisão sobre o alinhamento das colunas das seções vai para a HV.10 e a HV.11. Não mudar o ponto de quebra de 900px, não introduzir hifenização e não antecipar refinamentos estéticos. A transferência não homologa visualmente Sobre nem Experiência: a homologação visual detalhada continua na HV.
 Encerramento técnico e commit local da 10.5C autorizados, sem push.
 Testes pendentes da 10.5D: um único teste, `test.fixme` em `tests/e2e/sections.spec.mjs` ("10.5D: os links da Experiência levam aos cases correspondentes e os abrem"), que o `make validate` mostra como 1 skipped. A 10.5D deve ativá-lo e ampliá-lo para os dois links (`#work-real-estate` e `#work-healthcare`); a conexão funcional continua critério obrigatório de aceite antes da publicação. (Os "2 skipped" relatados na rodada vieram da execução com `--repeat-each=2`, que roda o mesmo teste duas vezes.)
+
+## 2026-12-20: rodada 10.5D (Projetos e cases)
+
+Decisões do proprietário: implementação em cinco subrodadas (10.5D.1 estrutura dos cartões; 10.5D.2 expansão e conteúdo; 10.5D.3 imagens, diagramas e ampliação; 10.5D.4 fragmentos e links; 10.5D.5 integração, validação e revisão).
+- P3, opção A: abrir ou fechar um case manualmente não altera a URL; a abertura por fragmento (`#work-<slug>`, na carga e na mudança de fragmento) e pelos links diretos, inclusive os da Experiência, é preservada.
+- A2: dica com ícone e texto (`img.scroll.hint`) só quando o diagrama precisa rolar.
+- A3: ampliada, a imagem mostra "Reduzir imagem" junto ao ícone do controle.
+- A4: "Recolher detalhes" ao final dos quatro cases, devolvendo o foco ao summary correspondente.
+- Textos novos de interface aprovados com os equivalentes em inglês já presentes no conteúdo aprovado (`case.collapse`, `a11y.case_collapse`, `img.zoom`, `img.zoom.close`, `img.scroll.hint`); sem dúvida de tradução. O nome acessível do recolhimento é o texto visível mais o nome do case, como o `a11y.case_toggle`.
+- Homologação visual detalhada preservada para as etapas HV e a 10.5D.H (a 10.5D.H foi depois encerrada por transferência; ver a seção da 10.5D.R1).
+Implementação (decisões técnicas internas, sem mudança de contrato):
+- Dados dos cases em `src/data/cases.ts` (estrutura, grupos de contribuição, imagens e dimensões); textos só em `src/i18n/<idioma>/work.json`, gerados das chaves aprovadas.
+- `Section.astro` ganhou o slot `wide` (largura do contêiner abaixo da grade de colunas) para os cartões.
+- Imagens: cada figura tem as duas versões (`.pt-br` e `.en-us`) com `loading="lazy"`; a do idioma inativo fica em `display: none` e não é requisitada (provado por requisições de rede nos dois idiomas). Os SVGs entram como `<img>` (sem script e sem referências externas, verificado em teste); as fontes do texto interno caem nas fontes do sistema.
+- Ampliação e recolhimento só aparecem com JavaScript (`hidden` no HTML). A ampliação não abre modal nem muda a URL.
+- `src/scripts/cases.ts` reposiciona o case sob o header durante a expansão animada (`ResizeObserver` nos cases, até `duration.expand` mais 100 ms), porque perto do fim da página não há rolagem suficiente antes de a expansão terminar; rolagem, toque ou tecla do usuário encerram o reposicionamento. O case chega revelado, sem os 14 px da revelação. A duração é lida do CSS em ms ou s (o CSS minificado traz `.4s`).
+- Revelação por rolagem na introdução, na nota e em cada case, como na Experiência.
+- A transição de `::details-content` é desligada explicitamente com movimento reduzido (a regra global não alcança o pseudoelemento).
+Valores novos pelo método do A13 (a homologar na HV.02): `caseGapCompact` (20 px), `casePaddingCompact` (22/20/6 px), `caseBlockGap` (`clamp(24px, 3vw, 44px)`, medido a 1440 e 768), e os inferidos `caseLimitPaddingX` (20 px), `caseFigurePadding` (10 px) e `chipPadding` (6/10 px). Larguras das figuras inferidas: 900 px para a figura principal de uma galeria e 820 px para a figura única. Valores inferidos do movimento e dos tons no A7 (`design-tokens.json`).
+Revisão independente (sem achado crítico ou alto), aplicado: folga lateral de 6 px no corpo dos cases para o anel de foco não ser recortado por `::details-content`; reposicionamento também quando o navegador já abriu o case (alvo interno, como `#fig-*`); clique no link do fragmento já presente na URL segue a navegação nativa (o Tab seguinte vai ao summary) e cliques com modificadores não são interceptados; reposicionamento sem espera com movimento reduzido e cancelado também por `pointerdown`; ao ampliar uma tela alta, o botão continua visível. Testes acrescentados para esses casos.
+Para decisão do proprietário (não alterado): `aria-expanded` no botão de ampliar junto do rótulo que muda (A3); os quatro links do showcase com o mesmo nome acessível; molduras de diagrama focáveis mesmo sem rolagem (PROTOTYPE_NOTES 4.8); telas ampliadas a 200% até 619 px rolam sem a dica do A2 (o A2 cita diagramas); ao fechar, o par volta a duas colunas antes do fim da animação de altura.
+
+## 2026-12-20: rodada complementar 10.5D.R1 e encerramento da 10.5D.H por transferência
+
+Decisões do proprietário sobre os pontos da revisão independente:
+1. O botão de ampliar mantém `aria-expanded` com o rótulo que muda (A3). Coerência verificada: o estado descreve a imagem controlada (`aria-controls` aponta a moldura, sempre presente) e o rótulo, a ação; estado, classe visual e nome mudam juntos (testes em `work.spec.mjs`).
+2. Cada link do showcase tem o nome do case no nome acessível ("Estudo de caso completo no showcase (em inglês): <case>"), sem mudar o texto visível: o texto visível fica `aria-hidden` e uma variante `sr-only` por idioma começa por ele (mesmo padrão do summary e do recolhimento).
+3. Molduras dos diagramas continuam focáveis mesmo sem rolagem (comportamento aprovado).
+4. Telas ampliadas que transbordam (200% até 619 px de largura do valor) mostram a dica do A2 com texto próprio. Nova chave aprovada pelo proprietário em 2026-12-20: `img.scroll.hint.image`, "Role para os lados para ver a imagem inteira" / "Scroll sideways to see the whole image"; os diagramas mantêm `img.scroll.hint`. A chave foi acrescentada em 2026-12-20 aos documentos de conteúdo mantidos fora do repositório (só a linha da chave; a nota de contagem de chaves desses documentos não foi alterada).
+A 10.5D.H foi encerrada por transferência: A2, A3, A4, A6 (cases), a dica das telas e a composição dos cases seguem pendentes nas subetapas HV indicadas em `docs/HOMOLOGACAO_VISUAL_FINAL.md`, sem homologação visual concedida e sem refinamentos estéticos antecipados.
+
+## 2026-12-20: encerramento técnico da 10.5D e escopo das próximas rodadas
+
+Encerramento técnico e commit local da 10.5D autorizados pelo proprietário, sem push (mensagem `FEAT: implementar projetos e cases profissionais`). A 10.5D não está homologada visualmente (10.5D.H transferida para a HV).
+Escopo aprovado: 10.5E exclusivamente para Competências técnicas, em três subrodadas (10.5E.1 estrutura e conteúdo; 10.5E.2 etiquetas e ícones; 10.5E.3 responsividade e integração); ícones de categoria Lucide equivalentes aos dos mockups, apresentados ao proprietário antes da implementação; Kubernetes e Helm só como texto até a 10.6.H. Contato e rodapé são a 10.5F. Testes de navegação usam só seções implementadas; `#contact` não é criado de forma provisória.

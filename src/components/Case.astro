@@ -1,0 +1,552 @@
+---
+// Case (CONTENT_ARCHITECTURE 4.2 a 4.6; DESIGN.md 4, 5.1, 6 e 7; mockups homologados de 1440,
+// 768 e 390). article#work-<slug> com o título (h3) fora do summary; details nativo e
+// independente, que abre e fecha sem JavaScript.
+// - Cartão chanfrado (16px) em duas camadas de clip-path: a externa pinta a borda (borderStrong;
+//   accent a 55% em hover, foco e aberto) e a interna recorta 0,41px a mais. Barra de 88x2px
+//   em accent no topo, de 0 a 1 em scaleX (400ms).
+// - Blocos do detalhe na ordem do contrato (4.3): Limite (só na proposta), contexto, objetivo
+//   ou objetivos da proposta, contribuição (escopo e grupos), solução ou arquitetura proposta,
+//   decisão técnica, imagens, tecnologias e link público.
+// - "Recolher detalhes" (A4) ao final, oculto sem JavaScript; fecha o case e devolve o foco ao
+//   summary (src/scripts/cases.ts).
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+import ChevronUp from '@lucide/astro/icons/chevron-up';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import fastapiSvg from '../../public/icons/tech/fastapi.svg?raw';
+import typescriptSvg from '../../public/icons/tech/typescript.svg?raw';
+import T from './T.astro';
+import CaseIcon from './CaseIcon.astro';
+import CaseFigure from './CaseFigure.astro';
+import { pair, LANG_TAG, type Lang } from '../i18n';
+import type { CaseData } from '../data/cases';
+
+interface Props {
+  data: CaseData;
+}
+const { data } = Astro.props;
+const k = data.key;
+const id = `work-${data.slug}`;
+const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
+const name = pair(`${k}.name`);
+/** Texto de interface com o nome do case: "Ver detalhes: Real Estate Data Platform". */
+const named = (key: string) => {
+  const p = pair(key);
+  return (['pt', 'en'] as Lang[]).map((lang) => ({ lang, text: p[lang].replace('{caseName}', name[lang]) }));
+};
+
+// Ícones de marca autorizados (DESIGN.md 11): SVG local de um path, embutido com currentColor.
+const iconPath = (svg: string) => {
+  const d = /<path d="([^"]+)"/.exec(svg)?.[1];
+  if (!d) throw new Error('ícone de tecnologia sem path');
+  return d;
+};
+const TECH_ICONS: Record<string, string> = { FastAPI: iconPath(fastapiSvg), TypeScript: iconPath(typescriptSvg) };
+const tech = pair(`${k}.tech`);
+if (!data.techAsText && tech.pt !== tech.en) throw new Error(`tecnologias diferentes por idioma em ${k}`);
+const chips = data.techAsText ? [] : tech.pt.split(', ').map((label) => ({ label, icon: TECH_ICONS[label] ?? null }));
+
+const [lead, ...gallery] = data.images;
+const groupLabel = { individual: 'case.contrib.individual', guided: 'case.contrib.guided', shared: 'case.contrib.shared', collective: 'case.contrib.collective' };
+---
+
+<article id={id} class="case" aria-labelledby={`${id}-title`} data-case data-reveal>
+  <div class="case__surface">
+    <span class="case__bar" aria-hidden="true"></span>
+    <div class="case__head">
+      <div class="case__text">
+        <h3 id={`${id}-title`} class="case__title type-h3"><T k={`${k}.name`} /></h3>
+        <p class="case__type type-label">
+          <span class="case__kind"><T k={data.proposal ? 'case.type.proposal' : 'case.type.impl'} /></span>
+          <span class="case__qualifier"><T k={`${k}.type.qualifier`} /></span>
+        </p>
+        <p class="case__summary-text type-body-compact"><T k={`${k}.summary`} /></p>
+      </div>
+      <div class="case__icon"><CaseIcon name={data.icon} /></div>
+    </div>
+    <details class="case__details" data-case-details>
+      <summary class="case__summary" data-case-summary>
+        <span class="case__toggle-text type-body-compact">
+          <span class="case__toggle-open" aria-hidden="true"><T k="case.toggle" /></span>
+          <span class="case__toggle-close" aria-hidden="true"><T k="case.toggle.close" /></span>
+          {named('a11y.case_toggle').map((n) => <span class="case__toggle-open sr-only" data-l={n.lang} lang={LANG_TAG[n.lang]}>{n.text}</span>)}
+          {named('a11y.case_collapse').map((n) => <span class="case__toggle-close sr-only" data-l={n.lang} lang={LANG_TAG[n.lang]}>{n.text}</span>)}
+        </span>
+        <ChevronDown class="case__chevron" size={18} aria-hidden="true" />
+      </summary>
+      <div class="case__body">
+        {
+          data.proposal && (
+            <div class="case-block case-block--limit">
+              <p class="case-block__label type-label"><T k="case.limit.label" /></p>
+              <p class="case-block__value type-body"><T k={`${k}.limit`} /></p>
+            </div>
+          )
+        }
+        <div class="case-block">
+          <p class="case-block__label type-label"><T k="case.context" /></p>
+          <p class="case-block__value case-block__text type-body"><T k={`${k}.context`} /></p>
+        </div>
+        <div class="case-block">
+          <p id={`${id}-goal`} class="case-block__label type-label">
+            <T k={data.goals ? 'case.goal.proposal' : 'case.goal'} />
+          </p>
+          {
+            data.goals ? (
+              <ul class="case-block__value case-block__text slash-list type-body" role="list" aria-labelledby={`${id}-goal`}>
+                {range(data.goals).map((i) => (
+                  <li><T k={`${k}.goal.${i}`} /></li>
+                ))}
+              </ul>
+            ) : (
+              <p class="case-block__value case-block__text type-body"><T k={`${k}.goal`} /></p>
+            )
+          }
+        </div>
+        <div class="case-block">
+          <p class="case-block__label type-label"><T k="case.contrib" /></p>
+          <div class="case-block__value case-contrib">
+            <p class="case-contrib__scope case-block__text type-body"><T k={`${k}.contrib.scope`} /></p>
+            <div class="case-contrib__groups" data-count={data.groups.length}>
+              {data.groups.map(([g, n]) => (
+                <div class="case-contrib__group">
+                  <p id={`${id}-${g}`} class="case-contrib__title type-body"><T k={groupLabel[g]} /></p>
+                  <ul class="slash-list type-body" role="list" aria-labelledby={`${id}-${g}`}>
+                    {range(n).map((i) => (
+                      <li><T k={`${k}.contrib.${g}.${i}`} /></li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div class="case-block">
+          <p id={`${id}-solution`} class="case-block__label type-label">
+            <T k={data.proposal ? 'case.solution.proposal' : 'case.solution'} />
+          </p>
+          <div class="case-block__value case-block__text">
+            <p class="case-solution__intro type-body"><T k={`${k}.solution.intro`} /></p>
+            <ul class="slash-list type-body" role="list" aria-labelledby={`${id}-solution`}>
+              {range(data.solution).map((i) => (
+                <li><T k={`${k}.solution.${i}`} /></li>
+              ))}
+            </ul>
+            {data.product && <p class="case-solution__product type-body"><T k={`${k}.product`} /></p>}
+          </div>
+        </div>
+        {
+          data.decision && (
+            <div class="case-block">
+              <p class="case-block__label type-label"><T k="case.decision" /></p>
+              <p class="case-block__value case-block__text type-body"><T k={`${k}.decision`} /></p>
+            </div>
+          )
+        }
+        <div class="case-block">
+          <p class="case-block__label type-label"><T k="case.images" /></p>
+          <div class="case-block__value case-images">
+            <CaseFigure caseKey={k} image={lead} lead={gallery.length > 0} />
+            {
+              gallery.length > 0 && (
+                <div class="case-gallery" data-count={gallery.length}>
+                  {gallery.map((img) => (
+                    <CaseFigure caseKey={k} image={img} />
+                  ))}
+                </div>
+              )
+            }
+          </div>
+        </div>
+        <div class="case-block">
+          <p id={`${id}-tech`} class="case-block__label type-label"><T k="case.tech" /></p>
+          {
+            data.techAsText ? (
+              <p class="case-block__value case-block__text type-body"><T k={`${k}.tech`} /></p>
+            ) : (
+              <ul class="case-block__value case-chips" role="list" aria-labelledby={`${id}-tech`}>
+                {chips.map((c) => (
+                  <li class="case-chip type-chip">
+                    {c.icon && (
+                      <svg class="case-chip__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d={c.icon} fill="currentColor" />
+                      </svg>
+                    )}
+                    {c.label}
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </div>
+        <div class="case-block case-block--link">
+          <a class="btn btn--secondary case__link" href={pair(`${k}.link.url`).pt} hreflang="en">
+            <span aria-hidden="true"><T k="case.link" /></span>
+            {named('case.link').map((n) => <span class="sr-only" data-l={n.lang} lang={LANG_TAG[n.lang]}>{n.text}: {name[n.lang]}</span>)}
+            <ArrowUpRight class="btn__icon btn__icon--up-right" size={16} aria-hidden="true" />
+          </a>
+        </div>
+        <div class="case__collapse-row">
+          <button type="button" class="case__collapse" data-case-collapse hidden>
+            <span class="case__collapse-text type-body-compact">
+              <span aria-hidden="true"><T k="case.collapse" /></span>
+              {named('case.collapse').map((n) => <span class="sr-only" data-l={n.lang} lang={LANG_TAG[n.lang]}>{n.text}: {name[n.lang]}</span>)}
+            </span>
+            <ChevronUp class="case__collapse-icon" size={18} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </details>
+  </div>
+</article>
+
+<style>
+  /* Camada externa: a borda do chanfro (border.chamfer, 16px). */
+  .case {
+    --case-chamfer: var(--border-chamfer);
+    display: grid;
+    padding: 1px;
+    background-color: var(--c-borderStrong);
+    clip-path: polygon(0 0, calc(100% - var(--case-chamfer)) 0, 100% var(--case-chamfer), 100% 100%, 0 100%);
+    transition: background-color var(--duration-base) var(--easing-out);
+  }
+  .case:hover,
+  .case:focus-within,
+  .case:has(> .case__surface > .case__details[open]) {
+    background-color: color-mix(in srgb, var(--c-accent) 55%, transparent);
+  }
+  /* Camada interna: o mesmo chanfro com 0,41px a mais, para a diagonal ter 1px. */
+  .case__surface {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-case-padding);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--c-text) 4%, var(--c-surface)), var(--c-surface) 45%);
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--case-chamfer) - 0.41px) 0,
+      100% calc(var(--case-chamfer) + 0.41px),
+      100% 100%,
+      0 100%
+    );
+  }
+  .case__bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--case-bar-width);
+    height: 2px;
+    background: var(--c-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-card-bar) var(--easing-out);
+  }
+  .case:hover .case__bar,
+  .case:focus-within .case__bar,
+  .case__surface:has(> .case__details[open]) .case__bar {
+    transform: scaleX(1);
+  }
+
+  /* Cabeçalho: tipo e qualificador, título, resumo; ícone de 160px à direita. */
+  .case__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--case-icon-width);
+    column-gap: var(--space-32);
+    align-items: center;
+  }
+  .case__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .case__type {
+    order: -1;
+    margin: 0 0 var(--space-8);
+  }
+  .case__kind {
+    display: block;
+    color: var(--c-accent);
+  }
+  .case__qualifier {
+    display: block;
+    color: var(--c-muted);
+  }
+  .case__title {
+    margin: 0 0 var(--space-12);
+    color: var(--c-text);
+  }
+  .case__summary-text {
+    margin: 0;
+    color: var(--c-muted);
+  }
+  .case__icon {
+    transition:
+      transform var(--duration-base) var(--easing-out),
+      filter var(--duration-base) var(--easing-out);
+  }
+  .case:hover .case__icon,
+  .case:focus-within .case__icon {
+    transform: translateY(calc(-1 * var(--space-4)));
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c-accent) 45%, transparent));
+  }
+
+  /* Summary: "Ver detalhes"/"Ocultar detalhes" (só o rótulo do estado é lido) e a seta. */
+  .case__details {
+    margin-top: auto;
+    padding-top: var(--space-16);
+    interpolate-size: allow-keywords;
+  }
+  .case__details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--duration-expand) var(--easing-out),
+      content-visibility var(--duration-expand) allow-discrete;
+  }
+  .case__details[open]::details-content {
+    block-size: auto;
+  }
+  /* ::details-content recorta (overflow: clip) o anel de foco de 2px a 3px dos controles rentes
+     às laterais (link, molduras, ampliar): o corpo ganha 6px de folga lateral, sem mudar o layout. */
+  .case__body {
+    margin-inline: -6px;
+    padding-inline: 6px;
+  }
+  /* A regra global de movimento reduzido (*, ::before, ::after) não alcança ::details-content. */
+  @media (prefers-reduced-motion: reduce) {
+    .case__details::details-content {
+      transition: none;
+    }
+  }
+  .case__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-16);
+    min-height: var(--space-48);
+    border-top: 1px solid var(--c-border);
+    color: var(--c-accent);
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+    transition: color var(--duration-fast) var(--easing-out);
+  }
+  /* O texto do summary e do recolher usa bodyCompact com peso 600, como o mockup. */
+  .case__toggle-text,
+  .case__collapse-text {
+    font-weight: 600;
+  }
+  .case__summary::-webkit-details-marker {
+    display: none;
+  }
+  .case__summary:hover {
+    color: var(--c-accentHover);
+  }
+  .case__summary:focus-visible,
+  .case__collapse:focus-visible {
+    outline: var(--focus-width) solid var(--c-focusRing);
+    outline-offset: -2px;
+  }
+  .case__chevron {
+    flex: none;
+    transition: transform var(--duration-chevron) var(--easing-out);
+  }
+  .case__summary:hover .case__chevron {
+    transform: translateY(2px);
+  }
+  .case__details[open] > .case__summary .case__chevron {
+    transform: rotate(180deg);
+  }
+  .case__details:not([open]) .case__toggle-close,
+  .case__details[open] .case__toggle-open {
+    display: none;
+  }
+
+  /* Blocos do detalhe: rótulo mono (200px) e conteúdo, separados por filete. */
+  .case-block {
+    display: grid;
+    grid-template-columns: var(--case-label-column) minmax(0, 1fr);
+    column-gap: var(--space-case-block-gap);
+    padding-block: var(--space-32);
+    border-top: 1px solid var(--c-border);
+  }
+  :where(.case-block) :where(p, ul) {
+    margin: 0;
+  }
+  .case-block__label {
+    /* Centrado na primeira linha do conteúdo (body). */
+    padding-top: calc((var(--text-body-size) * var(--text-body-lh) - var(--text-label-size) * var(--text-label-lh)) / 2);
+    color: var(--c-accent);
+  }
+  .case-block__value {
+    min-width: 0;
+    color: var(--c-text);
+  }
+  .case-block__text {
+    max-width: var(--measure-long);
+  }
+  /* Limite (proposta): primeiro bloco, em caixa própria. */
+  .case-block--limit {
+    margin-block: var(--space-4) var(--space-32);
+    padding: var(--space-16) var(--space-case-limit-padding-x);
+    border: 1px solid var(--c-borderStrong);
+    border-radius: var(--radius-md);
+    background: var(--c-surfaceAlt);
+  }
+  .case-block--limit + .case-block {
+    border-top: 1px solid var(--c-border);
+  }
+  .case-contrib,
+  .case-images {
+    container: case-value / inline-size;
+  }
+  .case-contrib__scope {
+    margin-bottom: var(--space-24);
+    color: var(--c-muted);
+  }
+  .case-contrib__groups {
+    display: grid;
+    grid-template-columns: repeat(var(--groups, 2), minmax(0, 1fr));
+    gap: var(--space-24) var(--space-32);
+  }
+  .case-contrib__groups[data-count='3'] {
+    --groups: 3;
+  }
+  .case-contrib__title {
+    margin-bottom: var(--space-12);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--c-border);
+    font-weight: 600;
+  }
+  .case-solution__intro {
+    margin-bottom: var(--space-16);
+  }
+  .case-solution__product {
+    margin-top: var(--space-16);
+  }
+  .case-images {
+    display: grid;
+    gap: var(--space-32);
+  }
+  .case-gallery {
+    display: grid;
+    grid-template-columns: repeat(var(--figures, 2), minmax(0, 1fr));
+    gap: var(--space-32) var(--space-case-gap);
+    align-items: start;
+    padding-top: var(--space-32);
+    border-top: 1px dashed var(--c-border);
+  }
+  .case-gallery[data-count='3'] {
+    --figures: 3;
+  }
+  @container case-value (max-width: 619px) {
+    .case-contrib__groups,
+    .case-gallery {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* Galeria em uma coluna: a tela ampliada vai a 200% da moldura (PROTOTYPE_NOTES 4.2). */
+    .case-images :global(.case-figure--screen.is-zoomed .case-figure__img) {
+      width: 200%;
+      max-width: none;
+    }
+    /* Ampliada a 200%, a tela transborda a moldura: mesma dica do A2, com texto próprio (10.5D.R1). */
+    .case-images :global(.case-figure--screen.is-zoomed .case-figure__hint) {
+      display: flex;
+    }
+  }
+  .case-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    padding: 0;
+    list-style: none;
+  }
+  .case-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--icon-tech-gap);
+    padding: var(--space-chip-padding);
+    border: 1px solid var(--c-borderStrong);
+    border-radius: var(--radius-md);
+    color: var(--c-text);
+  }
+  .case-chip__icon {
+    flex: none;
+    width: var(--icon-tech-size);
+    height: var(--icon-tech-size);
+  }
+  .case-block--link {
+    display: block;
+  }
+
+  /* A4: recolher ao final, como o summary; oculto sem JavaScript. */
+  .case__collapse-row {
+    border-top: 1px solid var(--c-border);
+  }
+  .case__collapse {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-16);
+    width: 100%;
+    min-height: var(--space-48);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--c-accent);
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--duration-fast) var(--easing-out);
+  }
+  .case__collapse[hidden] {
+    display: none;
+  }
+  .case__collapse-row:has(> .case__collapse[hidden]) {
+    display: none;
+  }
+  .case__collapse:hover {
+    color: var(--c-accentHover);
+  }
+  .case__collapse-icon {
+    flex: none;
+    transition: transform var(--duration-chevron) var(--easing-out);
+  }
+  .case__collapse:hover .case__collapse-icon {
+    transform: translateY(-2px);
+  }
+
+  /* Até 1100px: ícone de 104px acima do texto (layout.breakpoint.cardIcon). */
+  @media (max-width: 1100px) {
+    .case__head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .case__icon {
+      order: -1;
+      width: var(--case-icon-width-stacked);
+      margin-bottom: var(--space-24);
+    }
+  }
+  /* Até 760px: ícone de 84px à direita, rótulos dos blocos empilhados, preenchimento menor. */
+  @media (max-width: 760px) {
+    .case__surface {
+      padding: var(--space-case-padding-compact);
+    }
+    .case__head {
+      grid-template-columns: minmax(0, 1fr) var(--case-icon-width-compact);
+      column-gap: var(--space-16);
+    }
+    .case__icon {
+      order: 0;
+      width: auto;
+      margin-bottom: 0;
+    }
+    .case-block {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-12);
+    }
+    .case-block__label {
+      padding-top: 0;
+    }
+  }
+</style>

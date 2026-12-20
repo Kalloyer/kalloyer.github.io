@@ -4,6 +4,8 @@
 // conteúdo em 8fr com filete vertical à esquerda; até 900px, coluna única, título acima do
 // conteúdo e sem filete. O conteúdo é um contêiner de consulta (sectionContent: 679 e 639px).
 // A seção recebe foco programático (tabindex="-1") e por isso leva o FocusFrame (10.5B.4.R1).
+// O slot "wide" (Projetos, 10.5D) fica abaixo da grade, na largura inteira do contêiner, como
+// nos mockups; fora da grade, o rótulo fixo não o acompanha.
 import T from './T.astro';
 import FocusFrame from './FocusFrame.astro';
 
@@ -17,10 +19,11 @@ interface Props {
 }
 const { id, number, titleKey, class: className } = Astro.props;
 const titleId = `${id}-title`;
+const wide = Astro.slots.has('wide');
 ---
 
 <section id={id} class:list={['section', className]} aria-labelledby={titleId} tabindex="-1">
-  <div class="section__inner container-page section-y">
+  <div class:list={['section__inner container-page section-y', { 'section__inner--has-wide': wide }]}>
     <div class="section__label">
       <span class="section__number type-label" aria-hidden="true">{number}</span>
       <h2 id={titleId} class="section__title type-h2"><T k={titleKey} /></h2>
@@ -29,6 +32,13 @@ const titleId = `${id}-title`;
       <slot />
     </div>
   </div>
+  {
+    wide && (
+      <div class="section__wide container-page">
+        <slot name="wide" />
+      </div>
+    )
+  }
   <FocusFrame />
 </section>
 
@@ -63,6 +73,13 @@ const titleId = `${id}-title`;
     height: 1px;
     background: var(--c-borderStrong);
   }
+  .section__inner--has-wide {
+    padding-bottom: 0;
+  }
+  .section__wide {
+    margin-top: var(--space-48);
+    padding-bottom: var(--space-section-y);
+  }
   .section__title {
     margin: 0;
     color: var(--c-text);
@@ -85,6 +102,10 @@ const titleId = `${id}-title`;
     .section__body {
       border-left: 0;
       padding-left: 0;
+    }
+    .section__wide {
+      margin-top: var(--space-32);
+      padding-bottom: var(--space-section-y-compact);
     }
   }
 </style>

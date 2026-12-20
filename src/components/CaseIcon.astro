@@ -1,0 +1,98 @@
+---
+// Ícones de diagrama dos cases (DESIGN.md 7: camadas, funil, barras e hub; CONTENT_ARCHITECTURE
+// 4.2): SVG próprio e decorativo (aria-hidden), traço de 1,5px que não escala, cores do tema.
+// Geometria medida no mockup homologado de 1440 (caixa de 160px); em telas menores a caixa
+// encolhe (104px e 84px, layout.case.iconWidth) e o traço continua com 1,5px.
+// Tons inferidos do mockup (a homologar na HV): traço secundário em muted a 60%, ligações
+// ativas em accent a 75%, nós e formas principais em accent, base em borderStrong.
+import type { CaseIcon } from '../data/cases';
+
+interface Props {
+  name: CaseIcon;
+}
+const { name } = Astro.props;
+---
+
+<svg class="case-icon" viewBox="0 0 160 112" aria-hidden="true" focusable="false">
+  {
+    name === 'layers' && (
+      <g>
+        <path class="ci-base" d="M12 73.5 80 105.5 148 73.5" />
+        <path class="ci-muted" d="M12 39 80 7l68 32-68 32Z" />
+        <path class="ci-accent" d="M12 71 80 39l68 32-68 32Z" />
+      </g>
+    )
+  }
+  {
+    name === 'funnel' && (
+      <g>
+        <path class="ci-muted" d="M18 18h37c20 0 25 38 40 38M18 94h37c20 0 25-38 40-38" />
+        <path class="ci-accent ci-soft" d="M18 56h114" />
+        <circle class="ci-muted ci-node" cx="14" cy="18" r="4" />
+        <circle class="ci-accent ci-node" cx="14" cy="56" r="4" />
+        <circle class="ci-muted ci-node" cx="14" cy="94" r="4" />
+        <circle class="ci-accent ci-node" cx="140" cy="56" r="8" />
+      </g>
+    )
+  }
+  {
+    name === 'bars' && (
+      <g>
+        <path class="ci-base" d="M6 97h148" />
+        <rect class="ci-muted" x="18" y="59" width="22" height="38" rx="3" />
+        <rect class="ci-muted" x="52" y="41" width="22" height="56" rx="3" />
+        <rect class="ci-muted" x="86" y="54" width="22" height="43" rx="3" />
+        <rect class="ci-accent" x="120" y="15" width="22" height="82" rx="3" />
+      </g>
+    )
+  }
+  {
+    name === 'hub' && (
+      <g>
+        <path
+          class="ci-muted"
+          d="M16 20h29c10 0 12 21 19 21M16 92h29c10 0 12-21 19-21M144 20h-29c-10 0-12 21-19 21M144 92h-29c-10 0-12-21-19-21"
+        />
+        <path class="ci-accent ci-soft" d="M16 56h48M96 56h48" />
+        <rect class="ci-accent ci-node" x="64" y="36" width="32" height="40" rx="8" />
+        <circle class="ci-muted ci-node" cx="12" cy="20" r="4" />
+        <circle class="ci-muted ci-node" cx="12" cy="56" r="4" />
+        <circle class="ci-muted ci-node" cx="12" cy="92" r="4" />
+        <circle class="ci-muted ci-node" cx="148" cy="20" r="4" />
+        <circle class="ci-muted ci-node" cx="148" cy="56" r="4" />
+        <circle class="ci-muted ci-node" cx="148" cy="92" r="4" />
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .case-icon {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .case-icon :global(*) {
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .case-icon .ci-node {
+    fill: var(--c-background);
+  }
+  .ci-muted {
+    stroke: color-mix(in srgb, var(--c-muted) 60%, transparent);
+  }
+  .ci-accent {
+    stroke: var(--c-accent);
+  }
+  .ci-soft {
+    stroke: color-mix(in srgb, var(--c-accent) 75%, transparent);
+  }
+  .ci-base {
+    stroke: var(--c-borderStrong);
+  }
+</style>
