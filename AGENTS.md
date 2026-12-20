@@ -4,7 +4,7 @@ Regras permanentes para agentes de código neste repositório. Contexto dinâmic
 
 ## Objetivo e escopo
 
-Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), com foco em Engenharia de Dados e Engenharia de Soluções. Página única, Astro estático, Tailwind e componentes próprios, sem backend. Até a 10.5A o repositório tem documentação, assets, a stack configurada, a infraestrutura de testes, a fundação visual (tokens, tipografia e primitivas de layout) e uma página técnica de validação; a interface definitiva ainda não existe e não há publicação.
+Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), com foco em Engenharia de Dados e Engenharia de Soluções. Página única, Astro estático, Tailwind e componentes próprios, sem backend. Até a 10.5A o repositório tem documentação, assets, a stack configurada, a infraestrutura de testes, a fundação visual (tokens, tipografia e primitivas de layout) e uma página técnica de validação. A 10.5B.1 acrescentou o header definitivo (navegação, idiomas, tema, menu e A9) a 10.5B.2, o hero, a 10.5B.3, o pipeline e as decorações do hero, e a 10.5B.4 integrou os três (10.5B encerrada em 2026-12-20); a partir da 10.5C vêm as demais seções, e não há publicação.
 
 ## Fontes de verdade
 
@@ -19,6 +19,7 @@ Não invente fatos, números, datas, resultados ou responsabilidades. Diferencie
 
 - Uma rodada por vez, na ordem do roadmap do proprietário (10.4B em diante). Não avance sem pedido explícito.
 - Antes de editar, mapear só a área da tarefa. Alterações pequenas, validação mínima relevante após cada uma.
+- Antes de cada rodada ou subrodada: consultar mockups, protótipos, notas, tokens, conteúdo aprovado e decisões, começando pelos materiais locais fora deste checkout (repositório local `kalloyer-identidade-visual`); não pedir de novo o que já está documentado; apresentar dúvidas, divergências e decisões numeradas, com contexto, alternativas, impactos e recomendação, e aguardar aprovação explícita das relevantes. Não inventar textos, traduções, medidas, componentes ou comportamentos contrários às referências aprovadas. Decisões técnicas rotineiras que não alteram contratos não interrompem o trabalho.
 - Operação local por `make` (`make help`): `make up` (dev em 127.0.0.1:5177), `make check`, `make build`, `make test`, `make validate`, `make preview` (127.0.0.1:4177). Nunca encerre processos de terceiros pela porta; use `make down`.
 - Validar sempre: `git diff --check`, referências locais, valores de `design-tokens.json` iguais ao `DESIGN.md`, SHA-256 dos assets inalterados, e (com a implementação) build, acessibilidade, `prefers-reduced-motion` e as sete larguras de `DESIGN.md` seção 5.2, nos dois temas e idiomas.
 - `make validate` antes de versionar; para a varredura de termos restritos, `RESTRICTED_TERMS_FILE=<lista privada> make test`. Testes usam o Chrome do sistema, porta 4178 e diretório de estado temporário; não toque o servidor real nem baixe navegadores.
@@ -26,7 +27,7 @@ Não invente fatos, números, datas, resultados ou responsabilidades. Diferencie
 
 ## Homologações humanas obrigatórias
 
-O proprietário aprova cada item antes de a próxima fase depender dele: 10.5B.H, 10.5D.H, 10.5H.H, 10.5I.H, 10.6.H, 10.7.H e 10.9.H (mapeadas aos ajustes em `DESIGN.md` seção 12). Já concedidas: 10.3A.1.H, 10.3B.H e 10.3.Z.1.H. Nunca declare uma homologação como concedida sem registro do proprietário.
+O proprietário aprova cada item antes de a próxima fase depender dele: 10.5D.H, 10.5H.H, 10.5I.H, 10.6.H, 10.7.H e 10.9.H (mapeadas aos ajustes em `DESIGN.md` seção 12), e a homologação visual final HV.01 a HV.15, após a implementação completa e antes do deploy da 10.7 (`docs/HOMOLOGACAO_VISUAL_FINAL.md`). Já concedidas: 10.3A.1.H, 10.3B.H e 10.3.Z.1.H. A 10.5B.H foi encerrada por transferência em 2026-12-20: composição geral aprovada, itens A1, A5, A9 e A13 não homologados e transferidos (`DESIGN.md` seção 12). Nunca declare uma homologação como concedida sem registro do proprietário.
 
 ## Privacidade
 

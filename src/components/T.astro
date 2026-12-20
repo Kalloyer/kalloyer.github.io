@@ -1,0 +1,26 @@
+---
+// Par de textos (estratégia A): PT e EN no HTML, cada um com o próprio lang; o data-lang do
+// <html> mostra um e retira o outro da árvore de acessibilidade (global.css).
+// Texto igual nos dois idiomas (nome, tecnologias) é renderizado uma vez, sem par; `lang`
+// marca quando esse texto está num idioma fixo (CONTENT_ARCHITECTURE 5.3).
+import { pair, LANG_TAG, type Lang } from '../i18n';
+
+interface Props {
+  k: string;
+  class?: string;
+  lang?: Lang;
+}
+const { k, class: className, lang } = Astro.props;
+const text = pair(k);
+const same = text.pt === text.en;
+---
+
+{
+  same ? (
+    <span class={className} lang={lang ? LANG_TAG[lang] : undefined}>{text.pt}</span>
+  ) : (
+    <Fragment>
+      <span data-l="pt" lang={LANG_TAG.pt} class={className}>{text.pt}</span><span data-l="en" lang={LANG_TAG.en} class={className}>{text.en}</span>
+    </Fragment>
+  )
+}

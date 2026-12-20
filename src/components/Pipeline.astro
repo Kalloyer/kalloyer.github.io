@@ -1,0 +1,269 @@
+---
+// Pipeline do hero (DESIGN.md 5, 6 e 7; CONTENT_ARCHITECTURE 7.2; decisões da 10.5B.3).
+// Decorativo e aria-hidden: dois SVGs próprios, o completo (560 x 400) e o compacto
+// (300 x 150, até 760px), com os mesmos seis nós, núcleo, conexões, rota ativa e pulsos.
+// Geometria medida nas capturas homologadas de 1440, 1024 e 390px.
+import PanelsTopLeft from '@lucide/astro/icons/panels-top-left';
+import CodeXml from '@lucide/astro/icons/code-xml';
+import FileText from '@lucide/astro/icons/file-text';
+import Layers2 from '@lucide/astro/icons/layers-2';
+import ChartNoAxesColumn from '@lucide/astro/icons/chart-no-axes-column';
+import PanelTop from '@lucide/astro/icons/panel-top';
+import MessageSquare from '@lucide/astro/icons/message-square';
+
+const INPUTS = [PanelsTopLeft, CodeXml, FileText];
+const OUTPUTS = [ChartNoAxesColumn, PanelTop, MessageSquare];
+const ACTIVE = 1; // linha do meio: rota ativa e nó de saída ativo
+
+const VARIANTS = [
+  {
+    id: 'full',
+    w: 560, h: 400,
+    node: 56, nodeRadius: 12, nodeIcon: 24,
+    core: 84, coreRadius: 18, coreIcon: 40,
+    left: 48, right: 456, rows: [70, 172, 274],
+    halo: 170, ring: 4,
+  },
+  {
+    id: 'compact',
+    w: 300, h: 150,
+    node: 36, nodeRadius: 8, nodeIcon: 16,
+    core: 64, coreRadius: 14, coreIcon: 30,
+    left: 6, right: 258, rows: [8, 57, 106],
+    // Brilho limitado à altura do viewBox: não invade os botões acima (28px).
+    halo: 75, ring: 3,
+  },
+].map((v) => {
+  const cx = v.w / 2;
+  const cy = v.h / 2;
+  const coreX = cx - v.core / 2;
+  const coreRight = cx + v.core / 2;
+  const centers = v.rows.map((y) => y + v.node / 2);
+  const inStart = v.left + v.node;
+  const inMid = (inStart + coreX) / 2;
+  const outMid = (coreRight + v.right) / 2;
+  const curve = (x1: number, y1: number, x2: number, y2: number, mx: number) =>
+    y1 === y2 ? `M${x1} ${y1}H${x2}` : `M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`;
+  return {
+    ...v,
+    cx,
+    cy,
+    coreX,
+    centers,
+    inPaths: centers.map((y) => curve(inStart, y, coreX, cy, inMid)),
+    outPaths: centers.map((y) => curve(coreRight, cy, v.right, y, outMid)),
+    rings: [inMid, outMid],
+  };
+});
+---
+
+<div class="pipeline" aria-hidden="true">
+  {VARIANTS.map((v) => (
+    <svg
+      class={`pipeline__svg pipeline__svg--${v.id}`}
+      viewBox={`0 0 ${v.w} ${v.h}`}
+      width={v.w}
+      height={v.h}
+      focusable="false"
+    >
+      <defs>
+        <radialGradient id={`pipe-halo-${v.id}`}>
+          <stop offset="0" stop-opacity="0.28" />
+          <stop offset="0.45" stop-opacity="0.1" />
+          <stop offset="1" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle class="pipe-halo pipe-in pipe-in--core" cx={v.cx} cy={v.cy} r={v.halo} fill={`url(#pipe-halo-${v.id})`} />
+      <g class="pipe-in pipe-in--lines">
+        {[...v.inPaths, ...v.outPaths].map((d, i) => (
+          <path class:list={['pipe-line', { 'pipe-line--active': i % 3 === ACTIVE }]} d={d} />
+        ))}
+      </g>
+      <g class="pipe-beams">
+        {v.inPaths.map((d) => <path class="pipe-beam pipe-beam--in" d={d} pathLength="100" />)}
+        {v.outPaths.map((d) => <path class="pipe-beam pipe-beam--out" d={d} pathLength="100" />)}
+      </g>
+      <g class="pipe-in pipe-in--lines">
+        {v.rings.map((x) => <circle class="pipe-ring" cx={x} cy={v.cy} r={v.ring} />)}
+      </g>
+      {INPUTS.map((Icon, i) => (
+        <g class="pipe-node pipe-in pipe-in--left">
+          <rect x={v.left} y={v.rows[i]} width={v.node} height={v.node} rx={v.nodeRadius} />
+          <Icon
+            class="pipe-icon"
+            x={v.left + (v.node - v.nodeIcon) / 2}
+            y={v.rows[i] + (v.node - v.nodeIcon) / 2}
+            size={v.nodeIcon}
+            stroke-width={1.5}
+          />
+        </g>
+      ))}
+      <g class="pipe-node pipe-node--core pipe-in pipe-in--core">
+        <rect x={v.coreX} y={v.cy - v.core / 2} width={v.core} height={v.core} rx={v.coreRadius} />
+        <Layers2
+          class="pipe-icon"
+          x={v.cx - v.coreIcon / 2}
+          y={v.cy - v.coreIcon / 2}
+          size={v.coreIcon}
+          stroke-width={1.5}
+        />
+      </g>
+      {OUTPUTS.map((Icon, i) => (
+        <g class:list={['pipe-node pipe-in pipe-in--right', { 'pipe-node--active': i === ACTIVE }]}>
+          <rect x={v.right} y={v.rows[i]} width={v.node} height={v.node} rx={v.nodeRadius} />
+          <Icon
+            class="pipe-icon"
+            x={v.right + (v.node - v.nodeIcon) / 2}
+            y={v.rows[i] + (v.node - v.nodeIcon) / 2}
+            size={v.nodeIcon}
+            stroke-width={1.5}
+          />
+        </g>
+      ))}
+    </svg>
+  ))}
+</div>
+
+<style>
+  /*
+   * Cores por tema: inativos em pipelineInactive (A1: #838E92 no claro; borderStrong no
+   * escuro); rota ativa, anéis, núcleo, nó de saída ativo e pulsos em ciano (brand.cyan, que
+   * é também o accent do escuro; no claro o ciano fica reservado à decoração, DESIGN.md 2).
+   */
+  .pipeline {
+    --pipe-active: var(--brand-cyan);
+    width: 100%;
+    pointer-events: none;
+  }
+  .pipeline__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .pipeline__svg--compact {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    .pipeline__svg--full {
+      display: none;
+    }
+    .pipeline__svg--compact {
+      display: block;
+    }
+  }
+
+  .pipe-halo {
+    opacity: var(--c-haloOpacity);
+  }
+  .pipeline stop {
+    stop-color: var(--pipe-active);
+  }
+  .pipe-line {
+    fill: none;
+    stroke: var(--c-pipelineInactive);
+    stroke-width: 1.5;
+  }
+  .pipe-line--active {
+    stroke: var(--pipe-active);
+  }
+  .pipe-ring {
+    fill: var(--c-background);
+    stroke: var(--pipe-active);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+  .pipe-node rect {
+    fill: var(--c-surface);
+    stroke: var(--c-pipelineInactive);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  .pipe-node :global(.pipe-icon) {
+    color: var(--c-muted);
+  }
+  .pipe-node--active rect,
+  .pipe-node--core rect {
+    stroke: var(--pipe-active);
+    stroke-width: 1.5;
+  }
+  .pipe-node--active :global(.pipe-icon),
+  .pipe-node--core :global(.pipe-icon) {
+    color: var(--pipe-active);
+  }
+  .pipe-node--core rect {
+    fill: var(--c-surfaceAlt);
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--pipe-active) calc(var(--c-haloOpacity) * 60%), transparent));
+  }
+
+  /*
+   * Pulsos: um traço curto (18% de cada conexão, pathLength 100) percorre as seis conexões,
+   * entradas a partir de 1,7s e saídas a partir de 2,4s, em ciclos de 3,6s com percurso de
+   * 0,7s (19,44% do ciclo), duas passadas e repouso (motion.hero.beams; valores inferidos a
+   * homologar no A7). Só com JavaScript e movimento permitido; no estado base ficam ocultos,
+   * então sem JS, com movimento reduzido, se a animação falhar e após as duas passadas o
+   * diagrama fica estático e completo.
+   */
+  .pipe-beam {
+    display: none;
+    fill: none;
+    stroke: var(--pipe-active);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 18 200;
+    stroke-dashoffset: 20;
+    filter: drop-shadow(0 0 3px var(--pipe-active));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-js]) .pipe-beam {
+      display: inline;
+      animation: pipe-beam 3.6s var(--easing-out) 1.7s 2;
+    }
+    :global(html[data-js]) .pipe-beam--out {
+      animation-delay: 2.4s;
+    }
+
+    /* Entrada (motion.hero.pipeline): nós esquerdos 0,7s; linhas 0,85s; núcleo 0,95s; nós
+       direitos 1,1s. Nós inteiros com opacidade e escala discreta; o resto só opacidade. */
+    .pipe-in {
+      animation: pipe-fade 500ms var(--easing-out) backwards;
+    }
+    .pipe-node {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation-name: pipe-node;
+    }
+    .pipe-in--left {
+      animation-delay: 700ms;
+    }
+    .pipe-in--lines {
+      animation-delay: 850ms;
+    }
+    .pipe-in--core {
+      animation-delay: 950ms;
+    }
+    .pipe-in--right {
+      animation-delay: 1100ms;
+    }
+  }
+  @keyframes pipe-beam {
+    0% {
+      stroke-dashoffset: 20;
+    }
+    19.444%,
+    100% {
+      stroke-dashoffset: -102;
+    }
+  }
+  @keyframes pipe-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes pipe-node {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+</style>

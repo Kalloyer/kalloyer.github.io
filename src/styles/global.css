@@ -3,7 +3,7 @@
 /*
  * Tokens de docs/design/design-tokens.json (fonte de verdade). Não crie valores
  * novos aqui: `npm run check` compara este arquivo com o JSON.
- * Escuro é o padrão; o claro entra com data-theme="light" (a troca é da 10.5).
+ * Escuro é o padrão; o claro entra com data-theme="light" (alternado pelo header desde a 10.5B.1).
  * 10.5A: escala e tokens semânticos de espaçamento (A13), larguras de leitura e
  * tipografia saem do JSON; só as famílias Hanken Grotesk e JetBrains Mono auto-hospedadas.
  */
@@ -46,6 +46,7 @@
   --c-focusRing: #00AAFC;
   --c-borderStrong: #2A3745;
   --c-reading: #C9D3DD;
+  --c-pipelineInactive: #2A3745;
   --c-headerBg: rgba(11,15,20,0.88);
   --c-dots: rgba(154,167,180,0.22);
   --c-sheen: rgba(232,238,244,0.045);
@@ -54,6 +55,7 @@
   --c-zoomBg: rgba(11,15,20,0.88);
   --c-logoInk: #FFFFFF;
   --c-haloOpacity: 1;
+  --brand-cyan: #00AAFC;
   --container: 1280px;
   --gutter: clamp(16px, 4vw, 48px);
   --radius-sm: 2px;
@@ -61,6 +63,32 @@
   --radius-lg: 8px;
   --focus-width: 2px;
   --focus-offset: 3px;
+  --focus-offset-inset: -4px;
+  /* Header (layout.header) e movimento (motion.duration, motion.easing) */
+  --header-height: 64px;
+  --header-offset: 16px;
+  /* Hero (layout.hero): colunas e largura do logo (184px; 84px até 760px). */
+  --hero-columns: 184px 1px minmax(0, 1fr) minmax(0, 520px);
+  --hero-logo-width: 184px;
+  --hero-logo-width-compact: 84px;
+  /* Pipeline do hero (layout.hero.pipelineMaxWidth*): 4ª coluna, segunda linha e compacto. */
+  --hero-pipeline-max: 520px;
+  --hero-pipeline-max-stacked: 560px;
+  --hero-pipeline-max-compact: 340px;
+  --easing-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-instant: 0ms;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 360ms;
+  --duration-entrance: 600ms;
+  --duration-underline: 250ms;
+  --duration-chevron: 300ms;
+  --duration-menu: 220ms;
+  --duration-expand: 400ms;
+  --duration-card-bar: 400ms;
+  --distance-reveal: 14px;
+  --distance-logo-segment: 36px;
+  --distance-text: 12px;
   /* Escala de espaçamento (space.*) */
   --space-4: 0.25rem;
   --space-8: 0.5rem;
@@ -84,6 +112,13 @@
   --space-hero-padding-bottom-compact: 56px;
   --space-skill-icon-column: 36px;
   --space-menu-link-target: 52px;
+  --space-nav-item-gap: 36px;
+  --space-button-padding-x: 20px;
+  --space-hero-padding-top: 80px;
+  --space-hero-column-gap: 3rem;
+  --space-hero-column-gap-compact: 36px;
+  --space-hero-row-gap: 40px;
+  --space-hero-row-gap-compact: 28px;
   /* Largura de leitura (layout.measure.*) */
   --measure-reading: 68ch;
   --measure-long: 74ch;
@@ -155,6 +190,7 @@
   --c-focusRing: #005A9E;
   --c-borderStrong: #BCC5C0;
   --c-reading: #1F2933;
+  --c-pipelineInactive: #838E92;
   --c-headerBg: rgba(246,247,245,0.9);
   --c-dots: rgba(11,15,20,0.16);
   --c-sheen: rgba(11,15,20,0.03);
@@ -225,10 +261,148 @@
     outline: var(--focus-width) solid var(--c-focusRing);
     outline-offset: var(--focus-offset);
   }
+  /*
+   * D4 (2026-12-20): contêineres que recebem foco programático (main e seções, com
+   * tabindex="-1") têm indicador discreto: 1px tracejado e interno, só quando o foco é
+   * visível (teclado). Os controles interativos mantêm o anel de 2px acima.
+   * 10.5B.4.R1: o indicador é desenhado pelo FocusFrame (último filho do contêiner), e não
+   * pelo outline do contêiner, cujo topo ficava sob o header fixo; o filete de cima é sticky
+   * e para abaixo do header com qualquer rolagem.
+   */
+  main[tabindex='-1'],
+  section[tabindex='-1'] {
+    position: relative;
+  }
+  /* Só quem tem o quadro dispensa o outline; um contêiner sem FocusFrame mantém o anel de 2px. */
+  main[tabindex='-1']:has(> .focus-frame):focus,
+  section[tabindex='-1']:has(> .focus-frame):focus {
+    outline: none;
+  }
+  .focus-frame {
+    display: none;
+    position: absolute;
+    inset: 0;
+    border: 1px dashed var(--c-focusRing);
+    border-top: 0;
+    pointer-events: none;
+  }
+  main[tabindex='-1']:focus-visible > .focus-frame,
+  section[tabindex='-1']:focus-visible > .focus-frame {
+    display: block;
+  }
+  .focus-frame__top {
+    position: sticky;
+    top: var(--header-cover);
+    display: block;
+    border-top: 1px dashed var(--c-focusRing);
+  }
+  /* Âncoras não ficam sob o header fixo (altura + 16px). */
+  html {
+    /* Altura coberta pelo header fixo; zero quando ele está no fluxo (10.5B.4 e R1). */
+    --header-cover: var(--header-height);
+    scroll-padding-top: calc(var(--header-cover) + var(--header-offset));
+  }
+  /* Até 860px sem header pronto, o header fica no fluxo (layout de recuperação, 10.5B.4). */
+  @media (max-width: 860px) {
+    html:not([data-header-ready]) {
+      --header-cover: 0px;
+    }
+  }
+  /*
+   * Idiomas (estratégia A): cada texto existe em par (data-l="pt" e data-l="en"), e o
+   * data-lang do <html> escolhe o visível. display: none tira o par inativo da árvore
+   * de acessibilidade, da busca na página e da ordem de foco. Sem JavaScript vale PT.
+   */
+  html:not([data-lang='en']) [data-l='en'],
+  html[data-lang='en'] [data-l='pt'] {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Estilos tipográficos nomeados (DESIGN.md seção 3.2) e primitivas de layout. */
 @layer components {
+  /*
+   * Botões de ação (DESIGN.md 5.1): primário em accent; secundário com borda accent e
+   * texto em text. Alvo de 44px, raio de 4px, texto bodyCompact; a seta desloca 2px.
+   */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-8);
+    min-height: var(--space-touch-target);
+    padding-inline: var(--space-button-padding-x);
+    border: 1px solid var(--c-accent);
+    border-radius: var(--radius-md);
+    font-size: var(--text-body-compact-size);
+    line-height: var(--text-body-compact-lh);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      color var(--duration-fast) var(--easing-out),
+      background-color var(--duration-fast) var(--easing-out),
+      border-color var(--duration-fast) var(--easing-out);
+  }
+  .btn--primary {
+    background: var(--c-accent);
+    color: var(--c-onAccent);
+  }
+  .btn--primary:hover {
+    background: var(--c-accentHover);
+    border-color: var(--c-accentHover);
+  }
+  .btn--primary:active {
+    background: var(--c-accentActive);
+    border-color: var(--c-accentActive);
+  }
+  .btn--secondary {
+    background: transparent;
+    color: var(--c-text);
+  }
+  .btn--secondary:hover {
+    background: var(--c-tint);
+  }
+  .btn--secondary:active {
+    background: var(--c-tintActive);
+  }
+  .btn__icon {
+    flex: none;
+    transition: transform var(--duration-fast) var(--easing-out);
+  }
+  .btn:hover .btn__icon--up-right {
+    transform: translate(2px, -2px);
+  }
+  .btn:hover .btn__icon--down {
+    transform: translateY(2px);
+  }
+  /* Link de pular: fora da tela até receber foco, então aparece acima do header. */
+  .skip-link {
+    position: fixed;
+    top: var(--space-8);
+    left: var(--space-8);
+    z-index: 100;
+    padding: var(--space-12) var(--space-16);
+    border-radius: var(--radius-md);
+    background: var(--c-surface);
+    color: var(--c-text);
+    text-decoration: none;
+    transform: translateY(calc(-100% - var(--space-16)));
+  }
+  .skip-link:focus-visible,
+  .skip-link:focus {
+    transform: none;
+  }
   .type-display {
     font-size: var(--text-display-size);
     line-height: var(--text-display-lh);

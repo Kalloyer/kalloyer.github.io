@@ -1,0 +1,9 @@
+---
+// Indicador discreto do foco programático (D4) para contêineres com tabindex="-1" (main e
+// seções), sem ficar encoberto pelo header fixo (10.5B.4.R1). Deve ser o último filho direto
+// do contêiner. Laterais e base: borda do próprio quadro; topo: um filete com position: sticky
+// que para logo abaixo do header (--header-cover) enquanto o topo do contêiner está sob ele,
+// com qualquer rolagem. Mesma aparência do D4: 1px tracejado, por dentro. Estilos em global.css.
+---
+
+<span class="focus-frame" aria-hidden="true"><span class="focus-frame__top"></span></span>

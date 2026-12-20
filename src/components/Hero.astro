@@ -1,0 +1,288 @@
+---
+// Hero (#home): DESIGN.md 4, 5 e 6; CONTENT_ARCHITECTURE 2.3, 5.7 e 7.2.
+// Logo grande e divisor decorativos; nome (h1), posicionamento, cargo, descrição,
+// tecnologias e as ações "projetos" (#work) e "currículo" (PDF do idioma ativo).
+// Pipeline decorativo na quarta coluna (na segunda linha até 1279px; compacto até 760px),
+// sobre a grade pontilhada com máscara e a faixa diagonal (10.5B.3). Entrada em CSS (D2): o estado final é o estado base; a animação só
+// roda com movimento permitido e parte de "invisível" por animation-fill-mode: backwards,
+// então sem animação (ou se ela falhar) tudo aparece desde o primeiro quadro.
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import ArrowDownToLine from '@lucide/astro/icons/arrow-down-to-line';
+import Logo from './Logo.astro';
+import Pipeline from './Pipeline.astro';
+import FocusFrame from './FocusFrame.astro';
+import T from './T.astro';
+import { t, LANG_TAG } from '../i18n';
+import { RESUME } from '../data/links';
+
+// Nome igual nos dois idiomas, uma linha por palavra (como nas capturas homologadas);
+// o texto continua íntegro no h1 ("Kalleu Ribeiro").
+if (t('pt', 'hero.name') !== t('en', 'hero.name')) {
+  throw new Error('hero.name difere entre os idiomas: o hero renderiza o nome uma vez só');
+}
+const nameParts = t('pt', 'hero.name').split(' ');
+const langs = ['pt', 'en'] as const;
+---
+
+<section id="home" class="hero" tabindex="-1" aria-labelledby="hero-name">
+  <div class="hero__grid container-page">
+    <div class="hero__logo" aria-hidden="true">
+      <Logo class="hero__mark" />
+    </div>
+    <div class="hero__divider" aria-hidden="true"></div>
+    <div class="hero__text">
+      <h1 id="hero-name" class="hero__name type-display">
+        {
+          nameParts.map((part, i) => (
+            <Fragment>
+              {i > 0 && ' '}
+              <span class="hero__name-line">{part}</span>
+            </Fragment>
+          ))
+        }
+      </h1>
+      <p class="hero__positioning type-lead hero__in" style="--in: 4"><T k="hero.positioning" lang="en" /></p>
+      <p class="hero__role hero__in" style="--in: 5"><T k="hero.role" /></p>
+      <p class="hero__lead hero__in" style="--in: 6"><T k="hero.lead" /></p>
+      <p class="hero__stack type-label hero__in" style="--in: 7"><T k="hero.stack" /></p>
+      <div class="hero__actions hero__in" style="--in: 8">
+        <a class="btn btn--primary" href="#work" data-smooth-anchor>
+          <T k="hero.cta.projects" />
+          <ArrowUpRight class="btn__icon btn__icon--up-right" size={18} aria-hidden="true" />
+        </a>
+        {
+          langs.map((l) => (
+            <a
+              class="btn btn--secondary"
+              data-l={l}
+              lang={LANG_TAG[l]}
+              href={RESUME[l]}
+              type="application/pdf"
+              download
+            >
+              <span>{t(l, 'hero.cta.resume')}</span>
+              <ArrowDownToLine class="btn__icon btn__icon--down" size={18} aria-hidden="true" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+    <div class="hero__pipeline">
+      <Pipeline />
+    </div>
+  </div>
+  <FocusFrame />
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    /* --header-cover (global.css): altura do header fixo, zero quando ele está no fluxo. */
+    padding-top: calc(var(--header-cover) + var(--space-hero-padding-top));
+    padding-bottom: var(--space-hero-padding-bottom);
+    /* Centro da máscara da grade: a região do pipeline em cada faixa do layout. */
+    --dots-mask: radial-gradient(ellipse 62% 66% at 76% 40%, #000 0, rgb(0 0 0 / 0.55) 45%, transparent 100%);
+  }
+  /*
+   * Decoração do hero (DESIGN.md 9; color.*.dots e sheen), atrás do conteúdo e estática:
+   * grade pontilhada de 28px com máscara elíptica e faixa diagonal (cerca de 18 graus da
+   * vertical, a partir de 73% da largura no topo), medidas nas capturas homologadas.
+   */
+  .hero::before,
+  .hero::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .hero::before {
+    inset: 0;
+    background-image: radial-gradient(circle at center, var(--c-dots) 1px, transparent 1.5px);
+    background-size: 28px 28px;
+    mask-image: var(--dots-mask);
+  }
+  .hero::after {
+    top: 0;
+    bottom: 0;
+    left: 73%;
+    width: 26%;
+    background: linear-gradient(90deg, var(--c-sheen), transparent);
+    transform: skewX(-18deg);
+    transform-origin: top left;
+    mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+  }
+  .hero__pipeline {
+    grid-column: 4;
+    align-self: center;
+    width: 100%;
+    max-width: var(--hero-pipeline-max);
+    min-width: 0;
+  }
+  /* layout.hero.columns: logo, divisor, texto e pipeline. */
+  .hero__grid {
+    display: grid;
+    grid-template-columns: var(--hero-columns);
+    column-gap: var(--space-hero-column-gap);
+    align-items: center;
+  }
+  .hero__logo :global(.hero__mark) {
+    width: var(--hero-logo-width);
+    height: auto;
+  }
+  .hero__divider {
+    align-self: stretch;
+    width: 1px;
+    background: var(--c-borderStrong);
+  }
+  .hero__text {
+    align-self: start;
+    min-width: 0;
+  }
+  .hero__name {
+    margin: 0;
+    color: var(--c-text);
+  }
+  .hero__name-line {
+    display: block;
+  }
+  .hero__positioning {
+    margin: var(--space-24) 0 0;
+    color: var(--c-text);
+  }
+  .hero__role {
+    margin: var(--space-4) 0 0;
+    color: var(--c-text);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-lh);
+    font-weight: 500;
+  }
+  .hero__lead {
+    max-width: var(--measure-highlight-max);
+    margin: var(--space-24) 0 0;
+    color: var(--c-text);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-lh);
+  }
+  .hero__stack {
+    margin: var(--space-16) 0 0;
+    color: var(--c-accent);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-12);
+    margin-top: var(--space-32);
+  }
+
+  @media (max-width: 1279px) {
+    .hero {
+      --dots-mask: radial-gradient(ellipse 60% 60% at 70% 72%, #000 0, rgb(0 0 0 / 0.55) 45%, transparent 100%);
+    }
+    .hero__grid {
+      grid-template-columns: var(--hero-logo-width) 1px minmax(0, 1fr);
+      column-gap: var(--space-hero-column-gap-compact);
+      row-gap: var(--space-hero-row-gap);
+    }
+    /* Segunda linha, a partir da coluna do texto (captura de 1024px). */
+    .hero__pipeline {
+      grid-column: 3;
+      grid-row: 2;
+      justify-self: start;
+      max-width: var(--hero-pipeline-max-stacked);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .hero {
+      padding-top: calc(var(--header-cover) + var(--space-hero-padding-top-compact));
+      padding-bottom: var(--space-hero-padding-bottom-compact);
+      --dots-mask: radial-gradient(ellipse 80% 45% at 50% 78%, #000 0, rgb(0 0 0 / 0.55) 45%, transparent 100%);
+    }
+    .hero__grid {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0;
+    }
+    .hero__pipeline {
+      grid-column: 1;
+      grid-row: auto;
+      justify-self: center;
+      max-width: var(--hero-pipeline-max-compact);
+      margin-top: var(--space-hero-row-gap-compact);
+    }
+    .hero__logo :global(.hero__mark) {
+      width: var(--hero-logo-width-compact);
+    }
+    .hero__divider {
+      display: none;
+    }
+    .hero__name {
+      margin-top: var(--space-24);
+    }
+    .hero__actions {
+      flex-direction: column;
+    }
+    .hero__actions .btn {
+      width: 100%;
+    }
+  }
+
+  /*
+   * Entrada (motion.hero): segmentos do K em 0,05/0,13/0,21/0,29 s (600 ms, 36px na
+   * diagonal); divisor 0,35 s; nome 0,45 e 0,52 s; texto 0,62 a 0,82 s (500 ms, 12px).
+   * Os 500 ms do nome e do texto vêm de DESIGN.md 6 ("cada linha sobe 12 px com opacidade
+   * (500 ms)"), sem token próprio em motion.duration; os atrasos, de motion.hero (texto).
+   * Divisor em scaleY a partir do topo e a direção diagonal do K: escolhas a confirmar no A7.
+   * Só com movimento permitido; fill-mode backwards mantém o estado final como base.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__logo :global(.k-seg) {
+      animation: hero-seg var(--duration-entrance) var(--easing-out) backwards;
+    }
+    .hero__logo :global(.k-stem-top) {
+      animation-delay: 50ms;
+    }
+    .hero__logo :global(.k-arm) {
+      animation-delay: 130ms;
+    }
+    .hero__logo :global(.k-stem-bottom) {
+      animation-delay: 210ms;
+    }
+    .hero__logo :global(.k-pipeline) {
+      animation-delay: 290ms;
+    }
+    .hero__divider {
+      transform-origin: top;
+      animation: hero-divider var(--duration-entrance) var(--easing-out) 350ms backwards;
+    }
+    .hero__name-line {
+      animation: hero-text 500ms var(--easing-out) 450ms backwards;
+    }
+    .hero__name-line + .hero__name-line {
+      animation-delay: 520ms;
+    }
+    .hero__in {
+      /* --in: 4 a 8 -> 0,62; 0,67; 0,72; 0,77; 0,82 s */
+      animation: hero-text 500ms var(--easing-out) calc(420ms + var(--in) * 50ms) backwards;
+    }
+  }
+  @keyframes hero-seg {
+    from {
+      opacity: 0;
+      transform: translate(calc(-1 * var(--distance-logo-segment)), calc(-1 * var(--distance-logo-segment)));
+    }
+  }
+  @keyframes hero-divider {
+    from {
+      opacity: 0;
+      transform: scaleY(0);
+    }
+  }
+  @keyframes hero-text {
+    from {
+      opacity: 0;
+      transform: translateY(var(--distance-text));
+    }
+  }
+</style>

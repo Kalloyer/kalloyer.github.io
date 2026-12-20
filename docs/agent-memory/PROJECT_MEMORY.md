@@ -11,7 +11,8 @@ Memória estável do projeto. Atualize só com informação durável e confirmad
 - Ambiente local (migração concluída em 2026-12-20): Ubuntu no WSL2, rede NAT com encaminhamento de localhost (o navegador do Windows abre `127.0.0.1:5177` e `:4177`), Google Chrome do sistema para testes e automação, `core.autocrlf=input` só no `.git/config` local (o `.gitattributes` fixa `eol=lf`) e lista de termos restritos fora do repositório via `RESTRICTED_TERMS_FILE`.
 - Fontes auto-hospedadas em `public/fonts/` (Hanken Grotesk variável; JetBrains Mono Regular e Medium estáticos), OFL-1.1; origem e hashes em `THIRD_PARTY_NOTICES.md`.
 - Operação local (10.4C): `make setup|up|down|restart|status|logs|check|build|preview|preview-down`. Dev em `http://127.0.0.1:5177/` (strictPort, loopback, segundo plano, logs em `.astro/dev.log`); preview em `http://127.0.0.1:4177/`. Node da `.nvmrc` via `scripts/with-node.sh`, telemetria do Astro desligada. `make down` só encerra o processo verificado como do projeto (PID do `.astro/dev.json`, cwd, comando e dono da porta); nunca mata terceiros pela porta.
-- Fundação visual (10.5A): `global.css` expõe `--space-*`, `--space-<componente>` (A13), `--measure-*`, `--text-<papel>-{size,lh,ls,weight}`, `.type-*`, `.container-page`, `.section-y`, `.measure-*`, tudo derivado de `design-tokens.json` e conferido por `npm run check`. A13: implementada, aguardando 10.5B.H; 40 px sem origem.
+- Fundação visual (10.5A): `global.css` expõe `--space-*`, `--space-<componente>` (A13), `--measure-*`, `--text-<papel>-{size,lh,ls,weight}`, `.type-*`, `.container-page`, `.section-y`, `.measure-*`, tudo derivado de `design-tokens.json` e conferido por `npm run check`. A13: implementada, homologação na HV.02 (inclui a decisão definitiva dos 40 px, origem provável `heroRowGap`).
+- Idiomas (desde a 10.5B.1): textos em `src/i18n/<pt-BR|en-US>/<seção>.json`, só com conteúdo aprovado, renderizados em par por `T.astro` (`data-l` e `lang` próprios); `data-lang` no `<html>` escolhe o par visível; o build falha sem paridade (`src/i18n/parity.js`). Preferências em `localStorage`: `kr-theme` e `kr-lang`; `?lang` não grava. Texto igual nos dois idiomas é renderizado uma vez (nome, tecnologias); o posicionamento leva `lang="en-US"`. Hrefs por idioma ficam em `src/data/links.ts`, não em `src/i18n`.
 - Testes (10.4D): `make test` (build, `node --test tests/unit/`, Playwright em `tests/e2e/` com servidor estático na 4178 e Chrome do sistema) e `make validate` (check, build, testes, `npm audit`, `bash -n`/ShellCheck, `git diff --check`). `@playwright/test` 1.65.2 (Apache-2.0) é a única dependência de desenvolvimento. `scripts/devctl.sh` prova posse da porta (PID, cwd, comando `astro`, dono da porta, instante de início) antes de qualquer sinal e falha de forma segura se não comprovar. Termos restritos: só com `RESTRICTED_TERMS_FILE`.
 
 ## Fontes de verdade
@@ -25,9 +26,11 @@ Memória estável do projeto. Atualize só com informação durável e confirmad
 - Scroll-spy em 35% da janela, sujeito à validação do header (A10); `aria-current="location"` só no link ativo.
 - Bash e Git são texto; Kubernetes e Helm fora do Git até confirmar as marcas.
 - Container fluido de até 1280 px; tema escuro padrão.
+- Homologação visual final HV.01 a HV.15 antes do deploy da 10.7 (`docs/HOMOLOGACAO_VISUAL_FINAL.md`); testes não substituem a homologação humana.
 
 ## Regras críticas
 
 - Sem materiais privados, sem novas dependências nem overrides sem aprovação e sem publicação sem autorização (ver `AGENTS.md`).
 - `src/styles/global.css` espelha `design-tokens.json`; `npm run check` falha se divergirem.
-- Pendências de design: A1 a A10 a implementar; A13 implementada, com homologação pendente na 10.5B.H e o 40 px sem origem a decidir (`DESIGN.md` seção 12).
+- Pendências de design: A1, A9 e A13 implementados e aguardando homologação (HV); A2 a A4, A6, A7, A8 e A10 a implementar nas rodadas previstas; A5 na 10.5I (`DESIGN.md` seção 12).
+- Componentes da 10.5B: `SiteHeader`, `Hero`, `Pipeline`, `FocusFrame` (indicador de foco de contêineres; obrigatório em seções com `tabindex="-1"`), `T` e `HeadPreferences`.

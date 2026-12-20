@@ -6,7 +6,7 @@ Site pessoal bilíngue (PT-BR padrão, EN-US na mesma URL), página única, prev
 
 ## Estado
 
-Etapas 10.4B a 10.5A: stack técnica, operação local (Makefile, porta 5177) e infraestrutura de testes e validação configuradas (Astro, TypeScript, Tailwind CSS 4, Lucide e fontes auto-hospedadas); a 10.5A acrescentou a fundação visual em `src/styles/global.css` (variáveis de espaçamento e de leitura, estilos `.type-*` e primitivas de layout, todos gerados a partir de `design-tokens.json`; A13 implementada, aguardando a homologação 10.5B.H), com uma página técnica mínima que valida o build. **A interface definitiva ainda não foi implementada.**
+Etapas 10.4B a 10.5A: stack técnica, operação local (Makefile, porta 5177) e infraestrutura de testes e validação configuradas (Astro, TypeScript, Tailwind CSS 4, Lucide e fontes auto-hospedadas); a 10.5A acrescentou a fundação visual em `src/styles/global.css` (variáveis de espaçamento e de leitura, estilos `.type-*` e primitivas de layout, todos gerados a partir de `design-tokens.json`; A13 implementada, aguardando a homologação na HV.02), com uma página técnica mínima que valida o build. A 10.5B implementou o header, o hero e o pipeline (composição geral aprovada; homologações específicas pendentes). As demais seções ainda não foram implementadas.
 
 **GitHub Pages:** o GitHub habilitou o serviço automaticamente ao primeiro push (repositórios `usuário.github.io`) e não permite desativá-lo. A configuração foi corrigida para a fonte **GitHub Actions** e a publicação inicial foi retirada (Unpublish site); o domínio não serve conteúdo. O serviço continua existente. Não há workflow de deploy; a publicação definitiva fica condicionada à etapa 10.7.
 
@@ -16,7 +16,8 @@ Etapas 10.4B a 10.5A: stack técnica, operação local (Makefile, porta 5177) e 
 AGENTS.md                 regras permanentes para agentes de código
 package.json              dependências (versões exatas) e scripts; package-lock.json versionado
 astro.config.mjs          Astro estático, site https://kalloyer.github.io/, base /
-src/                      página técnica (src/pages) e src/styles/global.css (tokens)
+src/                      página (src/pages), componentes (src/components), textos bilíngues (src/i18n),
+                          links (src/data), scripts (src/scripts) e src/styles/global.css (tokens)
 scripts/check-tokens.mjs  confere global.css contra design-tokens.json
 scripts/with-node.sh      executa comandos com o Node da .nvmrc (telemetria desligada)
 scripts/devctl.sh         controle seguro dos servidores de dev e preview
@@ -67,13 +68,14 @@ make validate  # check, build, testes, npm audit, bash -n/ShellCheck e git diff 
 
 `make test` gera o `dist/` e roda `npm test`: `node --test tests/unit/` (tokens, assets, política, `devctl`) e `playwright test` (specs em `tests/e2e/`, com servidor estático próprio em `127.0.0.1:4178`, distinto do dev e do preview). `make validate` encadeia check, build, testes, `npm audit`, `bash -n` e ShellCheck (se instalado) em `scripts/*.sh` e `git diff --check`; qualquer falha interrompe com código de saída diferente de zero e só uma execução completa imprime `validate: OK`.
 
-Cobertura atual (só a página técnica; não há testes de componentes da 10.5):
+Cobertura atual (fundação e 10.5B):
 
 - tokens: `global.css` e as tabelas 2.1 e 2.2 do `DESIGN.md` iguais a `design-tokens.json`;
 - assets: manifesto SHA-256 (`tests/fixtures/assets.sha256`), hashes do inventário de imagens e de fontes, ausência de Kubernetes, Helm e Bash/GNU;
 - política: Astro estático sem adapter, versões exatas, sem workflows, sem material privado, caminhos locais, e-mails ou credenciais versionados;
 - `devctl.sh`: estados parado, obsoleto, terceiro, sem posse da porta, comprovado, com o diretório de estado e as portas injetados para nunca tocar o servidor real;
 - fundação (10.5A): `global.css` e a tabela 3.2 do `DESIGN.md` iguais ao JSON (a verificação falha em divergência, provado por mutação), mapeamento A13, fontes só locais; no navegador, os 12 estilos tipográficos em 320 e 1440 px, as variáveis e as primitivas, e as três faces carregadas de `/fonts/`;
+- 10.5B: header (navegação, idiomas, tema, menu, A9 e recuperação da inicialização), hero, pipeline (A1, animações, estado estático), integração em 12 larguras nos dois temas e idiomas, foco dos contêineres (`FocusFrame`), teclado, ausência de JavaScript e HTML interrompido (`header`, `hero`, `pipeline` e `integration` em `tests/e2e/`);
 - navegador: carga 200, só requisições locais (hosts externos abortados e contados), sem falhas, 4xx ou erros de console, fontes locais, ícones Lucide, tokens e contraste nos dois temas, sete larguras do `DESIGN.md` sem rolagem horizontal, `prefers-reduced-motion` (a página técnica não tem animações; o teste confirma que nenhuma roda).
 
 Limitações: o Playwright usa o Google Chrome do sistema (`channel: 'chrome'`; `CHROME_PATH` aponta outro executável), pois nenhum navegador é baixado; a varredura de termos restritos só roda com a variável `RESTRICTED_TERMS_FILE` apontando para a lista privada (nunca versionada; só a contagem é impressa); a prova de identidade do `devctl.sh` tem uma janela residual (TOCTOU) entre a verificação e o sinal, minimizada por refazer a prova antes de cada sinal; o stop nativo do Astro não é usado, só sinais próprios (TERM, depois KILL) com a prova refeita antes de cada um. O modo de teste do `devctl.sh` exige `DEVCTL_STATE_DIR` e a porta do tipo juntos e recusa as portas 5177 e 4177 e o diretório `.astro`.

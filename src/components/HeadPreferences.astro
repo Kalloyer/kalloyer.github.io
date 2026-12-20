@@ -1,0 +1,61 @@
+---
+// Script bloqueante do <head> (CONTENT_ARCHITECTURE 5.4 e 6.2): aplica tema, idioma e o
+// marcador de JavaScript antes da primeira pintura. Inline, como no protótipo homologado;
+// a escolha entre inline com hash e arquivo próprio (P5) fica para a política de
+// segurança de conteúdo. Idioma: ?lang válido > preferência salva > PT-BR (AC-I8); o
+// parâmetro não grava nada. Tema: preferência salva > escuro (O1). Sem cookies.
+//
+// Aprimoramento progressivo (decisão de 2026-12-20, 10.5B.1.R1): data-js só anuncia que
+// há script; os controles e o menu dependem de data-header-ready, que o header marca ao
+// concluir a inicialização. Módulos rodam antes do DOMContentLoaded: se nesse momento o
+// header não estiver pronto (falha ao carregar ou ao iniciar), data-js sai e a página
+// volta ao layout sem JavaScript (A9), com os rótulos e o título no idioma ativo (aplicados
+// já durante a análise do HTML; ver applyEn).
+---
+
+<script is:inline>
+  (function () {
+    var root = document.documentElement;
+    root.setAttribute('data-js', '');
+    var read = function (key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    };
+    if (read('kr-theme') === 'light') root.setAttribute('data-theme', 'light');
+    var param = null;
+    try {
+      param = new URLSearchParams(location.search).get('lang');
+    } catch (e) {}
+    var saved = read('kr-lang');
+    var lang = param === 'en' || param === 'pt' ? param : saved === 'en' || saved === 'pt' ? saved : 'pt';
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang === 'en' ? 'en-US' : 'pt-BR');
+    // Rótulos e título em EN (10.5B.4.R1): aplicados à medida que o header é analisado, sem
+    // esperar o DOMContentLoaded, que não dispara se o HTML for interrompido. Com o header
+    // pronto, o módulo dele reaplica os mesmos valores; em PT o HTML já vem certo.
+    var applyEn = function () {
+      // Se o idioma já foi trocado (header pronto antes do DOMContentLoaded), não reaplica EN.
+      if (root.getAttribute('data-lang') !== 'en') return;
+      var labelled = document.querySelectorAll('[data-label-en]');
+      for (var i = 0; i < labelled.length; i += 1) labelled[i].setAttribute('aria-label', labelled[i].getAttribute('data-label-en'));
+      var header = document.getElementById('site-header');
+      var title = header && header.getAttribute('data-title-en');
+      // Só quando difere: trocar o título gera nova mutação e o observador dispararia de novo.
+      if (title && document.title !== title) document.title = title;
+    };
+    var watcher = null;
+    if (lang === 'en' && typeof MutationObserver === 'function') {
+      watcher = new MutationObserver(applyEn);
+      watcher.observe(root, { childList: true, subtree: true });
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      if (watcher) watcher.disconnect();
+      if (root.hasAttribute('data-header-ready')) return;
+      root.removeAttribute('data-js');
+      if (lang === 'en') applyEn();
+    });
+  })();
+</script>

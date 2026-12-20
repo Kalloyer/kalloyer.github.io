@@ -1,0 +1,641 @@
+// 10.5B.1: header, navegação, menu recolhido, idiomas, tema e A9 (DESIGN.md 4, 5 e 7;
+// CONTENT_ARCHITECTURE 3 e 5; decisões de 2026-12-20).
+import { test, expect } from '@playwright/test';
+
+const ORIGIN = 'http://127.0.0.1:4178';
+const VIEWPORTS = [
+  [320, 720],
+  [390, 844],
+  [430, 932],
+  [768, 1024],
+  [1024, 768],
+  [1440, 900],
+  [1920, 1080],
+];
+const NAV = {
+  pt: ['Sobre', 'Experiência', 'Projetos', 'Competências', 'Contato'],
+  en: ['About', 'Experience', 'Work', 'Skills', 'Contact'],
+};
+const TITLE = {
+  pt: 'Kalleu Ribeiro | Engenharia de Dados e Engenharia de Soluções',
+  en: 'Kalleu Ribeiro | Data Engineering and Solutions Engineering',
+};
+
+/** Abre a página com só a origem local liberada e registra erros de console e de página. */
+async function open(page, path = '/') {
+  const errors = [];
+  page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.route('**/*', (route) => (route.request().url().startsWith(ORIGIN) ? route.continue() : route.abort()));
+  await page.goto(path);
+  await page.evaluate(() => document.fonts.ready);
+  return errors;
+}
+
+const box = (locator) => locator.evaluate((el) => {
+  const r = el.getBoundingClientRect();
+  return { x: r.x, y: r.y, w: r.width, h: r.height, right: r.right, bottom: r.bottom };
+});
+
+test.describe('estrutura e ordem de foco', () => {
+  test('desktop: link de pular, logo, cinco âncoras, PT, EN e tema, nessa ordem', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    const order = [];
+    for (let i = 0; i < 9; i += 1) {
+      await page.keyboard.press('Tab');
+      order.push(await page.evaluate(() => {
+        const el = document.activeElement;
+        return el.getAttribute('href') ?? el.dataset.langOption ?? (el.hasAttribute('data-theme-toggle') ? 'theme' : el.tagName);
+      }));
+    }
+    expect(order).toEqual(['#main', '#home', '#about', '#experience', '#work', '#skills', '#contact', 'pt', 'en']);
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.activeElement.hasAttribute('data-theme-toggle'))).toBe(true);
+    await expect(page.locator('[data-menu-toggle]')).toBeHidden();
+  });
+
+  test('o link de pular aparece com o foco e leva o foco ao main', async ({ page }) => {
+    await open(page);
+    const skip = page.locator('.skip-link');
+    await page.keyboard.press('Tab');
+    await expect(skip).toBeFocused();
+    await expect(skip).toHaveText('Ir para o conteúdo principal', { useInnerText: true });
+    expect((await box(skip)).y).toBeGreaterThanOrEqual(0);
+    await page.keyboard.press('Enter');
+    await expect(page.locator('main#main')).toBeFocused();
+  });
+
+  test('ids e rótulos: header, navegação nomeada, grupo de idioma e nomes acessíveis', async ({ page }) => {
+    await open(page);
+    await expect(page.locator('header#site-header')).toHaveCount(1);
+    await expect(page.getByRole('navigation', { name: 'Navegação principal' })).toHaveCount(1);
+    await expect(page.getByRole('group', { name: 'Idioma' })).toHaveCount(1);
+    await expect(page.getByRole('link', { name: 'Kalleu Ribeiro, início' })).toHaveAttribute('href', '#home');
+    await expect(page.getByRole('button', { name: 'PT Português (Brasil)' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: 'EN English (US)' })).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByRole('button', { name: 'Tema claro' })).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('.lang__sep')).toHaveAttribute('aria-hidden', 'true');
+    // Logo, sol, lua, menu e fechar: todos decorativos.
+    await expect(page.locator('.site-header svg[aria-hidden="true"]')).toHaveCount(5);
+  });
+
+  test('sem seções reais, nenhum link fica ativo e um fragmento inexistente não gera erro', async ({ page }) => {
+    const errors = await open(page, '/#inexistente');
+    await expect(page.locator('[aria-current]')).toHaveCount(0);
+    await page.evaluate(() => { location.hash = '#about'; });
+    await expect(page.locator('[aria-current]')).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe('medidas do desktop (DESIGN.md 4 e 5; protótipo homologado)', () => {
+  test('1440: header de 64px, logo de 32px, itens a 36px, nav centralizada e controles de 44px', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    const header = await box(page.locator('#site-header'));
+    expect(header.h).toBe(64);
+    expect(await page.locator('#site-header').evaluate((el) => getComputedStyle(el).position)).toBe('fixed');
+    const logo = await box(page.locator('.site-header__mark'));
+    expect(logo.h).toBe(32);
+    expect(logo.x).toBe(80);
+    const logoLink = await box(page.locator('.site-header__logo'));
+    expect(logoLink.w).toBeGreaterThanOrEqual(44);
+    expect(logoLink.h).toBeGreaterThanOrEqual(44);
+    const links = await page.locator('.site-nav__link').evaluateAll((els) => els.map((el) => el.getBoundingClientRect()).map((r) => [r.left, r.right]));
+    for (let i = 1; i < links.length; i += 1) expect(Math.round(links[i][0] - links[i - 1][1])).toBe(36);
+    const tools = await box(page.locator('.site-tools'));
+    expect(tools.right).toBe(1360);
+    for (const sel of ['[data-lang-option="pt"]', '[data-lang-option="en"]', '[data-theme-toggle]']) {
+      const b = await box(page.locator(sel));
+      expect([b.w, b.h], sel).toEqual([44, 44]);
+    }
+    const en = await box(page.locator('[data-lang-option="en"]'));
+    const theme = await box(page.locator('[data-theme-toggle]'));
+    expect(theme.x - en.right).toBe(16);
+    const nav = await box(page.locator('.site-nav__list'));
+    const center = (logo.right + tools.x) / 2;
+    expect(Math.abs(nav.x + nav.w / 2 - center)).toBeLessThan(1.5);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop)).toBe('80px');
+  });
+
+  test('até 1099px os itens ficam a 24px e os controles a 8px', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await open(page);
+    const links = await page.locator('.site-nav__link').evaluateAll((els) => els.map((el) => el.getBoundingClientRect()).map((r) => [r.left, r.right]));
+    for (let i = 1; i < links.length; i += 1) expect(Math.round(links[i][0] - links[i - 1][1])).toBe(24);
+    const en = await box(page.locator('[data-lang-option="en"]'));
+    const theme = await box(page.locator('[data-theme-toggle]'));
+    expect(theme.x - en.right).toBe(8);
+  });
+
+  test('hover em um item: cor text e sublinhado de 2px em accent', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    const link = page.locator('.site-nav__link').first();
+    const before = await link.evaluate((el) => getComputedStyle(el).color);
+    await link.hover();
+    await page.waitForTimeout(400);
+    const s = await link.evaluate((el) => {
+      const after = getComputedStyle(el, '::after');
+      const root = getComputedStyle(document.documentElement);
+      return { color: getComputedStyle(el).color, h: after.height, transform: after.transform, bg: after.backgroundColor, text: root.getPropertyValue('--c-text').trim() };
+    });
+    expect(s.color).not.toBe(before);
+    expect(s.h).toBe('2px');
+    expect(s.transform).toBe('matrix(1, 0, 0, 1, 0, 0)');
+    expect(s.bg).toBe('rgb(0, 170, 252)');
+  });
+});
+
+test.describe('menu recolhido até 860px', () => {
+  test('390: abre com foco no primeiro link, cinco alvos de 52px e marcador só no ativo', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page);
+    const button = page.getByRole('button', { name: 'Menu' });
+    await expect(button).toBeVisible();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(button).toHaveAttribute('aria-controls', 'site-nav');
+    await expect(page.locator('#site-nav')).toBeHidden();
+    // Fechado, o painel não entra na ordem de foco: depois do tema vem o menu.
+    await page.locator('[data-theme-toggle]').focus();
+    await page.keyboard.press('Tab');
+    await expect(button).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('.site-nav__link').first()).toBeFocused();
+    const rows = await page.locator('.site-nav__link').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+    expect(rows).toEqual([52, 52, 52, 52, 52]);
+    const panel = await box(page.locator('#site-nav'));
+    expect([panel.x, panel.y, panel.w]).toEqual([0, 64, 390]);
+    // Linhas no contêiner (16px de margem a 390) e texto a 24px do início da linha.
+    const first = await box(page.locator('.site-nav__link').first());
+    expect([first.x, first.w]).toEqual([16, 358]);
+    for (const sel of ['[data-lang-option="pt"]', '[data-lang-option="en"]', '[data-theme-toggle]']) await expect(page.locator(sel)).toBeVisible();
+    // Sem armadilha de foco nem trava de rolagem.
+    expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe('visible');
+  });
+
+  test('Esc fecha e devolve o foco ao botão; navegar fecha; acima de 860px fecha', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page);
+    const button = page.locator('[data-menu-toggle]');
+    // Esc com o menu fechado não faz nada.
+    await page.keyboard.press('Escape');
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await button.click();
+    await page.keyboard.press('Escape');
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(button).toBeFocused();
+    await button.click();
+    await page.locator('.site-nav__link').nth(2).click();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#site-nav')).toBeHidden();
+    await button.click();
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await expect(button).toBeHidden();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#site-nav')).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('#site-nav')).toBeHidden();
+  });
+
+  test('o menu continua recolhendo com movimento reduzido', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page);
+    await expect(page.locator('[data-menu-toggle]')).toBeVisible();
+    await expect(page.locator('#site-nav')).toBeHidden();
+  });
+});
+
+test.describe('A9: sem JavaScript', () => {
+  for (const [width, height] of VIEWPORTS) {
+    test(`${width}px: as cinco âncoras visíveis, sem controles inoperantes e sem rolagem horizontal`, async ({ browser }) => {
+      const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width, height } });
+      const page = await context.newPage();
+      await page.goto('/');
+      // PT/EN, tema e menu não funcionam sem script: ficam ocultos e fora da árvore de acessibilidade.
+      for (const sel of ['[data-menu-toggle]', '[data-theme-toggle]', '[data-lang-option="pt"]', '[data-lang-option="en"]', '.lang']) {
+        await expect(page.locator(sel), sel).toBeHidden();
+      }
+      expect(await page.getByRole('button').count()).toBe(0);
+      const links = page.locator('.site-nav__link');
+      await expect(links).toHaveCount(5);
+      for (const link of await links.all()) {
+        await expect(link).toBeVisible();
+        const b = await box(link);
+        expect(b.right).toBeLessThanOrEqual(width);
+        expect(b.h).toBeGreaterThanOrEqual(44);
+      }
+      // O par EN fica oculto sem JavaScript (padrão PT).
+      await expect(page.locator('.site-nav [data-l="en"]').first()).toBeHidden();
+      const m = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+      expect(m[0]).toBeLessThanOrEqual(m[1]);
+      await context.close();
+    });
+  }
+});
+
+/** Confere o layout de recuperação: links acessíveis e nenhum controle inoperante. */
+async function expectFallback(page, width) {
+  await expect(page.locator('html')).not.toHaveAttribute('data-js', /.*/);
+  await expect(page.locator('html')).not.toHaveAttribute('data-header-ready', /.*/);
+  expect(await page.getByRole('button').count()).toBe(0);
+  const links = page.getByRole('navigation').getByRole('link');
+  await expect(links).toHaveCount(5);
+  for (const link of await links.all()) {
+    await expect(link).toBeVisible();
+    expect((await box(link)).right).toBeLessThanOrEqual(width);
+  }
+  // A navegação alternativa funciona pelo teclado: o Tab chega aos cinco links depois do logo.
+  await page.locator('.site-header__logo').focus();
+  await page.keyboard.press('Tab');
+  await expect(links.first()).toBeFocused();
+  const m = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+  expect(m[0]).toBeLessThanOrEqual(m[1]);
+}
+
+test.describe('falha na inicialização do script do header', () => {
+  for (const width of [390, 1440]) {
+    test(`${width}px: erro ao iniciar devolve o layout sem JavaScript, com os links acessíveis`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      // matchMedia é usado na inicialização do header: falhar aqui interrompe o módulo.
+      await page.addInitScript(() => {
+        window.matchMedia = () => { throw new Error('falha simulada'); };
+      });
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(String(e)));
+      await page.goto('/');
+      expect(errors.join()).toContain('falha simulada');
+      await expectFallback(page, width);
+    });
+  }
+
+  test('exceção no meio da inicialização (depois de listeners registrados) também recupera o layout', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    // matchMedia sem addEventListener (como em navegadores antigos): o erro surge depois de
+    // applyLanguage e dos listeners de idioma, tema, menu e teclado.
+    await page.addInitScript(() => {
+      window.matchMedia = () => ({ matches: false });
+    });
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.goto('/');
+    expect(errors.length).toBeGreaterThan(0);
+    await expectFallback(page, 390);
+  });
+
+  test('estado intermediário (script presente, header ainda não pronto): controles invisíveis e fora do foco', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    await page.evaluate(() => document.documentElement.removeAttribute('data-header-ready'));
+    expect(await page.locator('.site-tools').evaluate((el) => getComputedStyle(el).visibility)).toBe('hidden');
+    expect(await page.getByRole('button').count()).toBe(0);
+    // O espaço continua reservado: a navegação não muda de lugar.
+    expect((await box(page.locator('.site-tools'))).w).toBeGreaterThan(0);
+    await page.locator('.site-nav__link').last().focus();
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.activeElement.closest('.site-tools'))).toBeNull();
+  });
+
+  test('header incompleto (controle ausente) não é marcado como pronto e cai no layout sem JavaScript', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript(() => {
+      new MutationObserver((_, obs) => {
+        const button = document.querySelector('[data-menu-toggle]');
+        if (button) { button.remove(); obs.disconnect(); }
+      }).observe(document, { childList: true, subtree: true });
+    });
+    await page.goto('/');
+    await expectFallback(page, 390);
+  });
+
+  test('na recuperação em EN, rótulos e título acompanham o idioma ativo', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.matchMedia = () => { throw new Error('falha simulada'); };
+    });
+    await page.goto('/?lang=en');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en-US');
+    await expect(page).toHaveTitle(TITLE.en);
+    await expect(page.getByRole('navigation', { name: 'Main navigation' })).toHaveCount(1);
+    await expect(page.locator('.site-nav__link').first()).toHaveText('About', { useInnerText: true });
+  });
+});
+
+test.describe('controles visíveis quando funcionais', () => {
+  for (const [width, height] of VIEWPORTS) {
+    test(`${width}px: header pronto, com PT, EN e tema visíveis e operáveis${width <= 860 ? ' e menu' : ''}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await open(page);
+      await expect(page.locator('html')).toHaveAttribute('data-header-ready', '');
+      for (const sel of ['[data-lang-option="pt"]', '[data-lang-option="en"]', '[data-theme-toggle]']) {
+        await expect(page.locator(sel), sel).toBeVisible();
+      }
+      if (width <= 860) await expect(page.locator('[data-menu-toggle]')).toBeVisible();
+      else await expect(page.locator('[data-menu-toggle]')).toBeHidden();
+      await page.locator('[data-theme-toggle]').click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+      await page.locator('[data-lang-option="en"]').click();
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en-US');
+    });
+  }
+});
+
+test.describe('foco ao navegar pelo menu', () => {
+  test('com a seção de destino na página, o foco vai para ela e o menu fecha', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page);
+    await page.evaluate(() => {
+      const s = Object.assign(document.createElement('section'), { id: 'work' });
+      s.style.height = '1600px';
+      document.querySelector('main').append(s);
+    });
+    await page.locator('[data-menu-toggle]').click();
+    await page.locator('.site-nav__link[href="#work"]').press('Enter');
+    await expect(page.locator('[data-menu-toggle]')).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('section#work')).toBeFocused();
+    await expect(page.locator('section#work')).toHaveAttribute('tabindex', '-1');
+    expect(await page.evaluate(() => location.hash)).toBe('#work');
+    // O topo da seção fica abaixo do header (scroll-padding-top de 80px), ao fim da rolagem suave (D1).
+    await expect.poll(() => page.evaluate(() => Math.round(document.getElementById('work').getBoundingClientRect().top))).toBe(80);
+  });
+
+  test('sem a seção de destino, a navegação segue a do navegador e o foco volta ao botão de menu', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const errors = await open(page);
+    const button = page.locator('[data-menu-toggle]');
+    await button.click();
+    await page.locator('.site-nav__link[href="#skills"]').press('Enter');
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(button).toBeFocused();
+    expect(await page.evaluate(() => location.hash)).toBe('#skills');
+    expect(errors).toEqual([]);
+    // Com o mouse, o mesmo destino de foco.
+    await button.click();
+    await page.locator('.site-nav__link[href="#about"]').click();
+    await expect(button).toBeFocused();
+  });
+
+  test('ao recolher a janela com o foco num link da navegação, o foco vai ao botão de menu', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await open(page);
+    await page.locator('.site-nav__link').nth(1).focus();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('[data-menu-toggle]')).toBeFocused();
+  });
+
+  test('destino que existe mas não aceita foco: o foco vai ao botão de menu', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page);
+    await page.evaluate(() => {
+      const s = Object.assign(document.createElement('section'), { id: 'contact', hidden: true });
+      document.querySelector('main').append(s);
+    });
+    const button = page.locator('[data-menu-toggle]');
+    await button.click();
+    await page.locator('.site-nav__link[href="#contact"]').press('Enter');
+    await expect(button).toBeFocused();
+  });
+
+  test('clique com modificador não fecha o painel nem move o foco', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page);
+    const button = page.locator('[data-menu-toggle]');
+    await button.click();
+    const link = page.locator('.site-nav__link[href="#work"]');
+    // Impede a abertura real de outra aba; o handler do header vê o evento antes.
+    await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault()));
+    await link.click({ modifiers: ['Shift'] });
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await expect(link).toBeFocused();
+  });
+
+  test('ao recolher a janela, o foco fora da navegação não é movido', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await open(page);
+    await page.locator('[data-theme-toggle]').focus();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('[data-theme-toggle]')).toBeFocused();
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.locator('.site-nav__link').first().focus();
+    await page.mouse.click(700, 600);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('[data-menu-toggle]')).not.toBeFocused();
+  });
+
+  test('no desktop, clicar num link não move o foco (comportamento nativo)', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    const link = page.locator('.site-nav__link').nth(2);
+    await link.focus();
+    await link.press('Enter');
+    await expect(link).toBeFocused();
+  });
+});
+
+test.describe('idiomas (estratégia A, AC-I8)', () => {
+  test('PT por padrão; o par EN fica fora da árvore de acessibilidade', async ({ page }) => {
+    await open(page);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+    await expect(page).toHaveTitle(TITLE.pt);
+    const tree = await page.locator('header').ariaSnapshot();
+    for (const word of NAV.pt) expect(tree).toContain(word);
+    for (const word of ['About', 'Experience', 'Skills', 'Contact', 'Light theme', 'Main navigation']) expect(tree).not.toContain(word);
+  });
+
+  test('o botão EN troca textos, lang, título e rótulos, anuncia e grava; o foco fica no botão', async ({ page }) => {
+    await open(page);
+    const en = page.locator('[data-lang-option="en"]');
+    await en.click();
+    await expect(en).toBeFocused();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en-US');
+    await expect(page).toHaveTitle(TITLE.en);
+    await expect(en).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-lang-option="pt"]')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#lang-status')).toHaveText('Language changed to English');
+    await expect(page.locator('#lang-status')).toHaveAttribute('lang', 'en-US');
+    await expect(page.getByRole('navigation', { name: 'Main navigation' })).toHaveCount(1);
+    await expect(page.getByRole('group', { name: 'Language' })).toHaveCount(1);
+    const tree = await page.locator('header').ariaSnapshot();
+    for (const word of NAV.en) expect(tree).toContain(word);
+    for (const word of ['Sobre', 'Experiência', 'Competências', 'Contato', 'Tema claro', 'início']) expect(tree).not.toContain(word);
+    expect(await page.evaluate(() => localStorage.getItem('kr-lang'))).toBe('en');
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en-US');
+    await expect(page.locator('.site-nav__link').first()).toHaveText('About', { useInnerText: true });
+  });
+
+  test('?lang válido prevalece sobre a preferência salva, não grava nada e preserva o fragmento', async ({ page }) => {
+    await open(page, '/?lang=en#contact');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en-US');
+    expect(await page.evaluate(() => [localStorage.getItem('kr-lang'), location.hash])).toEqual([null, '#contact']);
+    await page.evaluate(() => localStorage.setItem('kr-lang', 'en'));
+    await page.goto('/?lang=pt');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+    expect(await page.evaluate(() => localStorage.getItem('kr-lang'))).toBe('en');
+    await page.goto('/?lang=xx');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en-US');
+    await page.evaluate(() => localStorage.clear());
+    await page.goto('/?lang=EN');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  });
+
+  test('com o armazenamento bloqueado a página funciona sem persistir', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', { get() { throw new Error('bloqueado'); } });
+    });
+    const errors = await open(page);
+    await page.locator('[data-lang-option="en"]').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en-US');
+    await page.locator('[data-theme-toggle]').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe('tema (O1)', () => {
+  test('escuro por padrão; o botão alterna, grava e mantém aria-pressed; ícone sol no escuro e lua no claro', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await open(page);
+    const root = page.locator('html');
+    await expect(root).not.toHaveAttribute('data-theme', 'light');
+    const button = page.locator('[data-theme-toggle]');
+    await expect(button.locator('.icon--sun')).toBeVisible();
+    await expect(button.locator('.icon--moon')).toBeHidden();
+    await button.click();
+    await expect(root).toHaveAttribute('data-theme', 'light');
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(button).toBeFocused();
+    await expect(button.locator('.icon--moon')).toBeVisible();
+    expect(await page.evaluate(() => [localStorage.getItem('kr-theme'), getComputedStyle(document.documentElement).colorScheme])).toEqual(['light', 'light']);
+    await button.click();
+    await expect(root).toHaveAttribute('data-theme', 'dark');
+    expect(await page.evaluate(() => localStorage.getItem('kr-theme'))).toBe('dark');
+  });
+
+  test('o tema salvo vale antes da primeira pintura (sem flash)', async ({ page }) => {
+    await open(page);
+    await page.evaluate(() => localStorage.setItem('kr-theme', 'light'));
+    // Lê o atributo no primeiro quadro, antes de qualquer script do corpo rodar.
+    await page.addInitScript(() => {
+      new MutationObserver((_, obs) => {
+        if (document.body) {
+          window.__firstTheme = document.documentElement.getAttribute('data-theme');
+          window.__firstLang = document.documentElement.getAttribute('lang');
+          obs.disconnect();
+        }
+      }).observe(document, { childList: true, subtree: true });
+    });
+    await page.evaluate(() => localStorage.setItem('kr-lang', 'en'));
+    await page.reload();
+    expect(await page.evaluate(() => [window.__firstTheme, window.__firstLang])).toEqual(['light', 'en-US']);
+    await expect(page.locator('[data-theme-toggle]')).toHaveAttribute('aria-pressed', 'true');
+  });
+});
+
+test.describe('seção ativa (35%, Contato no fim, nenhuma sobre o hero)', () => {
+  test('com seções na página, o aria-current acompanha a rolagem', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    await page.evaluate(() => {
+      const main = document.querySelector('main');
+      const hero = Object.assign(document.createElement('section'), { id: 'home' });
+      hero.style.height = '900px';
+      main.prepend(hero);
+      for (const id of ['about', 'experience', 'work', 'skills', 'contact']) {
+        const s = Object.assign(document.createElement('section'), { id });
+        s.style.height = id === 'contact' ? '400px' : '1200px';
+        main.append(s);
+      }
+      window.dispatchEvent(new Event('scroll'));
+    });
+    const current = () => page.evaluate(() => [...document.querySelectorAll('[aria-current]')].map((a) => a.getAttribute('href')));
+    await expect.poll(current).toEqual([]);
+    const top = (id) => page.evaluate((i) => document.getElementById(i).getBoundingClientRect().top + window.scrollY, id);
+    await page.evaluate((y) => window.scrollTo(0, y - 900 * 0.35 + 2), await top('experience'));
+    await expect.poll(current).toEqual(['#experience']);
+    await expect(page.locator('[aria-current]')).toHaveAttribute('aria-current', 'location');
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect.poll(current).toEqual(['#contact']);
+    // Reavaliada após trocar o idioma e ao redimensionar.
+    await page.evaluate((y) => window.scrollTo(0, y - 900 * 0.35 + 2), await top('work'));
+    await expect.poll(current).toEqual(['#work']);
+    await page.locator('[data-lang-option="en"]').click();
+    await expect.poll(current).toEqual(['#work']);
+    // Com 300px de altura a linha de 35% cai para 105px e o topo de work (313px) fica abaixo
+    // dela: o redimensionamento recalcula e a ativa volta a ser experience.
+    await page.setViewportSize({ width: 1440, height: 300 });
+    await expect.poll(current).toEqual(['#experience']);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect.poll(current).toEqual(['#work']);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect.poll(current).toEqual([]);
+  });
+});
+
+test.describe('larguras x temas x idiomas', () => {
+  for (const lang of ['pt', 'en']) {
+    for (const theme of ['dark', 'light']) {
+      test(`header íntegro nas 7 larguras (${lang}, ${theme})`, async ({ page }) => {
+        await page.addInitScript(([l, t]) => {
+          localStorage.setItem('kr-lang', l);
+          localStorage.setItem('kr-theme', t);
+        }, [lang, theme]);
+        const errors = await open(page);
+        for (const [width, height] of VIEWPORTS) {
+          await page.setViewportSize({ width, height });
+          const m = await page.evaluate(() => {
+            const header = document.getElementById('site-header').getBoundingClientRect();
+            const items = [...document.querySelectorAll('.site-header a, .site-header button')]
+              .filter((el) => el.getClientRects().length > 0)
+              .map((el) => el.getBoundingClientRect());
+            return {
+              scrollW: document.documentElement.scrollWidth,
+              clientW: document.documentElement.clientWidth,
+              headerH: header.height,
+              maxRight: Math.max(...items.map((r) => r.right)),
+              maxBottom: Math.max(...items.map((r) => r.bottom)),
+              bg: getComputedStyle(document.body).backgroundColor,
+            };
+          });
+          expect(m.scrollW, `${width}`).toBeLessThanOrEqual(m.clientW);
+          expect(m.headerH, `${width}`).toBe(64);
+          expect(m.maxRight, `${width}`).toBeLessThanOrEqual(width);
+          expect(m.maxBottom, `${width}`).toBeLessThanOrEqual(64);
+          expect(m.bg).toBe(theme === 'light' ? 'rgb(246, 247, 245)' : 'rgb(11, 15, 20)');
+          const visible = await page.locator('.site-nav__link:visible').count();
+          expect(visible, `${width}`).toBe(width <= 860 ? 0 : 5);
+        }
+        await expect(page.locator('.site-nav__link').nth(4)).toHaveText(NAV[lang][4], { useInnerText: true });
+        expect(errors).toEqual([]);
+      });
+    }
+  }
+});
+
+test.describe('movimento', () => {
+  test('logo: o segmento ciano desloca 18 unidades no hover em 120ms', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    const seg = page.locator('.site-header .k-pipeline');
+    expect(await seg.evaluate((el) => getComputedStyle(el).transitionDuration)).toBe('0.12s');
+    await page.locator('.site-header__logo').hover();
+    await page.waitForTimeout(300);
+    expect(await seg.evaluate((el) => getComputedStyle(el).transform)).toBe('matrix(1, 0, 0, 1, 18, 18)');
+  });
+
+  test('com movimento reduzido não há transições no header', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    const durations = await page.locator('.site-header *').evaluateAll((els) => [...new Set(els.flatMap((el) => [
+      getComputedStyle(el).transitionDuration,
+      getComputedStyle(el, '::after').transitionDuration,
+    ]).flatMap((d) => d.split(', ')))]);
+    expect(durations).toEqual(['0s']);
+    // DESIGN.md 7: o logo fica sem deslocamento com movimento reduzido.
+    await page.locator('.site-header__logo').hover();
+    expect(await page.locator('.site-header .k-pipeline').evaluate((el) => getComputedStyle(el).transform)).toBe('none');
+  });
+});

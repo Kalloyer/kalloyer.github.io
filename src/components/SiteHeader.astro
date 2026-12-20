@@ -1,0 +1,559 @@
+---
+// Header fixo (DESIGN.md 4, 5.1, 5.2 e 7; CONTENT_ARCHITECTURE 3.2 a 3.5).
+// Ordem no DOM: logo, navegação (que vira o painel até 860px), PT, EN, tema e menu.
+// Sem JavaScript (A9): a lista fica visível e quebra em linhas; o menu só existe com JS.
+// Estados do <html> (decisão de 2026-12-20, 10.5B.1.R1):
+// - sem data-js (sem script ou falha na inicialização): lista visível; PT/EN, tema e menu ocultos;
+// - data-js sem data-header-ready (inicialização pendente ou HTML interrompido): controles
+//   reservando espaço, invisíveis e fora do foco; até 860px, o layout sem JavaScript, com a
+//   lista visível (10.5B.4: a navegação nunca fica inacessível enquanto o header não está pronto);
+// - data-js com data-header-ready: tudo funcional, com o menu recolhido até 860px.
+import Logo from './Logo.astro';
+import T from './T.astro';
+import Sun from '@lucide/astro/icons/sun';
+import Moon from '@lucide/astro/icons/moon';
+import MenuIcon from '@lucide/astro/icons/menu';
+import XIcon from '@lucide/astro/icons/x';
+import { t, LANG_TAG } from '../i18n';
+
+const links = [
+  ['about', 'nav.about'],
+  ['experience', 'nav.experience'],
+  ['work', 'nav.work'],
+  ['skills', 'nav.skills'],
+  ['contact', 'nav.contact'],
+] as const;
+
+// Nomes dos idiomas e siglas são iguais nos dois idiomas do conteúdo aprovado e ficam
+// sempre no próprio idioma (lang do botão), por isso não são renderizados em par.
+const langs = [
+  { code: 'pt', short: t('pt', 'header.lang_pt'), name: t('pt', 'a11y.lang_pt') },
+  { code: 'en', short: t('pt', 'header.lang_en'), name: t('pt', 'a11y.lang_en') },
+] as const;
+---
+
+<header
+  id="site-header"
+  class="site-header"
+  data-title-pt={t('pt', 'seo.title')}
+  data-title-en={t('en', 'seo.title')}
+  data-status-pt={t('pt', 'a11y.status_lang')}
+  data-status-en={t('en', 'a11y.status_lang')}
+>
+  <div class="site-header__bar container-page">
+    <a class="site-header__logo" href="#home" data-smooth-anchor>
+      <Logo class="site-header__mark" />
+      <span class="sr-only"><T k="a11y.logo_link" /></span>
+    </a>
+
+    <nav
+      id="site-nav"
+      class="site-nav"
+      aria-label={t('pt', 'a11y.nav')}
+      data-label-pt={t('pt', 'a11y.nav')}
+      data-label-en={t('en', 'a11y.nav')}
+    >
+      <ul class="site-nav__list" role="list">
+        {
+          links.map(([id, key]) => (
+            <li>
+              <a class="site-nav__link" href={`#${id}`} data-smooth-anchor>
+                <T k={key} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-tools">
+      <div
+        class="lang"
+        role="group"
+        aria-label={t('pt', 'a11y.lang_group')}
+        data-label-pt={t('pt', 'a11y.lang_group')}
+        data-label-en={t('en', 'a11y.lang_group')}
+      >
+        {
+          langs.map((l, i) => (
+            <>
+              {i > 0 && (
+                <span class="lang__sep" aria-hidden="true">
+                  /
+                </span>
+              )}
+              <button
+                type="button"
+                class="tool lang__btn"
+                data-lang-option={l.code}
+                lang={LANG_TAG[l.code]}
+                aria-pressed={l.code === 'pt' ? 'true' : 'false'}
+              >
+                {l.short}
+                <span class="sr-only"> {l.name}</span>
+              </button>
+            </>
+          ))
+        }
+      </div>
+
+      <button type="button" class="tool theme-toggle" aria-pressed="false" data-theme-toggle>
+        <span class="sr-only"><T k="a11y.theme" /></span>
+        <Sun class="icon icon--sun" size={20} aria-hidden="true" />
+        <Moon class="icon icon--moon" size={20} aria-hidden="true" />
+      </button>
+
+      <button
+        type="button"
+        class="tool menu-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        data-menu-toggle
+      >
+        <span class="sr-only"><T k="a11y.menu" /></span>
+        <MenuIcon class="icon icon--menu" size={24} aria-hidden="true" />
+        <XIcon class="icon icon--close" size={24} aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    /* Desfoque curto e sombra curta do painel: o DESIGN.md (4) não fixa valores e não há
+       token; valores a confirmar na HV.03. */
+    --header-blur: 8px;
+    --panel-shadow: 0 8px 16px -8px rgb(0 0 0 / 0.35);
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 50;
+    height: var(--header-height);
+    background: var(--c-headerBg);
+    -webkit-backdrop-filter: blur(var(--header-blur));
+    backdrop-filter: blur(var(--header-blur));
+    border-bottom: 1px solid var(--c-border);
+  }
+  .site-header__bar {
+    height: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'logo nav tools';
+    align-items: center;
+    column-gap: var(--space-24);
+  }
+
+  /* Logo: 32px de altura; hover e foco deslocam o segmento ciano na diagonal (18 unidades). */
+  .site-header__logo {
+    grid-area: logo;
+    display: inline-flex;
+    align-items: center;
+    min-width: var(--space-touch-target);
+    min-height: var(--space-touch-target);
+    /* Alvo de 44px (DESIGN 5.1); a margem negativa mantém a navegação centrada em relação
+       ao desenho do logo (28px), como no protótipo homologado. */
+    margin-inline-end: calc(var(--space-32) * 644 / 747 - var(--space-touch-target));
+  }
+  .site-header__logo :global(.site-header__mark) {
+    height: var(--space-32);
+    width: auto;
+  }
+  .site-header__logo :global(.k-pipeline) {
+    transition: transform var(--duration-fast) var(--easing-out);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header__logo:hover :global(.k-pipeline),
+    .site-header__logo:focus-visible :global(.k-pipeline) {
+      transform: translate(18px, 18px);
+    }
+  }
+
+  /* Navegação: itens muted; hover e item ativo em text, com sublinhado de 2px em accent. */
+  .site-nav {
+    grid-area: nav;
+    justify-self: center;
+  }
+  .site-nav__list {
+    display: flex;
+    gap: var(--space-nav-item-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .site-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--space-touch-target);
+    color: var(--c-muted);
+    text-decoration: none;
+    font-size: var(--text-body-compact-size);
+    line-height: var(--text-body-compact-lh);
+    letter-spacing: var(--text-body-compact-ls);
+    transition: color var(--duration-fast) var(--easing-out);
+  }
+  .site-nav__link::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: calc(50% + 0.5lh + 2px);
+    height: 2px;
+    background: var(--c-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--duration-underline) var(--easing-out);
+  }
+  .site-nav__link:hover,
+  .site-nav__link[aria-current='location'] {
+    color: var(--c-text);
+  }
+  .site-nav__link:hover::after,
+  .site-nav__link[aria-current='location']::after {
+    transform: scaleX(1);
+  }
+
+  /* Ferramentas: PT / EN, tema e menu, alvos de 44px e anel de foco interno (-4px). */
+  .site-tools {
+    grid-area: tools;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+  }
+  .lang {
+    display: flex;
+    align-items: center;
+  }
+  .lang__sep {
+    width: var(--space-8);
+    text-align: center;
+    color: var(--c-borderStrong);
+    font-family: var(--font-mono);
+    font-size: var(--text-label-size);
+  }
+  .tool {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-touch-target);
+    height: var(--space-touch-target);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: none;
+    color: var(--c-muted);
+    cursor: pointer;
+    transition: color var(--duration-fast) var(--easing-out);
+  }
+  .tool:hover {
+    color: var(--c-text);
+  }
+  .tool:focus-visible {
+    outline-offset: var(--focus-offset-inset);
+  }
+  .lang__btn {
+    font-family: var(--font-mono);
+    font-size: var(--text-label-size);
+    line-height: var(--text-label-lh);
+    letter-spacing: var(--text-label-ls);
+    font-weight: var(--text-label-weight);
+  }
+  .lang__btn[aria-pressed='true'] {
+    color: var(--c-accent);
+  }
+  .tool :global(.icon) {
+    display: block;
+  }
+  .theme-toggle :global(.icon--moon),
+  .menu-toggle :global(.icon--close),
+  .menu-toggle[aria-expanded='true'] :global(.icon--menu) {
+    display: none;
+  }
+  :global(:root[data-theme='light']) .theme-toggle :global(.icon--sun) {
+    display: none;
+  }
+  :global(:root[data-theme='light']) .theme-toggle :global(.icon--moon),
+  .menu-toggle[aria-expanded='true'] :global(.icon--close) {
+    display: block;
+  }
+  .menu-toggle {
+    display: none;
+  }
+  /* Controles só aparecem quando funcionam (decisão de 2026-12-20). */
+  :global(html:not([data-js])) .lang,
+  :global(html:not([data-js])) .theme-toggle {
+    display: none;
+  }
+  :global(html[data-js]:not([data-header-ready])) .site-tools {
+    visibility: hidden;
+  }
+
+  @media (max-width: 1099px) {
+    .site-nav__list {
+      gap: var(--space-24);
+    }
+    .site-tools {
+      gap: var(--space-8);
+    }
+  }
+
+  @media (max-width: 860px) {
+    /* Header pronto: botão de menu e painel fixo sob o header, fechado por padrão. */
+    :global(html[data-header-ready]) .menu-toggle {
+      display: inline-flex;
+    }
+    /* O backdrop-filter do header é o bloco de contenção deste fixed (top 64 = sob o header). */
+    :global(html[data-header-ready]) .site-nav {
+      position: fixed;
+      top: var(--header-height);
+      inset-inline: 0;
+      justify-self: stretch;
+      display: none;
+      padding-block: var(--space-8) var(--space-16);
+      background: var(--c-background);
+      border-bottom: 1px solid var(--c-border);
+      box-shadow: var(--panel-shadow);
+    }
+    :global(html[data-header-ready]) .site-nav.is-open {
+      display: block;
+      opacity: 1;
+      transition: opacity var(--duration-menu) var(--easing-out);
+    }
+    @starting-style {
+      :global(html[data-header-ready]) .site-nav.is-open {
+        opacity: 0;
+      }
+    }
+    :global(html[data-header-ready]) .site-nav__list {
+      flex-direction: column;
+      gap: 0;
+      width: min(var(--container), 100% - 2 * var(--gutter));
+      margin-inline: auto;
+    }
+    :global(html[data-header-ready]) .site-nav__list li + li {
+      border-top: 1px solid var(--c-border);
+    }
+    :global(html[data-header-ready]) .site-nav__link {
+      display: flex;
+      min-height: var(--space-menu-link-target);
+      padding-inline-start: var(--space-24);
+      font-size: var(--text-lead-size);
+      line-height: var(--text-lead-lh);
+      letter-spacing: var(--text-lead-ls);
+    }
+    :global(html[data-header-ready]) .site-nav__link::after {
+      content: none;
+    }
+    :global(html[data-header-ready]) .site-nav__link[aria-current='location']::before {
+      content: '/';
+      content: '/' / '';
+      position: absolute;
+      left: 0;
+      color: var(--c-accent);
+    }
+
+    /* Sem header pronto (A9: sem JavaScript, falha ou inicialização pendente/interrompida;
+       10.5B.4): header no fluxo, lista visível em linha própria, com quebra. */
+    :global(html:not([data-header-ready])) .site-header {
+      position: relative;
+      height: auto;
+    }
+    :global(html:not([data-header-ready])) .site-header__bar {
+      grid-template-columns: auto 1fr;
+      grid-template-areas:
+        'logo tools'
+        'nav nav';
+      min-height: var(--header-height);
+    }
+    :global(html:not([data-header-ready])) .site-nav {
+      justify-self: start;
+      padding-bottom: var(--space-8);
+    }
+    :global(html:not([data-header-ready])) .site-nav__list {
+      flex-wrap: wrap;
+      column-gap: var(--space-24);
+      row-gap: 0;
+    }
+  }
+</style>
+
+<script>
+  // Sem await no nível superior: o módulo precisa terminar antes do DOMContentLoaded, que é
+  // quando o script do <head> confere data-header-ready (HeadPreferences.astro).
+  import { activeSection } from '../scripts/lib/nav.js';
+
+  type Lang = 'pt' | 'en';
+  const root = document.documentElement;
+  const header = document.getElementById('site-header');
+  const nav = document.getElementById('site-nav');
+  const menuButton = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const themeButton = header?.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const langButtons = [...(header?.querySelectorAll<HTMLButtonElement>('[data-lang-option]') ?? [])];
+  const navLinks = [...(nav?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? [])];
+  const status = document.getElementById('lang-status');
+  const collapsed = window.matchMedia('(max-width: 860px)');
+
+  // Armazenamento protegido contra falha (modo privado, bloqueio): a página segue sem persistir.
+  const store = {
+    set(key: string, value: string) {
+      try {
+        localStorage.setItem(key, value);
+      } catch {
+        /* sem persistência */
+      }
+    },
+  };
+
+  const currentLang = (): Lang => (root.dataset.lang === 'en' ? 'en' : 'pt');
+  const pick = (el: HTMLElement, base: string, lang: Lang) => el.dataset[`${base}${lang === 'en' ? 'En' : 'Pt'}`] ?? '';
+
+  /** Rótulos em atributo (não alternam por CSS), botões pressionados e título do documento. */
+  function applyLanguage(lang: Lang) {
+    for (const el of document.querySelectorAll<HTMLElement>('[data-label-pt]')) {
+      el.setAttribute('aria-label', pick(el, 'label', lang));
+    }
+    for (const button of langButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.langOption === lang));
+    }
+    if (header) document.title = pick(header, 'title', lang);
+  }
+
+  function setLanguage(lang: Lang) {
+    const changed = lang !== currentLang();
+    root.dataset.lang = lang;
+    root.lang = lang === 'en' ? 'en-US' : 'pt-BR';
+    applyLanguage(lang);
+    if (changed && status && header) {
+      status.textContent = '';
+      status.lang = root.lang;
+      status.textContent = pick(header, 'status', lang);
+    }
+    updateActive();
+  }
+
+  function syncTheme() {
+    themeButton?.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
+  }
+
+  // Menu recolhido: abre com foco no primeiro link; fecha ao navegar, com Esc e acima de 860px.
+  const isOpen = () => nav?.classList.contains('is-open') ?? false;
+  function openMenu() {
+    nav?.classList.add('is-open');
+    menuButton?.setAttribute('aria-expanded', 'true');
+    navLinks[0]?.focus();
+  }
+  function closeMenu(returnFocus = false) {
+    if (!isOpen()) return;
+    nav?.classList.remove('is-open');
+    menuButton?.setAttribute('aria-expanded', 'false');
+    if (returnFocus) menuButton?.focus();
+  }
+
+  /**
+   * Depois de navegar pelo painel, o link focado some com o painel: o foco vai para a seção
+   * de destino (que passa a aceitar foco programático) ou, se ela não existir, para o botão
+   * de menu. A navegação por fragmento segue a do navegador (nada é impedido).
+   */
+  function focusDestination(link: HTMLAnchorElement) {
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) {
+      menuButton?.focus();
+      return;
+    }
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    // Destino que não aceita foco (oculto, por exemplo): mesmo fallback do destino ausente.
+    if (document.activeElement !== target) menuButton?.focus();
+  }
+
+  // Seção ativa: regra dos 35%, Contato no fim e nenhum link sobre o hero.
+  function updateActive() {
+    const sections = navLinks
+      .map((a) => document.getElementById(a.hash.slice(1)))
+      .filter((el): el is HTMLElement => el !== null)
+      .map((el) => ({ id: el.id, top: el.getBoundingClientRect().top }));
+    const id = activeSection(sections, {
+      viewportHeight: window.innerHeight,
+      scrollBottomGap: root.scrollHeight - (window.scrollY + window.innerHeight),
+    });
+    for (const a of navLinks) {
+      if (id !== null && a.hash === `#${id}`) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    }
+  }
+
+  applyLanguage(currentLang());
+  syncTheme();
+  updateActive();
+
+  for (const button of langButtons) {
+    button.addEventListener('click', () => {
+      const lang: Lang = button.dataset.langOption === 'en' ? 'en' : 'pt';
+      store.set('kr-lang', lang);
+      setLanguage(lang);
+    });
+  }
+
+  themeButton?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    store.set('kr-theme', next);
+    syncTheme();
+  });
+
+  menuButton?.addEventListener('click', () => (isOpen() ? closeMenu() : openMenu()));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      event.preventDefault();
+      closeMenu(true);
+    }
+  });
+  // Ao recolher com o foco num link da navegação, o link some e o navegador devolve o foco
+  // ao body antes deste evento; por isso o último foco na navegação é acompanhado à parte.
+  let navHadFocus = false;
+  document.addEventListener('focusin', (event) => {
+    navHadFocus = nav?.contains(event.target as Node) ?? false;
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!nav?.contains(event.target as Node)) navHadFocus = false;
+  });
+  collapsed.addEventListener('change', (event) => {
+    if (!event.matches) closeMenu();
+    else if (navHadFocus && (document.activeElement === document.body || nav?.contains(document.activeElement))) {
+      menuButton?.focus();
+    }
+  });
+  for (const a of navLinks) {
+    a.addEventListener('click', (event) => {
+      // Clique com modificador abre outra aba ou janela: o painel e o foco ficam como estão.
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!isOpen()) return;
+      closeMenu();
+      // Depois da navegação nativa por fragmento (ação padrão do clique), que pode mexer no foco.
+      window.setTimeout(() => focusDestination(a), 0);
+    });
+  }
+
+  let ticking = false;
+  const scheduleActive = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      ticking = false;
+      updateActive();
+    });
+  };
+  window.addEventListener('scroll', scheduleActive, { passive: true });
+  window.addEventListener('resize', scheduleActive, { passive: true });
+  window.addEventListener('hashchange', updateActive);
+
+  // Só um header completo libera controles e menu; sem esta marca, o script do <head>
+  // devolve a página ao layout sem JavaScript no DOMContentLoaded.
+  if (header && nav && menuButton && themeButton && langButtons.length === 2 && navLinks.length > 0) {
+    // Até 860px a lista some ao recolher (10.5B.4): se o foco estava num link durante a
+    // inicialização pendente, ele passa ao botão de menu em vez de cair no body.
+    const hadFocus = collapsed.matches && nav.contains(document.activeElement);
+    root.setAttribute('data-header-ready', '');
+    if (hadFocus) menuButton.focus();
+  }
+</script>

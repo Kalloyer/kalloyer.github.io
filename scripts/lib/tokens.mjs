@@ -28,6 +28,7 @@ export function checkCssAgainstTokens(root = '.') {
     }
   }
   const pairs = [
+    ['--brand-cyan', tokens.color.brand.cyan.$value],
     ['--container', tokens.layout.container.$value],
     ['--gutter', tokens.layout.gutter.$value],
     ['--radius-sm', tokens.radius.sm.$value],
@@ -35,6 +36,22 @@ export function checkCssAgainstTokens(root = '.') {
     ['--radius-lg', tokens.radius.lg.$value],
     ['--focus-width', tokens.focus.width.$value],
     ['--focus-offset', tokens.focus.offset.$value],
+    ['--focus-offset-inset', tokens.focus.offsetInset.$value],
+    ['--header-height', tokens.layout.header.height.$value],
+    ['--header-offset', tokens.layout.header.scrollOffset.$value],
+    ['--hero-columns', tokens.layout.hero.columns.$value],
+    ['--hero-logo-width', tokens.layout.hero.logoWidth.$value],
+    ['--hero-logo-width-compact', tokens.layout.hero.logoWidthCompact.$value],
+    ['--hero-pipeline-max', tokens.layout.hero.pipelineMaxWidth.$value],
+    ['--hero-pipeline-max-stacked', tokens.layout.hero.pipelineMaxWidthStacked.$value],
+    ['--hero-pipeline-max-compact', tokens.layout.hero.pipelineMaxWidthCompact.$value],
+    ['--easing-out', tokens.motion.easing.out],
+    ...Object.entries(tokens.motion.duration)
+      .filter(([k]) => !k.startsWith('$'))
+      .map(([k, v]) => [`--duration-${kebab(k)}`, v]),
+    ...Object.entries(tokens.motion.distance)
+      .filter(([k]) => !k.startsWith('$'))
+      .map(([k, v]) => [`--distance-${kebab(k)}`, v]),
   ];
   for (const [name, value] of pairs) {
     if (!blocks.dark.includes(`${name}: ${value};`)) errors.push(`${name}: esperado ${value}`);
@@ -73,6 +90,8 @@ export function expectedVars(tokens) {
   return out;
 }
 
+const TABLE_EXEMPT = new Set(['zoomBg', 'logoInk']);
+
 /** Compara as tabelas de cor das seções 2.1 e 2.2 do DESIGN.md com o JSON. */
 export function checkDesignAgainstTokens(root = '.') {
   const tokens = loadTokens(root);
@@ -85,6 +104,15 @@ export function checkDesignAgainstTokens(root = '.') {
   for (const theme of ['dark', 'light']) {
     const rows = [...sections[theme].matchAll(/^\| (\w+) \| `(#[0-9A-Fa-f]{6})` \|/gm)];
     if (rows.length < 13) errors.push(`${theme}: tabela do DESIGN.md com ${rows.length} cores (esperado 13)`);
+    // Toda cor hexadecimal do JSON precisa de linha na tabela (10.5B.3), exceto as que o
+    // DESIGN.md 2 lista como só do JSON (zoomBg, fundo do botão de ampliação; logoInk, tinta do
+    // logo). Qualquer nova exceção precisa ser nomeada lá também. Escopo: só color.dark e
+    // color.light (brand, frame e state ficam fora das tabelas 2.1 e 2.2).
+    const listed = new Set(rows.map(([, name]) => name));
+    for (const [key, token] of colorEntries(tokens, theme)) {
+      if (TABLE_EXEMPT.has(key)) continue;
+      if (/^#[0-9A-Fa-f]{6}$/.test(token.$value) && !listed.has(key)) errors.push(`${theme}.${key}: ausente na tabela do DESIGN.md`);
+    }
     for (const [, name, hex] of rows) {
       const token = tokens.color[theme][name];
       if (!token) errors.push(`${theme}.${name}: ausente no JSON`);

@@ -1,6 +1,12 @@
 ---
-import Sun from '@lucide/astro/icons/sun';
-import Moon from '@lucide/astro/icons/moon';
+// Página única do site: header (10.5B.1) e hero (10.5B.2). As demais seções entram nas
+// próximas etapas; nenhuma seção provisória é criada.
+import HeadPreferences from '../components/HeadPreferences.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import FocusFrame from '../components/FocusFrame.astro';
+import Hero from '../components/Hero.astro';
+import T from '../components/T.astro';
+import { t } from '../i18n';
 import '../styles/global.css';
 ---
 
@@ -9,29 +15,21 @@ import '../styles/global.css';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <HeadPreferences />
     <meta name="robots" content="noindex" />
-    <title>Verificação técnica da stack</title>
+    <title>{t('pt', 'seo.title')}</title>
     <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
   </head>
   <body class="min-h-screen bg-background text-text">
-    <main
-      class="mx-auto w-[min(var(--container),100%_-_2*var(--gutter))] py-16"
-      data-stack-check
-    >
-      <h1 class="font-sans text-4xl font-bold tracking-tight" id="font-sans-sample">
-        Verificação técnica da stack
-      </h1>
-      <p class="mt-4 max-w-[68ch] text-reading">
-        Página temporária de validação do build: Astro, Tailwind, Lucide e fontes
-        auto-hospedadas. A interface definitiva ainda não foi implementada.
-      </p>
-      <p class="mt-6 font-mono text-sm font-medium text-muted" id="font-mono-sample">
-        ção ã é ü ç ñ — Astro / Tailwind / Lucide
-      </p>
-      <p class="mt-6 flex items-center gap-3 text-accent" data-icons>
-        <Sun size={24} aria-hidden="true" />
-        <Moon size={24} aria-hidden="true" />
-      </p>
+    <a class="skip-link" href="#main"><T k="a11y.skip" /></a>
+    <SiteHeader />
+    <p id="lang-status" class="sr-only" role="status" aria-live="polite"></p>
+    <main id="main" tabindex="-1">
+      <Hero />
+      <FocusFrame />
     </main>
+    <script>
+      import '../scripts/smooth-anchors';
+    </script>
   </body>
 </html>

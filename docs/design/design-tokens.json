@@ -91,6 +91,12 @@
         "$status": "homologado-prototipo",
         "$description": "Texto de leitura longa (Sobre, cargos)."
       },
+      "pipelineInactive": {
+        "$type": "color",
+        "$value": "#2A3745",
+        "$status": "homologado-prototipo",
+        "$description": "Bordas dos nós inativos e conexões inativas do pipeline; igual a borderStrong no tema escuro (A1, 10.5B.3)."
+      },
       "headerBg": {
         "$type": "color",
         "$value": "rgba(11,15,20,0.88)",
@@ -204,6 +210,12 @@
         "$value": "#1F2933",
         "$status": "homologado-prototipo",
         "$description": "Texto de leitura longa."
+      },
+      "pipelineInactive": {
+        "$type": "color",
+        "$value": "#838E92",
+        "$status": "implementado-aguardando-homologacao",
+        "$description": "A1: bordas dos nós inativos e conexões inativas do pipeline no tema claro; 3,13:1 sobre background e 3,36:1 sobre surface. Decisão de 2026-12-20; tom a confirmar na HV.04 e na HV.08 (10.5B.H encerrada por transferência)."
       },
       "headerBg": {
         "$type": "color",
@@ -499,6 +511,34 @@
       "menuLinkTarget": {
         "$value": "52px",
         "$description": "Alvo das âncoras no painel do menu recolhido (até 860px), conforme DESIGN.md seção 5.2."
+      },
+      "navItemGap": {
+        "$value": "36px",
+        "$description": "Espaço entre os itens da navegação acima de 1099px (24px, space.24, até 1099px), conforme CONTENT_ARCHITECTURE 3.3 e o protótipo homologado. Acrescentado na 10.5B.1 pelo método do A13."
+      },
+      "heroPaddingTop": {
+        "$value": "80px",
+        "$description": "Hero acima de 760px: calc(header + 80px), de layout.hero.paddingTop (antes só dentro da fórmula). Acrescentado na 10.5B.2 pelo método do A13."
+      },
+      "buttonPaddingX": {
+        "$value": "20px",
+        "$description": "Espaço lateral dos botões de ação (hero e contato), medido na captura homologada de 1440 (10.5B.2, método do A13; confirmar na HV.02)."
+      },
+      "heroColumnGap": {
+        "$value": "{space.48}",
+        "$description": "Espaço entre logo, divisor e texto do hero acima de 1279px, medido nas capturas homologadas de 1440 e 1920 (10.5B.2)."
+      },
+      "heroColumnGapCompact": {
+        "$value": "36px",
+        "$description": "Espaço entre logo, divisor e texto do hero de 761 a 1279px; cerca de 35px na captura homologada de 1024 (10.5B.2, método do A13; confirmar na HV.02)."
+      },
+      "heroRowGap": {
+        "$value": "{layout.hero.rowGap}",
+        "$description": "Entre o texto e o pipeline, de 761 a 1279px (10.5B.3)."
+      },
+      "heroRowGapCompact": {
+        "$value": "{layout.hero.rowGapCompact}",
+        "$description": "Entre os botões e o pipeline compacto, até 760px (10.5B.3)."
       }
     }
   },
@@ -590,6 +630,11 @@
         "$description": "Acima de 1279px. Até 1279px: 184px 1px minmax(0, 1fr), com o pipeline na linha seguinte (máx. 560px). Até 760px: uma coluna.",
         "$status": "homologado-prototipo"
       },
+      "logoWidthCompact": {
+        "$value": "84px",
+        "$description": "Largura do logo do hero até 760px (antes só na descrição de logoWidth; 10.5B.2).",
+        "$status": "homologado-prototipo"
+      },
       "logoWidth": {
         "$value": "184px",
         "$description": "84px até 760px.",
@@ -605,9 +650,29 @@
         "$description": "56px até 760px.",
         "$status": "homologado-prototipo"
       },
+      "rowGap": {
+        "$value": "40px",
+        "$description": "Entre o texto e o pipeline no hero em duas linhas (761 a 1279px), medido na captura de 1024px (10.5B.3); provável origem dos 40px do A13.",
+        "$status": "implementado-aguardando-homologacao"
+      },
+      "rowGapCompact": {
+        "$value": "28px",
+        "$description": "Entre os botões e o pipeline compacto até 760px, medido na captura de 390px (10.5B.3).",
+        "$status": "homologado-prototipo"
+      },
+      "pipelineMaxWidthStacked": {
+        "$value": "560px",
+        "$description": "Pipeline na segunda linha do hero, entre 761 e 1279px (antes só na descrição de pipelineMaxWidth; 10.5B.3).",
+        "$status": "homologado-prototipo"
+      },
+      "pipelineMaxWidthCompact": {
+        "$value": "340px",
+        "$description": "Pipeline compacto (SVG de 300 x 150) até 760px (antes só na descrição de pipelineMaxWidth; 10.5B.3).",
+        "$status": "homologado-prototipo"
+      },
       "pipelineMaxWidth": {
         "$value": "520px",
-        "$description": "560px entre 761 e 1279px; 340px (versão compacta) até 760px.",
+        "$description": "Acima de 1279px (quarta coluna). 560px entre 761 e 1279px; 340px (versão compacta) até 760px.",
         "$status": "homologado-prototipo"
       }
     },
@@ -1063,8 +1128,11 @@
         "origin": "lista da 10.3C",
         "adjustment": "Melhorar o contraste dos nós e das conexões inativas do pipeline no tema claro (hoje borderStrong de 1,64 sobre o fundo).",
         "implementationRound": "10.5B",
-        "humanApproval": "10.5B.H",
-        "status": "pendente-implementacao"
+        "humanApproval": "HV.04 e HV.08",
+        "transfer": "10.5B.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
+        "status": "implementado-aguardando-homologacao",
+        "decision": "2026-12-20: token semântico próprio para os inativos do pipeline no tema claro, valor inicial #838E92, criado na 10.5B.3 e a confirmar na homologação; a rota ativa em ciano mantém a primazia.",
+        "solution": "10.5B.3: color.light.pipelineInactive (#838E92) nas bordas dos nós inativos e nas conexões inativas; a rota ativa, o núcleo, o nó de saída ativo e os pulsos seguem em ciano."
       },
       {
         "id": "A2",
@@ -1095,8 +1163,10 @@
         "origin": "lista da 10.3C",
         "adjustment": "Revalidar todas as resoluções com Hanken Grotesk real (protótipo usou Inter); primeira conferência visual no hero.",
         "implementationRound": "10.5I (verificação inicial em 10.5B)",
-        "humanApproval": "10.5B.H e 10.5I.H",
-        "status": "pendente-implementacao"
+        "humanApproval": "10.5I.H e HV.02",
+        "transfer": "conferência inicial da 10.5B.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
+        "status": "pendente-implementacao",
+        "initialCheck": "10.5B.2 (2026-12-20): hero nas 7 larguras e nos dois idiomas comparado com as capturas; quebras iguais em 320, 1024, 1440 e 1920 (PT) e 1440 (EN), exceto o cargo a 390 (protótipo em duas linhas) e a descrição a 1024 e 1440 (uma a duas palavras de diferença no fim da primeira linha); ritmo vertical a até 9px do protótipo."
       },
       {
         "id": "A6",
@@ -1112,7 +1182,8 @@
         "adjustment": "Validar as animações em execução real (o protótipo foi avaliado por capturas e medições; o quadro a quadro não substitui a avaliação em movimento).",
         "implementationRound": "10.5H",
         "humanApproval": "10.5H.H",
-        "status": "pendente-implementacao"
+        "status": "pendente-implementacao",
+        "inferredValues": "10.5B.2 e 10.5B.3 (a homologar): segmentos do K entram do canto superior esquerdo, 36 unidades do viewBox; divisor em scaleY a partir do topo; nós do pipeline com opacidade e escala de 0,94, 500ms; linhas, anéis e brilho só com opacidade; pulsos com percurso de 0,7s e 18% do comprimento de cada conexão."
       },
       {
         "id": "A8",
@@ -1127,8 +1198,11 @@
         "origin": "identificado na consolidação 10.3C",
         "adjustment": "Navegação mobile sem JavaScript: no protótipo o menu fica oculto até 860px mesmo sem script; a arquitetura exige a lista visível (aprimoramento progressivo).",
         "implementationRound": "10.5B",
-        "humanApproval": "10.5B.H",
-        "status": "pendente-implementacao"
+        "humanApproval": "HV.03 e HV.13",
+        "transfer": "10.5B.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
+        "status": "implementado-aguardando-homologacao",
+        "implementedIn": "10.5B.1",
+        "solution": "Marcador data-js aplicado no head, separado do movimento reduzido; sem ele, até 860px o header fica no fluxo e a lista aparece em linha própria com quebra. Na 10.5B.1.R1: PT/EN e tema ocultos sem JavaScript; data-header-ready ao fim da inicialização do header; sem ele, no DOMContentLoaded, a página volta a esse layout."
       },
       {
         "id": "A10",
@@ -1157,22 +1231,25 @@
       {
         "id": "A13",
         "origin": "identificado na consolidação 10.3C",
-        "adjustment": "Mapear valores de espaçamento fora da escala (28, 30, 36, 40, 44, 52, 56, 88px) para tokens nomeados ou escala.",
+        "adjustment": "Mapear valores de espaçamento fora da escala (28, 30, 36, 40, 44, 52, 56, 88px; 20 e 80px acrescentados na 10.5B.2) para tokens nomeados ou escala.",
         "implementationRound": "primeira rodada de CSS (antes de 10.5B)",
-        "humanApproval": "10.5B.H",
+        "humanApproval": "HV.02",
+        "transfer": "10.5B.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado; a decisão definitiva dos 40px também fica para a HV.02",
         "status": "implementado-aguardando-homologacao",
         "implementedIn": "10.5A",
         "mapping": {
-          "28": "space.component.caseGap",
+          "28": "space.component.caseGap; space.component.heroRowGapCompact",
           "30": "space.component.casePadding (30px 32px 8px)",
-          "36": "space.component.heroPaddingTopCompact; space.component.skillIconColumn",
-          "40": null,
+          "36": "space.component.heroPaddingTopCompact; space.component.skillIconColumn; space.component.navItemGap; space.component.heroColumnGapCompact",
+          "40": "space.component.heroRowGap",
           "44": "space.component.touchTarget",
           "52": "space.component.menuLinkTarget",
+          "20": "space.component.buttonPaddingX",
+          "80": "space.component.heroPaddingTop",
           "56": "space.component.heroPaddingBottomCompact; mínimo de space.component.sectionYCompact; máximo de space.component.sectionIndent",
           "88": "space.component.sectionY"
         },
-        "unmapped": "40px: o valor não aparece no DESIGN.md nem neste JSON, então não recebeu token (não foi inventado); localizar o uso no protótipo homologado e nomeá-lo na 10.5B.H, ou confirmar que deixou de existir."
+        "unmapped": "40px: provável origem localizada na 10.5B.3 (espaço entre o texto e o pipeline a 1024px, space.component.heroRowGap); a origem e o valor continuam sujeitos à homologação na HV.02 (decisão definitiva pendente)."
       }
     ]
   }

@@ -1,4 +1,6 @@
-// Testes da página técnica atual (src/pages/index.astro). Não cobrem componentes da 10.5.
+// Testes de base da página (src/pages/index.astro): recursos locais, fontes, ícones, tokens,
+// contraste e contêiner. Desde a 10.5B.2 usam os elementos do hero no lugar do conteúdo técnico
+// temporário; header e hero têm testes próprios (header.spec.mjs, hero.spec.mjs).
 import { test, expect } from '@playwright/test';
 
 const ORIGIN = 'http://127.0.0.1:4178';
@@ -48,7 +50,7 @@ test.describe('carregamento e recursos locais', () => {
     const { response } = await openPage(page);
     expect(response?.status()).toBe(200);
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-    await expect(page).toHaveTitle('Verificação técnica da stack');
+    await expect(page).toHaveTitle('Kalleu Ribeiro | Engenharia de Dados e Engenharia de Soluções');
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   });
@@ -85,7 +87,7 @@ test.describe('fontes auto-hospedadas e ícones', () => {
     expect(loaded).toContain('JetBrains Mono');
     const families = await page.evaluate(() => ({
       sans: getComputedStyle(document.querySelector('h1')).fontFamily,
-      mono: getComputedStyle(document.querySelector('#font-mono-sample')).fontFamily,
+      mono: getComputedStyle(document.querySelector('.hero__stack')).fontFamily,
     }));
     expect(families.sans.startsWith('"Hanken Grotesk Variable"')).toBe(true);
     expect(families.mono.startsWith('"JetBrains Mono"')).toBe(true);
@@ -108,11 +110,14 @@ test.describe('fontes auto-hospedadas e ícones', () => {
 
   test('os ícones Lucide são SVG local com currentColor e aria-hidden', async ({ page }) => {
     await openPage(page);
+    // Quatro do header (sol, lua, menu, fechar), três dos botões do hero (seta e o par do
+    // currículo) e 14 do pipeline (sete por SVG, dentro de um bloco aria-hidden).
     const icons = page.locator('svg.lucide');
-    await expect(icons).toHaveCount(2);
-    for (let i = 0; i < 2; i++) {
+    await expect(icons).toHaveCount(21);
+    for (let i = 0; i < 21; i++) {
       await expect(icons.nth(i)).toHaveAttribute('stroke', 'currentColor');
-      await expect(icons.nth(i)).toHaveAttribute('aria-hidden', 'true');
+      const hidden = await icons.nth(i).evaluate((el) => el.getAttribute('aria-hidden') === 'true' || !!el.closest('[aria-hidden="true"]'));
+      expect(hidden, `ícone ${i}`).toBe(true);
     }
   });
 });
@@ -128,7 +133,7 @@ test.describe('tokens aplicados no navegador', () => {
       const got = await page.evaluate(() => ({
         bg: getComputedStyle(document.body).backgroundColor,
         text: getComputedStyle(document.querySelector('h1')).color,
-        accent: getComputedStyle(document.querySelector('[data-icons]')).color,
+        accent: getComputedStyle(document.querySelector('.hero__stack')).color,
       }));
       expect(got.bg).toBe(expected[theme].bg);
       expect(got.text).toBe(expected[theme].text);
@@ -156,12 +161,22 @@ test.describe('acessibilidade e responsividade da página técnica', () => {
       await openPage(page, { theme });
       const c = await page.evaluate(() => {
         const color = (el) => getComputedStyle(el).color;
+        // reading ainda não tem elemento na página e o link da navegação (muted) tem transição de
+        // cor: sondas sem transição com as variáveis do tema.
+        const probe = (v) => {
+          const el = Object.assign(document.createElement('span'), { textContent: 'x' });
+          el.style.color = `var(${v})`;
+          document.body.append(el);
+          const value = color(el);
+          el.remove();
+          return value;
+        };
         return {
           bg: getComputedStyle(document.body).backgroundColor,
           text: color(document.querySelector('h1')),
-          reading: color(document.querySelector('main > p')),
-          muted: color(document.querySelector('#font-mono-sample')),
-          accent: color(document.querySelector('[data-icons]')),
+          reading: probe('--c-reading'),
+          muted: probe('--c-muted'),
+          accent: color(document.querySelector('.hero__stack')),
         };
       });
       for (const key of Object.keys(ratios[theme])) {
@@ -178,7 +193,7 @@ test.describe('acessibilidade e responsividade da página técnica', () => {
         await page.setViewportSize({ width, height });
         await openPage(page, { theme });
         const m = await page.evaluate(() => {
-          const main = document.querySelector('main').getBoundingClientRect();
+          const main = document.querySelector('.hero__grid').getBoundingClientRect();
           const h1 = document.querySelector('h1').getBoundingClientRect();
           return {
             scrollW: document.documentElement.scrollWidth,

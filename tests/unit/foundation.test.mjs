@@ -26,7 +26,10 @@ test('os 12 estilos tipográficos nomeados têm as quatro variáveis e uma class
     assert.match(css, new RegExp(`\\.type-${n} \\{`), `classe .type-${n}`);
     for (const part of ['size', 'lh', 'ls', 'weight']) assert.ok(css.includes(`--text-${n}-${part}:`), `--text-${n}-${part}`);
   }
-  assert.equal(expectedVars(tokens).length, 10 + 11 + 4 + 12 * 4);
+  // 10 da escala + 18 de componente (navItemGap na 10.5B.1; buttonPaddingX, heroPaddingTop,
+  // heroColumnGap e heroColumnGapCompact na 10.5B.2; heroRowGap e heroRowGapCompact na 10.5B.3)
+  // + 4 medidas + 12 estilos x 4.
+  assert.equal(expectedVars(tokens).length, 10 + 18 + 4 + 12 * 4);
 });
 
 // Cópia mínima do projeto em diretório temporário, para provar que a verificação falha.
@@ -58,20 +61,21 @@ test('a verificação falha quando espaçamento, tipografia ou DESIGN.md diverge
   assert.ok(mutated((r) => patch(r, 'docs/DESIGN.md', '| 0,95 | -0,04em | 700 |', '| 1,00 | -0,04em | 700 |')).typo.length > 0);
 });
 
-const NUMBERS = [28, 30, 36, 40, 44, 52, 56, 88];
+// 20 (buttonPaddingX) e 80 (heroPaddingTop) entraram na 10.5B.2; o 40 (heroRowGap) e o 28
+// (heroRowGapCompact) ganharam token na 10.5B.3, pelo mesmo método.
+const NUMBERS = [20, 28, 30, 36, 40, 44, 52, 56, 80, 88];
 
-test('A13: cada valor fora da escala aponta para um token nomeado, exceto o 40 (sem origem)', () => {
+test('A13: cada valor fora da escala aponta para um token nomeado (o 40, com origem provável a homologar)', () => {
   const a13 = tokens.implementationAdjustments.items.find((i) => i.id === 'A13');
   assert.equal(a13.status, 'implementado-aguardando-homologacao');
-  assert.equal(a13.humanApproval, '10.5B.H', 'a aprovação humana continua pendente');
+  assert.equal(a13.humanApproval, 'HV.02', 'a aprovação humana continua pendente (transferida da 10.5B.H)');
+  assert.equal(a13.status, 'implementado-aguardando-homologacao');
   assert.deepEqual(Object.keys(a13.mapping).map(Number), NUMBERS);
+  // 10.5B.3: o 40 ganhou origem provável (heroRowGap), ainda sujeita à HV.02.
+  assert.match(a13.unmapped, /40px: provável origem/);
+  assert.match(a13.unmapped, /HV\.02/);
   for (const n of NUMBERS) {
     const target = a13.mapping[String(n)];
-    if (n === 40) {
-      assert.equal(target, null);
-      assert.match(a13.unmapped, /40px/);
-      continue;
-    }
     const names = [...target.matchAll(/space\.component\.(\w+)/g)].map((m) => m[1]);
     assert.ok(names.length > 0, `${n}: sem token`);
     const values = names.map((k) => {
@@ -107,4 +111,9 @@ test('só fontes auto-hospedadas: @font-face com caminhos locais e sem URL exter
   assert.doesNotMatch(css, /https?:\/\//);
   assert.doesNotMatch(css, /@import url/);
   assert.deepEqual(tokens.font.family.mono.$value.slice(0, 1), ['JetBrains Mono']);
+});
+
+test('A1: pipelineInactive é #838E92 no claro e acompanha borderStrong no escuro', () => {
+  assert.equal(tokens.color.light.pipelineInactive.$value, '#838E92');
+  assert.equal(tokens.color.dark.pipelineInactive.$value, tokens.color.dark.borderStrong.$value);
 });

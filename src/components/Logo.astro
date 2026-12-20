@@ -1,0 +1,30 @@
+---
+// Logo K Pipeline inline (DESIGN.md 1.1 e 1.2): mesma geometria de public/brand/logo-*.svg.
+// Os três segmentos usam a cor do tema (logoInk); o segmento pipeline é sempre ciano.
+// Decorativo: o nome acessível fica no link que o contém.
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg class:list={['k-logo', className]} viewBox="0 0 644 747" aria-hidden="true" focusable="false">
+  <polygon class="k-seg k-stem-top" points="0,149 149,0 149,267 0,416"></polygon>
+  <polygon class="k-seg k-arm" points="444,27 643,27 269,401 70,401"></polygon>
+  <polygon class="k-seg k-stem-bottom" points="72,402 108,438 108,638 0,746 0,474"></polygon>
+  <polygon class="k-seg k-pipeline" points="101,431 291,431 592,730 399,730"></polygon>
+</svg>
+
+<style>
+  .k-logo {
+    display: block;
+    overflow: visible;
+  }
+  .k-seg {
+    fill: var(--c-logoInk);
+  }
+  /* Ciano da marca, igual nos dois temas (DESIGN.md 1.2): não usa o accent do tema claro. */
+  .k-pipeline {
+    fill: var(--brand-cyan);
+  }
+</style>

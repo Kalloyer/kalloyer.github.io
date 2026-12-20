@@ -73,6 +73,7 @@ Estratégia: Restrained no conteúdo (neutros tintados mais um acento) e Committ
 | focusRing | `#00AAFC` | Definitivo (usado no protótipo) |
 | borderStrong | `#2A3745` | Definitivo (usado no protótipo; divisores e contornos) |
 | reading | `#C9D3DD` | Definitivo (usado no protótipo; texto de leitura longa) |
+| pipelineInactive | `#2A3745` | Igual a `borderStrong`: bordas dos nós e conexões inativas do pipeline (A1, 10.5B.3) |
 
 ### 2.2 Tema claro (alternativa)
 
@@ -91,10 +92,11 @@ Estratégia: Restrained no conteúdo (neutros tintados mais um acento) e Committ
 | focusRing | `#005A9E` | Definitivo (usado no protótipo) |
 | borderStrong | `#BCC5C0` | Definitivo (usado no protótipo; decoração, contraste 1,64) |
 | reading | `#1F2933` | Definitivo (usado no protótipo; texto de leitura longa) |
+| pipelineInactive | `#838E92` | A1, implementado na 10.5B.3 e aguardando a homologação (HV.04 e HV.08): bordas dos nós e conexões inativas do pipeline; 3,13:1 sobre `background` e 3,36:1 sobre `surface` |
 
 O ciano original `#00AAFC` fica reservado à marca e à decoração no tema claro (segmento do logo, linhas e pulsos do pipeline, triângulo do contato). Textos, links, foco e botões usam `accent` (`#005A9E`). Não é uma inversão de cores: fundo, superfície e bordas do tema claro são tintados em verde-cinza (`#F6F7F5`, `#EEF0ED`, `#D3D9D5`). Diagramas e telas demonstrativas mantêm moldura escura e as cores originais nos dois temas.
 
-Tokens de superfície e estado que não são uma das cores nomeadas (brilho, grade pontilhada, fundo do header, matizes de hover e ativo, fundo do botão de ampliação) estão em `design-tokens.json > color.<tema>`.
+Tokens de superfície e estado que não são uma das cores nomeadas (brilho, grade pontilhada, fundo do header, matizes de hover e ativo, fundo do botão de ampliação `zoomBg`, tinta do logo `logoInk`) estão em `design-tokens.json > color.<tema>`. Destes, só `zoomBg` (hexadecimal no claro) e `logoInk` têm valor hexadecimal em algum tema; são as duas exceções explícitas do verificador de tokens, que exige linha nas tabelas 2.1 e 2.2 para toda outra cor hexadecimal de `color.dark` e `color.light` (10.5B.3). As cores de `color.brand`, `color.frame` e `color.state` ficam fora dessa checagem; `brand.cyan` é conferida à parte, contra a variável `--brand-cyan`.
 
 ### 2.3 Contraste (WCAG 2.x, calculado)
 
@@ -111,13 +113,14 @@ Texto normal exige 4,5:1; texto grande e componentes de interface, 3:1.
 | Claro | accent sobre background / surface / surfaceAlt | 6,61 / 7,10 / 6,20 |
 | Claro | botão primário: onAccent sobre accent / hover / active | 7,10 / 9,12 / 11,48 |
 | Claro | ciano da marca sobre background / surface | 2,40 / 2,57 (só decoração) |
+| Claro | `pipelineInactive` (A1) sobre background / surface | 3,13 / 3,36 (decoração do pipeline) |
 | Escuro | reading sobre background / surface | 12,67 / 11,77 |
 | Claro | reading sobre surface / background | 14,76 / 13,73 |
 | Claro | foco (`accent`) sobre background | 6,61 |
 
 As bordas (`border`) têm contraste de 1,30 (escuro) e 1,33 (claro) com o fundo, e `borderStrong` de 1,58 (escuro) e 1,64 (claro). São decorativas: separam seções e cartões, mas nenhum controle depende delas para ser identificado. Botões secundários e links usam `accent` (6,6 a 7,5). Verificação em página nos dois temas, em PT-BR e EN-US, em sete larguras (10.3B): nenhum texto abaixo de 4,5:1 (3:1 em texto grande), exceto o separador decorativo "/" do seletor de idioma (`aria-hidden`).
 
-Pendente de implementação: o contraste dos nós e das conexões inativas do pipeline no tema claro é decorativo e baixo (A1, seção 12).
+A1 (10.5B.3, aguardando a HV.04 e a HV.08): os nós e as conexões inativas do pipeline no tema claro usam `pipelineInactive` (`#838E92`) no lugar de `borderStrong` (1,64:1); a rota ativa continua em ciano.
 
 ## 3. Tipografia
 
@@ -157,17 +160,19 @@ Largura de leitura: alvo de 68ch; parágrafos e listas dos cases chegam a 74ch; 
 
 ## 4. Espaçamento, layout, superfícies
 
-- **Escala (base de 4 px)**: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 (`space.*`). O protótipo também usa valores fora da escala (28, 30, 36, 40, 44, 52, 56, 88 px); o ajuste A13 os mapeia para tokens nomeados (**implementado na 10.5A, aguardando a homologação humana 10.5B.H**), sem aproximá-los da escala de 4 px:
+- **Escala (base de 4 px)**: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 (`space.*`). O protótipo também usa valores fora da escala (28, 30, 36, 40, 44, 52, 56, 88 px); o ajuste A13 os mapeia para tokens nomeados (**implementado na 10.5A, aguardando a homologação humana na HV.02**, transferida da 10.5B.H), sem aproximá-los da escala de 4 px:
 
 | Valor | Token (`space.component.*`, variável `--space-*`) | Origem |
 |---|---|---|
-| 28 px | `caseGap` | espaço entre cartões de case |
+| 20 px | `buttonPaddingX` | espaço lateral dos botões de ação (acrescentado na 10.5B.2) |
+| 28 px | `caseGap`, `heroRowGapCompact` | espaço entre cartões de case; entre os botões e o pipeline compacto até 760 px (acrescentado na 10.5B.3) |
 | 30 px | `casePadding` (`30px 32px 8px`) | preenchimento do cartão |
-| 36 px | `heroPaddingTopCompact`, `skillIconColumn` | hero até 760 px; primeira coluna de Competências |
-| 40 px | sem token | não consta neste documento nem no JSON; localizar o uso no protótipo ou descartar na 10.5B.H |
+| 36 px | `heroPaddingTopCompact`, `skillIconColumn`, `navItemGap`, `heroColumnGapCompact` | hero até 760 px; primeira coluna de Competências; espaço entre os itens da navegação acima de 1099 px (acrescentado na 10.5B.1); espaço entre as colunas do hero de 761 a 1279 px (acrescentado na 10.5B.2) |
+| 40 px | `space.component.heroRowGap` | provável origem localizada na 10.5B.3: espaço entre o texto e o pipeline de 761 a 1279 px, medido na captura de 1024; decisão definitiva na HV.02 |
 | 44 px | `touchTarget` (alias de `target.min`) | alvo mínimo de toque |
 | 52 px | `menuLinkTarget` | âncoras do painel do menu (até 860 px) |
 | 56 px | `heroPaddingBottomCompact`; mínimo de `sectionYCompact`; máximo de `sectionIndent` | hero até 760 px; seções |
+| 80 px | `heroPaddingTop` | espaço do hero abaixo do header acima de 760 px (`calc(header + 80px)`; acrescentado na 10.5B.2) |
 | 88 px | `sectionY` (alias de `layout.section.paddingY`) | espaçamento vertical das seções |
 
 Os tokens que apontam para outro token reaproveitam o valor existente, sem duplicá-lo. Larguras de leitura: `layout.measure.*` (`--measure-*`). Na 10.5A o `global.css` expõe, além disso, os estilos `.type-*` (um por papel da seção 3.2) e as primitivas `.container-page`, `.section-y` e `.measure-*`; `npm run check` e os testes comparam tudo com o JSON.
@@ -212,7 +217,7 @@ Os pontos de quebra seguem o conteúdo, não aparelhos. Valores em `max-width`; 
 
 **Resoluções de homologação (as sete)**: 320x720, 390x844, 430x932, 768x1024, 1024x768, 1440x900 e 1920x1080, nos dois temas e nos dois idiomas. Em todas: sem rolagem horizontal da página, inclusive com os quatro cases abertos.
 
-**Header e menu**: logo, âncoras, PT/EN e tema; abaixo de 860 px as âncoras vão para o painel e o botão de menu entra na faixa de ferramentas. O painel abre com o foco no primeiro link, fecha ao navegar, com Esc (o foco volta ao botão) e ao passar de 860 px; `aria-expanded` e `aria-controls`; sem modal e sem bloqueio de rolagem. A 320 px logo, idioma, tema e menu cabem em 44 px cada.
+**Header e menu**: logo, âncoras, PT/EN e tema; abaixo de 860 px as âncoras vão para o painel e o botão de menu entra na faixa de ferramentas. O painel recolhido só existe com o header pronto: enquanto a inicialização está pendente ou se o HTML for interrompido, vale o layout sem JavaScript, com os links visíveis (10.5B.4). O painel abre com o foco no primeiro link, fecha ao navegar (o foco vai à seção de destino ou, sem ela, ao botão), com Esc (o foco volta ao botão) e ao passar de 860 px; `aria-expanded` e `aria-controls`; sem modal e sem bloqueio de rolagem. A 320 px logo, idioma, tema e menu cabem em 44 px cada.
 
 **Hero**: logo, nome, posicionamento, cargo, descrição, tecnologias, botões e pipeline sempre presentes; o pipeline mobile é a versão compacta, e a decoração não ocupa mais espaço que o conteúdo.
 
@@ -250,19 +255,21 @@ O 21st.dev serve só como referência visual. Nenhum componente foi instalado e 
 |---|---|---|
 | Entrada do logo | Os quatro polígonos entram da diagonal (36 px) com opacidade, 600 ms cada, em sequência de 80 ms: haste superior, braço, haste inferior; o ciano por último. Roda uma vez | Logo estático |
 | Logo no header | Hover e foco deslocam o segmento ciano na diagonal (18 unidades do `viewBox`, cerca de 1 px a 32 px de altura) em 120 ms | Sem deslocamento |
-| Navegação | Sublinhado de 2 px em `accent` escala de 0 a 1 em `scaleX` (250 ms); item ativo é a última seção cujo topo passou de 35% da altura da janela (escuta de rolagem passiva), com Contato forçado no fim da página; a regra de 35% fica sujeita à validação do header fixo (A10); somente o link ativo recebe `aria-current="location"` e os demais não recebem o atributo; no mobile, as âncoras ficam no painel recolhido | Sublinhado sem transição |
+| Navegação | Sublinhado de 2 px em `accent` escala de 0 a 1 em `scaleX` (250 ms); item ativo é a última seção cujo topo passou de 35% da altura da janela (escuta de rolagem passiva), com Contato forçado no fim da página; nenhum link fica ativo enquanto o hero domina a tela (decisão de 2026-12-20, que substitui o padrão `about` do protótipo); ao navegar pelo menu recolhido, o foco vai à seção de destino ou, sem ela, ao botão de menu; PT/EN, tema e menu só aparecem quando funcionam, e uma falha na inicialização do header devolve a lista visível sem JavaScript (decisões de 2026-12-20, rodada 10.5B.1.R1); a regra de 35% fica sujeita à validação do header fixo (A10); somente o link ativo recebe `aria-current="location"` e os demais não recebem o atributo; no mobile, as âncoras ficam no painel recolhido | Sublinhado sem transição |
 | Entrada do nome e do texto | Cada linha sobe 12 px com opacidade (500 ms); texto íntegro no DOM, sem dividir em caracteres | Texto estático |
 | Revelação de seções | Experiência, Projetos, Competências e Contato ganham opacidade e sobem 14 px uma vez ao entrar (600 ms); reforço de 4 s revela tudo | Sem efeito |
-| Pipeline do hero | SVG próprio: três entradas, núcleo, três saídas, rota ativa fixa em ciano, pulsos de luz (Animated Beam como referência, sem código de terceiros); versão compacta até 760 px | Pipeline estático completo |
+| Pipeline do hero | SVG próprio: três entradas, núcleo, três saídas, rota ativa fixa em ciano, pulsos de luz (Animated Beam como referência, sem código de terceiros); versão compacta até 760 px. Implementado na 10.5B.3: nós entram inteiros com opacidade e escala discreta, o resto só com opacidade; pulsos curtos nas seis conexões, só com JavaScript, duas passadas e repouso; percurso de 0,7 s e pulso de 18% de cada conexão inferidos, a homologar no A7 | Pipeline estático completo (também sem JavaScript) |
 | Cartões de case chanfrados | Borda, barra superior, ícone e seta conforme a seção 5.1; expansão com altura animada em 400 ms; `details`/`summary` nativos, um por case, independentes | Troca instantânea |
 | Linha do tempo | Período em mono `accent`; nó de 12 px (cheio e com pulso para o cargo atual; vazado para os anteriores; losango cinza para formação e idiomas); filete vertical | Sem pulso |
 | Ampliação de imagem | Botão de 44 px fora da moldura; a figura se expande na própria página até a largura inteira; Esc reduz e o foco permanece no botão; sem modal e sem rota | Sem transição |
 | Diagramas dos cases (ícones) | Quatro ícones próprios (camadas, funil, barras, hub) em SVG, traço de 1,5 px, com as cores do tema | Estático |
 | Etiquetas de tecnologia | Mono, borda `borderStrong`; cinco têm ícone monocromático (seção 11); Bash e Git são texto | n/a |
 | Botões e links | Transição de cor de 120 ms; a seta do botão desloca 2 px | Sem transição |
+| Rolagem por âncora | Suave só nas âncoras do header e do hero (D1, 2026-12-20) | Instantânea |
+| Foco em contêineres | `main` e seções com `tabindex="-1"` têm indicador discreto (1 px tracejado, interno) quando o foco é visível; controles mantêm o anel de 2 px (D4, 2026-12-20). Desenhado pelo `FocusFrame`, com o topo parando abaixo do header fixo em qualquer rolagem (10.5B.4.R1) | Igual |
 | Tema | Botão de 44 px com `aria-pressed`; sol no escuro e lua no claro; escolha salva no armazenamento local | Troca instantânea |
 
-Os efeitos gráficos dos mockups (grade pontilhada do hero, brilho nos nós, triângulos) entraram de forma estática e discreta: grade pontilhada com máscara no hero, brilho no núcleo do pipeline e triângulo ciano no contato.
+Os efeitos gráficos dos mockups (grade pontilhada do hero, brilho nos nós, triângulos) entraram de forma estática e discreta: grade pontilhada com máscara no hero, brilho no núcleo do pipeline e triângulo ciano no contato. No hero (10.5B.3) a grade tem passo de 28 px, a máscara elíptica acompanha a posição do pipeline em cada faixa e a faixa diagonal (`sheen`) sai a cerca de 18° da vertical; tudo estático e atrás do conteúdo.
 
 ## 8. Composição da página única
 
@@ -299,7 +306,7 @@ Regras de conteúdo (ver também `AGENTS.md`):
 
 ## 9. Idiomas e tema
 
-PT-BR é o padrão; EN-US na mesma URL, sem novas rotas. Requisitos: `lang` correto no `<html>` e nos trechos alternados, seletor com `aria-pressed`, conteúdo PT no HTML inicial, fragmentos de navegação (`#about`, `#work-...`) preservados. Limitação conhecida da URL única: mecanismos de busca tendem a indexar apenas o idioma inicial. Os textos PT-BR e EN-US estão homologados e mantidos fora deste repositório, e as imagens por idioma estão em `public/images/cases/`; as imagens e telas demonstrativas conservam as cores e a composição originais, sem recolorir pela paleta do site.
+PT-BR é o padrão; EN-US na mesma URL, sem novas rotas. Estratégia adotada em 2026-12-20 (opção A da arquitetura de conteúdo): cada texto traduzível é renderizado em par, um por idioma, com o próprio `lang`; um atributo no `<html>` seleciona o par visível, e o par inativo fica fora da árvore de acessibilidade, da busca na página e da ordem de foco. Requisitos: `lang` correto no `<html>` e nos trechos alternados, seletor com `aria-pressed`, conteúdo PT no HTML inicial, fragmentos de navegação (`#about`, `#work-...`) preservados. Limitação conhecida da URL única: mecanismos de busca tendem a indexar apenas o idioma inicial. Os textos PT-BR e EN-US estão homologados e mantidos fora deste repositório, e as imagens por idioma estão em `public/images/cases/`; as imagens e telas demonstrativas conservam as cores e a composição originais, sem recolorir pela paleta do site.
 
 - **O1 (encerrada)**: tema escuro no primeiro acesso; a preferência de tema salva pela pessoa prevalece. Não se segue `prefers-color-scheme` no primeiro acesso.
 - **O3 (encerrada)**: PT-BR padrão; `?lang=en` seleciona EN-US; sem novas rotas; os fragmentos de navegação são preservados. A detecção automática pelo idioma do navegador não faz parte da decisão. Precedência (A11, decidida na 10.3.Z.2): parâmetro `?lang` válido (`en` ou `pt`) na URL; depois a preferência salva; depois PT-BR. Parâmetro ausente ou inválido é ignorado. A implementação é verificada pelo critério AC-I8 (abaixo).
@@ -313,7 +320,7 @@ O protótipo validou os dois textos com dois arquivos de estado e não é incorp
 
 **Definitivo**: página única com âncoras; Tech Geométrico em Ciano com pipeline animado e simplicidade editorial; container fluido de até 1280 px; Hanken Grotesk e JetBrains Mono auto-hospedadas (revalidar com a fonte real); logo K Pipeline oficial em SVG; ciano `#00AAFC`; favicon adaptado; linha do tempo profissional minimalista; cartões chanfrados em grade 2x2 no desktop com expansão inline em largura completa e sem lacunas; categorias de Competências com ícones autorizados (seção 11) e Bash e Git como etiquetas textuais; tema escuro padrão com alternativa clara; navegação responsiva com menu recolhido até 860 px; animações moderadas e `prefers-reduced-motion`; componentes próprios inspirados no 21st.dev; PT-BR padrão e EN-US na mesma URL; quatro cases na mesma página; Astro estático e sem backend inicialmente; o enquadramento dos quatro cases (seção 8.1).
 
-**Pendente de implementação**: A1 a A10 (seção 12); A13 está implementada (10.5A) e aguarda a homologação 10.5B.H; A11 e A12 foram encerradas na 10.3.Z.2.
+**Pendente de implementação**: A1 a A10 (seção 12); A13 está implementada (10.5A) e aguarda a homologação na HV.02; A11 e A12 foram encerradas na 10.3.Z.2.
 
 ## 11. Ícones de tecnologia
 
@@ -343,25 +350,25 @@ Verificações na 10.3C: os seis arquivos de então eram idênticos aos usados n
 
 ## 12. Ajustes obrigatórios da implementação
 
-Não executados na 10.3C. As rodadas 10.5x e 10.6 a 10.9 são as do roadmap do autor. A validação automatizada não substitui a aprovação humana. Valores completos em `design-tokens.json > implementationAdjustments`.
+Não executados na 10.3C. As rodadas 10.5x e 10.6 a 10.9 são as do roadmap do autor; antes do deploy da 10.7 há ainda a homologação visual final HV.01 a HV.15 (`docs/HOMOLOGACAO_VISUAL_FINAL.md`). A validação automatizada não substitui a aprovação humana. Valores completos em `design-tokens.json > implementationAdjustments`.
 
 | Id | Ajuste | Rodada | Homologação humana |
 |---|---|---|---|
-| A1 | Contraste dos nós e conexões inativas do pipeline no tema claro | 10.5B | 10.5B.H |
+| A1 | Contraste dos nós e conexões inativas do pipeline no tema claro (**implementado na 10.5B.3 com `pipelineInactive`, `#838E92`; aguarda a homologação humana**) | 10.5B | HV.04 e HV.08 (transferida da 10.5B.H) |
 | A2 | Indicar a rolagem horizontal interna dos diagramas no mobile | 10.5D | 10.5D.H |
 | A3 | Tornar evidente o controle para reduzir imagens ampliadas | 10.5D | 10.5D.H |
 | A4 | Ação de recolhimento ao final dos cases longos | 10.5D | 10.5D.H |
-| A5 | Revalidar todas as resoluções com Hanken Grotesk | 10.5I (conferência inicial em 10.5B) | 10.5B.H e 10.5I.H |
+| A5 | Revalidar todas as resoluções com Hanken Grotesk | 10.5I (conferência inicial em 10.5B) | 10.5I.H e HV.02 (conferência inicial transferida da 10.5B.H) |
 | A6 | Consistência visual entre etiquetas com e sem ícone | 10.5D e 10.5I | 10.5D.H e 10.5I.H |
 | A7 | Validar as animações em execução real | 10.5H | 10.5H.H |
 | A8 | Validar em dispositivos físicos, quando disponíveis | 10.6 | 10.6.H e 10.9.H |
-| A9 | Navegação mobile sem JavaScript (lista visível) | 10.5B | 10.5B.H |
+| A9 | Navegação mobile sem JavaScript (lista visível) (**implementado na 10.5B.1; aguarda a homologação humana**) | 10.5B | HV.03 e HV.13 (transferida da 10.5B.H) |
 | A10 | Provar que o header fixo não cobre elemento focado | 10.5I | 10.5I.H |
 | A11 | Precedência entre idioma salvo e `?lang` (**encerrada na 10.3.Z.2**: parâmetro válido, preferência salva, PT-BR; verificar com AC-I8) | 10.5 (i18n) | 10.5I.H |
 | A12 | Crédito da Free Art License do logotipo do Bash (**encerrada na 10.3.Z.2**: ícone removido, sem obrigação de crédito) | n/a | n/a |
-| A13 | Mapear valores de espaçamento fora da escala (**implementado na 10.5A; aguarda a homologação humana**; o 40 px segue sem origem) | 10.5A | 10.5B.H |
+| A13 | Mapear valores de espaçamento fora da escala (**implementado na 10.5A; aguarda a homologação humana**; o 40 px tem origem provável desde a 10.5B.3, `heroRowGap`; decisão definitiva na HV.02) | 10.5A | HV.02 (transferida da 10.5B.H) |
 
-A9 a A13 foram identificados na consolidação e não constavam na lista de oito itens da rodada. Pendências aplicáveis após a 10.3.Z.2: A1 a A10; A13 implementada na 10.5A, com aprovação humana pendente (10.5B.H).
+A9 a A13 foram identificados na consolidação e não constavam na lista de oito itens da rodada. Pendências aplicáveis após a 10.3.Z.2: A1 a A10; A13 implementada na 10.5A e A9 na 10.5B.1; A1 tem decisão de 2026-12-20 (token próprio, valor inicial `#838E92`) e implementação na 10.5B.3. Em 2026-12-20 o proprietário aprovou a composição geral da 10.5B e encerrou a 10.5B.H por transferência: A1, A9 e A13 seguem para as subetapas indicadas na tabela e a conferência inicial do A5 para a 10.5I.H, todos com aprovação humana pendente.
 
 ## 13. Materiais fora deste repositório
 

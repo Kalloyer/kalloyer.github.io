@@ -69,3 +69,82 @@ Impacto: `package.json`, `package-lock.json`, `AGENTS.md`. `THIRD_PARTY_NOTICES.
 Decisão: o desenvolvimento local passa a Ubuntu no WSL2, com o Node da `.nvmrc` via nvm, o Google Chrome do sistema e `core.autocrlf=input` só no `.git/config` local; nenhuma configuração global do Git, do Node ou do Windows foi alterada.
 Motivo: operação Linux nativa para `make`, `devctl.sh`, ShellCheck e Playwright, sem conversão de fim de linha.
 Impacto: nenhum arquivo de operação mudou; o navegador do Windows alcança o dev e o preview em loopback pelo encaminhamento de localhost do WSL (modo NAT). Riscos residuais: esse acesso depende da configuração de rede do WSL (outro modo ou `localhostForwarding=false` exigiria revisão); a automação de navegador no WSL roda sem interface e com renderização por software, então a homologação visual segue no navegador do Windows; o Astro consulta o registro npm para avisar de versões novas mesmo com a telemetria desligada.
+
+## 2026-12-20: homologação visual final (HV)
+
+Decisão: o roadmap ganha uma etapa de homologação visual humana final, com as subetapas HV.01 a HV.15, depois da implementação completa e antes do deploy da 10.7. As homologações intermediárias continuam valendo. Cada subetapa disponibiliza o site localmente, recebe apontamentos e capturas, consolida as solicitações e propõe rodadas independentes de correção. Cada rodada tem escopo, critérios de aceite, implementação, testes, revisão independente e nova homologação humana.
+Motivo: pedido do proprietário. A validação automatizada não substitui a avaliação visual humana.
+Impacto: `docs/HOMOLOGACAO_VISUAL_FINAL.md`, `AGENTS.md` (homologações obrigatórias) e `DESIGN.md` seção 12. A posição exata em relação à 10.6 segue o roadmap do proprietário.
+
+## 2026-12-20: decisões da 10.5B (A1, idiomas e navegação ativa)
+
+Decisão:
+- **A1:** token semântico próprio para os nós e as conexões inativas do pipeline no tema claro, começando em `#838E92` (3,13:1 sobre o fundo e 3,36:1 sobre a superfície), sem tirar a primazia da rota ativa em ciano. O token é criado na 10.5B.3 e o tom é confirmado na 10.5B.H.
+- **Idiomas:** estratégia A da arquitetura de conteúdo desde a 10.5B. Os textos ficam em pares por idioma, o `<html>` seleciona o par visível e o seletor PT/EN funciona, só com conteúdo aprovado. O par inativo não pode chegar às tecnologias assistivas.
+- **Navegação ativa:** nenhum link ativo enquanto o hero domina a tela. Ficam mantidos a regra dos 35% e o `aria-current="location"` só no link ativo.
+Motivo: aprovação do proprietário sobre as três alternativas apresentadas. A regra da navegação segue a arquitetura revisada na 10.3.Z.2, no lugar do padrão `about` do protótipo.
+Impacto: `DESIGN.md` seções 7 e 9; implementação na 10.5B.1 (idiomas e navegação) e na 10.5B.3 (A1). A homologação do A13 e a decisão dos 40 px continuam na 10.5B.H. Na 10.5B.1, `space.component.navItemGap` (36px) entrou no mapeamento do A13 pelo mesmo método, para ser homologado junto.
+
+## 2026-12-20: decisões complementares da 10.5B.1 (rodada 10.5B.1.R1)
+
+Decisão:
+1. PT/EN e tema ficam ocultos sempre que não funcionam, inclusive sem JavaScript.
+2. Aprimoramento progressivo da navegação: se o script do header falhar na inicialização, os links continuam acessíveis e nenhum botão de menu inoperante aparece.
+3. Ao navegar pelo menu, o foco vai para a seção de destino quando ela existe. Sem destino, a navegação do navegador é preservada e o foco volta ao botão de menu. Nenhuma seção provisória é criada.
+4. O desfoque do header (8px) e a sombra do painel ficam com os valores atuais até a 10.5B.H.
+5. As pendências visuais, o A13 (com `navItemGap`) e a decisão dos 40px continuam para a 10.5B.H.
+Motivo: aprovação do proprietário sobre os pontos da revisão independente da 10.5B.1.
+Implementação: o script do `<head>` aplica `data-js`. O header aplica `data-header-ready` ao fim de uma inicialização completa. No `DOMContentLoaded`, que só dispara depois dos módulos, o script do `<head>` retira `data-js` se o header não estiver pronto. A página volta então ao layout sem JavaScript, com os rótulos e o título no idioma ativo. Antes da prontidão, os controles reservam espaço, mas ficam invisíveis. Ao recolher a janela com o foco na navegação, o foco vai ao botão de menu.
+
+## 2026-12-20: decisões da 10.5B.2 (D1 a D4)
+
+Decisão:
+- **D1:** restaurar a rolagem suave prevista na arquitetura de conteúdo (3.7), só nas âncoras do header e do hero e só com `prefers-reduced-motion: no-preference`. Corrige a remoção feita na 10.5B.1, que se apoiou numa afirmação errada da primeira revisão.
+- **D2:** a animação de entrada do hero entra na 10.5B.2, em CSS e com os tokens `motion.hero`. O conteúdo fica completo e visível sem JavaScript, com movimento reduzido ou se a animação falhar. A homologação completa do A7 continua na 10.5H.
+- **D3:** a grade pontilhada, a máscara e o brilho do hero entram junto com o pipeline, na 10.5B.3.
+- **D4:** contêineres que recebem foco programático (`main` e seções) têm `tabindex="-1"` no HTML e um indicador de foco discreto, sobretudo na navegação por teclado. Os elementos interativos mantêm o anel de foco completo.
+Motivo: aprovação do proprietário sobre as quatro dúvidas apresentadas após a 10.5B.1.R1.
+Impacto: 10.5B.2 (hero) e 10.5B.3 (pipeline e decorações). A limitação do header durante uma inicialização interrompida ou pendente continua registrada, para validação específica antes da 10.5B.H.
+
+## 2026-12-20: decisões da 10.5B.3 (pipeline, A1 e decorações do hero)
+
+Decisão (recomendações 1A a 5A aprovadas pelo proprietário):
+1. **Espaço entre o texto e o pipeline no hero em duas linhas:** `space.component.heroRowGap` (40px, de 761 a 1279px) e `heroRowGapCompact` (28px, até 760px), medidos nas capturas de 1024 e 390px. Os 40px são a provável origem do valor sem token do A13, ainda sujeita à homologação na 10.5B.H.
+2. **Ícones dos nós (Lucide):** entradas `panels-top-left`, `code-xml` e `file-text`; núcleo `layers-2`; saídas `chart-no-axes-column`, `panel-top` (nó ativo, a silhueta mais próxima, sem o traço do protótipo) e `message-square`.
+3. **Pulsos:** curtos, nas seis conexões, entradas a partir de 1,7s e saídas a partir de 2,4s, ciclo de 3,6s, duas passadas e repouso. Valores inferidos, para o A7: percurso de 0,7s (a diferença entre 1,7 e 2,4s) e pulso de 18% do comprimento de cada conexão.
+4. **Entrada do pipeline:** cada nó (caixa e ícone juntos, núcleo incluído) entra com opacidade e escala discreta; linhas, anéis e brilho só com opacidade. O artefato do protótipo (ícones visíveis antes das caixas) não é reproduzido.
+5. **Grade pontilhada, máscara, faixa diagonal e brilho:** em todas as larguras, com a composição adaptada a cada faixa do layout.
+6. **A1:** token `pipelineInactive`, `#838E92` no tema claro (bordas dos nós inativos e conexões inativas) e igual a `borderStrong` no escuro. A rota ativa mantém o ciano.
+Motivo: os documentos dão tempos e composição, mas não esses valores; as medições foram feitas nas capturas homologadas.
+Impacto: 10.5B.3. Os valores inferidos e as divergências seguem para a 10.5B.H e para o A7 (10.5H). A homologação do A13 continua na 10.5B.H.
+
+## 2026-12-20: correções da 10.5B.4 (integração do header, do hero e do pipeline)
+
+Decisão (correções funcionais autorizadas pelo proprietário na abertura da rodada):
+1. **Navegação durante a inicialização pendente ou interrompida:** até 860px, o menu recolhido passa a depender de `data-header-ready`, e não de `data-js`. Enquanto o header não está pronto (inicialização pendente, HTML interrompido ou falha), vale o layout sem JavaScript (A9), com os cinco links visíveis e pelo teclado e nenhum controle inoperante. Acima de 860px nada muda: a navegação já era visível e os controles continuam reservando espaço, invisíveis, até o header ficar pronto.
+   - Evidência: os scripts são inline e sem importações, então a janela pendente dura só a análise do HTML. Em carregamentos rápido, 4G e 3G lento nenhum quadro é pintado com o header pendente, porque ele fica pronto antes da primeira pintura. A troca de layout não aparece em uso normal. Com o HTML interrompido depois do header, antes desta rodada só o logo ficava visível.
+2. **Indicador de foco do `#home`:** o contorno de 1px tracejado (D4) é desenhado por um elemento decorativo do hero que começa na borda de baixo do header fixo (`--hero-overlap`), e não mais pela seção, cuja borda de cima ficava sob o header. A aparência é a mesma, e o anel de 2px dos controles não muda.
+3. **Espaço duplicado:** até 860px, sem o header pronto, o header fica no fluxo; o hero deixa de somar a altura do header (`--hero-overlap: 0`) e mantém os 80px (36px até 760px) abaixo dele. Pela mesma causa, `scroll-padding-top` fica só com a folga de 16px nesse estado.
+Motivo: pendências registradas nas rodadas 10.5B.1.R1, 10.5B.2 e 10.5B.3.
+4. **Foco na transição:** se o foco estava num link durante a inicialização pendente, ele passa ao botão de menu quando o header fica pronto (até 860px), em vez de cair no `body`.
+Impacto: substitui, no estado "data-js sem data-header-ready" da R1, o layout recolhido até 860px pelo layout de recuperação; o restante da R1 continua valendo. Nenhum valor visual novo.
+Limitações registradas: num carregamento que pinte a página antes do fim do HTML (rede travada e retomada), a troca para o header pronto até 860px desloca o conteúdo em cerca de 50px e recolhe a lista; o indicador do `#home` fica inteiro com a página no topo (com rolagem entre 0 e 64px a borda de cima volta a ficar sob o header). Ponto da revisão para decisão do proprietário: o mesmo indicador encoberto existe no `main` (destino do link "pular para o conteúdo"), fora do escopo literal da rodada.
+
+## 2026-12-20: rodada 10.5B.4.R1 (acessibilidade)
+
+Decisão (correções autorizadas pelo proprietário; sem mudança de contrato, arquitetura ou token):
+1. **Indicador de foco dos contêineres (`#main` e `#home`, também com rolagem parcial):** o D4 passa a ser desenhado pelo componente `FocusFrame`, último filho de cada contêiner com `tabindex="-1"`, e não pelo outline do contêiner. Laterais e base são a borda tracejada de 1px do quadro; o topo é um filete com `position: sticky` que para logo abaixo do header fixo enquanto o topo do contêiner está sob ele, com qualquer rolagem. A aparência continua a do D4. O anel de 2px dos controles não muda. Substitui o `span.hero__focus` da 10.5B.4.
+2. **Altura coberta pelo header:** a variável global `--header-cover` (altura do header, zero até 860px sem header pronto) substitui o `--hero-overlap` do hero e o ajuste próprio do `scroll-padding-top`, com os mesmos valores.
+3. **Rótulos em EN com o HTML interrompido:** a investigação mostrou que só o rótulo da navegação, o do grupo de idioma (oculto nesse estado) e o título dependiam do `DOMContentLoaded`, que não dispara com o HTML interrompido. O script do `<head>` que já existia passa a aplicá-los durante a análise do HTML, com um `MutationObserver` que só existe em EN e é desligado no `DOMContentLoaded`. Não há script novo nem mudança de contrato; o número de scripts e a política P5 não mudam.
+Salvaguardas da revisão independente: o contêiner só dispensa o outline se tiver o `FocusFrame` (`:has(> .focus-frame)`), e uma seção futura sem o componente mantém o anel de 2px; o observador não reaplica EN se o idioma já mudou antes do `DOMContentLoaded`. Contrato para as próximas seções: toda seção com `tabindex="-1"` inclui `<FocusFrame />` como último filho.
+Para a homologação visual: com o contêiner quase fora da tela, o filete de cima encosta na base tracejada; nos cantos de cima, o filete fica entre as bordas laterais.
+Motivo: pendências da 10.5B.4 (revisão independente e limitações registradas).
+
+## 2026-12-20: aprovação visual geral da composição da 10.5B
+
+Decisão do proprietário: aprova visualmente a composição geral atual do header, do hero e do pipeline (preview da 10.5B.4.R1). A homologação visual detalhada fica para depois da implementação de todas as seções e funcionalidades (HV.01 a HV.15).
+Alcance: a aprovação é geral. Não homologa A1, A5, A9 nem A13, os valores medidos ou inferidos, nem os refinamentos listados em `docs/HOMOLOGACAO_VISUAL_FINAL.md` (seção "Pendências trazidas da 10.5B"). Nada disso fica aprovado automaticamente. A transferência de qualquer item da 10.5B.H para uma homologação posterior depende de aprovação explícita.
+
+## 2026-12-20: encerramento da 10.5B e transferência da 10.5B.H
+
+Decisão do proprietário (opção A): a 10.5B.H fica encerrada por transferência, sem homologar os itens. A1 vai para a HV.04 e a HV.08; A9 para a HV.03 e a HV.13; A13, com a decisão definitiva dos 40px, para a HV.02; a conferência inicial do A5 para a 10.5I.H e a HV.02. A7 continua na 10.5H.H e na HV.04. O visual geral, a composição e as animações atuais estão aprovados; não há refinamentos estéticos antes da HV. A limitação do carregamento interrompido (deslocamento de cerca de 50px até 860px) será reavaliada na validação integrada do site completo, antes do deploy. P3, P4, P5 e `theme-color` seguem nas etapas previstas. A próxima rodada é a 10.5C, "Sobre e Experiência". Commit local de encerramento autorizado, sem push.

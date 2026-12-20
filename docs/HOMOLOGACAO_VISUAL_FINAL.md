@@ -1,0 +1,60 @@
+# Homologação visual humana final (HV)
+
+Etapa do roadmap do proprietário, incluída em 2026-12-20. Acontece depois da implementação completa do site e antes do deploy da 10.7. A posição exata em relação à 10.6 segue o roadmap do proprietário. Não substitui as homologações intermediárias (10.5D.H, 10.5H.H, 10.5I.H, 10.6.H, 10.7.H e 10.9.H; a 10.5B.H foi encerrada por transferência em 2026-12-20), que continuam valendo. Só o proprietário homologa, e testes automatizados não substituem a avaliação visual.
+
+## Subetapas
+
+| Id | Escopo |
+|---|---|
+| HV.01 | Identidade visual, logotipo e cores |
+| HV.02 | Tipografia, hierarquia, espaçamentos e alinhamentos |
+| HV.03 | Header e navegação |
+| HV.04 | Hero, pipeline e animações |
+| HV.05 | Apresentação profissional e experiência |
+| HV.06 | Projetos, cases, imagens e diagramas |
+| HV.07 | Demais seções, contatos e rodapé |
+| HV.08 | Temas claro e escuro |
+| HV.09 | Idiomas PT-BR e EN-US |
+| HV.10 | Responsividade desktop |
+| HV.11 | Responsividade tablet |
+| HV.12 | Responsividade mobile |
+| HV.13 | Interações, transições e acessibilidade |
+| HV.14 | Revisão visual integrada |
+| HV.15 | Homologação final após os refinamentos |
+
+## Ciclo de cada subetapa
+
+1. Disponibilizar o site localmente para a avaliação: `make preview` (build de produção em `http://127.0.0.1:4177/`), que o navegador do Windows abre pelo WSL.
+2. Receber os apontamentos e as capturas do proprietário. As capturas ficam fora do repositório.
+3. Consolidar as solicitações numa lista numerada, com a referência da captura, o local, o tema, o idioma e a largura.
+4. Propor rodadas independentes de correção, agrupadas por escopo coerente, e aguardar a aprovação.
+5. Encerrar a subetapa só com a aprovação registrada pelo proprietário.
+
+## Ciclo de cada rodada de correção
+
+Escopo (itens consolidados atendidos e o que fica de fora), critérios de aceite verificáveis, implementação, testes automatizados pertinentes e `make validate`, revisão independente e nova homologação humana do mesmo item. A rodada não amplia o escopo aprovado. Uma divergência com `DESIGN.md` ou com `design-tokens.json` é decisão do proprietário antes de editar.
+
+## Registro
+
+A aprovação de cada subetapa e de cada rodada fica em `docs/agent-memory/ACTIVE_CONTEXT.md`, com a data. Uma decisão durável vai para `docs/agent-memory/DECISIONS.md`. As concessões finais entram na lista de homologações concedidas do `AGENTS.md`.
+
+## Pendências trazidas da 10.5B
+
+Composição geral do header, do hero e do pipeline aprovada visualmente pelo proprietário em 2026-12-20; os itens abaixo **não** estão aprovados e devem ser decididos na subetapa indicada. A 10.5B.H foi encerrada por transferência com aprovação explícita do proprietário em 2026-12-20 (`docs/agent-memory/DECISIONS.md`).
+
+### Homologação específica ainda não decidida
+
+| Item | Situação | Subetapa sugerida |
+|---|---|---|
+| A1: tom `pipelineInactive` (`#838E92`) no claro; a rota ativa em ciano tem contraste menor que as conexões inativas | Implementado, não homologado | HV.04 e HV.08 |
+| A13: tokens de espaçamento fora da escala, inclusive os acrescentados na 10.5B (20, 36, 40, 80 e 28 px) e o 40 px com origem provável em `heroRowGap` | Implementado, não homologado; decisão definitiva dos 40 px pendente | HV.02 |
+| A5: conferência inicial do hero com Hanken Grotesk (cargo, descrição, ritmo vertical) | Conferência inicial feita; revalidação completa na 10.5I | 10.5I.H e HV.02 |
+| A9: navegação sem JavaScript até 860 px (lista visível, também no layout de recuperação) | Implementado e testado, não homologado | HV.03 e HV.13 |
+| A7: valores inferidos de movimento (direção e escala da entrada do K, divisor, escala de entrada dos nós, pulsos de 0,7 s, cerca de 9,6 s no total, reinício ao cruzar 760 px) | Implementado, não homologado | 10.5H.H e HV.04 |
+
+### Refinamentos estéticos a avaliar
+
+1. Header: desfoque de 8 px e sombra do painel; espaço de 36 px entre os itens da navegação (navegação cerca de 17 px mais estreita que na captura de 1440); texto do painel a 40 px da borda contra cerca de 38 px; composição do header sem JavaScript.
+2. Hero: cargo em `body` (16 px, peso 500) contra cerca de 17 px no protótipo; largura da descrição (`measure.highlightMax`) e as quebras a 1024 e 1440 px; 12 px entre os botões contra 14 px; padding lateral dos botões de 20 px; espaço entre as colunas.
+3. Pipeline: raios dos nós e tamanhos dos ícones; ícone `panel-top` no nó ativo, sem o traço do protótipo; máscara da grade, faixa diagonal e brilho do núcleo; espessura da rota ativa no tema claro; pipeline de 4 a 8 px mais baixo que no protótipo.
+4. Foco dos contêineres: o indicador de 1 px tracejado; com o contêiner quase fora da tela, o filete de cima encosta na base; nos cantos de cima, o filete fica entre as bordas laterais.

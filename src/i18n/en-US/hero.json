@@ -1,0 +1,9 @@
+{
+  "hero.name": "Kalleu Ribeiro",
+  "hero.positioning": "Data Engineering & Solutions Engineering",
+  "hero.role": "Solutions Engineering Trainee at Dadosfera",
+  "hero.lead": "I build data pipelines and analytics products with a focus on data quality and traceability.",
+  "hero.stack": "Python, SQL, Snowflake, dbt",
+  "hero.cta.projects": "View work",
+  "hero.cta.resume": "Résumé"
+}
