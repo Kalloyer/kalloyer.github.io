@@ -16,6 +16,7 @@
 
 - Roadmap: homologação visual final HV.01 a HV.15 incluída antes do deploy da 10.7 (`docs/HOMOLOGACAO_VISUAL_FINAL.md`).
 - 10.5B encerrada em 2026-12-20 com o commit local `FEAT: implementar header, hero e pipeline do portfólio` (sem push): header, hero, pipeline, integração e acessibilidade (10.5B.1 a 10.5B.4.R1). Composição geral aprovada; 10.5B.H encerrada por transferência, sem homologar A1, A5, A9 e A13 (`ACTIVE_CONTEXT.md`, `DESIGN.md` seção 12).
-- Próxima: 10.5C "Sobre e Experiência". Plano entregue ao proprietário; implementar só com autorização.
+- 10.5C (Sobre e Experiência) encerrada tecnicamente em 2026-12-20 com o commit local `FEAT: implementar sobre e experiência profissional` (sem push); não homologada visualmente (`DECISIONS.md`, `ACTIVE_CONTEXT.md`). Links dos cases com destinos definitivos; a conexão funcional é critério de aceite da 10.5D, com o `test.fixme` de `sections.spec.mjs` a ativar.
+- Próxima: 10.5D (Projetos e cases); plano entregue ao proprietário, implementação só com autorização.
 - Migração para WSL2 encerrada no commit `e8955f20` (push e auditoria pós-push em 2026-12-20).
 - A cada atualização do Astro: conferir o critério de remoção do override (`DECISIONS.md`).

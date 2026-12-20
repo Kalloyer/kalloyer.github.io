@@ -111,10 +111,11 @@ test.describe('fontes auto-hospedadas e ícones', () => {
   test('os ícones Lucide são SVG local com currentColor e aria-hidden', async ({ page }) => {
     await openPage(page);
     // Quatro do header (sol, lua, menu, fechar), três dos botões do hero (seta e o par do
-    // currículo) e 14 do pipeline (sete por SVG, dentro de um bloco aria-hidden).
+    // currículo), 14 do pipeline (sete por SVG, dentro de um bloco aria-hidden) e as duas setas
+    // dos links dos cases na Experiência (10.5C.2).
     const icons = page.locator('svg.lucide');
-    await expect(icons).toHaveCount(21);
-    for (let i = 0; i < 21; i++) {
+    await expect(icons).toHaveCount(23);
+    for (let i = 0; i < 23; i++) {
       await expect(icons.nth(i)).toHaveAttribute('stroke', 'currentColor');
       const hidden = await icons.nth(i).evaluate((el) => el.getAttribute('aria-hidden') === 'true' || !!el.closest('[aria-hidden="true"]'));
       expect(hidden, `ícone ${i}`).toBe(true);

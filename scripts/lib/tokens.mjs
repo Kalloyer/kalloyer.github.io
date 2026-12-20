@@ -45,6 +45,11 @@ export function checkCssAgainstTokens(root = '.') {
     ['--hero-pipeline-max', tokens.layout.hero.pipelineMaxWidth.$value],
     ['--hero-pipeline-max-stacked', tokens.layout.hero.pipelineMaxWidthStacked.$value],
     ['--hero-pipeline-max-compact', tokens.layout.hero.pipelineMaxWidthCompact.$value],
+    ['--section-label-column', tokens.layout.labelColumn.$value],
+    ['--section-content-column', tokens.layout.contentColumn.$value],
+    ['--timeline-period', tokens.layout.timeline.periodColumn.$value],
+    ['--timeline-node', tokens.layout.timeline.nodeSize.$value],
+    ['--timeline-gap', tokens.layout.timeline.columnGap.$value],
     ['--easing-out', tokens.motion.easing.out],
     ...Object.entries(tokens.motion.duration)
       .filter(([k]) => !k.startsWith('$'))

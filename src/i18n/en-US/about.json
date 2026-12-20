@@ -1,0 +1,12 @@
+{
+  "about.title": "About",
+  "about.p1": "I build data pipelines and analytics products with a focus on data quality and traceability, taking data from unreliable sources to dashboards and data apps that people can trust.",
+  "about.p2": "I have been a Solutions Engineering Trainee at Dadosfera since November 2025. I also do solutions engineering: discovery, solution design and technical documentation to turn business needs into working data solutions.",
+  "about.p3": "My focus is data engineering (ETL and ELT, layered pipelines, modeling and orchestration), data quality (explicit rules, lineage and validation across sources) and analytics products (Metabase dashboards and Python data apps).",
+  "about.p4": "I investigate where a number comes from before fixing it, I leave the exception visible instead of filling it with an approximate value, and I keep what the team's guidance defined separate from what I executed.",
+  "about.p5": "Before that, I worked in data analysis, BI and B2B technical support. I hold a bachelor's degree in Information Systems from UNIPAR.",
+  "about.facts.title": "Highlights",
+  "about.fact1": "A healthcare data product in production, developed predominantly by me, from ingestion to the application.",
+  "about.fact2": "Four case studies published in a public showcase.",
+  "about.fact3": "Data quality with explicit rules and visible exceptions."
+}

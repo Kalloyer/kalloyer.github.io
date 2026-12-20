@@ -33,4 +33,4 @@ Memória estável do projeto. Atualize só com informação durável e confirmad
 - Sem materiais privados, sem novas dependências nem overrides sem aprovação e sem publicação sem autorização (ver `AGENTS.md`).
 - `src/styles/global.css` espelha `design-tokens.json`; `npm run check` falha se divergirem.
 - Pendências de design: A1, A9 e A13 implementados e aguardando homologação (HV); A2 a A4, A6, A7, A8 e A10 a implementar nas rodadas previstas; A5 na 10.5I (`DESIGN.md` seção 12).
-- Componentes da 10.5B: `SiteHeader`, `Hero`, `Pipeline`, `FocusFrame` (indicador de foco de contêineres; obrigatório em seções com `tabindex="-1"`), `T` e `HeadPreferences`.
+- Componentes da 10.5B: `SiteHeader`, `Hero`, `Pipeline`, `FocusFrame` (indicador de foco de contêineres; obrigatório em seções com `tabindex="-1"`), `T` e `HeadPreferences`. Da 10.5C: `Section` (estrutura das seções de conteúdo, com rótulo, filete, contêiner de consulta e `FocusFrame`), `About` e `Experience`; revelação por rolagem com `data-reveal` (`src/scripts/reveal.ts`).

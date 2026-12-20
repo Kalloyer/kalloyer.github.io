@@ -1,0 +1,90 @@
+---
+// Estrutura compartilhada das seções de conteúdo (DESIGN.md seção 4; CONTENT_ARCHITECTURE 2.1).
+// Acima de 900px: rótulo (número decorativo, filete e título) em 4fr, fixo ao rolar, e
+// conteúdo em 8fr com filete vertical à esquerda; até 900px, coluna única, título acima do
+// conteúdo e sem filete. O conteúdo é um contêiner de consulta (sectionContent: 679 e 639px).
+// A seção recebe foco programático (tabindex="-1") e por isso leva o FocusFrame (10.5B.4.R1).
+import T from './T.astro';
+import FocusFrame from './FocusFrame.astro';
+
+interface Props {
+  id: string;
+  /** Numeração visual (01 a 05), decorativa e igual nos dois idiomas. */
+  number: string;
+  titleKey: string;
+  /** Classe extra da seção (por exemplo, a revelação por rolagem). */
+  class?: string;
+}
+const { id, number, titleKey, class: className } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<section id={id} class:list={['section', className]} aria-labelledby={titleId} tabindex="-1">
+  <div class="section__inner container-page section-y">
+    <div class="section__label">
+      <span class="section__number type-label" aria-hidden="true">{number}</span>
+      <h2 id={titleId} class="section__title type-h2"><T k={titleKey} /></h2>
+    </div>
+    <div class="section__body">
+      <slot />
+    </div>
+  </div>
+  <FocusFrame />
+</section>
+
+<style>
+  .section {
+    border-top: 1px solid var(--c-border);
+  }
+  .section__inner {
+    display: grid;
+    grid-template-columns: var(--section-label-column) var(--section-content-column);
+    align-items: start;
+  }
+  .section__label {
+    position: sticky;
+    top: calc(var(--header-cover) + var(--header-offset));
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-16);
+    padding-right: var(--space-section-indent);
+  }
+  /* Número e filete centrados entre si; o par se alinha ao título pela linha de base. */
+  .section__number {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-16);
+    color: var(--c-muted);
+  }
+  .section__number::after {
+    content: '';
+    width: var(--space-section-label-rule);
+    height: 1px;
+    background: var(--c-borderStrong);
+  }
+  .section__title {
+    margin: 0;
+    color: var(--c-text);
+  }
+  .section__body {
+    min-width: 0;
+    container-type: inline-size;
+    border-left: 1px solid var(--c-borderStrong);
+    padding-left: var(--space-section-indent);
+  }
+  @media (max-width: 900px) {
+    .section__inner {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-32);
+    }
+    .section__label {
+      position: static;
+      padding-right: 0;
+    }
+    .section__body {
+      border-left: 0;
+      padding-left: 0;
+    }
+  }
+</style>

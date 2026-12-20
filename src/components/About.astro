@@ -1,0 +1,66 @@
+---
+// Sobre (#about, 01): primeira frase em destaque, quatro parágrafos em duas colunas com filete
+// superior (uma coluna quando o conteúdo tem menos de 680px) e destaques separados por filete
+// (DESIGN.md seção 8; CONTENT_ARCHITECTURE 2.3 e 7.1). Sem revelação por rolagem (DESIGN.md 7).
+import Section from './Section.astro';
+import T from './T.astro';
+
+const paragraphs = ['about.p2', 'about.p3', 'about.p4', 'about.p5'];
+const facts = ['about.fact1', 'about.fact2', 'about.fact3'];
+---
+
+<Section id="about" number="01" titleKey="about.title">
+  <p class="about__lead type-about-lead measure-highlight"><T k="about.p1" /></p>
+  <div class="about__paragraphs">
+    {paragraphs.map((k) => <p class="about__paragraph type-body"><T k={k} /></p>)}
+  </div>
+  <div class="about__facts">
+    <p id="about-facts-title" class="about__facts-title type-label"><T k="about.facts.title" /></p>
+    <ul class="slash-list about__facts-list" role="list" aria-labelledby="about-facts-title">
+      {facts.map((k) => <li class="type-body-compact"><T k={k} /></li>)}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .about__lead {
+    margin: 0 0 var(--space-about-lead-gap);
+    color: var(--c-text);
+  }
+  .about__paragraphs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-section-indent);
+    row-gap: var(--space-32);
+  }
+  .about__paragraph {
+    margin: 0;
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--c-borderStrong);
+    color: var(--c-reading);
+  }
+  .about__facts {
+    margin-top: var(--space-48);
+    padding-top: var(--space-about-facts-gap);
+    border-top: 1px solid var(--c-borderStrong);
+  }
+  .about__facts-title {
+    margin: 0 0 var(--space-24);
+    color: var(--c-muted);
+  }
+  .about__facts-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-about-facts-gap);
+    color: var(--c-text);
+  }
+  /* Contêiner da seção abaixo de 680px: tudo empilhado (sectionContent). */
+  @container (max-width: 679px) {
+    .about__paragraphs,
+    .about__facts-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .about__paragraphs {
+      max-width: var(--measure-reading);
+    }
+  }
+</style>

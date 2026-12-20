@@ -539,6 +539,18 @@
       "heroRowGapCompact": {
         "$value": "{layout.hero.rowGapCompact}",
         "$description": "Entre os botões e o pipeline compacto, até 760px (10.5B.3)."
+      },
+      "sectionLabelRule": {
+        "$value": "{layout.section.labelRule}",
+        "$description": "Filete do rótulo de seção (10.5C.1)."
+      },
+      "aboutLeadGap": {
+        "$value": "{layout.about.leadGap}",
+        "$description": "Sobre: depois da primeira frase em destaque (10.5C.1)."
+      },
+      "aboutFactsGap": {
+        "$value": "{layout.about.factsGap}",
+        "$description": "Sobre: acima e entre as colunas dos destaques (10.5C.1)."
       }
     }
   },
@@ -610,6 +622,23 @@
         "$value": "clamp(32px, 4vw, 56px)",
         "$description": "Recuo do conteúdo ao lado do rótulo (acima de 900px).",
         "$status": "homologado-prototipo"
+      },
+      "labelRule": {
+        "$value": "28px",
+        "$description": "Filete entre o número e o título do rótulo de seção, medido nas capturas homologadas de 1440 e 390 (10.5C.1, método do A13; confirmar na HV.02).",
+        "$status": "implementado-aguardando-homologacao"
+      }
+    },
+    "about": {
+      "leadGap": {
+        "$value": "44px",
+        "$description": "Sobre: entre a primeira frase em destaque e os parágrafos; cerca de 44px nas capturas de 1440 e 390 (10.5C.1, método do A13; confirmar na HV.02).",
+        "$status": "implementado-aguardando-homologacao"
+      },
+      "factsGap": {
+        "$value": "28px",
+        "$description": "Sobre: espaço acima do rótulo dos destaques e entre as colunas dos destaques; cerca de 28px nas capturas de 1440 e 390 (10.5C.1, método do A13; confirmar na HV.02).",
+        "$status": "implementado-aguardando-homologacao"
       }
     },
     "header": {
@@ -1183,7 +1212,7 @@
         "implementationRound": "10.5H",
         "humanApproval": "10.5H.H",
         "status": "pendente-implementacao",
-        "inferredValues": "10.5B.2 e 10.5B.3 (a homologar): segmentos do K entram do canto superior esquerdo, 36 unidades do viewBox; divisor em scaleY a partir do topo; nós do pipeline com opacidade e escala de 0,94, 500ms; linhas, anéis e brilho só com opacidade; pulsos com percurso de 0,7s e 18% do comprimento de cada conexão."
+        "inferredValues": "10.5B.2 e 10.5B.3 (a homologar): segmentos do K entram do canto superior esquerdo, 36 unidades do viewBox; divisor em scaleY a partir do topo; nós do pipeline com opacidade e escala de 0,94, 500ms; linhas, anéis e brilho só com opacidade; pulsos com percurso de 0,7s e 18% do comprimento de cada conexão. 10.5C.2 (a homologar): pulso do nó do cargo atual como anel que cresce de 1 a 2,5 vezes e some (opacidade de 0,5 a 0), 1200ms, duas vezes, 600ms depois da revelação do item; halo de repouso de 4px em tintActive; blocos revelados na Experiência: o texto de abertura e cada item da linha do tempo, com 60ms entre os que entram juntos; o rótulo da seção não é revelado."
       },
       {
         "id": "A8",
@@ -1231,18 +1260,18 @@
       {
         "id": "A13",
         "origin": "identificado na consolidação 10.3C",
-        "adjustment": "Mapear valores de espaçamento fora da escala (28, 30, 36, 40, 44, 52, 56, 88px; 20 e 80px acrescentados na 10.5B.2) para tokens nomeados ou escala.",
+        "adjustment": "Mapear valores de espaçamento fora da escala (28, 30, 36, 40, 44, 52, 56, 88px; 20 e 80px acrescentados na 10.5B.2; 28 e 44px reaparecem em Sobre na 10.5C.1) para tokens nomeados ou escala.",
         "implementationRound": "primeira rodada de CSS (antes de 10.5B)",
         "humanApproval": "HV.02",
         "transfer": "10.5B.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado; a decisão definitiva dos 40px também fica para a HV.02",
         "status": "implementado-aguardando-homologacao",
         "implementedIn": "10.5A",
         "mapping": {
-          "28": "space.component.caseGap; space.component.heroRowGapCompact",
+          "28": "space.component.caseGap; space.component.heroRowGapCompact; space.component.sectionLabelRule; space.component.aboutFactsGap",
           "30": "space.component.casePadding (30px 32px 8px)",
           "36": "space.component.heroPaddingTopCompact; space.component.skillIconColumn; space.component.navItemGap; space.component.heroColumnGapCompact",
           "40": "space.component.heroRowGap",
-          "44": "space.component.touchTarget",
+          "44": "space.component.touchTarget; space.component.aboutLeadGap",
           "52": "space.component.menuLinkTarget",
           "20": "space.component.buttonPaddingX",
           "80": "space.component.heroPaddingTop",

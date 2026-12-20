@@ -29,7 +29,7 @@ test('os 12 estilos tipográficos nomeados têm as quatro variáveis e uma class
   // 10 da escala + 18 de componente (navItemGap na 10.5B.1; buttonPaddingX, heroPaddingTop,
   // heroColumnGap e heroColumnGapCompact na 10.5B.2; heroRowGap e heroRowGapCompact na 10.5B.3)
   // + 4 medidas + 12 estilos x 4.
-  assert.equal(expectedVars(tokens).length, 10 + 18 + 4 + 12 * 4);
+  assert.equal(expectedVars(tokens).length, 10 + 21 + 4 + 12 * 4);
 });
 
 // Cópia mínima do projeto em diretório temporário, para provar que a verificação falha.

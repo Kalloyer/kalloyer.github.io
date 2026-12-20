@@ -210,7 +210,8 @@ test.describe('entrada do hero (D2)', () => {
     expect(delays.duration).toBe('0.6s');
     expect(delays.fill).toBe('backwards');
     // Ao fim, o estado final: tudo opaco e no lugar (os pulsos do pipeline têm teste próprio).
-    await page.waitForFunction(() => document.getAnimations().filter((a) => !a.effect.target.classList.contains('pipe-beam')).every((a) => a.playState === 'finished'), null, { timeout: 5000 });
+    // Só as animações do hero (a revelação das seções seguintes tem o próprio teste).
+    await page.waitForFunction(() => document.getAnimations().filter((a) => a.effect.target.closest?.('.hero') && !a.effect.target.classList.contains('pipe-beam')).every((a) => a.playState === 'finished'), null, { timeout: 5000 });
     const final = await page.locator('.hero .hero__in, .hero .hero__name-line, .hero .k-seg').evaluateAll((els) => els.map((el) => [getComputedStyle(el).opacity, getComputedStyle(el).transform]));
     for (const [opacity, transform] of final) {
       expect(opacity).toBe('1');

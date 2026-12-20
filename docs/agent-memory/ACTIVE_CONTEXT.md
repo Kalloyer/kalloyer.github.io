@@ -7,7 +7,8 @@ Estado atual de trabalho.
 - `main`. Etapas 10.4B (stack), 10.4C (Makefile, porta 5177, hot reload), 10.4D (testes e validação) e 10.5A (fundação visual: tipografia, espaçamento A13, primitivas) concluídas; migração do ambiente para WSL2 concluída.
 - Migração para WSL2 (10.5A.W) encerrada e confirmada no commit `e8955f20`.
 - 10.5B (header, hero e pipeline) **encerrada em 2026-12-20**: rodadas 10.5B.1, 10.5B.1.R1, 10.5B.2, 10.5B.3, 10.5B.4 e 10.5B.4.R1, num único commit local de encerramento (sem push). O proprietário aprovou visualmente o visual geral, a composição e as animações atuais e encerrou a 10.5B.H por transferência (`DECISIONS.md`): os itens específicos não estão homologados.
-- Próxima: 10.5C ("Sobre e Experiência"), confirmada pelo proprietário; plano apresentado, implementação só com autorização.
+- 10.5C (Sobre e Experiência) implementada em 2026-12-20 nas subrodadas 10.5C.1 (estrutura das seções e Sobre), 10.5C.2 (Experiência e linha do tempo) e 10.5C.3 (integração, validação e revisão independente), **encerrada tecnicamente em 2026-12-20** com commit local (sem push). Não está homologada visualmente: a homologação detalhada fica para a HV; o alinhamento das colunas de 901 a 1050px foi transferido para a HV.10 e a HV.11.
+- Próxima no roadmap: 10.5D (Projetos e cases), só com autorização.
 
 ## Arquivos relevantes
 
@@ -16,6 +17,7 @@ Estado atual de trabalho.
 - 10.5B.2: `src/components/Hero.astro`, `src/data/links.ts`, `src/scripts/smooth-anchors.ts`, `src/i18n/*/hero.json`, `tests/e2e/hero.spec.mjs`.
 - 10.5B.3: `src/components/Pipeline.astro`, decorações em `Hero.astro`, `tests/e2e/pipeline.spec.mjs`.
 - 10.5B.4: `tests/e2e/integration.spec.mjs`; correções em `SiteHeader.astro`, `Hero.astro` e `global.css`.
+- 10.5C: `src/components/Section.astro`, `About.astro`, `Experience.astro`, `src/scripts/reveal.ts`, `src/i18n/*/about.json` e `experience.json`, `.slash-list` e `.text-link` em `global.css`, `tests/e2e/sections.spec.mjs`.
 - 10.5B.4.R1: `src/components/FocusFrame.astro`, `HeadPreferences.astro`, `global.css`, `index.astro`. Contrato: toda seção futura com `tabindex="-1"` inclui `<FocusFrame />` como último filho (sem ele, vale o anel de 2px).
 
 ## Bloqueios e pendências
@@ -25,5 +27,7 @@ Estado atual de trabalho.
 - Homologações transferidas da 10.5B.H (não homologadas): A1 (HV.04 e HV.08), A9 (HV.03 e HV.13), A13 com a decisão definitiva dos 40px (HV.02), conferência inicial do A5 (10.5I.H e HV.02); A7 segue na 10.5H.H e na HV.04. Lista de refinamentos estéticos a avaliar em `docs/HOMOLOGACAO_VISUAL_FINAL.md` ("Pendências trazidas da 10.5B"); não iniciar refinamentos estéticos antes da HV.
 - Limitação a reavaliar na validação integrada do site completo, antes do deploy: até 860px, num carregamento que pinte a página antes do fim do HTML, a troca para o header pronto desloca o conteúdo em cerca de 50px.
 - Pendências da arquitetura nas etapas previstas: P3 (fragmento ao abrir um case, 10.5D); P4 (rolagem ao trocar de idioma, 10.5I); P5 (script do head inline com hash ou arquivo próprio, junto da política de segurança de conteúdo; o script do head precisa de hash ou nonce, senão `data-js` não é aplicado e PT/EN e tema ficam ocultos); metadado `theme-color` por tema (seção 6.2 da arquitetura).
-- Contratos internos da 10.5B para as próximas seções: toda seção com `tabindex="-1"` inclui `<FocusFrame />` como último filho; textos só aprovados em `src/i18n/<idioma>/<seção>.json` com paridade; `--header-cover` para a área coberta pelo header.
+- Critério obrigatório de aceite da 10.5D, antes da publicação: os links "Ver o case" da Experiência (`#work-real-estate`, `#work-healthcare`) levam aos cases e os abrem. Teste pendente: o único `test.fixme` de `tests/e2e/sections.spec.mjs` (1 skipped no `make validate`), a ativar e ampliar para os dois links na 10.5D.
+- Pendências da 10.5C para a HV e o A7: `docs/HOMOLOGACAO_VISUAL_FINAL.md` ("Pendências trazidas da 10.5C").
+- Contratos internos para as próximas seções: usar `Section.astro` (já inclui o `FocusFrame`) e `data-reveal` para a revelação; contratos da 10.5B: toda seção com `tabindex="-1"` inclui `<FocusFrame />` como último filho; textos só aprovados em `src/i18n/<idioma>/<seção>.json` com paridade; `--header-cover` para a área coberta pelo header.
 - Homologações humanas futuras: 10.5D.H, 10.5H.H, 10.5I.H, 10.6.H, HV.01 a HV.15 (antes do deploy da 10.7), 10.7.H, 10.9.H.

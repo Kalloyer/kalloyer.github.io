@@ -148,3 +148,22 @@ Alcance: a aprovação é geral. Não homologa A1, A5, A9 nem A13, os valores me
 ## 2026-12-20: encerramento da 10.5B e transferência da 10.5B.H
 
 Decisão do proprietário (opção A): a 10.5B.H fica encerrada por transferência, sem homologar os itens. A1 vai para a HV.04 e a HV.08; A9 para a HV.03 e a HV.13; A13, com a decisão definitiva dos 40px, para a HV.02; a conferência inicial do A5 para a 10.5I.H e a HV.02. A7 continua na 10.5H.H e na HV.04. O visual geral, a composição e as animações atuais estão aprovados; não há refinamentos estéticos antes da HV. A limitação do carregamento interrompido (deslocamento de cerca de 50px até 860px) será reavaliada na validação integrada do site completo, antes do deploy. P3, P4, P5 e `theme-color` seguem nas etapas previstas. A próxima rodada é a 10.5C, "Sobre e Experiência". Commit local de encerramento autorizado, sem push.
+
+## 2026-12-20: rodada 10.5C (Sobre e Experiência)
+
+Decisões do proprietário: 10.5C confirmada como "Sobre e Experiência", em três subrodadas (10.5C.1 estrutura das seções e Sobre; 10.5C.2 Experiência e linha do tempo; 10.5C.3 integração, validação e revisão). Opção A para os links dos cases na experiência da Dadosfera: criados agora com os destinos definitivos (`#work-real-estate` e `#work-healthcare`), sem cases provisórios.
+**Critério obrigatório de aceite da 10.5D, antes da publicação:** os dois links da Experiência levam aos cases correspondentes e os abrem (abertura por fragmento e pelos links da experiência, `CONTENT_ARCHITECTURE` 4.6 e P3). Até lá, os links não têm destino na página, como o botão "Projetos" do hero.
+Implementação (decisões técnicas internas, sem mudança de contrato):
+- `Section.astro` concentra a estrutura das seções de conteúdo (rótulo com número decorativo, filete e `h2`; conteúdo com filete vertical; coluna única até 900px; contêiner de consulta; `tabindex="-1"` e `FocusFrame`). `About.astro` e `Experience.astro` a usam.
+- Revelação por rolagem em `src/scripts/reveal.ts`, no mesmo módulo de página das âncoras: a página continua com três scripts. O reforço de 4s existe também em CSS, para o caso de o script não rodar.
+- Períodos aprovados renderizados sem alteração, com `<time datetime>` a partir das chaves `start` e `end`.
+- `.slash-list` e `.text-link` em `global.css`, para as próximas seções.
+Valores novos pelo método do A13 (a homologar na HV.02): `sectionLabelRule` (28px), `aboutLeadGap` (44px), `aboutFactsGap` (28px). Valores inferidos do movimento registrados no A7 (`design-tokens.json`).
+Revisão independente (sem achado crítico ou alto), aplicado: a ocultação da revelação vale só na tela (a impressão mostra tudo); testes da revelação sem espera fixa, com o reforço em CSS testado sozinho, carga direta em `#experience`, ausência de `IntersectionObserver` e tema claro da linha do tempo; o teste de seção ativa do header simula só as seções ainda inexistentes; o critério da 10.5D ficou como `test.fixme` em `sections.spec.mjs`. Aceito: sem `:has()` o filete erra por poucos pixels (Baseline desde 2023, já usado no projeto).
+Colunas de 901 a cerca de 1050px: o título "Experiência profissional" (EN "Professional experience") não cabe na coluna 4fr e o rótulo alarga até 30px, deslocando o filete vertical da Experiência em relação ao do Sobre (os mockups não cobrem a faixa).
+
+## 2026-12-20: encerramento técnico da 10.5C
+
+Decisão do proprietário (opção A): o layout atual de 901 a 1050px fica como está e a decisão sobre o alinhamento das colunas das seções vai para a HV.10 e a HV.11. Não mudar o ponto de quebra de 900px, não introduzir hifenização e não antecipar refinamentos estéticos. A transferência não homologa visualmente Sobre nem Experiência: a homologação visual detalhada continua na HV.
+Encerramento técnico e commit local da 10.5C autorizados, sem push.
+Testes pendentes da 10.5D: um único teste, `test.fixme` em `tests/e2e/sections.spec.mjs` ("10.5D: os links da Experiência levam aos cases correspondentes e os abrem"), que o `make validate` mostra como 1 skipped. A 10.5D deve ativá-lo e ampliá-lo para os dois links (`#work-real-estate` e `#work-healthcare`); a conexão funcional continua critério obrigatório de aceite antes da publicação. (Os "2 skipped" relatados na rodada vieram da execução com `--repeat-each=2`, que roda o mesmo teste duas vezes.)

@@ -58,3 +58,23 @@ Composição geral do header, do hero e do pipeline aprovada visualmente pelo pr
 2. Hero: cargo em `body` (16 px, peso 500) contra cerca de 17 px no protótipo; largura da descrição (`measure.highlightMax`) e as quebras a 1024 e 1440 px; 12 px entre os botões contra 14 px; padding lateral dos botões de 20 px; espaço entre as colunas.
 3. Pipeline: raios dos nós e tamanhos dos ícones; ícone `panel-top` no nó ativo, sem o traço do protótipo; máscara da grade, faixa diagonal e brilho do núcleo; espessura da rota ativa no tema claro; pipeline de 4 a 8 px mais baixo que no protótipo.
 4. Foco dos contêineres: o indicador de 1 px tracejado; com o contêiner quase fora da tela, o filete de cima encosta na base; nos cantos de cima, o filete fica entre as bordas laterais.
+
+## Pendências trazidas da 10.5C
+
+Sobre e Experiência implementados na 10.5C a partir das capturas homologadas de 1440, 768 e 390. Nada abaixo está aprovado.
+
+### Homologação específica ainda não decidida
+
+| Item | Situação | Subetapa sugerida |
+|---|---|---|
+| A13: `sectionLabelRule` (28 px), `aboutLeadGap` (44 px) e `aboutFactsGap` (28 px), medidos nas capturas | Implementado, não homologado | HV.02 |
+| A7: pulso do nó do cargo atual (anel de 1 a 2,5 vezes, 1200 ms, duas vezes depois da revelação) e unidades de revelação da Experiência (texto de abertura e cada item, 60 ms entre os que entram juntos) | Implementado, não homologado | 10.5H.H e HV.04 |
+| Links dos cases na Experiência: sem destino até a 10.5D | Critério de aceite da 10.5D | 10.5D.H |
+
+### Refinamentos estéticos a avaliar
+
+1. Sobre: a primeira frase em três linhas a 1440 px (quatro no protótipo, que usava Inter; A5); 48 px acima dos destaques (cerca de 41 a 44 px na captura); 32 px entre o título e o conteúdo até 900 px (cerca de 30 px).
+2. Rótulo das seções: ao rolar, para 16 px abaixo do header (valor inferido); o número e o filete alinhados ao título pela linha de base.
+3. Linha do tempo: o cargo em `body` (16 px) contra cerca de 18 px no protótipo, mesma escolha do cargo no hero; marcador "/" das listas em mono, peso 500 (inferido para aproximar o traço da captura); borda de 2 px do nó vazado e halo de 4 px do nó atual, medidos aproximadamente.
+4. Colunas das seções de 901 a cerca de 1050 px: o título da Experiência não cabe na coluna 4fr e o rótulo alarga até 30 px, com o filete vertical alguns pixels à direita do filete do Sobre. Decisão transferida pelo proprietário para a HV.10 e a HV.11 em 2026-12-20, sem mudar o ponto de quebra de 900 px nem hifenizar.
+5. Links dos cases: seta de 20 px (glifo de cerca de 10 px na captura), sublinhado a 0,25em do texto; abaixo de 1100 px, com o alvo de 44 px, o espaço até o cargo seguinte conta a partir da caixa do link (cerca de 8 px a mais que no protótipo a 390 px).

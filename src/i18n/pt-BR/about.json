@@ -1,0 +1,12 @@
+{
+  "about.title": "Sobre",
+  "about.p1": "Construo pipelines de dados e produtos analíticos com foco em qualidade e rastreabilidade, levando dados de fontes instáveis até dashboards e Data Apps em que as pessoas possam confiar.",
+  "about.p2": "Sou Trainee em Engenharia de Soluções na Dadosfera desde novembro de 2025. Também atuo com engenharia de soluções: discovery, desenho de solução e documentação técnica para transformar necessidades de negócio em soluções de dados.",
+  "about.p3": "Meu foco está em engenharia de dados (ETL e ELT, pipelines em camadas, modelagem e orquestração), em qualidade de dados (regras explícitas, linhagem e validação entre fontes) e em produtos analíticos (dashboards no Metabase e Data Apps em Python).",
+  "about.p4": "Investigo a origem de um número antes de corrigi-lo, deixo a exceção visível em vez de preenchê-la com um valor aproximado e separo o que a orientação do time definiu do que eu executei.",
+  "about.p5": "Antes, trabalhei com análise de dados, BI e suporte técnico a clientes B2B. Sou bacharel em Sistemas de Informação pela UNIPAR.",
+  "about.facts.title": "Em destaque",
+  "about.fact1": "Produto de dados de saúde em produção, com desenvolvimento predominantemente meu, da ingestão à aplicação.",
+  "about.fact2": "Quatro estudos de caso publicados em um showcase público.",
+  "about.fact3": "Qualidade de dados com regras explícitas e exceções visíveis."
+}

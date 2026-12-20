@@ -80,10 +80,11 @@ test.describe('estrutura e ordem de foco', () => {
     await expect(page.locator('.site-header svg[aria-hidden="true"]')).toHaveCount(5);
   });
 
-  test('sem seções reais, nenhum link fica ativo e um fragmento inexistente não gera erro', async ({ page }) => {
+  test('no topo, nenhum link fica ativo e um fragmento inexistente não gera erro', async ({ page }) => {
     const errors = await open(page, '/#inexistente');
     await expect(page.locator('[aria-current]')).toHaveCount(0);
-    await page.evaluate(() => { location.hash = '#about'; });
+    // #work ainda não existe (10.5D): a navegação nativa não rola e nada fica ativo.
+    await page.evaluate(() => { location.hash = '#work'; });
     await expect(page.locator('[aria-current]')).toHaveCount(0);
     expect(errors).toEqual([]);
   });
@@ -373,7 +374,7 @@ test.describe('foco ao navegar pelo menu', () => {
     expect(errors).toEqual([]);
     // Com o mouse, o mesmo destino de foco.
     await button.click();
-    await page.locator('.site-nav__link[href="#about"]').click();
+    await page.locator('.site-nav__link[href="#contact"]').click();
     await expect(button).toBeFocused();
   });
 
@@ -539,14 +540,12 @@ test.describe('seção ativa (35%, Contato no fim, nenhuma sobre o hero)', () =>
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
     await page.evaluate(() => {
+      // Hero, Sobre e Experiência são as seções reais; só as ainda inexistentes são simuladas.
       const main = document.querySelector('main');
-      const hero = Object.assign(document.createElement('section'), { id: 'home' });
-      hero.style.height = '900px';
-      main.prepend(hero);
-      for (const id of ['about', 'experience', 'work', 'skills', 'contact']) {
+      for (const id of ['work', 'skills', 'contact']) {
         const s = Object.assign(document.createElement('section'), { id });
         s.style.height = id === 'contact' ? '400px' : '1200px';
-        main.append(s);
+        main.insertBefore(s, main.querySelector(':scope > .focus-frame'));
       }
       window.dispatchEvent(new Event('scroll'));
     });

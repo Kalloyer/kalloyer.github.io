@@ -119,6 +119,16 @@
   --space-hero-column-gap-compact: 36px;
   --space-hero-row-gap: 40px;
   --space-hero-row-gap-compact: 28px;
+  --space-section-label-rule: 28px;
+  --space-about-lead-gap: 44px;
+  --space-about-facts-gap: 28px;
+  /* Colunas das seções acima de 900px (layout.labelColumn e layout.contentColumn). */
+  --section-label-column: 4fr;
+  --section-content-column: 8fr;
+  /* Linha do tempo (layout.timeline). */
+  --timeline-period: 150px;
+  --timeline-node: 12px;
+  --timeline-gap: 24px;
   /* Largura de leitura (layout.measure.*) */
   --measure-reading: 68ch;
   --measure-long: 74ch;
@@ -330,8 +340,92 @@
   }
 }
 
+/*
+ * Revelação por rolagem (DESIGN.md 6 e 7; motion.reveal): blocos com data-reveal entram com
+ * opacidade e 14px uma vez (600ms), marcados com .is-revealed por src/scripts/reveal.ts, com
+ * 60ms entre os que entram juntos. Só com JavaScript (data-js) e sem movimento reduzido; o
+ * reforço de 4s também existe aqui, em CSS, para o caso de o script não rodar. Sem data-js
+ * (sem JavaScript ou na recuperação do header) o conteúdo aparece direto. Só na tela: a
+ * impressão mostra tudo, revelado ou não.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-js] [data-reveal] {
+    transition:
+      opacity var(--duration-entrance) var(--easing-out) var(--reveal-delay, 0ms),
+      transform var(--duration-entrance) var(--easing-out) var(--reveal-delay, 0ms);
+  }
+  html[data-js] [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(var(--distance-reveal));
+    animation: reveal-fallback 0ms linear 4s forwards;
+  }
+}
+@keyframes reveal-fallback {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Estilos tipográficos nomeados (DESIGN.md seção 3.2) e primitivas de layout. */
 @layer components {
+  /*
+   * Lista com marcador "/" em accent (Sobre e Experiência; DESIGN.md seção 8). O marcador é
+   * decorativo (texto alternativo vazio); a lista mantém a semântica com role="list".
+   */
+  .slash-list {
+    display: grid;
+    row-gap: var(--space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .slash-list > li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-16);
+  }
+  .slash-list > li::before {
+    content: '/';
+    content: '/' / '';
+    /* Marcador em mono, como no protótipo (traço mais forte que o da fonte do texto). */
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--c-accent);
+  }
+  /*
+   * Link de texto (DESIGN.md 5.1): accent, sublinhado de 1px que vai a 2px no hover. Alvo de
+   * 32px no desktop e 44px abaixo de 1100px (exceção homologada dos links de contribuição da
+   * Dadosfera, AC-R4); o ícone de seta desloca 2px como nos botões.
+   */
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: var(--space-32);
+    color: var(--c-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: color var(--duration-fast) var(--easing-out);
+  }
+  .text-link:hover {
+    color: var(--c-accentHover);
+    text-decoration-thickness: 2px;
+  }
+  .text-link__icon {
+    flex: none;
+    transition: transform var(--duration-fast) var(--easing-out);
+  }
+  .text-link:hover .text-link__icon {
+    transform: translate(2px, -2px);
+  }
+  @media (max-width: 1099px) {
+    .text-link {
+      min-height: var(--space-touch-target);
+    }
+  }
+
   /*
    * Botões de ação (DESIGN.md 5.1): primário em accent; secundário com borda accent e
    * texto em text. Alvo de 44px, raio de 4px, texto bodyCompact; a seta desloca 2px.

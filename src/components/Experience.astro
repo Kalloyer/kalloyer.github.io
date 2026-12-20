@@ -1,0 +1,336 @@
+---
+// Experiência (#experience, 02): linha do tempo vertical em ordem cronológica inversa
+// (DESIGN.md seções 6 a 8; CONTENT_ARCHITECTURE 2.3 e 7.1; captura homologada de 1440).
+// Cada cargo: período em mono accent, nó de 12px (cheio e com pulso no cargo atual, vazado nos
+// anteriores), empresa (h3), cargo, local e contribuições; formação e idiomas ao final, com
+// losango cinza. Contêiner da seção abaixo de 640px: período acima do cargo. As duas frentes
+// da Dadosfera ficam lado a lado e empilham abaixo de 560px (jobBody).
+// Os links dos cases apontam para os destinos definitivos (#work-*), que a 10.5D cria; a
+// conexão funcional é critério de aceite da 10.5D.
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Section from './Section.astro';
+import T from './T.astro';
+import { pair, t, LANG_TAG, type Lang } from '../i18n';
+
+/** Período aprovado, sem alteração, com as datas marcadas por <time> (CONTENT_ARCHITECTURE 2.3). */
+function period(job: string) {
+  const start = t('pt', `exp.${job}.start`);
+  const end = job === 'dadosfera' ? null : t('pt', `exp.${job}.end`);
+  return (['pt', 'en'] as Lang[]).map((lang) => {
+    const text = pair(`exp.${job}.period`)[lang];
+    // Separador do texto aprovado: "nov/2025 a atual", "Aug 2023 to Nov 2025".
+    const m = /^(.+?) (a|to) (.+)$/.exec(text);
+    if (!m) throw new Error(`período sem separador reconhecido: ${text}`);
+    return { lang, start: m[1], sep: ` ${m[2]} `, end: m[3], startIso: start, endIso: end };
+  });
+}
+
+const jobs = [
+  { id: 'dadosfera', current: true, groups: [['data', 5], ['sol', 5]] as [string, number][], items: 0 },
+  { id: 'confi', current: false, groups: [], items: 2 },
+  { id: 'sicoob', current: false, groups: [], items: 1 },
+];
+const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
+const cases = [
+  { key: 'exp.dadosfera.link.re', href: '#work-real-estate' },
+  { key: 'exp.dadosfera.link.hc', href: '#work-healthcare' },
+];
+const notes = [
+  { label: 'exp.edu.title', text: 'exp.edu.degree' },
+  { label: 'exp.lang.title', text: 'exp.lang.text' },
+];
+---
+
+<Section id="experience" number="02" titleKey="exp.title">
+  <p class="exp__intro type-body measure-reading" data-reveal><T k="exp.intro" /></p>
+  <ol class="timeline" role="list">
+    {
+      jobs.map((job) => (
+        <li class:list={['tl-item', 'tl-item--job', { 'tl-item--current': job.current }]} data-reveal>
+          <p class="tl-period type-label">
+            {period(job.id).map((p) => (
+              <span data-l={p.lang} lang={LANG_TAG[p.lang]}>
+                <time datetime={p.startIso}>{p.start}</time>
+                {p.sep}
+                {p.endIso ? <time datetime={p.endIso}>{p.end}</time> : p.end}
+              </span>
+            ))}
+          </p>
+          <span class:list={['tl-node', { 'tl-node--current': job.current }]} aria-hidden="true" />
+          <h3 class="tl-employer type-job-title">
+            <T k={`exp.${job.id}.employer`} />
+          </h3>
+          <p class="tl-role type-body">
+            <T k={`exp.${job.id}.role`} />
+          </p>
+          <p class="tl-place type-label">
+            <T k={`exp.${job.id}.place`} />
+          </p>
+          {job.groups.length > 0 && (
+            <div class="tl-groups">
+              <div class="tl-groups__grid">
+                {job.groups.map(([g, n]) => (
+                  <div class="tl-group">
+                    <p id={`exp-${job.id}-${g}`} class="tl-group__title type-label">
+                      <T k={`exp.${job.id}.${g}.title`} />
+                    </p>
+                    <ul class="slash-list" role="list" aria-labelledby={`exp-${job.id}-${g}`}>
+                      {range(n).map((i) => (
+                        <li class="type-body-compact">
+                          <T k={`exp.${job.id}.${g}.${i}`} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          {job.items > 0 && (
+            <ul class="tl-list slash-list" role="list">
+              {range(job.items).map((i) => (
+                <li class="type-body-compact">
+                  <T k={`exp.${job.id}.${i}`} />
+                </li>
+              ))}
+            </ul>
+          )}
+          {job.current && (
+            <p class="tl-links">
+              {cases.map((c) => (
+                <a class="text-link type-body-compact" href={c.href}>
+                  <T k={c.key} />
+                  <ArrowUpRight class="text-link__icon" size={20} aria-hidden="true" />
+                </a>
+              ))}
+            </p>
+          )}
+        </li>
+      ))
+    }
+    {
+      notes.map((n) => (
+        <li class="tl-item tl-item--note" data-reveal>
+          <p class="tl-period tl-period--note type-label">
+            <T k={n.label} />
+          </p>
+          <span class="tl-node tl-node--note" aria-hidden="true" />
+          <p class="tl-note type-body">
+            <T k={n.text} />
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</Section>
+
+<style>
+  .exp__intro {
+    margin: 0 0 var(--space-32);
+    color: var(--c-muted);
+  }
+
+  /*
+   * Grade de cada item: período (150px), nó (12px) e conteúdo, com 24px entre colunas. O nó e
+   * o período se centram na primeira linha de referência: o nome da empresa (cargos) ou o
+   * texto (formação e idiomas). O filete vertical liga o centro de cada nó ao do seguinte.
+   */
+  .timeline {
+    --l-job: calc(var(--text-job-title-size) * var(--text-job-title-lh));
+    --l-body: calc(var(--text-body-size) * var(--text-body-lh));
+    --l-label: calc(var(--text-label-size) * var(--text-label-lh));
+    --anchor-job: var(--l-job);
+    --anchor-note: var(--l-body);
+    --node-x: calc(var(--timeline-period) + var(--timeline-gap) + var(--timeline-node) / 2);
+    --gap-job: var(--space-48);
+    --gap-note: var(--space-24);
+    --tl-ring-duration: 1200ms;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tl-item {
+    --anchor: var(--anchor-job);
+    --next-anchor: var(--anchor-job);
+    --next-gap: var(--gap-job);
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--timeline-period) var(--timeline-node) minmax(0, 1fr);
+    column-gap: var(--timeline-gap);
+    align-items: start;
+  }
+  .tl-item + .tl-item {
+    margin-top: var(--gap-job);
+  }
+  .tl-item--note + .tl-item--note {
+    margin-top: var(--gap-note);
+  }
+  .tl-item--note {
+    --anchor: var(--anchor-note);
+  }
+  .tl-item:has(+ .tl-item--note) {
+    --next-anchor: var(--anchor-note);
+  }
+  .tl-item--note:has(+ .tl-item--note) {
+    --next-gap: var(--gap-note);
+  }
+  .tl-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--node-x) - 0.5px);
+    top: calc(var(--anchor) / 2);
+    bottom: calc(-1 * (var(--next-gap) + var(--next-anchor) / 2));
+    width: 1px;
+    background: var(--c-borderStrong);
+  }
+  .tl-item > :not(.tl-period, .tl-node) {
+    grid-column: 3;
+  }
+  /* O período pode quebrar em duas linhas: ocupa as linhas da empresa, do cargo e do local. */
+  .tl-period {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    margin: calc((var(--anchor) - var(--l-label)) / 2) 0 0;
+    color: var(--c-accent);
+  }
+  .tl-period--note {
+    grid-row: 1;
+    color: var(--c-muted);
+  }
+  .tl-node {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1;
+    box-sizing: border-box;
+    width: var(--timeline-node);
+    height: var(--timeline-node);
+    margin-top: calc((var(--anchor) - var(--timeline-node)) / 2);
+    border: 2px solid var(--c-accent);
+    border-radius: 50%;
+    background: var(--c-background);
+  }
+  .tl-node--current {
+    background: var(--c-accent);
+    box-shadow: 0 0 0 var(--space-4) var(--c-tintActive);
+  }
+  /* Losango: quadrado com a diagonal do nó, girado 45 graus. */
+  .tl-node--note {
+    width: calc(var(--timeline-node) / 1.4142);
+    height: calc(var(--timeline-node) / 1.4142);
+    margin-top: calc((var(--anchor) - var(--timeline-node) / 1.4142) / 2);
+    justify-self: center;
+    border: 1px solid var(--c-muted);
+    border-radius: 0;
+    transform: rotate(45deg);
+  }
+  .tl-employer {
+    grid-row: 1;
+    margin: 0;
+    color: var(--c-text);
+  }
+  .tl-role {
+    margin: var(--space-8) 0 0;
+    color: var(--c-reading);
+  }
+  .tl-place {
+    margin: var(--space-8) 0 0;
+    color: var(--c-muted);
+  }
+  .tl-groups,
+  .tl-list {
+    margin-top: var(--space-24);
+  }
+  .tl-list,
+  .tl-group .slash-list {
+    color: var(--c-text);
+  }
+  .tl-groups {
+    container-type: inline-size;
+  }
+  .tl-groups__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-24) var(--space-32);
+  }
+  .tl-group__title {
+    margin: 0 0 var(--space-12);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--c-border);
+    color: var(--c-muted);
+  }
+  .tl-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-24);
+    margin: var(--space-32) 0 0;
+  }
+  .tl-note {
+    grid-row: 1;
+    margin: 0;
+    color: var(--c-text);
+  }
+
+  /* Bloco do cargo abaixo de 560px: as duas frentes da Dadosfera empilham (jobBody). */
+  @container (max-width: 559px) {
+    .tl-groups__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /*
+   * Conteúdo da seção abaixo de 640px: nó na primeira coluna, período (ou rótulo) na primeira
+   * linha ao lado do nó e o restante abaixo; 16px entre as colunas (layout.timeline.columnGap).
+   */
+  @container (max-width: 639px) {
+    .timeline {
+      --anchor-job: var(--l-label);
+      --anchor-note: var(--l-label);
+      --node-x: calc(var(--timeline-node) / 2);
+    }
+    .tl-item {
+      grid-template-columns: var(--timeline-node) minmax(0, 1fr);
+      column-gap: var(--space-16);
+    }
+    .tl-item > :not(.tl-period, .tl-node) {
+      grid-column: 2;
+    }
+    .tl-period {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .tl-node {
+      grid-column: 1;
+    }
+    .tl-employer,
+    .tl-note {
+      grid-row: auto;
+      margin-top: var(--space-8);
+    }
+  }
+
+  /* Pulso do cargo atual: duas vezes, depois da revelação (DESIGN.md 6; valores inferidos, A7). */
+  .tl-node--current::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    background: var(--c-accent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-js]) .tl-item--current:global(.is-revealed) .tl-node--current::after {
+      animation: tl-ring var(--tl-ring-duration) var(--easing-out) var(--duration-entrance) 2;
+    }
+  }
+  @keyframes tl-ring {
+    from {
+      opacity: 0.5;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(2.5);
+    }
+  }
+</style>
