@@ -83,8 +83,8 @@ test.describe('estrutura e ordem de foco', () => {
   test('no topo, nenhum link fica ativo e um fragmento inexistente não gera erro', async ({ page }) => {
     const errors = await open(page, '/#inexistente');
     await expect(page.locator('[aria-current]')).toHaveCount(0);
-    // #skills ainda não existe (10.5E): a navegação nativa não rola e nada fica ativo.
-    await page.evaluate(() => { location.hash = '#skills'; });
+    // #contact ainda não existe (10.5F): a navegação nativa não rola e nada fica ativo.
+    await page.evaluate(() => { location.hash = '#contact'; });
     await expect(page.locator('[aria-current]')).toHaveCount(0);
     expect(errors).toEqual([]);
   });
@@ -347,11 +347,7 @@ test.describe('foco ao navegar pelo menu', () => {
   test('com a seção de destino na página, o foco vai para ela e o menu fecha', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page);
-    await page.evaluate(() => {
-      const s = Object.assign(document.createElement('section'), { id: 'skills' });
-      s.style.height = '1600px';
-      document.querySelector('main').append(s);
-    });
+    // Competências (10.5E) é uma seção real da página.
     await page.locator('[data-menu-toggle]').click();
     await page.locator('.site-nav__link[href="#skills"]').press('Enter');
     await expect(page.locator('[data-menu-toggle]')).toHaveAttribute('aria-expanded', 'false');
@@ -367,10 +363,11 @@ test.describe('foco ao navegar pelo menu', () => {
     const errors = await open(page);
     const button = page.locator('[data-menu-toggle]');
     await button.click();
-    await page.locator('.site-nav__link[href="#skills"]').press('Enter');
+    // #contact só existe a partir da 10.5F.
+    await page.locator('.site-nav__link[href="#contact"]').press('Enter');
     await expect(button).toHaveAttribute('aria-expanded', 'false');
     await expect(button).toBeFocused();
-    expect(await page.evaluate(() => location.hash)).toBe('#skills');
+    expect(await page.evaluate(() => location.hash)).toBe('#contact');
     expect(errors).toEqual([]);
     // Com o mouse, o mesmo destino de foco.
     await button.click();
@@ -389,13 +386,11 @@ test.describe('foco ao navegar pelo menu', () => {
   test('destino que existe mas não aceita foco: o foco vai ao botão de menu', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page);
-    await page.evaluate(() => {
-      const s = Object.assign(document.createElement('section'), { id: 'contact', hidden: true });
-      document.querySelector('main').append(s);
-    });
+    // Seção real ocultada só neste teste (sem criar seções provisórias).
+    await page.evaluate(() => { document.getElementById('skills').hidden = true; });
     const button = page.locator('[data-menu-toggle]');
     await button.click();
-    await page.locator('.site-nav__link[href="#contact"]').press('Enter');
+    await page.locator('.site-nav__link[href="#skills"]').press('Enter');
     await expect(button).toBeFocused();
   });
 
@@ -428,8 +423,8 @@ test.describe('foco ao navegar pelo menu', () => {
   test('no desktop, clicar num link não move o foco (comportamento nativo)', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
-    // Link para uma seção ainda inexistente (#skills): o header não move o foco.
-    const link = page.locator('.site-nav__link[href="#skills"]');
+    // Link para uma seção ainda inexistente (#contact, 10.5F): o header não move o foco.
+    const link = page.locator('.site-nav__link[href="#contact"]');
     await link.focus();
     await link.press('Enter');
     await expect(link).toBeFocused();
@@ -540,16 +535,8 @@ test.describe('seção ativa (35%, Contato no fim, nenhuma sobre o hero)', () =>
   test('com seções na página, o aria-current acompanha a rolagem', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
-    await page.evaluate(() => {
-      // Hero, Sobre e Experiência são as seções reais; só as ainda inexistentes são simuladas.
-      const main = document.querySelector('main');
-      for (const id of ['work', 'skills', 'contact']) {
-        const s = Object.assign(document.createElement('section'), { id });
-        s.style.height = id === 'contact' ? '400px' : '1200px';
-        main.insertBefore(s, main.querySelector(':scope > .focus-frame'));
-      }
-      window.dispatchEvent(new Event('scroll'));
-    });
+    // Só seções reais (Hero a Competências); #contact não é simulado antes da 10.5F, e a regra de
+    // Contato forçado no fim da página será testada com a seção real.
     const current = () => page.evaluate(() => [...document.querySelectorAll('[aria-current]')].map((a) => a.getAttribute('href')));
     await expect.poll(current).toEqual([]);
     const top = (id) => page.evaluate((i) => document.getElementById(i).getBoundingClientRect().top + window.scrollY, id);
@@ -557,14 +544,14 @@ test.describe('seção ativa (35%, Contato no fim, nenhuma sobre o hero)', () =>
     await expect.poll(current).toEqual(['#experience']);
     await expect(page.locator('[aria-current]')).toHaveAttribute('aria-current', 'location');
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect.poll(current).toEqual(['#contact']);
+    await expect.poll(current).toEqual(['#skills']);
     // Reavaliada após trocar o idioma e ao redimensionar.
     await page.evaluate((y) => window.scrollTo(0, y - 900 * 0.35 + 2), await top('work'));
     await expect.poll(current).toEqual(['#work']);
     await page.locator('[data-lang-option="en"]').click();
     await expect.poll(current).toEqual(['#work']);
-    // Com 300px de altura a linha de 35% cai para 105px e o topo de work (313px) fica abaixo
-    // dela: o redimensionamento recalcula e a ativa volta a ser experience.
+    // Com 300px de altura a linha de 35% cai para 105px e o topo de work (cerca de 317px) fica
+    // abaixo dela: o redimensionamento recalcula e a ativa volta a ser experience.
     await page.setViewportSize({ width: 1440, height: 300 });
     await expect.poll(current).toEqual(['#experience']);
     await page.setViewportSize({ width: 1440, height: 900 });

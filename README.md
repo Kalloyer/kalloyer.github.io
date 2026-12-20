@@ -6,7 +6,7 @@ Site pessoal bilíngue (PT-BR padrão, EN-US na mesma URL), página única, prev
 
 ## Estado
 
-Etapas 10.4B a 10.5A: stack técnica, operação local (Makefile, porta 5177) e infraestrutura de testes e validação configuradas (Astro, TypeScript, Tailwind CSS 4, Lucide e fontes auto-hospedadas); a 10.5A acrescentou a fundação visual em `src/styles/global.css` (variáveis de espaçamento e de leitura, estilos `.type-*` e primitivas de layout, todos gerados a partir de `design-tokens.json`; A13 implementada, aguardando a homologação na HV.02), com uma página técnica mínima que valida o build. A 10.5B implementou o header, o hero e o pipeline (composição geral aprovada; homologações específicas pendentes) a 10.5C, Sobre e Experiência, e a 10.5D, Projetos e cases (não homologada visualmente). As demais seções ainda não foram implementadas.
+Etapas 10.4B a 10.5A: stack técnica, operação local (Makefile, porta 5177) e infraestrutura de testes e validação configuradas (Astro, TypeScript, Tailwind CSS 4, Lucide e fontes auto-hospedadas); a 10.5A acrescentou a fundação visual em `src/styles/global.css` (variáveis de espaçamento e de leitura, estilos `.type-*` e primitivas de layout, todos gerados a partir de `design-tokens.json`; A13 implementada, aguardando a homologação na HV.02), com uma página técnica mínima que valida o build. A 10.5B implementou o header, o hero e o pipeline (composição geral aprovada; homologações específicas pendentes) a 10.5C, Sobre e Experiência, a 10.5D, Projetos e cases, e a 10.5E, Competências técnicas (não homologadas visualmente). As demais seções ainda não foram implementadas.
 
 **GitHub Pages:** o GitHub habilitou o serviço automaticamente ao primeiro push (repositórios `usuário.github.io`) e não permite desativá-lo. A configuração foi corrigida para a fonte **GitHub Actions** e a publicação inicial foi retirada (Unpublish site); o domínio não serve conteúdo. O serviço continua existente. Não há workflow de deploy; a publicação definitiva fica condicionada à etapa 10.7.
 
@@ -35,7 +35,6 @@ docs/
 public/
   fonts/                  Hanken Grotesk e JetBrains Mono (WOFF2) com as licenças OFL
   brand/                  logo K Pipeline, favicons
-  icons/tech/             ícones de tecnologia (Simple Icons)
   images/cases/           imagens dos quatro cases, em PT-BR e EN-US
   resume/                 currículos públicos em PDF
 ```
@@ -68,16 +67,18 @@ make validate  # check, build, testes, npm audit, bash -n/ShellCheck e git diff 
 
 `make test` gera o `dist/` e roda `npm test`: `node --test tests/unit/` (tokens, assets, política, `devctl`) e `playwright test` (specs em `tests/e2e/`, com servidor estático próprio em `127.0.0.1:4178`, distinto do dev e do preview). `make validate` encadeia check, build, testes, `npm audit`, `bash -n` e ShellCheck (se instalado) em `scripts/*.sh` e `git diff --check`; qualquer falha interrompe com código de saída diferente de zero e só uma execução completa imprime `validate: OK`.
 
-Cobertura atual (fundação, 10.5B, 10.5C e 10.5D):
+Cobertura atual (fundação, 10.5B, 10.5C, 10.5D e 10.5E):
 
 - tokens: `global.css` e as tabelas 2.1 e 2.2 do `DESIGN.md` iguais a `design-tokens.json`;
-- assets: manifesto SHA-256 (`tests/fixtures/assets.sha256`), hashes do inventário de imagens e de fontes, ausência de Kubernetes, Helm e Bash/GNU;
+- assets: manifesto SHA-256 (`tests/fixtures/assets.sha256`), hashes do inventário de imagens e de fontes, ausência dos ícones de marca retirados e de referências a eles, avisos do Feather em dia;
+- 10.5E.R1: toda etiqueta de tecnologia com o ícone genérico do inventário, o mesmo nos cases e em Competências, nos dois temas; mapa de `src/data/tech.ts` sem tecnologia faltando ou sobrando (`tech-icons` em `tests/unit/`);
 - política: Astro estático sem adapter, versões exatas, sem workflows, sem material privado, caminhos locais, e-mails ou credenciais versionados;
 - `devctl.sh`: estados parado, obsoleto, terceiro, sem posse da porta, comprovado, com o diretório de estado e as portas injetados para nunca tocar o servidor real;
 - fundação (10.5A): `global.css` e a tabela 3.2 do `DESIGN.md` iguais ao JSON (a verificação falha em divergência, provado por mutação), mapeamento A13, fontes só locais; no navegador, os 12 estilos tipográficos em 320 e 1440 px, as variáveis e as primitivas, e as três faces carregadas de `/fonts/`;
 - 10.5B: header (navegação, idiomas, tema, menu, A9 e recuperação da inicialização), hero, pipeline (A1, animações, estado estático), integração em 12 larguras nos dois temas e idiomas, foco dos contêineres (`FocusFrame`), teclado, ausência de JavaScript e HTML interrompido (`header`, `hero`, `pipeline` e `integration` em `tests/e2e/`);
 - 10.5C: seções Sobre e Experiência (estrutura, textos aprovados nos dois idiomas, consultas de contêiner, linha do tempo, revelação e pulso, links dos cases, foco, seção ativa, sem JavaScript e movimento reduzido) e matriz de 12 larguras nos dois temas e idiomas (`sections` em `tests/e2e/`);
 - 10.5D: cases (estrutura, expansão independente, conteúdo e textos aprovados, etiquetas A6, sem JavaScript, recolhimento A4, estados ao trocar idioma e tema, imagens só do idioma ativo por requisições de rede, moldura, dica de rolagem A2, ampliação A3 com Esc, fragmentos e links da Experiência, matriz de 12 larguras nos dois temas e idiomas com os cases abertos e ampliados, árvore de acessibilidade e ordem de foco; `work` em `tests/e2e/`; na 10.5D.R1, nome acessível dos links do showcase e dica de rolagem das telas ampliadas) e integridade das 18 imagens por hash (`tests/unit/images.test.mjs`);
+- 10.5E: Competências (estrutura, textos e etiquetas aprovados nos dois idiomas, enquadramento de proposta, sem BI nem observabilidade, ícones de categoria e de marca, tamanhos das etiquetas, grade e contêiner estreito, navegação e seção ativa, revelação, sem JavaScript, matriz de 12 larguras nos dois temas e idiomas, árvore de acessibilidade; `skills` em `tests/e2e/`);
 - navegador: carga 200, só requisições locais (hosts externos abortados e contados), sem falhas, 4xx ou erros de console, fontes locais, ícones Lucide, tokens e contraste nos dois temas, sete larguras do `DESIGN.md` sem rolagem horizontal, `prefers-reduced-motion` (a página técnica não tem animações; o teste confirma que nenhuma roda).
 
 Limitações: o Playwright usa o Google Chrome do sistema (`channel: 'chrome'`; `CHROME_PATH` aponta outro executável), pois nenhum navegador é baixado; a varredura de termos restritos só roda com a variável `RESTRICTED_TERMS_FILE` apontando para a lista privada (nunca versionada; só a contagem é impressa); a prova de identidade do `devctl.sh` tem uma janela residual (TOCTOU) entre a verificação e o sinal, minimizada por refazer a prova antes de cada sinal; o stop nativo do Astro não é usado, só sinais próprios (TERM, depois KILL) com a prova refeita antes de cada um. O modo de teste do `devctl.sh` exige `DEVCTL_STATE_DIR` e a porta do tipo juntos e recusa as portas 5177 e 4177 e o diretório `.astro`.
@@ -98,7 +99,7 @@ Limitações verificadas: TypeScript 7 ainda não é aceito pelo `@astrojs/check
 ## Decisões principais
 
 - Idioma: `?lang=pt` e `?lang=en`; o parâmetro válido prevalece sobre a preferência salva e não a altera; só os controles PT e EN gravam a preferência.
-- Ícones: Lucide (`@lucide/astro`, importação por ícone) para a interface, Simple Icons para marcas autorizadas, SVGs locais e monocromáticos; Bash e Git são texto.
+- Ícones: Lucide (`@lucide/astro`, importação por ícone) para a interface, também para as etiquetas de tecnologia (ícones genéricos, desde a 10.5E.R1); nenhum logotipo de marca é versionado; SVGs locais e monocromáticos.
 - Detalhes em [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ## Conteúdo e privacidade

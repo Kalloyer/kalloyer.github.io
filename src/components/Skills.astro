@@ -1,0 +1,161 @@
+---
+// Competências técnicas (#skills, 04): introdução e cinco categorias na ordem aprovada
+// (CONTENT_ARCHITECTURE 2.3 e 7.1; DESIGN.md 5.2, 8 e 11; capturas homologadas de 1440 e 390).
+// Cada categoria: ícone Lucide de 28px em accent (24px no contêiner estreito; escolha aprovada
+// pelo proprietário em 2026-12-20, equivalente ao desenho dos mockups), nome (h3), texto e
+// etiquetas. Grade 36px, 210px e o restante; quando o conteúdo da seção tem menos de 680px,
+// ícone e nome numa linha e texto e etiquetas na largura toda.
+// Etiquetas: todas com o ícone genérico do Lucide mapeado em src/data/tech.ts (10.5E.R1);
+// "Orchest (proposta de arquitetura)" mantém o enquadramento de proposta.
+// Revelação por rolagem na introdução e em cada categoria (DESIGN.md 7).
+import Layers2 from '@lucide/astro/icons/layers-2';
+import Network from '@lucide/astro/icons/network';
+import CodeXml from '@lucide/astro/icons/code-xml';
+import Box from '@lucide/astro/icons/box';
+import Sun from '@lucide/astro/icons/sun';
+import Section from './Section.astro';
+import T from './T.astro';
+import { pair, LANG_TAG, type Lang } from '../i18n';
+import { techChips } from '../data/tech';
+
+const categories = [
+  { key: 'pipelines', Icon: Layers2 },
+  { key: 'modeling', Icon: Network },
+  { key: 'integration', Icon: CodeXml },
+  { key: 'architecture', Icon: Box },
+  { key: 'automation', Icon: Sun },
+].map(({ key, Icon }) => {
+  const tech = pair(`skills.${key}.tech`);
+  const pt = techChips(tech.pt);
+  const en = techChips(tech.en);
+  if (pt.length !== en.length) throw new Error(`skills.${key}.tech: número de etiquetas diferente por idioma`);
+  // Etiqueta igual nos dois idiomas, ou o par PT/EN (só "Orchest (proposta de arquitetura)").
+  const chips = pt.map((c, i) => {
+    if (c.Icon !== en[i].Icon) throw new Error(`skills.${key}.tech: ícone diferente por idioma em "${c.label}"`);
+    return { Icon: c.Icon, labels: { pt: c.label, en: en[i].label } };
+  });
+  return { key, Icon, chips };
+});
+---
+
+<Section id="skills" number="04" titleKey="skills.title">
+  <p class="skills__intro type-body measure-reading" data-reveal><T k="skills.intro" /></p>
+  <ul class="skills" role="list">
+    {
+      categories.map(({ key, Icon, chips }) => (
+        <li class="skill" data-reveal>
+          <Icon class="skill__icon" size={28} stroke-width={1.5} nonScalingStroke aria-hidden="true" />
+          <h3 id={`skill-${key}`} class="skill__title">
+            <T k={`skills.${key}.title`} />
+          </h3>
+          <div class="skill__body">
+            <p class="skill__text type-body-compact">
+              <T k={`skills.${key}.text`} />
+            </p>
+            <ul class="skill__chips" role="list" aria-labelledby={`skill-${key}`}>
+              {chips.map((c) => (
+                <li class="skill-chip type-chip">
+                  <c.Icon class="skill-chip__icon" size={14} stroke-width={1.5} nonScalingStroke aria-hidden="true" />
+                  {c.labels.pt === c.labels.en
+                    ? c.labels.pt
+                    : (['pt', 'en'] as Lang[]).map((lang) => (
+                        <span data-l={lang} lang={LANG_TAG[lang]}>
+                          {c.labels[lang]}
+                        </span>
+                      ))}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<style>
+  .skills__intro {
+    margin: 0;
+    color: var(--c-muted);
+  }
+  .skills {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Medidas da captura de 1440: 28px acima de cada categoria, filete entre elas. */
+  .skill {
+    display: grid;
+    grid-template-columns: var(--skill-row-columns);
+    column-gap: var(--space-24);
+    align-items: start;
+    padding-block: var(--space-skill-row-padding-y);
+  }
+  .skill + .skill {
+    border-top: 1px solid var(--c-border);
+  }
+  .skill__icon {
+    width: var(--icon-skill-size);
+    height: var(--icon-skill-size);
+    color: var(--c-accent);
+  }
+  .skill__title {
+    margin: 0;
+    color: var(--c-text);
+    font-size: var(--skill-title-size);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .skill__body {
+    min-width: 0;
+  }
+  .skill__text {
+    margin: 0;
+    color: var(--c-muted);
+  }
+  .skill__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    margin: var(--space-12) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Toda etiqueta com ícone genérico (10.5E.R1); menores que as dos cases (0,72rem). */
+  .skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--icon-tech-gap);
+    padding: var(--skill-chip-padding);
+    border: 1px solid var(--c-borderStrong);
+    border-radius: var(--radius-md);
+    color: var(--c-text);
+    font-size: var(--skill-chip-size);
+  }
+  .skill-chip__icon {
+    flex: none;
+    width: var(--icon-tech-size);
+    height: var(--icon-tech-size);
+  }
+
+  /* Conteúdo da seção com menos de 680px (sectionContent): ícone e nome numa linha. */
+  @container (max-width: 679px) {
+    .skill {
+      grid-template-columns: var(--space-skill-icon-column) minmax(0, 1fr);
+      column-gap: var(--space-16);
+    }
+    .skill__icon {
+      width: var(--icon-skill-size-compact);
+      height: var(--icon-skill-size-compact);
+    }
+    .skill__body {
+      grid-column: 1 / -1;
+      margin-top: var(--space-12);
+    }
+  }
+  @media (max-width: 760px) {
+    .skill-chip {
+      font-size: var(--skill-chip-size-compact);
+    }
+  }
+</style>

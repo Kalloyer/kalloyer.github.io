@@ -4,7 +4,7 @@ Regras permanentes para agentes de código neste repositório. Contexto dinâmic
 
 ## Objetivo e escopo
 
-Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), com foco em Engenharia de Dados e Engenharia de Soluções. Página única, Astro estático, Tailwind e componentes próprios, sem backend. Até a 10.5A o repositório tem documentação, assets, a stack configurada, a infraestrutura de testes, a fundação visual (tokens, tipografia e primitivas de layout) e uma página técnica de validação. A 10.5B.1 acrescentou o header definitivo (navegação, idiomas, tema, menu e A9) a 10.5B.2, o hero, a 10.5B.3, o pipeline e as decorações do hero, e a 10.5B.4 integrou os três (10.5B encerrada em 2026-12-20); a 10.5C acrescentou Sobre e Experiência e a 10.5D, Projetos e cases; as demais seções vêm a partir da 10.5E, e não há publicação.
+Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), com foco em Engenharia de Dados e Engenharia de Soluções. Página única, Astro estático, Tailwind e componentes próprios, sem backend. Até a 10.5A o repositório tem documentação, assets, a stack configurada, a infraestrutura de testes, a fundação visual (tokens, tipografia e primitivas de layout) e uma página técnica de validação. A 10.5B.1 acrescentou o header definitivo (navegação, idiomas, tema, menu e A9) a 10.5B.2, o hero, a 10.5B.3, o pipeline e as decorações do hero, e a 10.5B.4 integrou os três (10.5B encerrada em 2026-12-20); a 10.5C acrescentou Sobre e Experiência a 10.5D, Projetos e cases, e a 10.5E, Competências técnicas; Contato e rodapé vêm na 10.5F, e não há publicação.
 
 ## Fontes de verdade
 
@@ -43,7 +43,7 @@ O proprietário aprova cada item antes de a próxima fase depender dele: 10.5H.H
 - Node via `.nvmrc`; não alterar o Node padrão global.
 - Sem CDN, sem fontes remotas, sem scripts de terceiros. Ícones e fontes auto-hospedados (`DESIGN.md` seções 3.1 e 11.1).
 - Não atualizar Node nem ferramentas globais. Sem Quarto, LaTeX ou instalações para renderizar os currículos sem autorização.
-- Manter `THIRD_PARTY_NOTICES.md` em dia a cada material de terceiros. Kubernetes e Helm só entram após confirmação das regras de marca.
+- Manter `THIRD_PARTY_NOTICES.md` em dia a cada material de terceiros. Etiquetas de tecnologia só com ícones genéricos do Lucide (10.5E.R1); logotipo de marca só com nova decisão do proprietário.
 - Não escolher licença do código autoral nem publicar no GitHub Pages, criar deploy ou workflows sem aprovação (a fonte do Pages está em GitHub Actions, sem publicação, até a 10.7).
 
 ## Git

@@ -91,7 +91,7 @@ Projetos e cases implementados na 10.5D e na rodada complementar 10.5D.R1, a par
 | Dica nas telas ampliadas que transbordam (10.5D.R1, chave `img.scroll.hint.image`) | Implementado, não homologado | HV.06, HV.09, HV.12 e HV.13 |
 | A3: "Reduzir imagem" junto ao ícone, com `aria-expanded` | Implementado, não homologado (transferido da 10.5D.H) | HV.06 e HV.13 |
 | A4: "Recolher detalhes" ao final dos quatro cases | Implementado, não homologado (transferido da 10.5D.H) | HV.06 e HV.13 |
-| A6: etiquetas com e sem ícone nos cases | Implementado nos cases, não homologado (transferido da 10.5D.H); Competências na 10.5I | HV.06 e 10.5I.H |
+| A6: etiquetas com e sem ícone nos cases (desde a 10.5E.R1, todas com ícone genérico) | Implementado nos cases, não homologado (transferido da 10.5D.H); Competências na 10.5E (ver abaixo) | HV.06 e 10.5I.H |
 | Composição dos cartões e dos detalhes (grade dos pares, ícones, figuras, molduras) nos dois temas, idiomas e larguras | Implementado, não homologado (transferido da 10.5D.H) | HV.06, HV.08, HV.09, HV.10, HV.11 e HV.12 |
 | A13: `caseGapCompact`, `casePaddingCompact` e `caseBlockGap`, medidos; `caseLimitPaddingX`, `caseFigurePadding` e `chipPadding`, inferidos | Implementado, não homologado | HV.02 |
 | A7: altura animada dos cases (400 ms), ícone do cartão subindo 4 px com brilho, transição da borda, giro dos chevrons, revelação dos cases | Implementado, não homologado | 10.5H.H e HV.04 |
@@ -103,5 +103,37 @@ Projetos e cases implementados na 10.5D e na rodada complementar 10.5D.R1, a par
 2. Fundo do cartão: gradiente diagonal de texto a 4% sobre a superfície, amostrado na captura; borda em `accent` a 55% no hover, no foco e aberto.
 3. "Recolher detalhes" acrescenta uma linha de 48 px ao final do case aberto, ausente nos mockups (A4).
 4. Texto interno dos diagramas SVG: carregados como `<img>`, usam as fontes do sistema, não as fontes do site.
-5. Etiquetas de Kubernetes e Helm só com texto até a confirmação das regras de marca (seção 11 do `DESIGN.md`); o Analytics Assistant lista as tecnologias em frase, sem etiquetas.
+5. Etiquetas de Kubernetes e Helm só com texto até a confirmação das regras de marca (seção 11 do `DESIGN.md`); o Analytics Assistant lista as tecnologias em frase, sem etiquetas. Superado na 10.5E.R1: todas as etiquetas têm ícone genérico (ver "Pendências trazidas da 10.5E.R1").
 6. Até 760 px, o ícone do cartão fica ao lado do título (84 px); de 761 a 1100 px, acima do texto (104 px).
+
+## Pendências trazidas da 10.5E
+
+Competências técnicas implementadas na 10.5E a partir das capturas homologadas de 1440, 768 e 390 (e das capturas claras de página completa). Nada abaixo está aprovado.
+
+### Homologação específica ainda não decidida
+
+| Item | Situação | Subetapa sugerida |
+|---|---|---|
+| Ícones Lucide das categorias (`layers-2`, `network`, `code-xml`, `box`, `sun`), escolhidos pelo proprietário como equivalentes aos dos mockups; o de Automation repete o sol do botão de tema | Implementado, não homologado | HV.07 e HV.13 |
+| A13: `skillRowPaddingY` (28 px, medido; cerca de 26 px abaixo das etiquetas na captura) | Implementado, não homologado | HV.02 |
+| Nome da categoria a 1,125rem, peso 600, linha 1,3; etiquetas com preenchimento de 4 px 8 px; 12 px entre o texto e as etiquetas (cerca de 14 px na captura) | Medidos, não homologados | HV.02 |
+| A6: etiquetas de Competências (desde a 10.5E.R1, todas com ícone genérico) | Implementado, não homologado | 10.5I.H e HV.07 |
+| Composição nos dois temas, idiomas e larguras | Implementado, não homologado | HV.07, HV.08, HV.09, HV.10, HV.11 e HV.12 |
+| A7: revelação da introdução e de cada categoria | Implementado, não homologado | 10.5H.H e HV.04 |
+
+### Refinamentos estéticos a avaliar
+
+1. As capturas de desktop são anteriores aos ícones de tecnologia (texto em todas as etiquetas); as da 10.3B mostram Kubernetes, Helm e Bash com ícone de marca. Desde a 10.5E.R1 todas as etiquetas têm ícone genérico do Lucide, o que difere das duas referências (ver abaixo).
+2. Quebras de linha dos textos e do título diferem das capturas pela fonte (Hanken Grotesk no site, Inter no protótipo; A5).
+3. Etiquetas dos cases a 0,75rem até 760 px, como em Competências (divergência da 10.5D corrigida no encerramento da 10.5E, por decisão do proprietário). A quebra das linhas das etiquetas nos cases e o espaçamento seguem pendentes para a HV.06 e a HV.07.
+
+## Pendências trazidas da 10.5E.R1
+
+Padronização dos ícones de tecnologia aprovada pelo proprietário em 2026-12-20: as 24 etiquetas (22 tecnologias) dos cases e de Competências têm ícone genérico do Lucide, sem logotipos de marca (`DESIGN.md`, seção 11). A pendência de marca de Kubernetes e Helm foi encerrada pela adoção de ícones genéricos; isso não é homologação visual. Nada abaixo está aprovado.
+
+| Item | Situação | Subetapa sugerida |
+|---|---|---|
+| Os 22 ícones genéricos escolhidos (legibilidade a 14 px, adequação semântica, ausência de semelhança com logotipos) | Implementado, não homologado | HV.06, HV.07 e HV.13 |
+| Traço de 1,5 px que não escala a 14 px (mais encorpado que o padrão do Lucide nessa medida), na cor do texto da etiqueta | Implementado, não homologado | HV.02 e HV.07 |
+| A6: todas as etiquetas com ícone; nos cases, a etiqueta mais larga muda a quebra das linhas em relação às capturas | Implementado, não homologado | HV.06, HV.07 e 10.5I.H |
+| Ícones de marca retirados (FastAPI, TypeScript e MCP) e diferença em relação às capturas da 10.3B | Implementado, não homologado | HV.06 e HV.07 |

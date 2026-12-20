@@ -154,7 +154,7 @@ Auto-hospedagem (adotada na 10.4B, sem CDN): `public/fonts/hanken-grotesk/Hanken
 | jobTitle (empresa na linha do tempo) | `clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem)` | 1,15 | -0,02em | 700 |
 | bodyCompact (listas, navegação, botões) | 0,9375rem | 1,60 | 0 | 400 |
 | caption (legendas, notas do rodapé) | 0,8125rem | 1,50 | 0 | 400 |
-| chip (etiquetas de tecnologia, mono) | 0,78rem (0,72rem em Competências no desktop; 0,75rem até 760 px) | 1,40 | 0 | 400 |
+| chip (etiquetas de tecnologia, mono) | 0,78rem nos cases e 0,72rem em Competências acima de 760 px; 0,75rem em todas até 760 px (`layout.chip.sizeCompact` e `layout.skillRow.chipSizeCompact`; cases corrigidos no encerramento da 10.5E) | 1,40 | 0 | 400 |
 
 Largura de leitura: alvo de 68ch; parágrafos e listas dos cases chegam a 74ch; frases de destaque ficam entre 44 e 60ch. Passos principais com razão acima de 1,25. Texto corrido nunca abaixo de 14 px; legendas de 13 px e o rótulo mono de 12 px só em caixa alta curta ou texto de apoio.
 
@@ -168,7 +168,7 @@ Largura de leitura: alvo de 68ch; parágrafos e listas dos cases chegam a 74ch; 
 | 10 px | `caseFigurePadding`; lateral de `chipPadding` | moldura das imagens dos cases e etiquetas (10.5D, inferidos) |
 | 20 px | `buttonPaddingX`, `caseGapCompact`, `caseLimitPaddingX`; lateral de `casePaddingCompact` | espaço lateral dos botões de ação (acrescentado na 10.5B.2); espaço entre os cartões até 1100 px, preenchimento lateral do bloco "Limite" (inferido) e do cartão até 760 px (10.5D) |
 | 22 px | topo de `casePaddingCompact` | cartão de case até 760 px (10.5D) |
-| 28 px | `caseGap`, `heroRowGapCompact`, `sectionLabelRule`, `aboutFactsGap` | espaço entre cartões de case; entre os botões e o pipeline compacto até 760 px (acrescentado na 10.5B.3); filete do rótulo de seção e espaço dos destaques do Sobre (acrescentados na 10.5C.1) |
+| 28 px | `caseGap`, `heroRowGapCompact`, `sectionLabelRule`, `aboutFactsGap`, `skillRowPaddingY` | espaço entre cartões de case; entre os botões e o pipeline compacto até 760 px (acrescentado na 10.5B.3); filete do rótulo de seção e espaço dos destaques do Sobre (acrescentados na 10.5C.1); espaço vertical de cada categoria de Competências (acrescentado na 10.5E) |
 | 30 px | `casePadding` (`30px 32px 8px`) | preenchimento do cartão |
 | 36 px | `heroPaddingTopCompact`, `skillIconColumn`, `navItemGap`, `heroColumnGapCompact` | hero até 760 px; primeira coluna de Competências; espaço entre os itens da navegação acima de 1099 px (acrescentado na 10.5B.1); espaço entre as colunas do hero de 761 a 1279 px (acrescentado na 10.5B.2) |
 | 40 px | `space.component.heroRowGap` | provável origem localizada na 10.5B.3: espaço entre o texto e o pipeline de 761 a 1279 px, medido na captura de 1024; decisão definitiva na HV.02 |
@@ -226,7 +226,7 @@ Os pontos de quebra seguem o conteúdo, não aparelhos. Valores em `max-width`; 
 
 **Projetos**: duas colunas acima de 760 px (ícone acima do texto até 1100 px); uma coluna até 760 px; expansão inline em largura completa. O grid é formado por dois pares de cartões; quando um cartão abre, o par vira coluna única (seletor `:has`), então o aberto e o vizinho ocupam a largura inteira, na ordem do DOM, sem lacunas (o outro par permanece em duas colunas). Sem suporte a `:has`, o cartão aberto permanece na coluna.
 
-**Competências**: cinco categorias com ícone de 28 px (24 px no contêiner estreito), nome, texto e etiquetas; no contêiner estreito texto e etiquetas ocupam a largura toda.
+**Competências**: cinco categorias com ícone de 28 px (24 px no contêiner estreito), nome, texto e etiquetas; no contêiner estreito texto e etiquetas ocupam a largura toda. Implementado na 10.5E (`Skills.astro`): ícones Lucide aprovados pelo proprietário em 2026-12-20, equivalentes aos dos mockups (`layers-2`, `network`, `code-xml`, `box`, `sun`), traço de 1,5 px em `accent`; grade de 36, 210 px e o restante com 24 px entre as colunas; no contêiner estreito, ícone e nome numa linha (36 px e o restante, 16 px entre eles); nome da categoria a 1,125rem, peso 600 (medido, a homologar na HV.02).
 
 **Diagramas e telas no mobile**: o diagrama mantém largura mínima de 720 px dentro da moldura, com rolagem horizontal só na moldura (focável, `role="region"`); ampliado, 1100 px. Telas demonstrativas ampliadas chegam a 200% da moldura, com rolagem na moldura; cores e proporção originais. Pendente: indicar a rolagem ao usuário (A2).
 
@@ -266,7 +266,7 @@ O 21st.dev serve só como referência visual. Nenhum componente foi instalado e 
 | Linha do tempo | Período em mono `accent`; nó de 12 px (cheio e com pulso para o cargo atual; vazado para os anteriores; losango cinza para formação e idiomas); filete vertical. Implementado na 10.5C.2: pulso inferido (anel de 1 a 2,5 vezes, 1200 ms, duas vezes depois da revelação; A7), halo de repouso de 4 px em `tintActive`, nó vazado com borda de 2 px | Sem pulso |
 | Ampliação de imagem | Botão de 44 px fora da moldura; a figura se expande na própria página até a largura inteira; Esc reduz e o foco permanece no botão; sem modal e sem rota. Implementado na 10.5D (`CaseFigure.astro`): ampliada, o botão mostra "Reduzir imagem" com o ícone (A3); diagrama a 1100 px dentro da moldura; tela demonstrativa a 200% até 619 px de largura do valor, com a moldura focável enquanto ampliada; botão oculto sem JavaScript. Dica de rolagem (ícone e texto) só quando a moldura é mais estreita que o diagrama (A2) e, desde a 10.5D.R1, nas telas ampliadas que transbordam, com texto próprio ("Role para os lados para ver a imagem inteira" / "Scroll sideways to see the whole image") | Sem transição |
 | Diagramas dos cases (ícones) | Quatro ícones próprios (camadas, funil, barras, hub) em SVG, traço de 1,5 px, com as cores do tema. Implementados na 10.5D (`CaseIcon.astro`): geometria medida nas capturas de 1440; tons (texto suave, `accent`, `borderStrong`) inferidos | Estático |
-| Etiquetas de tecnologia | Mono, borda `borderStrong`; cinco têm ícone monocromático (seção 11); Bash e Git são texto. Nos cases (10.5D, A6): mesma caixa com e sem ícone; FastAPI e TypeScript com ícone local; Kubernetes e Helm como texto até a confirmação das regras de marca; no Analytics Assistant as tecnologias são uma frase | n/a |
+| Etiquetas de tecnologia | Mono, borda `borderStrong`; desde a 10.5E.R1, toda etiqueta tem um ícone genérico do Lucide (seção 11), o mesmo para a mesma tecnologia nos cases e em Competências; no Analytics Assistant as tecnologias são uma frase. Em Competências (10.5E): 0,72rem acima de 760 px e 0,75rem até 760 px, preenchimento de 4 px 8 px medido nas capturas | n/a |
 | Botões e links | Transição de cor de 120 ms; a seta do botão desloca 2 px | Sem transição |
 | Rolagem por âncora | Suave só nas âncoras do header e do hero (D1, 2026-12-20) | Instantânea |
 | Foco em contêineres | `main` e seções com `tabindex="-1"` têm indicador discreto (1 px tracejado, interno) quando o foco é visível; controles mantêm o anel de 2 px (D4, 2026-12-20). Desenhado pelo `FocusFrame`, com o topo parando abaixo do header fixo em qualquer rolagem (10.5B.4.R1) | Igual |
@@ -321,35 +321,63 @@ O protótipo validou os dois textos com dois arquivos de estado e não é incorp
 
 ## 10. Decisões consolidadas
 
-**Definitivo**: página única com âncoras; Tech Geométrico em Ciano com pipeline animado e simplicidade editorial; container fluido de até 1280 px; Hanken Grotesk e JetBrains Mono auto-hospedadas (revalidar com a fonte real); logo K Pipeline oficial em SVG; ciano `#00AAFC`; favicon adaptado; linha do tempo profissional minimalista; cartões chanfrados em grade 2x2 no desktop com expansão inline em largura completa e sem lacunas; categorias de Competências com ícones autorizados (seção 11) e Bash e Git como etiquetas textuais; tema escuro padrão com alternativa clara; navegação responsiva com menu recolhido até 860 px; animações moderadas e `prefers-reduced-motion`; componentes próprios inspirados no 21st.dev; PT-BR padrão e EN-US na mesma URL; quatro cases na mesma página; Astro estático e sem backend inicialmente; o enquadramento dos quatro cases (seção 8.1).
+**Definitivo**: página única com âncoras; Tech Geométrico em Ciano com pipeline animado e simplicidade editorial; container fluido de até 1280 px; Hanken Grotesk e JetBrains Mono auto-hospedadas (revalidar com a fonte real); logo K Pipeline oficial em SVG; ciano `#00AAFC`; favicon adaptado; linha do tempo profissional minimalista; cartões chanfrados em grade 2x2 no desktop com expansão inline em largura completa e sem lacunas; categorias de Competências com ícones Lucide e todas as etiquetas de tecnologia com ícone genérico do Lucide (seção 11; 10.5E.R1); tema escuro padrão com alternativa clara; navegação responsiva com menu recolhido até 860 px; animações moderadas e `prefers-reduced-motion`; componentes próprios inspirados no 21st.dev; PT-BR padrão e EN-US na mesma URL; quatro cases na mesma página; Astro estático e sem backend inicialmente; o enquadramento dos quatro cases (seção 8.1).
 
 **Pendente de implementação**: A1 a A10 (seção 12); A13 está implementada (10.5A) e aguarda a homologação na HV.02; A11 e A12 foram encerradas na 10.3.Z.2.
 
 ## 11. Ícones de tecnologia
 
-Decisão: ícones apenas das tecnologias confirmadas no conteúdo e com origem, licença e permissão de tratamento monocromático verificadas; as demais ficam como texto. SVGs locais em `public/icons/tech/`, sem biblioteca e sem CDN; um único `path` de 24 x 24 por arquivo, embutido em linha com `currentColor` e `aria-hidden` (o nome continua em texto); 14 px com 6 px de espaço. Os arquivos são cópias sem alteração de Simple Icons (caminhos CC0 1.0), revisão `51aa779cf8c16e1a902f543be406688d22fa7db9`. As marcas pertencem aos titulares; o uso identifica a tecnologia e não sugere endosso.
+**Decisão da 10.5E.R1 (aprovada pelo proprietário em 2026-12-20):** toda etiqueta de tecnologia tem um ícone **genérico do Lucide** que representa a função da tecnologia, nunca o logotipo da marca. Nenhuma das 22 marcas do conteúdo autoriza com clareza o tratamento monocromático do site (`currentColor`). O mapeamento fica num só lugar, `src/data/tech.ts` (`TECH_ICONS`), usado pelos cases e por Competências; o build falha se uma etiqueta não tiver ícone. O qualificador entre parênteses não muda a tecnologia ("Orchest (proposta de arquitetura)" usa o ícone do Orchest). Medidas: 14 px, 6 px de espaço até o nome, traço de 1,5 px que não escala, `currentColor` (a cor do texto da etiqueta nos dois temas), `aria-hidden`; o nome continua em texto e é o nome acessível. Evitados de propósito, por lembrarem logotipos: `atom` (React), `snowflake`, `zap` (FastAPI e Vite), `wind` (Tailwind CSS) e `ship-wheel` (Kubernetes e Helm). O Analytics Assistant lista as tecnologias numa frase, sem etiquetas.
 
-| Arquivo | Tecnologia | Origem upstream (declarada em Simple Icons) | Licença e condições | SHA-256 |
-|---|---|---|---|---|
-| `typescript.svg` | TypeScript | typescriptlang.org/branding | Variante de uma cor com o "TS" vazado prevista nas diretrizes oficiais; vedado alterar a forma, integrar ao logotipo de produto ou sugerir endosso | `7f023e8d1e767370…` |
-| `modelcontextprotocol.svg` | MCP | modelcontextprotocol/docs, `logo/light.svg` (commit `573dc60c2e7aab2605b29d0bf27194aa7b02e4fb`) | Repositório sob MIT, © Anthropic, PBC e colaboradores | `4796bc576053cf2a…` |
-| `fastapi.svg` | FastAPI | tiangolo/fastapi, `docs/en/docs/img/icon-white.svg` (commit `ffb4f77a11f83132b521ba0aac6c95792c19e797`) | Repositório sob MIT, © 2018 Sebastián Ramírez; variante monocromática do próprio projeto | `af0bdd5fd3f16a49…` |
-| `kubernetes.svg` | Kubernetes | kubernetes/kubernetes, pasta `logo` (commit `cac53883f4714452f3084a22e4be20d042a9df33`) | Marca da Linux Foundation; o CNCF publica variantes preta e branca no cncf/artwork; uso sujeito à política de marcas da Linux Foundation. A página de diretrizes do projeto não estava acessível (404) | `ceee2f4e87fa1533…` |
-| `helm.svg` | Helm | helm.sh | Marca da Linux Foundation; variantes preta e branca no cncf/artwork; a página do projeto só traz o aviso de marcas | `966f1f065a688194…` |
+| Tecnologia | Onde aparece | Política da marca (resumo, consultada em 2026-12-20) | Ícone Lucide |
+|---|---|---|---|
+| Python | Real Estate, Health Check, Data Pipelines | PSF: logotipo inalterado livre; mudar as cores exige permissão | `code` |
+| SQL | Real Estate, Health Check, Data Pipelines, Data Modeling | linguagem, sem logotipo oficial | `database` |
+| Snowflake | Real Estate, Health Check, Data Pipelines, Data Modeling | exige o ® junto ao símbolo; não trata de recolorir; termos do site inacessíveis (403) | `warehouse` |
+| Snowpark | Real Estate, Data Pipelines | marca da Snowflake, sem logotipo próprio | `cpu` |
+| dbt | Real Estate, Health Check, Data Modeling | logotipo só com permissão escrita, em preto ou branco | `blocks` |
+| Orchest | Real Estate, Health Check, Data Automation, Data Pipelines, Solution Architecture | sem política; repositório arquivado | `workflow` |
+| Metabase | Real Estate, Data Modeling | proíbe alterar as cores | `chart-column` |
+| FastAPI | Real Estate, Health Check, System Integration | sem política; repositório MIT que não trata do logotipo | `server` |
+| JavaScript | Real Estate | marca da Oracle (página inacessível); o "JS" comunitário não é oficial | `braces` |
+| GitHub Actions | Real Estate, Health Check, Automation | logotipos do GitHub só com permissão escrita; proíbe mudar a cor | `circle-play` |
+| AWS (S3; ECR, Secrets Manager) | Health Check, Data Pipelines, Automation | uso legítimo só em texto ("no logos") | `cloud` |
+| React | Health Check, System Integration | Meta: o nome, não o logotipo | `component` |
+| TypeScript | Health Check, System Integration | variante de cor única prevista, sem permissão explícita a terceiros | `square-code` |
+| Vite | Health Check | sem política encontrada | `hammer` |
+| Tailwind CSS | Health Check | assets para artigos e tutoriais; não trata de recolorir | `palette` |
+| Docker | Health Check, Automation | só a marca nominativa, não o logotipo | `container` |
+| Kubernetes | Health Check, Automation | Linux Foundation: sem variação de cor; logotipo em site que promova serviços só com permissão escrita | `boxes` |
+| Helm | Health Check, Automation | idem | `package` |
+| OData | System Integration | ícone oficial em cor (cinza só se a cor for inviável) | `arrow-right-left` |
+| MCP | System Integration | sem política encontrada | `plug` |
+| Git | Automation | logotipo CC BY 3.0 (Jason Long), exige crédito | `git-branch` |
+| Bash | Automation | logotipo Free Art License 1.3, exige crédito | `square-terminal` |
 
-Verificações na 10.3C: os seis arquivos de então eram idênticos aos usados no protótipo; XML válido; um `path` cada; sem `script`, `href`, `xlink`, imagem, estilo embutido ou referência externa além do `xmlns`. Condição residual: confirmar a política de marcas da Linux Foundation para Kubernetes e Helm antes da publicação (10.6).
+As fontes e citações estão em `docs/agent-memory/DECISIONS.md` (rodada 10.5E.R1). Simple Icons (CC0) e Devicon (MIT) licenciam os arquivos, não as marcas; a presença de um ícone nessas bibliotecas não autoriza o uso da marca.
 
-**Bash removido (10.3.Z.2):** o logotipo do Bash está sob Free Art License 1.3 e exigiria crédito; o ícone e a obrigação foram retirados e o Bash é etiqueta textual.
+**Kubernetes e Helm:** a pendência de marca (prevista para a 10.6.H) foi encerrada na 10.5E.R1 pela adoção de ícones genéricos; a política da Linux Foundation veda variações de cor. Os ícones não estão homologados visualmente.
 
-**Fora dos ícones (texto)**: Bash; Git (o ícone é CC BY 3.0, Jason Long, e exigiria crédito visível); Python, Snowflake, Docker, GitHub Actions, Metabase, React e Vite (diretrizes sem permissão explícita de tratamento monocromático ou página inacessível); dbt, AWS (S3, ECR, Secrets Manager), OData, Orchest, SQL, Snowpark, Tailwind CSS e JavaScript (sem asset verificado escolhido). Esta lista não reabre a decisão: uma tecnologia entra só com origem e licença verificadas.
+### 11.1 Histórico: ícones de marca retirados
 
-### 11.1 Política de ícones (decisão da etapa 10.4A)
+Nenhum SVG de marca é versionado desde a 10.5E.R1 (`public/icons/tech/` foi removida). Os três primeiros arquivos abaixo eram cópias sem alteração de Simple Icons (caminhos CC0 1.0), revisão `51aa779cf8c16e1a902f543be406688d22fa7db9`, e permanecem no histórico do Git até o commit `40c7403` (SHA-256 conferidos contra esse commit na 10.5E.R1). Kubernetes e Helm foram avaliados no protótipo e nunca versionados aqui (hash do protótipo, abreviado); o Bash foi removido na 10.3.Z.2.
 
-- **Ícones genéricos da interface** (menu, tema, ampliação, seta, fechar): **Lucide**, pelo pacote oficial `@lucide/astro` 1.88.0 (ISC, com ícones derivados do Feather sob MIT, avisos em `THIRD_PARTY_NOTICES.md`), importando um ícone por vez (`@lucide/astro/icons/<nome>`), renderizados no build como SVG local com `currentColor`, sem React e sem CDN. Ao adotar uma nova versão, reverificar a licença.
-- **Marcas de tecnologia autorizadas**: **Simple Icons**, apenas as da tabela acima, como SVGs locais.
+| Arquivo | Tecnologia | Origem upstream (declarada em Simple Icons) | Licença e condições | SHA-256 | Situação |
+|---|---|---|---|---|---|
+| `typescript.svg` | TypeScript | typescriptlang.org/branding | Variante de uma cor com o "TS" vazado prevista nas diretrizes oficiais; vedado alterar a forma, integrar ao logotipo de produto ou sugerir endosso | `7f023e8d1e767370306ec9437d2de5d5af97491d6208dd7799a3808a7c10a36a` | Retirado na 10.5E.R1 |
+| `modelcontextprotocol.svg` | MCP | modelcontextprotocol/docs, `logo/light.svg` (commit `573dc60c2e7aab2605b29d0bf27194aa7b02e4fb`) | Repositório sob MIT, © Anthropic, PBC e colaboradores | `4796bc576053cf2ae4724ea1813d9f4ec05bc671154abdd80a18b790613c7d81` | Retirado na 10.5E.R1 |
+| `fastapi.svg` | FastAPI | tiangolo/fastapi, `docs/en/docs/img/icon-white.svg` (commit `ffb4f77a11f83132b521ba0aac6c95792c19e797`) | Repositório sob MIT, © 2018 Sebastián Ramírez; variante monocromática do próprio projeto | `af0bdd5fd3f16a49e341089049418af7b02a04eefdc088b2e26c4524fa8b75d1` | Retirado na 10.5E.R1 |
+| `kubernetes.svg` | Kubernetes | kubernetes/kubernetes, pasta `logo` (commit `cac53883f4714452f3084a22e4be20d042a9df33`) | Marca da Linux Foundation | `ceee2f4e87fa1533…` | Nunca versionado; substituído por `boxes` |
+| `helm.svg` | Helm | helm.sh | Marca da Linux Foundation | `966f1f065a688194…` | Nunca versionado; substituído por `package` |
+| `gnubash.svg` | Bash | odb/official-bash-logo (commit `61eff022f2dad3c7468f5deb4f06652d15f2c143`) | Free Art License 1.3, © 2016 FSF; exigiria crédito | `edee96774ff71b672c429c28eb092ab13373677157c86abe7edb0dd699e07986` | Removido na 10.3.Z.2; substituído por `square-terminal` |
+
+Verificações na 10.3C (então válidas): arquivos idênticos aos do protótipo; XML válido; um `path` cada; sem `script`, `href`, `xlink`, imagem, estilo embutido ou referência externa além do `xmlns`.
+
+### 11.2 Política de ícones (decisão da etapa 10.4A, atualizada na 10.5E.R1)
+
+- **Ícones genéricos** (interface, categorias de Competências e etiquetas de tecnologia): **Lucide**, pelo pacote oficial `@lucide/astro` 1.88.0 (ISC, com ícones derivados do Feather sob MIT, avisos em `THIRD_PARTY_NOTICES.md`), importando um ícone por vez (`@lucide/astro/icons/<nome>`), renderizados no build como SVG local com `currentColor`, sem React e sem CDN. Ao adotar uma nova versão, reverificar a licença.
+- **Logotipos de marca**: não são usados. Uma reintrodução exige decisão do proprietário, com política da marca, licença do arquivo e tratamento de cor verificados.
 - **Todos os SVGs**: locais, monocromáticos (`currentColor`), sem CDN e sem script ou referência externa.
-- **Bash e Git**: etiquetas textuais, sem ícone.
-- **Kubernetes e Helm**: os SVGs não são versionados neste repositório até a confirmação das regras de uso das marcas (Linux Foundation); as linhas da tabela registram a origem e a condição.
 
 ## 12. Ajustes obrigatórios da implementação
 
@@ -362,7 +390,7 @@ Não executados na 10.3C. As rodadas 10.5x e 10.6 a 10.9 são as do roadmap do a
 | A3 | Tornar evidente o controle para reduzir imagens ampliadas (**implementado na 10.5D**: "Reduzir imagem" junto ao ícone; aguarda a homologação humana) | 10.5D | HV.06 e HV.13 (transferida da 10.5D.H) |
 | A4 | Ação de recolhimento ao final dos cases longos (**implementado na 10.5D**: "Recolher detalhes" nos quatro cases, foco devolvido ao summary; aguarda a homologação humana) | 10.5D | HV.06 e HV.13 (transferida da 10.5D.H) |
 | A5 | Revalidar todas as resoluções com Hanken Grotesk | 10.5I (conferência inicial em 10.5B) | 10.5I.H e HV.02 (conferência inicial transferida da 10.5B.H) |
-| A6 | Consistência visual entre etiquetas com e sem ícone (**implementado nos cases na 10.5D**; Competências na 10.5I; aguarda a homologação humana) | 10.5D e 10.5I | HV.06 (cases, transferida da 10.5D.H) e 10.5I.H |
+| A6 | Consistência visual das etiquetas de tecnologia (**implementado nos cases na 10.5D e em Competências na 10.5E; desde a 10.5E.R1 todas têm ícone genérico**; revisão integrada na 10.5I; aguarda a homologação humana) | 10.5D e 10.5I | HV.06 (cases, transferida da 10.5D.H) e 10.5I.H |
 | A7 | Validar as animações em execução real | 10.5H | 10.5H.H |
 | A8 | Validar em dispositivos físicos, quando disponíveis | 10.6 | 10.6.H e 10.9.H |
 | A9 | Navegação mobile sem JavaScript (lista visível) (**implementado na 10.5B.1; aguarda a homologação humana**) | 10.5B | HV.03 e HV.13 (transferida da 10.5B.H) |

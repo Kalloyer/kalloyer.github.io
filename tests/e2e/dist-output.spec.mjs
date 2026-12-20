@@ -6,7 +6,7 @@ test('o dist expõe só a página técnica (sem rotas extras) e os assets públi
   for (const path of ['/brand/favicon.svg', '/resume/kalleu-ribeiro-pt-br.pdf', '/fonts/hanken-grotesk/OFL.txt']) {
     expect((await request.get(path)).status(), path).toBe(200);
   }
-  for (const path of ['/en/', '/pt/', '/index-en.html', '/icons/tech/kubernetes.svg', '/icons/tech/helm.svg', '/icons/tech/gnubash.svg']) {
+  for (const path of ['/en/', '/pt/', '/index-en.html', '/icons/tech/kubernetes.svg', '/icons/tech/helm.svg', '/icons/tech/gnubash.svg', '/icons/tech/fastapi.svg', '/icons/tech/typescript.svg', '/icons/tech/modelcontextprotocol.svg']) {
     expect((await request.get(path)).status(), path).toBe(404);
   }
 });

@@ -2,9 +2,13 @@
 
 Materiais de terceiros versionados neste repositório. O código e o conteúdo autorais não têm licença escolhida (todos os direitos reservados). Marcas pertencem aos seus titulares; o uso identifica a tecnologia e não sugere endosso.
 
-## Ícones de tecnologia (`public/icons/tech/`)
+## Ícones de tecnologia
 
-Cópias sem alteração de [Simple Icons](https://simpleicons.org), revisão `51aa779cf8c16e1a902f543be406688d22fa7db9`. Os caminhos SVG do Simple Icons são dedicados ao domínio público (CC0 1.0); as marcas representadas não são cobertas por essa licença.
+Desde a 10.5E.R1, as etiquetas de tecnologia usam só ícones genéricos do Lucide (seção Lucide abaixo); nenhum logotipo de marca é versionado ou distribuído. As tecnologias citadas pelo nome são marcas dos seus titulares; o uso identifica a tecnologia e não sugere endosso.
+
+### Histórico: ícones de marca retirados na 10.5E.R1
+
+Até o commit `40c7403`, `public/icons/tech/` continha cópias sem alteração de [Simple Icons](https://simpleicons.org), revisão `51aa779cf8c16e1a902f543be406688d22fa7db9` (caminhos SVG dedicados ao domínio público, CC0 1.0; as marcas não são cobertas por essa licença). Os avisos abaixo continuam valendo para essas cópias no histórico do Git; o site atual não as distribui. Origem e SHA-256 completos (conferidos contra o commit `40c7403`) em `docs/DESIGN.md`, seção 11.1.
 
 | Arquivo | Tecnologia | Origem declarada | Condições |
 |---|---|---|---|
@@ -12,7 +16,7 @@ Cópias sem alteração de [Simple Icons](https://simpleicons.org), revisão `51
 | `modelcontextprotocol.svg` | Model Context Protocol | modelcontextprotocol/docs, `logo/light.svg` | Repositório de origem sob licença MIT (aviso abaixo) |
 | `fastapi.svg` | FastAPI | tiangolo/fastapi, `docs/en/docs/img/icon-white.svg` | Repositório de origem sob licença MIT (aviso abaixo) |
 
-Os ícones do Kubernetes e do Helm (marcas da Linux Foundation) não são versionados até a confirmação das regras de uso das marcas. Bash e Git aparecem apenas como texto.
+Os ícones do Kubernetes, do Helm e do Bash nunca foram versionados ou foram removidos antes (10.3.Z.2); essas tecnologias usam ícones genéricos.
 
 ### Aviso MIT: modelcontextprotocol/docs
 
@@ -22,7 +26,9 @@ Copyright (c) Anthropic, PBC e colaboradores.
 
 Copyright (c) 2018 Sebastián Ramírez.
 
-### Texto da licença MIT (aplicável aos dois avisos acima)
+## Texto da licença MIT
+
+Aplicável aos avisos MIT deste arquivo: modelcontextprotocol/docs e tiangolo/fastapi (histórico acima) e os ícones do Lucide derivados do Feather (seção Lucide abaixo).
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
@@ -54,7 +60,7 @@ Permission to use, copy, modify, and/or distribute this software for any purpose
 
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
-Alguns ícones do Lucide derivam do projeto Feather (MIT, Copyright (c) 2013-present Cole Bemis; texto da licença MIT acima). Entre os ícones usados hoje, `moon` está nessa lista; `sun` não. Ao incluir novos ícones, conferir a lista do `LICENSE` do pacote.
+Alguns ícones do Lucide derivam do projeto Feather (MIT, Copyright (c) 2013-present Cole Bemis; texto em "Texto da licença MIT", acima). Entre os ícones usados hoje, estão nessa lista `arrow-up-right`, `chevron-down`, `chevron-up`, `minimize-2`, `moon` e `x` (interface) e `code`, `database` e `server` (etiquetas de tecnologia, desde a 10.5E.R1); `sun` não. Lista conferida na 10.5E.R1 contra o `LICENSE` do pacote 1.88.0. Ao incluir novos ícones, conferir a lista do `LICENSE` do pacote.
 
 ## Dependências de desenvolvimento e build
 

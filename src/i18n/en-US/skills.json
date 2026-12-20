@@ -1,0 +1,19 @@
+{
+  "skills.title": "Technical skills",
+  "skills.intro": "Grouped by type of problem. The technologies listed appear in the projects and experience above.",
+  "skills.pipelines.title": "Data Pipelines",
+  "skills.pipelines.text": "Layered pipelines, API and file ingestion, orchestration, data quality and auditing.",
+  "skills.pipelines.tech": "Python, SQL, Snowflake, Snowpark, Orchest, AWS S3",
+  "skills.modeling.title": "Data Modeling",
+  "skills.modeling.text": "Bronze, Silver and Gold layered modeling, with history and hierarchy, and consumption of the Gold layer with row-level security.",
+  "skills.modeling.tech": "dbt, SQL, Snowflake, Metabase",
+  "skills.integration.title": "System Integration",
+  "skills.integration.text": "API and file integration and data applications on top of the pipelines. Proof of concept with OData and MCP.",
+  "skills.integration.tech": "FastAPI, React, TypeScript, OData, MCP",
+  "skills.architecture.title": "Solution Architecture",
+  "skills.architecture.text": "Discovery, solution design and technical documentation. Includes an automation architecture proposal.",
+  "skills.architecture.tech": "Orchest (architecture proposal)",
+  "skills.automation.title": "Automation",
+  "skills.automation.text": "CI/CD for tests, builds and promotion between environments. The source automation architecture is a proposal, not a production implementation.",
+  "skills.automation.tech": "GitHub Actions, Docker, Kubernetes, Helm, Git, Bash, AWS (ECR, Secrets Manager)"
+}

@@ -111,6 +111,7 @@
   --space-hero-padding-top-compact: 36px;
   --space-hero-padding-bottom-compact: 56px;
   --space-skill-icon-column: 36px;
+  --space-skill-row-padding-y: 28px;
   --space-menu-link-target: 52px;
   --space-nav-item-gap: 36px;
   --space-button-padding-x: 20px;
@@ -149,6 +150,14 @@
   --icon-tech-size: 14px;
   --icon-tech-gap: 6px;
   --c-frame: #0B0F14;
+  --skill-row-columns: 36px 210px minmax(0, 1fr);
+  --skill-title-size: 1.125rem;
+  --skill-chip-size: 0.72rem;
+  --skill-chip-size-compact: 0.75rem;
+  --skill-chip-padding: 4px 8px;
+  --chip-size-compact: 0.75rem;
+  --icon-skill-size: 28px;
+  --icon-skill-size-compact: 24px;
   /* Largura de leitura (layout.measure.*) */
   --measure-reading: 68ch;
   --measure-long: 74ch;

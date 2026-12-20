@@ -288,10 +288,8 @@ test.describe('foco (D4) e rolagem suave (D1)', () => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
+    // #work é a seção real (10.5D).
     await page.evaluate(() => {
-      const s = Object.assign(document.createElement('section'), { id: 'work' });
-      s.style.height = '2400px';
-      document.querySelector('main').append(s);
       const other = Object.assign(document.createElement('a'), { href: '#work', id: 'outra-ancora', textContent: 'x' });
       document.body.append(other);
     });
@@ -324,11 +322,6 @@ test.describe('foco (D4) e rolagem suave (D1)', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
-    await page.evaluate(() => {
-      const s = Object.assign(document.createElement('section'), { id: 'work' });
-      s.style.height = '2400px';
-      document.querySelector('main').append(s);
-    });
     // Com movimento reduzido o salto é imediato: já no quadro seguinte ao clique.
     const after = await page.evaluate(async () => {
       document.querySelector('.hero .btn--primary').click();

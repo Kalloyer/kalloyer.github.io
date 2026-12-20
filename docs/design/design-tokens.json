@@ -508,6 +508,10 @@
         "$value": "36px",
         "$description": "Primeira coluna de layout.skillRow.columns (36px 210px 1fr)."
       },
+      "skillRowPaddingY": {
+        "$value": "{layout.skillRow.paddingY}",
+        "$description": "Espaço vertical de cada categoria de Competências (layout.skillRow.paddingY)."
+      },
       "menuLinkTarget": {
         "$value": "52px",
         "$description": "Alvo das âncoras no painel do menu recolhido (até 860px), conforme DESIGN.md seção 5.2."
@@ -821,8 +825,33 @@
     "skillRow": {
       "columns": {
         "$value": "36px 210px minmax(0, 1fr)",
-        "$description": "Empilhado quando o contêiner tem menos de 680px.",
+        "$description": "Empilhado quando o contêiner tem menos de 680px: ícone e nome numa linha (36px e 1fr), texto e etiquetas na largura toda.",
         "$status": "homologado-prototipo"
+      },
+      "paddingY": {
+        "$value": "28px",
+        "$description": "Espaço vertical de cada categoria, medido nas capturas de 1440 e 390 (28px acima; cerca de 26px abaixo das etiquetas; 10.5E, método do A13; HV.02).",
+        "$status": "implementado-aguardando-homologacao"
+      },
+      "titleSize": {
+        "$value": "1.125rem",
+        "$description": "Nome da categoria (h3, peso 600, linha 1,3), medido na captura de 1440 (altura das maiúsculas de 13px; 10.5E; HV.02).",
+        "$status": "implementado-aguardando-homologacao"
+      },
+      "chipSize": {
+        "$value": "0.72rem",
+        "$description": "Etiquetas de Competências acima de 760px (font.size.chip).",
+        "$status": "homologado-prototipo"
+      },
+      "chipSizeCompact": {
+        "$value": "0.75rem",
+        "$description": "Etiquetas de Competências até 760px (font.size.chip); os cases usam layout.chip.sizeCompact, de mesmo valor.",
+        "$status": "homologado-prototipo"
+      },
+      "chipPadding": {
+        "$value": "4px 8px",
+        "$description": "Preenchimento das etiquetas de Competências, medido nas capturas de 1440 e 390 (etiqueta de 27 a 28px de altura contra 33px nos cases; 10.5E; HV.02).",
+        "$status": "implementado-aguardando-homologacao"
       }
     },
     "measure": {
@@ -848,8 +877,13 @@
     "chip": {
       "padding": {
         "$value": "6px 10px",
-        "$description": "Preenchimento das etiquetas de tecnologia dos cases, medido na captura de 1440 (10.5D, método do A13; HV.02). Competências (10.5E) reutiliza.",
+        "$description": "Preenchimento das etiquetas de tecnologia dos cases, medido na captura de 1440 (10.5D, método do A13; HV.02). Competências usa layout.skillRow.chipPadding (10.5E).",
         "$status": "implementado-aguardando-homologacao"
+      },
+      "sizeCompact": {
+        "$value": "0.75rem",
+        "$description": "Etiquetas de tecnologia dos cases até 760px (font.size.chip: 0,75rem em todas até 760px); mesmo valor de layout.skillRow.chipSizeCompact. Aplicado aos cases no encerramento da 10.5E (divergência da 10.5D).",
+        "$status": "homologado-prototipo"
       }
     }
   },
@@ -1215,19 +1249,14 @@
       "size": "14px",
       "gap": "6px",
       "color": "currentColor",
-      "directory": "public/icons/tech/",
-      "files": [
-        "typescript.svg",
-        "modelcontextprotocol.svg",
-        "fastapi.svg",
-        "kubernetes.svg",
-        "helm.svg"
-      ],
-      "$status": "homologado-prototipo",
-      "$description": "Ícones monocromáticos embutidos, aria-hidden; o nome da tecnologia continua em texto. Bash, Git e as demais tecnologias ficam como texto (o ícone do Bash foi removido na 10.3.Z.2)."
+      "strokeWidth": "1.5px",
+      "source": "@lucide/astro (ícones genéricos; mapeamento em src/data/tech.ts)",
+      "$status": "implementado-aguardando-homologacao",
+      "$description": "10.5E.R1: toda etiqueta de tecnologia tem um ícone genérico do Lucide, nunca logotipo de marca (DESIGN.md 11); traço que não escala, aria-hidden, o nome continua em texto. Os SVGs de marca (Simple Icons) foram retirados; histórico em DESIGN.md 11.1. Tamanho e espaço vêm do protótipo (homologado-prototipo); os ícones genéricos aguardam a HV.07 e a 10.5I.H."
     },
     "skill": {
       "size": "28px",
+      "sizeCompact": "24px",
       "$description": "24px quando o contêiner tem menos de 680px; traço 1,5px, linhas arredondadas.",
       "$status": "homologado-prototipo"
     }
@@ -1292,12 +1321,12 @@
       {
         "id": "A6",
         "origin": "lista da 10.3C",
-        "adjustment": "Manter consistência visual entre etiquetas de tecnologia com e sem ícone (cinco têm ícone; as demais, inclusive Bash e Git, são texto).",
+        "adjustment": "Manter consistência visual entre as etiquetas de tecnologia (até a 10.5E, cinco com ícone e as demais em texto; desde a 10.5E.R1, todas com ícone genérico do Lucide).",
         "implementationRound": "10.5D (cases) e 10.5I",
         "humanApproval": "HV.06 (cases) e 10.5I.H",
         "transfer": "10.5D.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
-        "implementedIn": "10.5D (cases)",
-        "implementation": "Nos cases, etiquetas com e sem ícone com a mesma altura, borda e preenchimento (chipPadding); FastAPI e TypeScript com ícone local; Kubernetes e Helm como texto até a confirmação das regras de marca; Analytics Assistant com tecnologias em frase. Revisão da seção Competências na 10.5I.",
+        "implementedIn": "10.5D (cases), 10.5E (Competências) e 10.5E.R1 (ícones genéricos em todas as etiquetas)",
+        "implementation": "Etiquetas com a mesma altura, borda e preenchimento em cada seção (cases: chipPadding; Competências: layout.skillRow.chipPadding, 0,72rem); desde a 10.5E.R1 todas têm ícone genérico do Lucide de 14 px, o mesmo para a mesma tecnologia nas duas seções; Analytics Assistant com tecnologias em frase; revisão integrada na 10.5I.",
         "status": "implementado-aguardando-homologacao"
       },
       {
@@ -1355,14 +1384,14 @@
       {
         "id": "A13",
         "origin": "identificado na consolidação 10.3C",
-        "adjustment": "Mapear valores de espaçamento fora da escala (28, 30, 36, 40, 44, 52, 56, 88px; 20 e 80px acrescentados na 10.5B.2; 28 e 44px reaparecem em Sobre na 10.5C.1; 6, 10, 20, 22 e 44px nos cases na 10.5D) para tokens nomeados ou escala.",
+        "adjustment": "Mapear valores de espaçamento fora da escala (28, 30, 36, 40, 44, 52, 56, 88px; 20 e 80px acrescentados na 10.5B.2; 28 e 44px reaparecem em Sobre na 10.5C.1; 6, 10, 20, 22 e 44px nos cases na 10.5D; 28px em Competências na 10.5E) para tokens nomeados ou escala.",
         "implementationRound": "primeira rodada de CSS (antes de 10.5B)",
         "humanApproval": "HV.02",
         "transfer": "10.5B.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado; a decisão definitiva dos 40px também fica para a HV.02",
         "status": "implementado-aguardando-homologacao",
         "implementedIn": "10.5A",
         "mapping": {
-          "28": "space.component.caseGap; space.component.heroRowGapCompact; space.component.sectionLabelRule; space.component.aboutFactsGap",
+          "28": "space.component.caseGap; space.component.heroRowGapCompact; space.component.sectionLabelRule; space.component.aboutFactsGap; space.component.skillRowPaddingY",
           "30": "space.component.casePadding (30px 32px 8px)",
           "36": "space.component.heroPaddingTopCompact; space.component.skillIconColumn; space.component.navItemGap; space.component.heroColumnGapCompact",
           "40": "space.component.heroRowGap",

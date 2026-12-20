@@ -10,7 +10,7 @@ Impacto: a implementação recebe o conteúdo aprovado como dados fornecidos pel
 
 ## 2026-12-07: ícones
 
-Decisão: Lucide para a interface, Simple Icons para marcas autorizadas, SVGs locais monocromáticos; Bash e Git como texto; Kubernetes e Helm adiados.
+Decisão: Lucide para a interface, Simple Icons para marcas autorizadas, SVGs locais monocromáticos; Bash e Git como texto; Kubernetes e Helm adiados. (Superado na 10.5E.R1: todas as etiquetas com ícones genéricos do Lucide, sem logotipos.)
 Motivo: licenças verificadas e política de marcas pendente.
 Impacto: `DESIGN.md` seção 11.1 e `THIRD_PARTY_NOTICES.md`.
 
@@ -202,3 +202,31 @@ A 10.5D.H foi encerrada por transferência: A2, A3, A4, A6 (cases), a dica das t
 
 Encerramento técnico e commit local da 10.5D autorizados pelo proprietário, sem push (mensagem `FEAT: implementar projetos e cases profissionais`). A 10.5D não está homologada visualmente (10.5D.H transferida para a HV).
 Escopo aprovado: 10.5E exclusivamente para Competências técnicas, em três subrodadas (10.5E.1 estrutura e conteúdo; 10.5E.2 etiquetas e ícones; 10.5E.3 responsividade e integração); ícones de categoria Lucide equivalentes aos dos mockups, apresentados ao proprietário antes da implementação; Kubernetes e Helm só como texto até a 10.6.H. Contato e rodapé são a 10.5F. Testes de navegação usam só seções implementadas; `#contact` não é criado de forma provisória.
+
+## 2026-12-20: rodada 10.5E (Competências técnicas)
+
+Decisões do proprietário: ícones Lucide `layers-2` (Data Pipelines), `network` (Data Modeling), `code-xml` (System Integration), `box` (Solution Architecture) e `sun` (Automation), aprovados como equivalentes aos dos mockups, inclusive o sol de Automation, que repete o glifo do botão de tema; Kubernetes e Helm só como texto até a 10.6.H.
+Implementação (decisões técnicas internas, sem mudança de contrato):
+- Textos só em `src/i18n/<idioma>/skills.json`, copiados das chaves aprovadas; as etiquetas vêm das listas aprovadas, separadas por vírgulas fora de parênteses ("AWS (ECR, Secrets Manager)" é uma etiqueta). "Orchest (proposta de arquitetura)" tem texto por idioma.
+- `src/data/tech.ts` concentra os ícones de marca autorizados (FastAPI, TypeScript e MCP) e a separação das listas, usado pelos cases e por Competências; nos cases o resultado não muda (nenhum case lista MCP).
+- Valores medidos nas capturas (método do A13, a homologar na HV.02): `layout.skillRow.paddingY` (28 px, alias `skillRowPaddingY`), `titleSize` (1,125rem, peso 600, linha 1,3), `chipPadding` (4 px 8 px; as etiquetas de Competências têm 27 a 28 px de altura contra 33 px nos cases); colunas com 24 px entre si e 16 px no contêiner estreito; 12 px entre o texto e as etiquetas.
+- Testes de navegação passam a usar só seções reais: as simulações de `#work`, `#skills` e `#contact` foram retiradas; `#contact` serve apenas como destino ainda inexistente. A regra de Contato forçado no fim da página continua coberta pelos testes unitários de `nav.js` e será testada no navegador com a seção real na 10.5F.
+Divergência apontada: as etiquetas dos cases seguiam a 0,78rem também até 760 px, enquanto o `DESIGN.md` prevê 0,75rem em todas as etiquetas até 760 px (10.5D). Corrigida no encerramento da 10.5E (ver abaixo).
+Revisão independente da 10.5E (sem achado bloqueante ou alto), aplicado: carga direta em `#skills` testada numa página nova; matriz compara a largura de conteúdo usada pela consulta de contêiner; cor dos ícones testada nos dois temas; árvore de acessibilidade sem o outro idioma também em PT; troca de idioma com a página aberta; sem JavaScript, textos PT visíveis, EN ocultos e ícones presentes; ícone de marca recusado se o SVG tiver mais de um `path`, outro elemento gráfico ou transformação; descrições de tokens e do A6 atualizadas. Não aplicado: teste unitário de `splitTech` e `iconPath` (módulo TypeScript com importações `?raw` do Vite, fora do alcance do `node --test` sem nova dependência; coberto pelo build e pelos testes de navegador).
+
+## 2026-12-20: rodada 10.5E.R1 (padronização dos ícones de tecnologia)
+
+Decisão do proprietário: aprovado o inventário de 22 tecnologias e 24 etiquetas e as quatro recomendações. Toda etiqueta tem ícone genérico do Lucide (nenhum logotipo de marca); os ícones de marca FastAPI, TypeScript e MCP foram retirados; Git e Bash com genérico (sem obrigação de crédito); as duas etiquetas da AWS com `cloud`. A pendência de marca de Kubernetes e Helm (10.6.H) foi encerrada pela adoção de genéricos, sem homologação visual.
+Investigação (2026-12-20, leitura das páginas oficiais; o mapeamento está em `DESIGN.md` 11):
+- Linux Foundation (Kubernetes, Helm; o cncf/artwork remete a ela): "A logo should not be displayed with color variations"; logotipo em sites que promovam serviços só com permissão escrita.
+- AWS: uso legítimo "in plain text only (no logos)". Docker: "word Marks (but not logo marks…)". Meta (React): o nome, "not the stylized wording or the logo". GitHub: "prior written permission"; proíbe mudar a cor.
+- PSF (Python): mudar as cores exige permissão. Metabase: "Please don't modify it, including adjusting colors". dbt Labs: logotipo só com permissão escrita (PDF decodificado; conferir antes de qualquer reintrodução).
+- OData: ícone oficial em cor; cinza só se a cor for inviável. Git: logotipo CC BY 3.0 (crédito). Bash: Free Art License 1.3 (crédito).
+- Snowflake, Snowpark, Orchest, FastAPI, MCP, Vite e JavaScript: sem autorização verificável; TypeScript e Tailwind CSS: tolerado ou ambíguo; SQL: sem logotipo.
+- Simple Icons (CC0) e Devicon (MIT) licenciam arquivos, não marcas.
+Implementação (decisões técnicas internas): mapa único `TECH_ICONS` em `src/data/tech.ts`, por nome da tecnologia sem o qualificador entre parênteses; o build falha se uma etiqueta não tiver ícone ou se o ícone diferir entre idiomas; 14 px, traço de 1,5 px que não escala, `currentColor`, `aria-hidden`. `public/icons/tech/` removida após verificar que só `src/data/tech.ts` a referenciava; manifesto, testes de ativos, `THIRD_PARTY_NOTICES.md` (histórico com avisos MIT mantidos para as cópias no histórico do Git) e `DESIGN.md` 11.1 (SHA-256 completos) atualizados.
+Correção de atribuição: o aviso do Feather citava só `moon`; também derivam do Feather `arrow-up-right`, `chevron-down`, `chevron-up`, `minimize-2` e `x` (rodadas anteriores) e `code`, `database` e `server` (10.5E.R1). Lista corrigida e coberta por teste unitário contra o `LICENSE` do pacote.
+
+## 2026-12-20: encerramento da 10.5E e da 10.5E.R1
+
+Decisão do proprietário: resultado técnico da 10.5E e da 10.5E.R1 aprovado, sem homologação visual; antes do encerramento, corrigida só a divergência tipográfica das etiquetas dos cases até 760 px, que passam a 0,75rem como prevê o `DESIGN.md` (token novo `layout.chip.sizeCompact`, `--chip-size-compact`; nenhum outro valor, ícone, texto ou componente alterado). Teste de navegador confere cases e Competências a 1440, 761, 760 e 390 px (0,78rem e 0,72rem acima de 760 px; 0,75rem nas duas até 760 px; mesma família, peso e espaçamento). Pendências visuais de ícones, legibilidade, espaçamentos e quebras de linha seguem para as HV correspondentes (`docs/HOMOLOGACAO_VISUAL_FINAL.md`). Commit único local de encerramento autorizado, com a mensagem "FEAT: implementar competências técnicas e padronizar ícones".

@@ -3,6 +3,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import config from '../../playwright.config.mjs';
+import { chipIcons, expectedTechIcon } from './tech-icons.mjs';
 
 const ORIGIN = config.use.baseURL;
 const json = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
@@ -248,15 +249,23 @@ test.describe('expansão e conteúdo dos cases (10.5D.2)', () => {
     }
   });
 
-  test('tecnologias: etiquetas na ordem aprovada; FastAPI e TypeScript com ícone local, Kubernetes e Helm como texto (A6)', async ({ page }) => {
+  test('tecnologias: etiquetas na ordem aprovada, todas com o ícone genérico do inventário (10.5E.R1)', async ({ page }) => {
     await open(page);
     await openAll(page);
-    const chips = await page.locator('#work-healthcare .case-chip').evaluateAll((els) => els.map((e) => [e.innerText.trim(), !!e.querySelector('svg'), Math.round(e.getBoundingClientRect().height)]));
-    expect(chips.map((c) => c[0]).join(', ')).toBe(W.pt['hc.tech']);
-    expect(chips.filter((c) => c[1]).map((c) => c[0])).toEqual(['FastAPI', 'TypeScript']);
-    expect(new Set(chips.map((c) => c[2])).size).toBe(1);
-    const icon = await page.locator('.case-chip__icon').first().evaluate((el) => ({ w: el.getBoundingClientRect().width, hidden: el.getAttribute('aria-hidden'), fill: el.querySelector('path').getAttribute('fill') }));
-    expect(icon).toEqual({ w: 14, hidden: 'true', fill: 'currentColor' });
+    for (const k of ['re', 'hc', 'da']) {
+      const slug = CASES.find((c) => c.key === k).slug;
+      const chips = await chipIcons(page.locator(`#work-${slug} .case-chip`));
+      expect(chips.map((c) => c.label).join(', '), k).toBe(W.pt[`${k}.tech`]);
+      for (const c of chips) {
+        expect(c.svgs, c.label).toBe(1);
+        expect(c.cls, c.label).toBe(expectedTechIcon(c.label));
+        expect([c.w, c.h, c.stroke, c.sw, c.nonScaling, c.hidden, c.fill], c.label).toEqual([14, 14, 'currentColor', '1.5', true, 'true', 'none']);
+        expect(c.color, c.label).toBe(c.textColor);
+      }
+      expect(new Set(chips.map((c) => c.chipH)).size, k).toBe(1);
+    }
+    // Analytics Assistant: tecnologias em frase, sem etiquetas.
+    expect(await page.locator('#work-analytics-assistant .case-chip').count()).toBe(0);
   });
 
   test('sem JavaScript: os cases abrem e fecham, e nenhum controle inoperante aparece (ampliar, recolher)', async ({ browser }) => {

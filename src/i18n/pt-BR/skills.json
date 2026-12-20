@@ -1,0 +1,19 @@
+{
+  "skills.title": "Competências técnicas",
+  "skills.intro": "Agrupadas pelo tipo de problema. As tecnologias listadas aparecem nos projetos e na experiência acima.",
+  "skills.pipelines.title": "Data Pipelines",
+  "skills.pipelines.text": "Pipelines em camadas, ingestão de APIs e arquivos, orquestração, qualidade e auditoria de dados.",
+  "skills.pipelines.tech": "Python, SQL, Snowflake, Snowpark, Orchest, AWS S3",
+  "skills.modeling.title": "Data Modeling",
+  "skills.modeling.text": "Modelagem em camadas Bronze, Silver e Gold, com histórico e hierarquia, e consumo da camada Gold com segurança em nível de linha.",
+  "skills.modeling.tech": "dbt, SQL, Snowflake, Metabase",
+  "skills.integration.title": "System Integration",
+  "skills.integration.text": "Integração de APIs e arquivos e aplicações de dados sobre os pipelines. Prova de conceito com OData e MCP.",
+  "skills.integration.tech": "FastAPI, React, TypeScript, OData, MCP",
+  "skills.architecture.title": "Solution Architecture",
+  "skills.architecture.text": "Discovery, desenho de solução e documentação técnica. Inclui uma proposta de arquitetura de automação.",
+  "skills.architecture.tech": "Orchest (proposta de arquitetura)",
+  "skills.automation.title": "Automation",
+  "skills.automation.text": "CI/CD para testes, build e promoção entre ambientes. A arquitetura de automação de fontes é uma proposta, não uma implementação em produção.",
+  "skills.automation.tech": "GitHub Actions, Docker, Kubernetes, Helm, Git, Bash, AWS (ECR, Secrets Manager)"
+}

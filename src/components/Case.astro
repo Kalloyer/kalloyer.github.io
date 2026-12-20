@@ -13,13 +13,12 @@
 import ChevronDown from '@lucide/astro/icons/chevron-down';
 import ChevronUp from '@lucide/astro/icons/chevron-up';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
-import fastapiSvg from '../../public/icons/tech/fastapi.svg?raw';
-import typescriptSvg from '../../public/icons/tech/typescript.svg?raw';
 import T from './T.astro';
 import CaseIcon from './CaseIcon.astro';
 import CaseFigure from './CaseFigure.astro';
 import { pair, LANG_TAG, type Lang } from '../i18n';
 import type { CaseData } from '../data/cases';
+import { techChips } from '../data/tech';
 
 interface Props {
   data: CaseData;
@@ -35,16 +34,10 @@ const named = (key: string) => {
   return (['pt', 'en'] as Lang[]).map((lang) => ({ lang, text: p[lang].replace('{caseName}', name[lang]) }));
 };
 
-// Ícones de marca autorizados (DESIGN.md 11): SVG local de um path, embutido com currentColor.
-const iconPath = (svg: string) => {
-  const d = /<path d="([^"]+)"/.exec(svg)?.[1];
-  if (!d) throw new Error('ícone de tecnologia sem path');
-  return d;
-};
-const TECH_ICONS: Record<string, string> = { FastAPI: iconPath(fastapiSvg), TypeScript: iconPath(typescriptSvg) };
+// Etiquetas com os ícones genéricos do Lucide (src/data/tech.ts; DESIGN.md 11).
 const tech = pair(`${k}.tech`);
 if (!data.techAsText && tech.pt !== tech.en) throw new Error(`tecnologias diferentes por idioma em ${k}`);
-const chips = data.techAsText ? [] : tech.pt.split(', ').map((label) => ({ label, icon: TECH_ICONS[label] ?? null }));
+const chips = data.techAsText ? [] : techChips(tech.pt);
 
 const [lead, ...gallery] = data.images;
 const groupLabel = { individual: 'case.contrib.individual', guided: 'case.contrib.guided', shared: 'case.contrib.shared', collective: 'case.contrib.collective' };
@@ -167,11 +160,7 @@ const groupLabel = { individual: 'case.contrib.individual', guided: 'case.contri
               <ul class="case-block__value case-chips" role="list" aria-labelledby={`${id}-tech`}>
                 {chips.map((c) => (
                   <li class="case-chip type-chip">
-                    {c.icon && (
-                      <svg class="case-chip__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <path d={c.icon} fill="currentColor" />
-                      </svg>
-                    )}
+                    <c.Icon class="case-chip__icon" size={14} stroke-width={1.5} nonScalingStroke aria-hidden="true" />
                     {c.label}
                   </li>
                 ))}
@@ -531,6 +520,10 @@ const groupLabel = { individual: 'case.contrib.individual', guided: 'case.contri
   @media (max-width: 760px) {
     .case__surface {
       padding: var(--space-case-padding-compact);
+    }
+    /* Etiquetas a 0,75rem até 760px, como em Competências (DESIGN.md 3). */
+    .case-chip {
+      font-size: var(--chip-size-compact);
     }
     .case__head {
       grid-template-columns: minmax(0, 1fr) var(--case-icon-width-compact);
