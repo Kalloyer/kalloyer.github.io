@@ -230,3 +230,21 @@ Correção de atribuição: o aviso do Feather citava só `moon`; também deriva
 ## 2026-12-20: encerramento da 10.5E e da 10.5E.R1
 
 Decisão do proprietário: resultado técnico da 10.5E e da 10.5E.R1 aprovado, sem homologação visual; antes do encerramento, corrigida só a divergência tipográfica das etiquetas dos cases até 760 px, que passam a 0,75rem como prevê o `DESIGN.md` (token novo `layout.chip.sizeCompact`, `--chip-size-compact`; nenhum outro valor, ícone, texto ou componente alterado). Teste de navegador confere cases e Competências a 1440, 761, 760 e 390 px (0,78rem e 0,72rem acima de 760 px; 0,75rem nas duas até 760 px; mesma família, peso e espaçamento). Pendências visuais de ícones, legibilidade, espaçamentos e quebras de linha seguem para as HV correspondentes (`docs/HOMOLOGACAO_VISUAL_FINAL.md`). Commit único local de encerramento autorizado, com a mensagem "FEAT: implementar competências técnicas e padronizar ícones".
+
+## 2026-12-21: rodada 10.5F (Contato e rodapé)
+
+Decisões do proprietário: (1) o ano do aviso de direitos é gerado no build, com o HTML completo sem JavaScript; (2) o filete do rodapé reproduz o degrau suave do mockup homologado, e a descrição do `DESIGN.md` foi corrigida; (3) os direitos ficam em uma linha quando há espaço, sem transbordar em telas estreitas ou com texto ampliado. Sem e-mail nem formulário; currículo só no hero.
+Implementação (decisões técnicas internas, sem mudança de contrato):
+- `Contact.astro` e `SiteFooter.astro` (fora do `main`); textos em `src/i18n/<idioma>/contact.json` e `footer.json`, copiados das chaves aprovadas. O build falha se um destino de contato diferir entre idiomas ou se o aviso de direitos não tiver ano de referência.
+- Links na mesma aba, com nome acessível por idioma que contém o texto visível; `hreflang="en"` só no showcase.
+- `Section.astro` ganhou `stickyLabel` (padrão `true`); só o Contato usa `false`, como prevê o `DESIGN.md` 4.
+- `#contact` agora é seção real: os testes de destino inexistente usam outro fragmento ou removem a seção só dentro do teste, e a regra de Contato forçado no fim da página é testada no navegador.
+Carga direta de `#contact` a 390 px: a página às vezes para 87 px antes do fim. Causa medida: a troca da fonte encolhe a página de 8851 para 8300 px depois do alinhamento, e a ancoragem de rolagem do Chrome ajusta a posição além do necessário; em 25 cargas por variante, parou antes em 19 e em 12 com a ancoragem e em nenhuma com `overflow-anchor: none`. As outras quatro seções param a 80 px do topo nas três larguras medidas (390, 768 e 1440 px). Comportamento mantido e registrado para a HV; nenhuma correção foi aplicada, porque desligar a ancoragem afetaria a página inteira.
+Revisão independente da 10.5F (sem achado bloqueante ou alto), aplicado: causa acima medida; carga direta testada com limite por largura (fim da página a 768 e 1440 px; até 90 px a 390 px, com anotação no relatório); transbordamento conferido também à esquerda; largura do logo do rodapé testada; redação de `AGENTS.md` e `README.md`.
+
+## 2026-12-21: encerramento técnico da 10.5F
+
+Decisão do proprietário: resultado técnico da 10.5F aprovado, sem homologação visual. Commit único local de encerramento autorizado, sem push, com a mensagem "FEAT: implementar contato e rodapé do portfólio".
+1. `overflow-anchor: none` não é aplicado à página inteira.
+2. A rolagem na carga direta de `#contact` no mobile vai para a HV.12, que busca uma solução localizada e sem regressões.
+3. O transbordamento com texto a 200% (ferramentas do header e títulos `h2` a 390 e 320 px) é correção obrigatória de acessibilidade antes da homologação final e do deploy. A rodada dessa correção ainda não foi definida.

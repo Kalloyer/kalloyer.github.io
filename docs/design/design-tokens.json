@@ -581,6 +581,20 @@
       "chipPadding": {
         "$value": "{layout.chip.padding}",
         "$description": "Preenchimento das etiquetas de tecnologia (10.5D)."
+      },
+      "contactActionsGap": {
+        "$value": "{layout.contact.actionsGap}",
+        "$description": "Espaço entre a frase do Contato e os botões (layout.contact.actionsGap)."
+      },
+      "footerPaddingY": {
+        "$value": "36px",
+        "$description": "Espaço vertical do rodapé, medido em 1440, 768 e 390 (10.5F, método do A13; HV.02).",
+        "$status": "implementado-aguardando-homologacao"
+      },
+      "footerItemGap": {
+        "$value": "20px",
+        "$description": "Espaço entre logo, nome, filete e posicionamento no rodapé, medido em 1440 (10.5F; HV.02).",
+        "$status": "implementado-aguardando-homologacao"
       }
     }
   },
@@ -884,6 +898,62 @@
         "$value": "0.75rem",
         "$description": "Etiquetas de tecnologia dos cases até 760px (font.size.chip: 0,75rem em todas até 760px); mesmo valor de layout.skillRow.chipSizeCompact. Aplicado aos cases no encerramento da 10.5E (divergência da 10.5D).",
         "$status": "homologado-prototipo"
+      }
+    },
+    "contact": {
+      "$description": "Contato (10.5F), medido nas capturas homologadas de 1440, 768 e 390 (método do A13; HV.02).",
+      "actionsGap": {
+        "$value": "28px",
+        "$description": "Espaço entre a frase de convite e os botões (1440 e 390).",
+        "$status": "implementado-aguardando-homologacao"
+      },
+      "triangleWidth": {
+        "$value": "174px",
+        "$description": "Triângulo ciano decorativo no canto inferior direito, acima de 760px (1440 e 768).",
+        "$status": "implementado-aguardando-homologacao"
+      },
+      "triangleHeight": {
+        "$value": "107px",
+        "$description": "Altura do triângulo acima de 760px.",
+        "$status": "implementado-aguardando-homologacao"
+      },
+      "triangleWidthCompact": {
+        "$value": "94px",
+        "$description": "Largura do triângulo até 760px (390).",
+        "$status": "implementado-aguardando-homologacao"
+      },
+      "triangleHeightCompact": {
+        "$value": "57px",
+        "$description": "Altura do triângulo até 760px.",
+        "$status": "implementado-aguardando-homologacao"
+      },
+      "triangleOpacity": {
+        "$value": "0.92",
+        "$description": "Opacidade do ciano da marca (#00AAFC) no triângulo, igual nos dois temas (cor medida: #009EE9 no escuro e #14B1FC no claro).",
+        "$status": "implementado-aguardando-homologacao"
+      },
+      "sheenWidth": {
+        "$value": "360px",
+        "$description": "Base da faixa clara diagonal que desce do canto superior direito até o triângulo (color.*.sheen), estática.",
+        "$status": "implementado-aguardando-homologacao"
+      }
+    },
+    "footer": {
+      "$description": "Rodapé (10.5F), medido nas capturas homologadas de 1440, 768 e 390 (método do A13; HV.02).",
+      "logoHeight": {
+        "$value": "28px",
+        "$description": "Logo K do rodapé (DESIGN.md 1.1).",
+        "$status": "homologado-prototipo"
+      },
+      "noteMax": {
+        "$value": "572px",
+        "$description": "Largura máxima da nota de transparência: a primeira linha medida nas capturas de 1440 e 768 (572px), onde a primeira frase ocupa a linha e a segunda vai para a seguinte; com a Hanken Grotesk a primeira frase em PT mede cerca de 540px e a quebra se mantém. Em EN o texto quebra naturalmente (sem captura de desktop em EN).",
+        "$status": "implementado-aguardando-homologacao"
+      },
+      "ruleStep": {
+        "$value": "13px",
+        "$description": "Degrau suave do filete (o trecho da direita fica 13px acima), em curva entre 72% e 78% do comprimento, nas capturas de 1440 e 768.",
+        "$status": "implementado-aguardando-homologacao"
       }
     }
   },
@@ -1391,13 +1461,13 @@
         "status": "implementado-aguardando-homologacao",
         "implementedIn": "10.5A",
         "mapping": {
-          "28": "space.component.caseGap; space.component.heroRowGapCompact; space.component.sectionLabelRule; space.component.aboutFactsGap; space.component.skillRowPaddingY",
+          "28": "space.component.caseGap; space.component.heroRowGapCompact; space.component.sectionLabelRule; space.component.aboutFactsGap; space.component.skillRowPaddingY; space.component.contactActionsGap",
           "30": "space.component.casePadding (30px 32px 8px)",
-          "36": "space.component.heroPaddingTopCompact; space.component.skillIconColumn; space.component.navItemGap; space.component.heroColumnGapCompact",
+          "36": "space.component.heroPaddingTopCompact; space.component.skillIconColumn; space.component.navItemGap; space.component.heroColumnGapCompact; space.component.footerPaddingY",
           "40": "space.component.heroRowGap",
           "44": "space.component.touchTarget; space.component.aboutLeadGap; máximo de space.component.caseBlockGap",
           "52": "space.component.menuLinkTarget",
-          "20": "space.component.buttonPaddingX; space.component.caseGapCompact; space.component.caseLimitPaddingX; horizontal de space.component.casePaddingCompact",
+          "20": "space.component.buttonPaddingX; space.component.caseGapCompact; space.component.caseLimitPaddingX; horizontal de space.component.casePaddingCompact; space.component.footerItemGap",
           "80": "space.component.heroPaddingTop",
           "56": "space.component.heroPaddingBottomCompact; mínimo de space.component.sectionYCompact; máximo de space.component.sectionIndent",
           "88": "space.component.sectionY",

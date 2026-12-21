@@ -1,6 +1,6 @@
 ---
-// Página única do site: header (10.5B), hero (10.5B), Sobre e Experiência (10.5C), Projetos e cases (10.5D), Competências (10.5E). As demais
-// seções entram nas próximas etapas; nenhuma seção provisória é criada.
+// Página única do site: header (10.5B), hero (10.5B), Sobre e Experiência (10.5C), Projetos e cases (10.5D),
+// Competências (10.5E), Contato e rodapé (10.5F).
 import HeadPreferences from '../components/HeadPreferences.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import FocusFrame from '../components/FocusFrame.astro';
@@ -9,6 +9,8 @@ import About from '../components/About.astro';
 import Experience from '../components/Experience.astro';
 import Work from '../components/Work.astro';
 import Skills from '../components/Skills.astro';
+import Contact from '../components/Contact.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import T from '../components/T.astro';
 import { t } from '../i18n';
 import '../styles/global.css';
@@ -34,8 +36,10 @@ import '../styles/global.css';
       <Experience />
       <Work />
       <Skills />
+      <Contact />
       <FocusFrame />
     </main>
+    <SiteFooter />
     <script>
       import '../scripts/smooth-anchors';
       import '../scripts/reveal';

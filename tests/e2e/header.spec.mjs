@@ -83,8 +83,8 @@ test.describe('estrutura e ordem de foco', () => {
   test('no topo, nenhum link fica ativo e um fragmento inexistente não gera erro', async ({ page }) => {
     const errors = await open(page, '/#inexistente');
     await expect(page.locator('[aria-current]')).toHaveCount(0);
-    // #contact ainda não existe (10.5F): a navegação nativa não rola e nada fica ativo.
-    await page.evaluate(() => { location.hash = '#contact'; });
+    // Outro fragmento inexistente: a navegação nativa não rola e nada fica ativo.
+    await page.evaluate(() => { location.hash = '#outro-inexistente'; });
     await expect(page.locator('[aria-current]')).toHaveCount(0);
     expect(errors).toEqual([]);
   });
@@ -361,9 +361,10 @@ test.describe('foco ao navegar pelo menu', () => {
   test('sem a seção de destino, a navegação segue a do navegador e o foco volta ao botão de menu', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     const errors = await open(page);
+    // Seção real removida só neste teste: todos os links do header têm destino desde a 10.5F.
+    await page.evaluate(() => document.getElementById('contact').remove());
     const button = page.locator('[data-menu-toggle]');
     await button.click();
-    // #contact só existe a partir da 10.5F.
     await page.locator('.site-nav__link[href="#contact"]').press('Enter');
     await expect(button).toHaveAttribute('aria-expanded', 'false');
     await expect(button).toBeFocused();
@@ -420,11 +421,16 @@ test.describe('foco ao navegar pelo menu', () => {
     await expect(page.locator('[data-menu-toggle]')).not.toBeFocused();
   });
 
-  test('no desktop, clicar num link não move o foco (comportamento nativo)', async ({ page }) => {
+  test('no desktop, o header não interfere no foco: a navegação nativa leva o foco à seção (Contato, 10.5F)', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
-    // Link para uma seção ainda inexistente (#contact, 10.5F): o header não move o foco.
     const link = page.locator('.site-nav__link[href="#contact"]');
+    await link.focus();
+    await link.press('Enter');
+    expect(await page.evaluate(() => location.hash)).toBe('#contact');
+    await expect(page.locator('section#contact')).toBeFocused();
+    // Sem destino (seção removida só aqui), o foco continua no link.
+    await page.evaluate(() => { document.getElementById('contact').remove(); location.hash = ''; });
     await link.focus();
     await link.press('Enter');
     await expect(link).toBeFocused();
@@ -535,8 +541,7 @@ test.describe('seção ativa (35%, Contato no fim, nenhuma sobre o hero)', () =>
   test('com seções na página, o aria-current acompanha a rolagem', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
-    // Só seções reais (Hero a Competências); #contact não é simulado antes da 10.5F, e a regra de
-    // Contato forçado no fim da página será testada com a seção real.
+    // Só seções reais, de Hero a Contato (10.5F): no fim da página vale Contato.
     const current = () => page.evaluate(() => [...document.querySelectorAll('[aria-current]')].map((a) => a.getAttribute('href')));
     await expect.poll(current).toEqual([]);
     const top = (id) => page.evaluate((i) => document.getElementById(i).getBoundingClientRect().top + window.scrollY, id);
@@ -544,7 +549,7 @@ test.describe('seção ativa (35%, Contato no fim, nenhuma sobre o hero)', () =>
     await expect.poll(current).toEqual(['#experience']);
     await expect(page.locator('[aria-current]')).toHaveAttribute('aria-current', 'location');
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect.poll(current).toEqual(['#skills']);
+    await expect.poll(current).toEqual(['#contact']);
     // Reavaliada após trocar o idioma e ao redimensionar.
     await page.evaluate((y) => window.scrollTo(0, y - 900 * 0.35 + 2), await top('work'));
     await expect.poll(current).toEqual(['#work']);

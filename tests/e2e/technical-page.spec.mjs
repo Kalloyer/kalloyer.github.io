@@ -70,7 +70,8 @@ test.describe('carregamento e recursos locais', () => {
     await openPage(page);
     const html = await page.content();
     // Recursos externos: nenhum. Links de navegação externos: só os quatro cases do showcase
-    // público aprovados no conteúdo (CONTENT_ARCHITECTURE 4.4), abertos pelo usuário.
+    // público aprovados no conteúdo (CONTENT_ARCHITECTURE 4.4) e os três links do Contato
+    // (LinkedIn, GitHub e o showcase; 10.5F), abertos pelo usuário.
     const resources = await page.evaluate(() =>
       [...document.querySelectorAll('[src], link[href], script[src], img[srcset], source[srcset]')]
         .map((el) => el.getAttribute('src') ?? el.getAttribute('href') ?? el.getAttribute('srcset'))
@@ -79,7 +80,12 @@ test.describe('carregamento e recursos locais', () => {
     expect(resources).toEqual([]);
     const showcase = 'https://github.com/Kalloyer/data-engineering-showcase/blob/main/cases/';
     const links = [...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
-    expect(links).toEqual(['01-real-estate-data-platform.md', '02-healthcare-data-product.md', '03-analytics-assistant.md', '04-data-automation-architecture.md'].map((f) => showcase + f));
+    expect(links).toEqual([
+      ...['01-real-estate-data-platform.md', '02-healthcare-data-product.md', '03-analytics-assistant.md', '04-data-automation-architecture.md'].map((f) => showcase + f),
+      'https://www.linkedin.com/in/kalleu-ribeiro/',
+      'https://github.com/Kalloyer',
+      'https://github.com/Kalloyer/data-engineering-showcase',
+    ]);
   });
 });
 
@@ -126,10 +132,10 @@ test.describe('fontes auto-hospedadas e ícones', () => {
     // por imagem, a dica de rolagem (9: diagramas desde a 10.5D, telas desde a 10.5D.R1).
     // Competências (10.5E): um ícone por categoria (5). Etiquetas de tecnologia (10.5E.R1): um
     // ícone genérico por etiqueta, 26 nos cases e 23 em Competências (49).
-    // Total 23 + 39 + 5 + 49 = 116.
+    // Contato (10.5F): a seta de cada um dos três links. Total 23 + 39 + 5 + 49 + 3 = 119.
     const icons = page.locator('svg.lucide');
-    await expect(icons).toHaveCount(116);
-    for (let i = 0; i < 116; i++) {
+    await expect(icons).toHaveCount(119);
+    for (let i = 0; i < 119; i++) {
       await expect(icons.nth(i)).toHaveAttribute('stroke', 'currentColor');
       const hidden = await icons.nth(i).evaluate((el) => el.getAttribute('aria-hidden') === 'true' || !!el.closest('[aria-hidden="true"]'));
       expect(hidden, `ícone ${i}`).toBe(true);

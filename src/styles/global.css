@@ -112,6 +112,9 @@
   --space-hero-padding-bottom-compact: 56px;
   --space-skill-icon-column: 36px;
   --space-skill-row-padding-y: 28px;
+  --space-contact-actions-gap: 28px;
+  --space-footer-padding-y: 36px;
+  --space-footer-item-gap: 20px;
   --space-menu-link-target: 52px;
   --space-nav-item-gap: 36px;
   --space-button-padding-x: 20px;
@@ -158,6 +161,15 @@
   --chip-size-compact: 0.75rem;
   --icon-skill-size: 28px;
   --icon-skill-size-compact: 24px;
+  --contact-triangle-width: 174px;
+  --contact-triangle-height: 107px;
+  --contact-triangle-width-compact: 94px;
+  --contact-triangle-height-compact: 57px;
+  --contact-triangle-opacity: 0.92;
+  --contact-sheen-width: 360px;
+  --footer-logo-height: 28px;
+  --footer-note-max: 572px;
+  --footer-rule-step: 13px;
   /* Largura de leitura (layout.measure.*) */
   --measure-reading: 68ch;
   --measure-long: 74ch;

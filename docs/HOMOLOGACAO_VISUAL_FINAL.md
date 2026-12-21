@@ -137,3 +137,22 @@ Padronização dos ícones de tecnologia aprovada pelo proprietário em 2026-12-
 | Traço de 1,5 px que não escala a 14 px (mais encorpado que o padrão do Lucide nessa medida), na cor do texto da etiqueta | Implementado, não homologado | HV.02 e HV.07 |
 | A6: todas as etiquetas com ícone; nos cases, a etiqueta mais larga muda a quebra das linhas em relação às capturas | Implementado, não homologado | HV.06, HV.07 e 10.5I.H |
 | Ícones de marca retirados (FastAPI, TypeScript e MCP) e diferença em relação às capturas da 10.3B | Implementado, não homologado | HV.06 e HV.07 |
+
+## Pendências trazidas da 10.5F
+
+Contato e rodapé implementados em 2026-12-21, sem homologação visual. Valores medidos nas capturas homologadas de 1440, 768 e 390 px (`layout.contact`, `layout.footer` e `space.component`).
+
+| Item | Situação | Subetapa sugerida |
+|---|---|---|
+| Medidas novas: 28 px entre a frase e os botões; rodapé com 36 px na vertical e 20 px entre os itens; nota com até 572 px | Implementado, não homologado | HV.02 e HV.07 |
+| 12 px entre os botões, como no hero, contra 14 px na captura | Divergência registrada | HV.02 e HV.07 |
+| Triângulo ciano (174 x 107 px; 94 x 57 px até 760 px; opacidade 0,92 nos dois temas) | Implementado, não homologado | HV.07 e HV.08 |
+| Faixa clara diagonal do Contato (base de 360 px), aproximação da captura | Implementado, não homologado | HV.07 e HV.08 |
+| Filete do rodapé com degrau suave de 13 px, entre 72% e 78% do comprimento; ausente até 760 px | Implementado, não homologado | HV.07 |
+| Direitos em uma linha a 768 px (a captura quebra em duas), por decisão do proprietário | Divergência aprovada, não homologada no resultado | HV.07 e HV.11 |
+| Quebras de linha da frase e da nota com a Hanken Grotesk; em EN não há captura de desktop | Implementado, não homologado | HV.02, HV.09 e 10.5I.H |
+| Revelação da frase e dos botões ao rolar | Implementado, não homologado | 10.5H.H e HV.13 |
+
+Limitação de navegação transferida para a HV.12 por decisão do proprietário (2026-12-21): na carga direta de `#contact` a 390 px, a troca da fonte de reserva pela definitiva encolhe a página depois do alinhamento e, com a ancoragem de rolagem do Chrome, ela às vezes para 87 px antes do fim. `overflow-anchor: none` na página inteira eliminou o efeito nas medições, mas foi recusado; a HV.12 busca uma solução localizada e sem regressões. O título fica à vista e Contato fica ativo.
+
+**Correção obrigatória de acessibilidade, antes da homologação final (HV.15) e do deploy da 10.7** (decisão do proprietário, 2026-12-21). Defeito anterior à 10.5F: com o texto a 200% (simulado pelo tamanho da fonte raiz), as ferramentas do header e os títulos `h2` transbordam a 390 e 320 px. Rodada de correção ainda não definida pelo proprietário; ao corrigir, incluir o header e os `h2` na verificação automatizada a 200%.

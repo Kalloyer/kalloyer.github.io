@@ -71,6 +71,15 @@ export function checkCssAgainstTokens(root = '.') {
     ['--skill-chip-padding', tokens.layout.skillRow.chipPadding.$value],
     ['--icon-skill-size', tokens.icon.skill.size],
     ['--icon-skill-size-compact', tokens.icon.skill.sizeCompact],
+    ['--contact-triangle-width', tokens.layout.contact.triangleWidth.$value],
+    ['--contact-triangle-height', tokens.layout.contact.triangleHeight.$value],
+    ['--contact-triangle-width-compact', tokens.layout.contact.triangleWidthCompact.$value],
+    ['--contact-triangle-height-compact', tokens.layout.contact.triangleHeightCompact.$value],
+    ['--contact-triangle-opacity', tokens.layout.contact.triangleOpacity.$value],
+    ['--contact-sheen-width', tokens.layout.contact.sheenWidth.$value],
+    ['--footer-logo-height', tokens.layout.footer.logoHeight.$value],
+    ['--footer-note-max', tokens.layout.footer.noteMax.$value],
+    ['--footer-rule-step', tokens.layout.footer.ruleStep.$value],
     ['--easing-out', tokens.motion.easing.out],
     ...Object.entries(tokens.motion.duration)
       .filter(([k]) => !k.startsWith('$'))

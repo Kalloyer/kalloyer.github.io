@@ -42,7 +42,7 @@ test.describe('estrutura compartilhada das seções', () => {
     await expect(page.getByRole('region', { name: 'Sobre' })).toHaveCount(1);
     expect(await visibleText(page, '#about h2')).toBe('Sobre');
     // Ordem dos marcos: hero antes do Sobre, ids únicos.
-    expect(await page.evaluate(() => [...document.querySelectorAll('main > section')].map((s) => s.id))).toEqual(['home', 'about', 'experience', 'work', 'skills']);
+    expect(await page.evaluate(() => [...document.querySelectorAll('main > section')].map((s) => s.id))).toEqual(['home', 'about', 'experience', 'work', 'skills', 'contact']);
     expect(await page.locator('[id="about"]').count()).toBe(1);
   });
 
@@ -243,10 +243,10 @@ test.describe('Experiência (10.5C.2)', () => {
       nodesHidden: [...el.querySelectorAll('.tl-node')].every((n) => n.getAttribute('aria-hidden') === 'true'),
     }));
     expect(s).toEqual({ labelledby: 'experience-title', tabindex: '-1', lastIsFrame: true, number: '02', items: 5, h3: 3, nodesHidden: true });
-    expect(await page.evaluate(() => [...document.querySelectorAll('main > section')].map((x) => x.id))).toEqual(['home', 'about', 'experience', 'work', 'skills']);
+    expect(await page.evaluate(() => [...document.querySelectorAll('main > section')].map((x) => x.id))).toEqual(['home', 'about', 'experience', 'work', 'skills', 'contact']);
     // Hierarquia: um h1; h2 de Sobre, Experiência, Projetos e Competências; h3 dos cargos, dos
     // cases e das categorias abaixo do h2 da seção.
-    expect(await page.evaluate(() => [...document.querySelectorAll('h1, h2, h3')].map((h) => h.tagName))).toEqual(['H1', 'H2', 'H2', 'H3', 'H3', 'H3', 'H2', 'H3', 'H3', 'H3', 'H3', 'H2', 'H3', 'H3', 'H3', 'H3', 'H3']);
+    expect(await page.evaluate(() => [...document.querySelectorAll('h1, h2, h3')].map((h) => h.tagName))).toEqual(['H1', 'H2', 'H2', 'H3', 'H3', 'H3', 'H2', 'H3', 'H3', 'H3', 'H3', 'H2', 'H3', 'H3', 'H3', 'H3', 'H3', 'H2']);
   });
 
   for (const lang of ['pt', 'en']) {
@@ -591,8 +591,8 @@ test.describe('integração das seções (10.5C.3)', () => {
     await expect.poll(active).toBe('#work');
     await page.evaluate(() => window.scrollTo(0, document.getElementById('skills').offsetTop - 100));
     await expect.poll(active).toBe('#skills');
-    // Sem #contact (10.5F), o fim da página mantém a última seção existente.
+    // No fim da página vale Contato (10.5F), mesmo que seu topo não alcance a linha de 35%.
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect.poll(active).toBe('#skills');
+    await expect.poll(active).toBe('#contact');
   });
 });

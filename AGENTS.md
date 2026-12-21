@@ -4,7 +4,7 @@ Regras permanentes para agentes de código neste repositório. Contexto dinâmic
 
 ## Objetivo e escopo
 
-Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), com foco em Engenharia de Dados e Engenharia de Soluções. Página única, Astro estático, Tailwind e componentes próprios, sem backend. Até a 10.5A o repositório tem documentação, assets, a stack configurada, a infraestrutura de testes, a fundação visual (tokens, tipografia e primitivas de layout) e uma página técnica de validação. A 10.5B.1 acrescentou o header definitivo (navegação, idiomas, tema, menu e A9) a 10.5B.2, o hero, a 10.5B.3, o pipeline e as decorações do hero, e a 10.5B.4 integrou os três (10.5B encerrada em 2026-12-20); a 10.5C acrescentou Sobre e Experiência a 10.5D, Projetos e cases, e a 10.5E, Competências técnicas; Contato e rodapé vêm na 10.5F, e não há publicação.
+Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), com foco em Engenharia de Dados e Engenharia de Soluções. Página única, Astro estático, Tailwind e componentes próprios, sem backend. Até a 10.5A o repositório tem documentação, assets, a stack configurada, a infraestrutura de testes, a fundação visual (tokens, tipografia e primitivas de layout) e uma página técnica de validação. A 10.5B.1 acrescentou o header definitivo (navegação, idiomas, tema, menu e A9) a 10.5B.2, o hero, a 10.5B.3, o pipeline e as decorações do hero, e a 10.5B.4 integrou os três (10.5B encerrada em 2026-12-20); a 10.5C acrescentou Sobre e Experiência; a 10.5D, Projetos e cases; a 10.5E, Competências técnicas; e a 10.5F, Contato e rodapé; não há publicação.
 
 ## Fontes de verdade
 

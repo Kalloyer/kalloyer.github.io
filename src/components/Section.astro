@@ -16,15 +16,17 @@ interface Props {
   titleKey: string;
   /** Classe extra da seção (por exemplo, a revelação por rolagem). */
   class?: string;
+  /** Rótulo fixo ao rolar acima de 900px (padrão); o Contato não o fixa (DESIGN.md 4). */
+  stickyLabel?: boolean;
 }
-const { id, number, titleKey, class: className } = Astro.props;
+const { id, number, titleKey, class: className, stickyLabel = true } = Astro.props;
 const titleId = `${id}-title`;
 const wide = Astro.slots.has('wide');
 ---
 
 <section id={id} class:list={['section', className]} aria-labelledby={titleId} tabindex="-1">
   <div class:list={['section__inner container-page section-y', { 'section__inner--has-wide': wide }]}>
-    <div class="section__label">
+    <div class:list={['section__label', { 'section__label--static': !stickyLabel }]}>
       <span class="section__number type-label" aria-hidden="true">{number}</span>
       <h2 id={titleId} class="section__title type-h2"><T k={titleKey} /></h2>
     </div>
@@ -72,6 +74,9 @@ const wide = Astro.slots.has('wide');
     width: var(--space-section-label-rule);
     height: 1px;
     background: var(--c-borderStrong);
+  }
+  .section__label--static {
+    position: static;
   }
   .section__inner--has-wide {
     padding-bottom: 0;

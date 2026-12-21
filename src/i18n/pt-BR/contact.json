@@ -1,0 +1,13 @@
+{
+  "contact.title": "Contato",
+  "contact.text": "Para conversar sobre engenharia de dados ou sobre algum dos projetos acima, escreva pelo LinkedIn.",
+  "contact.linkedin.label": "LinkedIn",
+  "contact.linkedin.url": "https://www.linkedin.com/in/kalleu-ribeiro/",
+  "contact.linkedin.aria": "Perfil de Kalleu Ribeiro no LinkedIn",
+  "contact.github.label": "GitHub",
+  "contact.github.url": "https://github.com/Kalloyer",
+  "contact.github.aria": "Perfil de Kalleu Ribeiro no GitHub",
+  "contact.showcase.label": "Showcase de engenharia de dados",
+  "contact.showcase.url": "https://github.com/Kalloyer/data-engineering-showcase",
+  "contact.showcase.aria": "Showcase de engenharia de dados no GitHub (conteúdo em inglês)"
+}

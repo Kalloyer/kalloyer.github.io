@@ -1,0 +1,137 @@
+---
+// Rodapé (#site-footer, contentinfo): logo de 28px, nome, filete com degrau suave,
+// posicionamento, nota de transparência e direitos (CONTENT_ARCHITECTURE 2.3; DESIGN.md 8;
+// decisões da 10.5F). Em linha acima de 760px; em pilha e sem filete até 760px.
+// O ano dos direitos é gerado no build (o HTML fica completo sem JavaScript), a partir do
+// valor de referência de footer.rights. Medidas em layout.footer e space.component.footer*.
+import Logo from './Logo.astro';
+import T from './T.astro';
+import { pair } from '../i18n';
+
+const year = String(new Date().getFullYear());
+const rights = pair('footer.rights');
+for (const text of Object.values(rights)) {
+  if (!/\b(19|20)\d{2}\b/.test(text)) throw new Error('footer.rights sem o ano de referência');
+}
+const yearly = { pt: rights.pt.replace(/\b(19|20)\d{2}\b/, year), en: rights.en.replace(/\b(19|20)\d{2}\b/, year) };
+---
+
+<footer id="site-footer" class="site-footer">
+  <div class="site-footer__inner container-page">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Logo class="site-footer__mark" />
+        <span class="site-footer__name type-body-compact"><T k="footer.name" /></span>
+      </div>
+      <svg class="site-footer__rule" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 13.5 H72 C75 13.5 75 0.5 78 0.5 H100" vector-effect="non-scaling-stroke"></path>
+      </svg>
+      <p class="site-footer__positioning type-body-compact"><T k="footer.positioning" /></p>
+    </div>
+    <div class="site-footer__bottom">
+      <p class="site-footer__note type-caption"><T k="footer.note" /></p>
+      <p class="site-footer__rights type-caption" data-footer-year={year}>
+        {
+          yearly.pt === yearly.en ? (
+            <span>{yearly.pt}</span>
+          ) : (
+            <Fragment>
+              <span data-l="pt" lang="pt-BR">{yearly.pt}</span>
+              <span data-l="en" lang="en-US">{yearly.en}</span>
+            </Fragment>
+          )
+        }
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--c-border);
+    padding-block: var(--space-footer-padding-y);
+  }
+  .site-footer__top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-footer-item-gap);
+  }
+  .site-footer__brand {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-footer-item-gap);
+  }
+  .site-footer__brand :global(.site-footer__mark) {
+    width: auto;
+    height: var(--footer-logo-height);
+  }
+  .site-footer__name {
+    color: var(--c-text);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  /* Filete com degrau suave (o trecho da direita sobe layout.footer.ruleStep). */
+  .site-footer__rule {
+    flex: 1 1 auto;
+    min-width: var(--space-48);
+    height: calc(var(--footer-rule-step) + 1px);
+    overflow: visible;
+  }
+  .site-footer__rule path {
+    fill: none;
+    stroke: var(--c-borderStrong);
+    stroke-width: 1;
+  }
+  /* Encolhe e quebra antes de transbordar (texto ampliado); em 1440 e 768 fica numa linha. */
+  .site-footer__positioning {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0;
+    text-align: right;
+    color: var(--c-muted);
+  }
+  .site-footer__bottom {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-24);
+    margin-top: var(--space-24);
+  }
+  .site-footer__note {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: var(--footer-note-max);
+    margin: 0;
+    color: var(--c-muted);
+  }
+  /* Direitos numa linha quando há espaço (decisão da 10.5F); em pilha, podem quebrar. */
+  .site-footer__rights {
+    flex: none;
+    margin: 0;
+    color: var(--c-muted);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 760px) {
+    .site-footer__top {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-12);
+    }
+    .site-footer__rule {
+      display: none;
+    }
+    .site-footer__positioning {
+      text-align: left;
+    }
+    .site-footer__bottom {
+      flex-direction: column;
+      gap: var(--space-12);
+    }
+    .site-footer__rights {
+      flex: initial;
+      white-space: normal;
+    }
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+// Contato (#contact, 05): frase de convite e três links oficiais (LinkedIn, GitHub e o
+// showcase), sem e-mail, telefone ou formulário (CONTENT_ARCHITECTURE 2.3; DESIGN.md 8);
+// o currículo fica só no hero (P7). Rótulo da seção não fixo ao rolar (DESIGN.md 4).
+// Os links usam o botão secundário com a seta, como o link dos cases; o nome acessível vem
+// de contact.*.aria em cada idioma e contém o texto visível. O showcase está em inglês.
+// Decoração estática (DESIGN.md 7): faixa clara diagonal e triângulo ciano no canto
+// inferior direito, medidos nas capturas homologadas (layout.contact), ocultos para leitores.
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Section from './Section.astro';
+import T from './T.astro';
+import { pair, LANG_TAG, type Lang } from '../i18n';
+
+const links = (['linkedin', 'github', 'showcase'] as const).map((key) => {
+  const url = pair(`contact.${key}.url`);
+  if (url.pt !== url.en) throw new Error(`contact.${key}.url diferente por idioma`);
+  const aria = pair(`contact.${key}.aria`);
+  return { key, href: url.pt, aria, hreflang: key === 'showcase' ? 'en' : undefined };
+});
+---
+
+<Section id="contact" number="05" titleKey="contact.title" class="contact" stickyLabel={false}>
+  <p class="contact__text type-lead" data-reveal><T k="contact.text" /></p>
+  <ul class="contact__links" role="list" data-reveal>
+    {
+      links.map((l) => (
+        <li>
+          <a class="btn btn--secondary contact__link" href={l.href} hreflang={l.hreflang} data-contact={l.key}>
+            <span aria-hidden="true">
+              <T k={`contact.${l.key}.label`} />
+            </span>
+            {(['pt', 'en'] as Lang[]).map((lang) => (
+              <span class="sr-only" data-l={lang} lang={LANG_TAG[lang]}>
+                {l.aria[lang]}
+              </span>
+            ))}
+            <ArrowUpRight class="btn__icon btn__icon--up-right" size={16} aria-hidden="true" />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<style>
+  .contact__text {
+    margin: 0;
+    color: var(--c-text);
+  }
+  .contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-12);
+    margin: var(--space-contact-actions-gap) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Decoração (layout.contact): atrás do conteúdo, recortada pela seção. */
+  :global(#contact) {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+  :global(#contact)::before,
+  :global(#contact)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    pointer-events: none;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+  :global(#contact)::before {
+    top: 0;
+    width: var(--contact-sheen-width);
+    background: linear-gradient(to bottom right, transparent 35%, var(--c-sheen));
+  }
+  :global(#contact)::after {
+    width: var(--contact-triangle-width);
+    height: var(--contact-triangle-height);
+    background: var(--brand-cyan);
+    opacity: var(--contact-triangle-opacity);
+  }
+
+  /* Até 760px: botões em pilha e na largura cheia (alvos de 44px); triângulo menor. */
+  @media (max-width: 760px) {
+    .contact__links {
+      flex-direction: column;
+    }
+    .contact__link {
+      width: 100%;
+    }
+    :global(#contact)::after {
+      width: var(--contact-triangle-width-compact);
+      height: var(--contact-triangle-height-compact);
+    }
+  }
+  @media (forced-colors: active) {
+    :global(#contact)::before,
+    :global(#contact)::after {
+      display: none;
+    }
+  }
+</style>
