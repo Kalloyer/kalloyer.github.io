@@ -327,7 +327,7 @@ test.describe('expansão e conteúdo dos cases (10.5D.2)', () => {
 });
 
 test.describe('imagens e ampliação (10.5D.3)', () => {
-  test('carrega só as imagens do idioma ativo e só dos cases abertos (requisições de rede)', async ({ page }) => {
+  test('carrega só as imagens do idioma ativo e só dos cases abertos (requisições de rede)', async ({ page, browserName }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const requests = [];
     await open(page, { requests });
@@ -335,6 +335,8 @@ test.describe('imagens e ampliação (10.5D.3)', () => {
     await page.waitForLoadState('networkidle');
     expect(caseImages(requests)).toEqual([]);
     await page.locator('#work-analytics-assistant summary').click();
+    // O Firefox só pede a imagem preguiçosa mais perto da tela que os outros.
+    if (browserName === 'firefox') await page.locator('#work-analytics-assistant img[data-l="pt"]').scrollIntoViewIfNeeded();
     await expect.poll(() => caseImages(requests)).toEqual(['analytics-assistant/chart-responses-mockup-conceptual.pt-br.webp']);
     await openAll(page);
     for (const img of await page.locator('#work img[data-l="pt"]').all()) {

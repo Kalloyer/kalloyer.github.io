@@ -1,6 +1,7 @@
 // 10.5B.1: header, navegação, menu recolhido, idiomas, tema e A9 (DESIGN.md 4, 5 e 7;
 // CONTENT_ARCHITECTURE 3 e 5; decisões de 2026-12-20).
 import { test, expect } from '@playwright/test';
+import { knownFailure } from '../helpers/engines.mjs';
 
 const ORIGIN = 'http://127.0.0.1:4178';
 const VIEWPORTS = [
@@ -384,7 +385,64 @@ test.describe('foco ao navegar pelo menu', () => {
     await expect(page.locator('[data-menu-toggle]')).toBeFocused();
   });
 
-  test('destino que existe mas não aceita foco: o foco vai ao botão de menu', async ({ page }) => {
+  // Falhas reais do Firefox, encontradas na 10.5I.1 e a decidir na 10.5I.2 (DECISIONS.md). Só o
+  // sintoma passa por knownFailure; as pré-condições valem em todos os navegadores.
+  const quadro = (page, id) => page.evaluate((i) => {
+    const frame = document.querySelector(`#${i} > .focus-frame`);
+    return { display: getComputedStyle(frame).display, folga: frame.querySelector('.focus-frame__top').getBoundingClientRect().top - document.querySelector('.site-header').getBoundingClientRect().bottom };
+  }, id);
+
+  for (const id of ['about', 'experience', 'contact']) {
+    test(`menu aberto com o mouse, depois Tab e Enter: ${id} mostra o indicador de foco`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await open(page);
+      await page.locator('[data-menu-toggle]').click();
+      await page.keyboard.press('Tab');
+      const link = page.locator(`.site-nav__link[href="#${id}"]`);
+      for (let i = 0; i < 6 && !(await link.evaluate((e) => e === document.activeElement)); i += 1) await page.keyboard.press(id === 'about' ? 'Shift+Tab' : 'Tab');
+      await page.keyboard.press('Enter');
+      await expect(page.locator(`#${id}`)).toBeFocused();
+      const m = await quadro(page, id);
+      expect(m.display).toBe('block');
+      expect(m.folga).toBeGreaterThanOrEqual(-0.5);
+    });
+
+    test(`menu aberto com o mouse e Enter sem Tab: ${id} mostra o indicador de foco`, async ({ page, browserName }, testInfo) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await open(page);
+      await page.locator('[data-menu-toggle]').click();
+      await page.locator(`.site-nav__link[href="#${id}"]`).press('Enter');
+      await expect(page.locator(`#${id}`)).toBeFocused();
+      const m = await quadro(page, id);
+      expect(['block', 'none']).toContain(m.display);
+      knownFailure(testInfo, browserName === 'firefox', 'REAL-1: sem Tab, o Firefox ainda considera o mouse e não mostra o indicador', m.display === 'block');
+      if (browserName !== 'firefox') expect(m.folga).toBeGreaterThanOrEqual(-0.5);
+    });
+  }
+
+  for (const id of ['about', 'experience', 'work', 'skills', 'contact']) {
+    test(`pelo menu recolhido, o Tab depois de ${id} segue para o próximo controle da página`, async ({ page, browserName }, testInfo) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await open(page);
+      await page.locator('[data-menu-toggle]').press('Enter');
+      await page.locator(`.site-nav__link[href="#${id}"]`).press('Enter');
+      await expect(page.locator(`#${id}`)).toBeFocused();
+      // REAL-4 (DECISIONS.md, a resolver na I.2.1): o site foca a seção de novo depois do foco nativo,
+      // e um Tab entre os dois é desfeito. Espera o temporizador do site, já na fila.
+      await page.evaluate(() => new Promise((done) => { setTimeout(done, 0); }));
+      await page.keyboard.press('Tab');
+      const isNext = await page.evaluate((i) => {
+        const section = document.getElementById(i);
+        const next = [...document.querySelectorAll('main a[href], main button, main summary, main [tabindex="0"]')]
+          .find((e) => e.checkVisibility({ visibilityProperty: true }) && section.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING);
+        if (!next) throw new Error('nenhum controle depois da seção');
+        return document.activeElement === next;
+      }, id);
+      knownFailure(testInfo, browserName === 'firefox' && ['about', 'skills'].includes(id), 'REAL-3: em seção sem controles, o Tab do Firefox volta ao começo da página', isNext);
+    });
+  }
+
+  test('destino que existe mas não aceita foco: o foco vai ao botão de menu', async ({ page, browserName }, testInfo) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page);
     // Seção real ocultada só neste teste (sem criar seções provisórias).
@@ -392,7 +450,12 @@ test.describe('foco ao navegar pelo menu', () => {
     const button = page.locator('[data-menu-toggle]');
     await button.click();
     await page.locator('.site-nav__link[href="#skills"]').press('Enter');
-    await expect(button).toBeFocused();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(await page.evaluate(() => window.location.hash)).toBe('#skills');
+    if (browserName !== 'firefox') await expect(button).toBeFocused();
+    await page.waitForTimeout(500);
+    const focused = await button.evaluate((b) => document.activeElement === b);
+    knownFailure(testInfo, browserName === 'firefox', 'REAL-2: a navegação nativa do Firefox por fragmento tira o foco do botão; o site não tem seção oculta', focused);
   });
 
   test('clique com modificador não fecha o painel nem move o foco', async ({ page }) => {

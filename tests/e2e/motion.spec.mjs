@@ -126,15 +126,20 @@ test('carregamento interrompido: sem o arquivo da aplicação, conteúdo visíve
   await stuck(page);
 });
 
-test('densidade muda com a grade ativa (outro monitor): o canvas acompanha', async ({ page, browserName }) => {
-  test.skip(browserName !== 'chromium', 'só o Chrome permite trocar a densidade com a página aberta');
+test('densidade muda com a grade ativa (outro monitor): o canvas acompanha', async ({ page, browserName }, testInfo) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page);
   await moveOverHero(page);
-  const client = await page.context().newCDPSession(page);
   const ratio = () => page.evaluate(() => { const c = document.querySelector('[data-hero-grid]'); return c.width / c.getBoundingClientRect().width; });
   expect(await ratio()).toBe(1);
-  await client.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false });
+  if (browserName === 'chromium') {
+    const client = await page.context().newCDPSession(page);
+    await client.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false });
+  } else {
+    // Só o Chrome troca a densidade com a página aberta; aqui muda apenas o valor que o script lê.
+    testInfo.annotations.push({ type: 'simulação', description: 'troca de densidade pelo valor de devicePixelRatio' });
+    await page.evaluate(() => Object.defineProperty(window, 'devicePixelRatio', { value: 2, configurable: true }));
+  }
   await moveOverHero(page);
   await expect.poll(ratio).toBe(2);
 });

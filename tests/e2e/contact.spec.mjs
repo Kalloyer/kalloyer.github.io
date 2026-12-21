@@ -209,7 +209,8 @@ test.describe('composição visual (10.5F.2)', () => {
         right: Math.round(inner.right - pos.right - parseFloat(getComputedStyle(document.querySelector('.site-footer__inner')).paddingRight)),
         rowGap: Math.round(note.top - Math.max(logo.bottom, pos.bottom)),
         noteW: note.width,
-        rightsRight: Math.round(rights.right - pos.right),
+        // + 0: o arredondamento de -0,02 (Firefox) dá -0, que o Jest distingue de 0.
+        rightsRight: Math.round(rights.right - pos.right) + 0,
         rightsTop: Math.round(rights.top - note.top),
       };
     });
@@ -328,7 +329,7 @@ test.describe('navegação e integração (10.5F.3)', () => {
       await page.setViewportSize({ width, height });
       await open(page);
       if (width < 861) {
-        await page.locator('[data-menu-toggle]').click();
+        await page.locator('[data-menu-toggle]').press('Enter');
         await page.locator('.site-nav__link[href="#contact"]').press('Enter');
       } else {
         await page.locator('.site-nav__link[href="#contact"]').focus();

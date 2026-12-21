@@ -1,12 +1,13 @@
 // Transições entre as seções (10.5H.1): divisor, título e conteúdo revelados ao rolar, sem
 // interferir em rolagem, links, foco, movimento reduzido ou página sem JavaScript.
 import { test, expect } from '@playwright/test';
+import { fontsLoaded } from '../helpers/engines.mjs';
 
 const SECTIONS = ['about', 'experience', 'work', 'skills', 'contact'];
 const open = async (page, path = '/') => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(path);
-  await page.evaluate(() => document.fonts.ready);
+  await fontsLoaded(page);
 };
 const line = (page, id) => page.evaluate((i) => {
   const t = getComputedStyle(document.querySelector(`#${i} .section__rule`), '::before').transform;

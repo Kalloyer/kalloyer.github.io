@@ -2,6 +2,7 @@
 // decisões da 10.5E: ícones Lucide aprovados; 10.5E.R1: ícones genéricos em todas as etiquetas).
 // 10.5E.1 estrutura e conteúdo; 10.5E.2 etiquetas e ícones; 10.5E.3 responsividade e integração.
 import { test, expect } from '@playwright/test';
+import { fontPx } from '../helpers/engines.mjs';
 import { chipIcons, expectedTechIcon } from './tech-icons.mjs';
 import { readFileSync } from 'node:fs';
 import config from '../../playwright.config.mjs';
@@ -139,7 +140,7 @@ test.describe('etiquetas e ícones (10.5E.2)', () => {
     }
   });
 
-  test('etiquetas: todas com o ícone genérico do inventário, iguais às dos cases; mesma altura (10.5E.R1)', async ({ page }) => {
+  test('etiquetas: todas com o ícone genérico do inventário, iguais às dos cases; mesma altura (10.5E.R1)', async ({ page, browserName }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
     const chips = await chipIcons(page.locator('.skill-chip'));
@@ -165,26 +166,26 @@ test.describe('etiquetas e ícones (10.5E.2)', () => {
     for (const c of shared) expect(c.cls, c.label).toBe(byLabel.get(c.label));
     // 0,72rem acima de 760px; preenchimento medido de 4px 8px; mono.
     const style = await page.locator('.skill-chip').evaluateAll((els) => els.map((e) => [getComputedStyle(e).fontSize, getComputedStyle(e).padding, getComputedStyle(e).fontFamily]));
-    expect(new Set(style.map((x) => x[0]))).toEqual(new Set(['11.52px']));
+    expect(new Set(style.map((x) => x[0]))).toEqual(new Set([fontPx(11.52, browserName)]));
     expect(style[0][1]).toBe('4px 8px');
     expect(style[0][2]).toMatch(/JetBrains Mono/);
     // Cada lista de etiquetas é nomeada pelo nome da categoria.
     await expect(page.locator('.skill').nth(2).locator('.skill__chips')).toHaveAccessibleName(S.pt['skills.integration.title']);
   });
 
-  test('até 760px as etiquetas passam a 0,75rem e o ícone de categoria a 24px', async ({ page }) => {
+  test('até 760px as etiquetas passam a 0,75rem e o ícone de categoria a 24px', async ({ page, browserName }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page);
     expect(await page.locator('.skill-chip').first().evaluate((e) => getComputedStyle(e).fontSize)).toBe('12px');
     expect(await page.locator('.skill__icon').first().evaluate((e) => Math.round(e.getBoundingClientRect().width))).toBe(24);
     await page.setViewportSize({ width: 761, height: 1024 });
-    expect(await page.locator('.skill-chip').first().evaluate((e) => getComputedStyle(e).fontSize)).toBe('11.52px');
+    expect(await page.locator('.skill-chip').first().evaluate((e) => getComputedStyle(e).fontSize)).toBe(fontPx(11.52, browserName));
   });
 
-  test('tipografia das etiquetas: cases e Competências nos respectivos pontos de quebra (DESIGN.md 3)', async ({ page }) => {
+  test('tipografia das etiquetas: cases e Competências nos respectivos pontos de quebra (DESIGN.md 3)', async ({ page, browserName }) => {
     await open(page);
     // Acima de 760px: cases 0,78rem e Competências 0,72rem; até 760px: todas a 0,75rem.
-    for (const [w, cases, skills] of [[1440, '12.48px', '11.52px'], [761, '12.48px', '11.52px'], [760, '12px', '12px'], [390, '12px', '12px']]) {
+    for (const [w, cases, skills] of [[1440, 12.48, 11.52], [761, 12.48, 11.52], [760, 12, 12], [390, 12, 12]]) {
       await page.setViewportSize({ width: w, height: 900 });
       const r = await page.evaluate(() => {
         const read = (sel) => [...document.querySelectorAll(sel)].map((e) => {
@@ -199,7 +200,7 @@ test.describe('etiquetas e ícones (10.5E.2)', () => {
       expect(new Set(r.cases).size, `${w} cases`).toBe(1);
       expect(new Set(r.skills).size, `${w} skills`).toBe(1);
       const [c, s] = [r.cases[0].split('|'), r.skills[0].split('|')];
-      expect([c[0], s[0]], `${w}`).toEqual([cases, skills]);
+      expect([c[0], s[0]], `${w}`).toEqual([fontPx(cases, browserName), fontPx(skills, browserName)]);
       expect(c.slice(2), `${w}`).toEqual(s.slice(2));
       expect(c[2]).toMatch(/JetBrains Mono/);
     }

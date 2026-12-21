@@ -278,14 +278,23 @@ test('mover o cursor pelo hero não desloca o layout, e a região só cresce at�
     if (PerformanceObserver.supportedEntryTypes.includes('layout-shift')) new PerformanceObserver((l) => l.getEntries().forEach((e) => { window.shift_ += e.value; })).observe({ type: 'layout-shift' });
   });
   const area = () => page.evaluate(() => { const c = document.querySelector('[data-hero-grid]'); return c.width * c.height; });
+  // Também onde não há medição de layout-shift (Firefox e WebKit): posições de layout, que não
+  // contam transform, do conteúdo do hero desde o repouso e do canvas enquanto aparece.
+  const layout = (sel) => page.locator(sel).evaluateAll((els) => els.map((e) => [e.offsetLeft, e.offsetTop, e.offsetWidth, e.offsetHeight]));
+  const CONTENT = '.hero__inner > div:not(.hero__dots), .hero__text > *, .pipeline-box';
+  const rest = await layout(CONTENT);
+  expect(rest.length).toBeGreaterThan(5);
   await hover(page);
   await expectActive(page, true);
+  const origin = (await layout('[data-hero-grid]'))[0].slice(0, 2);
   let last = await area();
   for (const [x, y] of [[1350, 200], [1350, 600], [900, 600], [900, 150]]) {
     await page.mouse.move(x, y, { steps: 10 });
     await page.waitForTimeout(60);
     const now = await area();
     expect(now).toBeGreaterThanOrEqual(last);
+    expect(await layout(CONTENT)).toEqual(rest);
+    expect((await layout('[data-hero-grid]'))[0].slice(0, 2)).toEqual(origin);
     last = now;
   }
   if (browserName === 'chromium') expect(await page.evaluate(() => window.shift_)).toBe(0);
@@ -389,9 +398,9 @@ for (const lang of ['pt', 'en']) {
         await hover(page);
         await expectActive(page, true);
         const after = await layout();
-        // Tolerância de ponto flutuante: no Firefox, só rolar já muda a quinta casa decimal.
+        // Tolerância de ponto flutuante: no Firefox, só rolar já muda até 0,00006 px.
         for (const key of ['hero', 'text', 'pipeline']) {
-          for (const [i, v] of after[key].entries()) expect(Math.abs(v - before[key][i]), `${width}px ${key}`).toBeLessThan(0.01);
+          for (const [i, v] of after[key].entries()) expect(Math.abs(v - before[key][i]), `${width}px ${key}`).toBeLessThan(0.001);
         }
         expect(before.overflow).toBe(0);
         expect(after.overflow).toBe(0);

@@ -393,12 +393,12 @@ Não executados na 10.3C. As rodadas 10.5x e 10.6 a 10.9 são as do roadmap do a
 | A2 | Indicar a rolagem horizontal interna dos diagramas no mobile (**implementado na 10.5D**: ícone e texto só quando há rolagem; na 10.5D.R1, o mesmo padrão nas telas ampliadas que transbordam, com `img.scroll.hint.image`; aguarda a homologação humana) | 10.5D | HV.06, HV.12 e HV.13 (transferida da 10.5D.H) |
 | A3 | Tornar evidente o controle para reduzir imagens ampliadas (**implementado na 10.5D**: "Reduzir imagem" junto ao ícone; aguarda a homologação humana) | 10.5D | HV.06 e HV.13 (transferida da 10.5D.H) |
 | A4 | Ação de recolhimento ao final dos cases longos (**implementado na 10.5D**: "Recolher detalhes" nos quatro cases, foco devolvido ao summary; aguarda a homologação humana) | 10.5D | HV.06 e HV.13 (transferida da 10.5D.H) |
-| A5 | Revalidar todas as resoluções com Hanken Grotesk | 10.5I (conferência inicial em 10.5B) | 10.5I.H e HV.02 (conferência inicial transferida da 10.5B.H) |
-| A6 | Consistência visual das etiquetas de tecnologia (**implementado nos cases na 10.5D e em Competências na 10.5E; desde a 10.5E.R1 todas têm ícone genérico**; revisão integrada na 10.5I; aguarda a homologação humana) | 10.5D e 10.5I | HV.06 (cases, transferida da 10.5D.H) e 10.5I.H |
+| A5 | Revalidar todas as resoluções com Hanken Grotesk | 10.5I (conferência inicial em 10.5B) | HV.02 e HV.09 (visual, transferida da 10.5I.H); 10.5I.H só no aceite técnico |
+| A6 | Consistência visual das etiquetas de tecnologia (**implementado nos cases na 10.5D e em Competências na 10.5E; desde a 10.5E.R1 todas têm ícone genérico**; revisão integrada na 10.5I; aguarda a homologação humana) | 10.5D e 10.5I | HV.06 e HV.07 (visual, transferida da 10.5D.H e da 10.5I.H); 10.5I.H só no aceite técnico |
 | A7 | Validar as animações em execução real (**implementado e validado tecnicamente na 10.5H; aguarda a homologação humana**) | 10.5H | HV.04, HV.08 e HV.13 (transferida da 10.5H.H) |
 | A8 | Validar em dispositivos físicos, quando disponíveis | 10.6 | 10.6.H e 10.9.H |
 | A9 | Navegação mobile sem JavaScript (lista visível) (**implementado na 10.5B.1; aguarda a homologação humana**) | 10.5B | HV.03 e HV.13 (transferida da 10.5B.H) |
-| A10 | Provar que o header fixo não cobre elemento focado | 10.5I | 10.5I.H |
+| A10 | Provar que o header fixo não cobre elemento focado (critério de 2026-12-21: controles inteiros à vista; moldura maior que a janela pode ficar em parte coberta, com indicador perceptível e navegação funcional) | 10.5I | 10.5I.H |
 | A11 | Precedência entre idioma salvo e `?lang` (**encerrada na 10.3.Z.2**: parâmetro válido, preferência salva, PT-BR; verificar com AC-I8) | 10.5 (i18n) | 10.5I.H |
 | A12 | Crédito da Free Art License do logotipo do Bash (**encerrada na 10.3.Z.2**: ícone removido, sem obrigação de crédito) | n/a | n/a |
 | A13 | Mapear valores de espaçamento fora da escala (**implementado na 10.5A; aguarda a homologação humana**; o 40 px tem origem provável desde a 10.5B.3, `heroRowGap`; decisão definitiva na HV.02) | 10.5A | HV.02 (transferida da 10.5B.H) |

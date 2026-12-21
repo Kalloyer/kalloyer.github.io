@@ -1,6 +1,7 @@
 // 10.5C: estrutura compartilhada das seções de conteúdo (Section.astro) e Sobre (10.5C.1).
 // Experiência e linha do tempo entram na 10.5C.2.
 import { test, expect } from '@playwright/test';
+import { fontsLoaded } from '../helpers/engines.mjs';
 import { readFileSync } from 'node:fs';
 import config from '../../playwright.config.mjs';
 
@@ -20,7 +21,7 @@ async function open(page, { lang = 'pt', theme = 'dark', js = true } = {}) {
     }, [lang, theme]);
   }
   await page.goto(js ? '/' : `/?lang=${lang}`);
-  await page.evaluate(() => document.fonts.ready);
+  await fontsLoaded(page);
   return errors;
 }
 
@@ -567,11 +568,11 @@ test.describe('integração das seções (10.5C.3)', () => {
     expect(await page.locator('#experience [data-l="en"]').evaluateAll((els) => els.every((e) => e.lang === 'en-US'))).toBe(true);
   });
 
-  test('foco: Sobre e Experiência pelo menu recolhido recebem o indicador do FocusFrame abaixo do header', async ({ page }) => {
+  test('foco: Sobre e Experiência pelo menu recolhido, só com o teclado, recebem o indicador do FocusFrame abaixo do header', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page);
     for (const id of ['about', 'experience']) {
-      await page.locator('[data-menu-toggle]').click();
+      await page.locator('[data-menu-toggle]').press('Enter');
       await page.locator(`.site-nav__link[href="#${id}"]`).press('Enter');
       await expect(page.locator(`#${id}`)).toBeFocused();
       const m = await page.evaluate((sel) => {

@@ -57,6 +57,7 @@ make preview    # build e dist/ em http://127.0.0.1:4177/ (segundo plano)
 make preview-down
 make test      # build e testes: unitários (node:test) e de navegador (Playwright, porta 4178)
 make validate  # check, build, testes, npm audit, bash -n/ShellCheck e git diff --check
+make validate-browsers  # build e a mesma suíte em Firefox e WebKit (cerca de 7 min)
 ```
 
 **Desenvolvimento (5177) e preview (4177) são independentes.** O dev serve `src/` com hot reload (o Astro recarrega a página ao salvar); o preview serve o `dist/` já gerado, sem hot reload: use-o para inspecionar o resultado do build. Os dois escutam só em `127.0.0.1` e rodam em segundo plano; os logs ficam em `.astro/dev.log` e `.astro/preview.log` (ignorados pelo Git). `npm run dev` e `npm run preview` continuam disponíveis em primeiro plano.
@@ -83,7 +84,17 @@ Cobertura atual (fundação, 10.5B, 10.5C, 10.5D, 10.5E, 10.5F e 10.5G):
 - 10.5G: texto a 200% com a fonte do navegador em 32 px, em 12 larguras, nos dois idiomas e sem JavaScript (`text-resize` em `tests/e2e/`), e metadados do `head` (`technical-page`);
 - navegador: carga 200, só requisições locais (hosts externos abortados e contados), sem falhas, 4xx ou erros de console, fontes locais, ícones Lucide, tokens e contraste nos dois temas, sete larguras do `DESIGN.md` sem rolagem horizontal, `prefers-reduced-motion` (a página técnica não tem animações; o teste confirma que nenhuma roda).
 
-Limitações: o Playwright usa o Google Chrome do sistema (`channel: 'chrome'`; `CHROME_PATH` aponta outro executável), pois nenhum navegador é baixado; a varredura de termos restritos só roda com a variável `RESTRICTED_TERMS_FILE` apontando para a lista privada (nunca versionada; só a contagem é impressa); a prova de identidade do `devctl.sh` tem uma janela residual (TOCTOU) entre a verificação e o sinal, minimizada por refazer a prova antes de cada sinal; o stop nativo do Astro não é usado, só sinais próprios (TERM, depois KILL) com a prova refeita antes de cada um. O modo de teste do `devctl.sh` exige `DEVCTL_STATE_DIR` e a porta do tipo juntos e recusa as portas 5177 e 4177 e o diretório `.astro`.
+### Firefox e WebKit (10.5I.1)
+
+`make validate-browsers` roda a mesma suíte de navegador em Firefox e WebKit (`playwright.browsers.config.mjs`). É separado do `make validate`, que continua só no Chrome, e obrigatório ao fim de cada subrodada da 10.5I. Não rode os dois ao mesmo tempo: usam a porta 4178.
+
+- **Pré-requisito:** os navegadores do Playwright (Firefox e WebKit) já instalados no computador, e, no Linux, as bibliotecas de sistema do WebKit. O comando não baixa nada; avisa se faltar um navegador e, sem as bibliotecas, os testes do WebKit falham ao abrir; instalar exige autorização do proprietário.
+- **Resultado:** o resumo separa aprovados, falhas novas, falhas reais conhecidas (`knownFailure`: só o sintoma registrado é aceito, e o teste acusa se ele sumir), não aplicáveis e resultados por simulação. O comando só falha com falha nova; falha conhecida não é aprovação.
+- **Diferenças de medição** ficam em `tests/helpers/engines.mjs`, sempre com valor exato por navegador, sem tolerância maior.
+- **Texto a 200%** (`tests/helpers/font-size.mjs`): no Chrome, o tamanho de fonte padrão do navegador, mudado pelo protocolo de depuração; no Firefox, a preferência real; no WebKit, simulação.
+- WebKit automatizado não é Safari: o aparelho real fica para a 10.6.
+
+Limitações: no `make validate`, o Playwright usa o Google Chrome do sistema (`channel: 'chrome'`; `CHROME_PATH` aponta outro executável), pois nenhum navegador é baixado; a varredura de termos restritos só roda com a variável `RESTRICTED_TERMS_FILE` apontando para a lista privada (nunca versionada; só a contagem é impressa); a prova de identidade do `devctl.sh` tem uma janela residual (TOCTOU) entre a verificação e o sinal, minimizada por refazer a prova antes de cada sinal; o stop nativo do Astro não é usado, só sinais próprios (TERM, depois KILL) com a prova refeita antes de cada um. O modo de teste do `devctl.sh` exige `DEVCTL_STATE_DIR` e a porta do tipo juntos e recusa as portas 5177 e 4177 e o diretório `.astro`.
 
 ## Stack (versões exatas)
 

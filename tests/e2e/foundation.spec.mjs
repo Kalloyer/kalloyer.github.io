@@ -1,5 +1,6 @@
 // Fundação visual (10.5A) no navegador: estilos tipográficos, espaçamento e fontes locais.
 import { test, expect } from '@playwright/test';
+import { firstFamily } from '../helpers/engines.mjs';
 import { readFileSync } from 'node:fs';
 
 const tokens = JSON.parse(readFileSync('docs/design/design-tokens.json', 'utf8'));
@@ -46,7 +47,7 @@ for (const width of WIDTHS) {
       const ls = t.letterSpacing === '0' ? 0 : parseFloat(t.letterSpacing) * g.size;
       expect(g.ls === 'normal' ? 0 : parseFloat(g.ls), `${key} tracking`).toBeCloseTo(ls, 1);
       expect(Number(g.weight), `${key} peso`).toBe(t.weight);
-      expect(g.family.startsWith(t.family === 'mono' ? '"JetBrains Mono"' : '"Hanken Grotesk Variable"'), `${key} família: ${g.family}`).toBe(true);
+      expect(firstFamily(g.family), `${key} família`).toBe(t.family === 'mono' ? 'JetBrains Mono' : 'Hanken Grotesk Variable');
       expect(g.transform, `${key} caixa`).toBe(t.textTransform ?? 'none');
     }
   });

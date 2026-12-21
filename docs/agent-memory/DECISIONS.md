@@ -332,3 +332,42 @@ Para as próximas subrodadas, sem antecipar: H.2 experimenta pulsos simultâneos
 ## 2026-12-21: encerramento da 10.5H e da 10.5H.H
 
 O proprietário aprovou o encerramento técnico da 10.5H, com as limitações registradas (itens 1 a 23 acima), no commit local `56af079`. A 10.5H.H fica encerrada por transferência, sem homologação visual: a homologação das animações acontece depois da implementação completa e da validação em aparelhos físicos (10.6). O A7 vai para a HV.04, a HV.08 e a HV.13. Critérios, pendências e limitações preservados em `docs/HOMOLOGACAO_VISUAL_FINAL.md` ("Pendências trazidas da 10.5H.H").
+
+## 2026-12-21: 10.5I, plano e 10.5I.1 (navegadores)
+
+Decisões do proprietário:
+1. `@axe-core/playwright` 4.14.1 aprovado como dependência de desenvolvimento para a I.2, depois de conferir versão, licença, integridade e transitivas. Não instalado na I.1.
+2. `make validate-browsers`, separado do `make validate` e obrigatório ao fim de cada subrodada.
+3. P4: ao trocar o idioma, preservar a posição do bloco em leitura, com foco, cases, URL e estados (I.3).
+4. A10: controles comuns inteiros à vista; moldura maior que a janela pode ficar em parte coberta, com indicador perceptível e navegação funcional (I.2).
+5. Foco por mouse segue o navegador; quem passa ao teclado precisa ver o indicador. Investigar antes de alterar.
+6. P5: só a preparação da análise, na I.5.
+7. Header no carregamento interrompido: diagnosticar e apresentar a solução antes de implementar.
+8. 10.5I.H só como aceite técnico; critérios visuais nas HV.
+
+I.1, classificação das 38 falhas da suíte (25 no Firefox, 13 no WebKit), nenhuma verificação retirada:
+
+| Causa | Firefox | WebKit | Tipo | Tratamento |
+|---|---|---|---|---|
+| Fonte ampliada pelo protocolo do Chrome (`text-resize`) | 10 | 10 | específico do Chromium | preferência real no Firefox; simulação no WebKit, com geometria idêntica à real quando aplicada no Chrome |
+| Aspas no nome da fonte (`foundation`, `technical-page`) | 3 | 3 | medição | primeira família comparada por igualdade |
+| Fonte em 1/60 px (`skills`) | 3 | 0 | medição | valor exato que o Firefox deve produzir, sem tolerância |
+| `document.fonts.ready` sem JavaScript (`reveal`, `sections`) | 3 | 0 | limite da ferramenta | leitura do estado das fontes |
+| Contorno somado à caixa do SVG (`pipeline`) | 1 | 0 | medição | geometria do desenho, nos três navegadores |
+| Zero negativo (`contact`) | 1 | 0 | medição | normalizado |
+| Imagem preguiçosa pedida mais perto da tela (`work`) | 1 | 0 | diferença legítima | rolar até a imagem só no Firefox |
+| Menu pelo mouse e Enter (`contact`, `sections`) | 2 | 0 | real (REAL-1) | caminho só de teclado e caminho misto em testes separados |
+| Seção de destino oculta (`header`) | 1 | 0 | real (REAL-2) | sintoma registrado |
+
+Além delas, um teste da rolagem com movimento reduzido (`hero`) passava ou falhava no Firefox conforme o momento: exigia o salto já no quadro seguinte ao clique, e o Firefox navega de forma assíncrona. Agora exige que não haja posição intermediária em 40 quadros, nos três; o quadro seguinte continua exigido no Chrome e no WebKit. O teste de troca de densidade, antes só do Chrome, roda nos outros por simulação, e o de deslocamento da grade ganhou uma verificação que não depende do Chrome.
+
+Comportamentos reais do Firefox, sem correção na I.1 (seis testes de `header.spec.mjs` com o sintoma registrado por `knownFailure`, a decidir na I.2):
+- **REAL-1:** menu aberto com o mouse e Enter sem nenhum Tab: a seção recebe o foco sem indicador. Com um Tab antes, o indicador aparece nos três navegadores.
+- **REAL-2:** destino oculto: o foco vai ao botão de menu e a navegação nativa o retira em seguida. O site não tem seção oculta.
+- **REAL-3** (novo; a suíte não o cobria): até 860 px, depois de ir pelo menu a uma seção sem controles (Sobre e Competências), o Tab volta ao começo da página. Afeta quem usa só o teclado. Pela navegação do desktop não acontece.
+- **REAL-4** (Chrome; achado ao fechar a I.1): o site foca a seção outra vez logo depois do foco nativo; um Tab entre os dois é desfeito (23 de 120 com Tab imediato; 0 de 120 sem o foco extra). O teste espera esse segundo foco; a espera sai quando a causa for corrigida na I.2.1.
+- REAL-2 e REAL-3 têm a mesma causa provável: `SiteHeader.astro` move o foco (`setTimeout` de 0) antes de o Firefox terminar a navegação por fragmento; numa cópia do build, esperar 150 ms resolveu os dois. A REAL-1 sumiu numa cópia com `focusVisible`, que não pode valer para quem usa só o mouse. São pistas, não a correção.
+
+Prova de detecção: 17 defeitos propositais em cópias do `dist/` fora do repositório, todos acusados pelos testes correspondentes em Firefox e WebKit; os testes de falha conhecida acusaram quando o defeito sumiu.
+
+Revisão independente da I.1 (sem achado crítico ou alto), aplicado: só o sintoma de cada falha real é aceito, com pré-condições valendo também no Firefox (antes, `test.fail` aceitaria qualquer falha); na revisão complementar, o sintoma passou a ser medido antes, para que erro de seletor ou de página não conte como falha conhecida, e o resumo passou a mostrar o total por navegador; testes interrompidos contados como não executados; tolerância do teste de 12 larguras da grade reduzida de 0,01 para 0,001 px (a rolagem no Firefox muda até 0,00006 px); resumo sem "OK" quando há falha conhecida. Não aplicado: comparar a lista inteira de fontes, porque o teste original também só conferia a primeira, e agora por igualdade. A suíte de Firefox e WebKit usa 3 processos; o teste de rolagem corrigido passou 30 de 30 vezes nessa carga.

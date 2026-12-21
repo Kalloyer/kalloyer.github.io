@@ -145,8 +145,13 @@ test.describe('layout nas 7 larguras x 2 temas x 2 idiomas', () => {
     await open(page);
     const m = await page.evaluate(() => {
       const svg = document.querySelector('.pipeline__svg--full');
-      const r = (el) => el.getBoundingClientRect();
-      const box = r(svg);
+      const box = svg.getBoundingClientRect();
+      // Geometria do desenho, sem o contorno: o Firefox soma o contorno ao getBoundingClientRect do SVG.
+      const r = (el) => {
+        const b = el.getBBox();
+        const m = el.getScreenCTM();
+        return { x: m.e + b.x * m.a, width: b.width * m.a };
+      };
       const core = r(svg.querySelector('.pipe-node--core rect'));
       const first = r(svg.querySelector('.pipe-node rect'));
       return { x: box.x, w: box.width, core: core.width, node: first.width, nodeX: first.x - box.x };

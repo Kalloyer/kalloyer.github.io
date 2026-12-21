@@ -5,10 +5,10 @@ NODE   := ./scripts/with-node.sh
 DEVCTL := ./scripts/devctl.sh
 
 .DEFAULT_GOAL := help
-.PHONY: help setup up down restart status logs check build test test-run validate preview preview-down
+.PHONY: help setup up down restart status logs check build test test-run validate validate-browsers preview preview-down
 
 help: ## Lista os comandos
-	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-13s %s\n", $$1, $$2}'
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-18s %s\n", $$1, $$2}'
 
 setup: ## Instala as dependências exatamente como o package-lock.json (npm ci)
 	@$(NODE) npm ci
@@ -50,6 +50,9 @@ validate: ## Validação consolidada: check, build, testes, auditoria npm, shell
 		if command -v shellcheck >/dev/null 2>&1; then shellcheck scripts/*.sh || exit 1; else echo "shellcheck ausente: apenas bash -n"; fi
 	@echo "== 6/6 git diff --check"; if git rev-parse --git-dir >/dev/null 2>&1; then git diff --check && git diff --cached --check; else echo "fora de um repositório Git: ignorado"; fi
 	@if [ -n "$$RESTRICTED_TERMS_FILE" ]; then echo "validate: OK"; else echo "validate: OK (SEM varredura de termos restritos: defina RESTRICTED_TERMS_FILE antes de versionar)"; fi
+
+validate-browsers: build ## Gera o build e roda a suíte em Firefox e WebKit (ao fim de cada subrodada, além do validate)
+	@$(NODE) npm run test:browsers; rc=$$?; rm -rf -- /tmp/kalloyer-playwright-browsers; exit $$rc
 
 preview: build ## Gera o build e serve o dist/ em http://127.0.0.1:4177/ (segundo plano)
 	@$(DEVCTL) preview up

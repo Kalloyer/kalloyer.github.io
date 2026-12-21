@@ -1385,7 +1385,7 @@
         "origin": "lista da 10.3C",
         "adjustment": "Revalidar todas as resoluções com Hanken Grotesk real (protótipo usou Inter); primeira conferência visual no hero.",
         "implementationRound": "10.5I (verificação inicial em 10.5B)",
-        "humanApproval": "10.5I.H e HV.02",
+        "humanApproval": "HV.02 e HV.09 (visual); 10.5I.H (aceite técnico)",
         "transfer": "conferência inicial da 10.5B.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
         "status": "pendente-implementacao",
         "initialCheck": "10.5B.2 (2026-12-20): hero nas 7 larguras e nos dois idiomas comparado com as capturas; quebras iguais em 320, 1024, 1440 e 1920 (PT) e 1440 (EN), exceto o cargo a 390 (protótipo em duas linhas) e a descrição a 1024 e 1440 (uma a duas palavras de diferença no fim da primeira linha); ritmo vertical a até 9px do protótipo."
@@ -1395,7 +1395,7 @@
         "origin": "lista da 10.3C",
         "adjustment": "Manter consistência visual entre as etiquetas de tecnologia (até a 10.5E, cinco com ícone e as demais em texto; desde a 10.5E.R1, todas com ícone genérico do Lucide).",
         "implementationRound": "10.5D (cases) e 10.5I",
-        "humanApproval": "HV.06 (cases) e 10.5I.H",
+        "humanApproval": "HV.06 e HV.07 (visual); 10.5I.H (aceite técnico)",
         "transfer": "10.5D.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
         "implementedIn": "10.5D (cases), 10.5E (Competências) e 10.5E.R1 (ícones genéricos em todas as etiquetas)",
         "implementation": "Etiquetas com a mesma altura, borda e preenchimento em cada seção (cases: chipPadding; Competências: layout.skillRow.chipPadding, 0,72rem); desde a 10.5E.R1 todas têm ícone genérico do Lucide de 14 px, o mesmo para a mesma tecnologia nas duas seções; Analytics Assistant com tecnologias em frase; revisão integrada na 10.5I.",
@@ -1435,6 +1435,7 @@
         "id": "A10",
         "origin": "identificado na consolidação 10.3C",
         "adjustment": "Provar que o header fixo não cobre elemento focado por Tab (AC-N5); não foi testado em todas as seções.",
+        "decision": "2026-12-21: controles comuns integralmente visíveis; moldura maior que a janela pode ficar em parte coberta, com indicador de foco perceptível e navegação funcional.",
         "implementationRound": "10.5I",
         "humanApproval": "10.5I.H",
         "status": "pendente-implementacao"

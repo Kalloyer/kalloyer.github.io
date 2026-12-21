@@ -1,6 +1,6 @@
 # Homologação visual humana final (HV)
 
-Etapa do roadmap do proprietário, incluída em 2026-12-20. Acontece depois da implementação completa do site e antes do deploy da 10.7. Vem depois da 10.6 (dispositivos físicos), por decisão do proprietário de 2026-12-21. Em 2026-12-21 o proprietário aprovou visualmente a identidade geral e a composição do portfólio completo, incluindo o currículo; essa aprovação não substitui as subetapas abaixo. Não substitui as homologações intermediárias (10.5I.H, 10.6.H, 10.7.H e 10.9.H; a 10.5B.H e a 10.5D.H foram encerradas por transferência em 2026-12-20, e a 10.5H.H, em 2026-12-21), que continuam valendo. Só o proprietário homologa, e testes automatizados não substituem a avaliação visual.
+Etapa do roadmap do proprietário, incluída em 2026-12-20. Acontece depois da implementação completa do site e antes do deploy da 10.7. Vem depois da 10.6 (dispositivos físicos), por decisão do proprietário de 2026-12-21. Em 2026-12-21 o proprietário aprovou visualmente a identidade geral e a composição do portfólio completo, incluindo o currículo; essa aprovação não substitui as subetapas abaixo. Não substitui as homologações intermediárias (10.5I.H, 10.6.H, 10.7.H e 10.9.H; a 10.5B.H e a 10.5D.H foram encerradas por transferência em 2026-12-20, e a 10.5H.H, em 2026-12-21), que continuam valendo. A 10.5I.H é só o aceite técnico da validação integrada: seus critérios visuais foram transferidos para as subetapas abaixo em 2026-12-21. Só o proprietário homologa, e testes automatizados não substituem a avaliação visual.
 
 ## Subetapas
 
@@ -48,7 +48,7 @@ Composição geral do header, do hero e do pipeline aprovada visualmente pelo pr
 |---|---|---|
 | A1: tom `pipelineInactive` (`#838E92`) no claro; a rota ativa em ciano tem contraste menor que as conexões inativas | Implementado, não homologado | HV.04 e HV.08 |
 | A13: tokens de espaçamento fora da escala, inclusive os acrescentados na 10.5B (20, 36, 40, 80 e 28 px) e o 40 px com origem provável em `heroRowGap` | Implementado, não homologado; decisão definitiva dos 40 px pendente | HV.02 |
-| A5: conferência inicial do hero com Hanken Grotesk (cargo, descrição, ritmo vertical) | Conferência inicial feita; revalidação completa na 10.5I | 10.5I.H e HV.02 |
+| A5: conferência inicial do hero com Hanken Grotesk (cargo, descrição, ritmo vertical) | Conferência inicial feita; revalidação completa na 10.5I | HV.02 e HV.09 (visual transferido da 10.5I.H) |
 | A9: navegação sem JavaScript até 860 px (lista visível, também no layout de recuperação) | Implementado e testado, não homologado | HV.03 e HV.13 |
 | A7: valores inferidos de movimento (direção e escala da entrada do K, divisor, escala de entrada dos nós, pulsos de 0,7 s, cerca de 9,6 s no total, reinício ao cruzar 760 px) | Implementado, não homologado | HV.04 (transferido da 10.5H.H) |
 
@@ -91,7 +91,7 @@ Projetos e cases implementados na 10.5D e na rodada complementar 10.5D.R1, a par
 | Dica nas telas ampliadas que transbordam (10.5D.R1, chave `img.scroll.hint.image`) | Implementado, não homologado | HV.06, HV.09, HV.12 e HV.13 |
 | A3: "Reduzir imagem" junto ao ícone, com `aria-expanded` | Implementado, não homologado (transferido da 10.5D.H) | HV.06 e HV.13 |
 | A4: "Recolher detalhes" ao final dos quatro cases | Implementado, não homologado (transferido da 10.5D.H) | HV.06 e HV.13 |
-| A6: etiquetas com e sem ícone nos cases (desde a 10.5E.R1, todas com ícone genérico) | Implementado nos cases, não homologado (transferido da 10.5D.H); Competências na 10.5E (ver abaixo) | HV.06 e 10.5I.H |
+| A6: etiquetas com e sem ícone nos cases (desde a 10.5E.R1, todas com ícone genérico) | Implementado nos cases, não homologado (transferido da 10.5D.H); Competências na 10.5E (ver abaixo) | HV.06 (visual transferido da 10.5I.H) |
 | Composição dos cartões e dos detalhes (grade dos pares, ícones, figuras, molduras) nos dois temas, idiomas e larguras | Implementado, não homologado (transferido da 10.5D.H) | HV.06, HV.08, HV.09, HV.10, HV.11 e HV.12 |
 | A13: `caseGapCompact`, `casePaddingCompact` e `caseBlockGap`, medidos; `caseLimitPaddingX`, `caseFigurePadding` e `chipPadding`, inferidos | Implementado, não homologado | HV.02 |
 | A7: altura animada dos cases (400 ms), ícone do cartão subindo 4 px com brilho, transição da borda, giro dos chevrons, revelação dos cases | Implementado, não homologado | HV.04 (transferido da 10.5H.H) |
@@ -117,7 +117,7 @@ Competências técnicas implementadas na 10.5E a partir das capturas homologadas
 | Ícones Lucide das categorias (`layers-2`, `network`, `code-xml`, `box`, `sun`), escolhidos pelo proprietário como equivalentes aos dos mockups; o de Automation repete o sol do botão de tema | Implementado, não homologado | HV.07 e HV.13 |
 | A13: `skillRowPaddingY` (28 px, medido; cerca de 26 px abaixo das etiquetas na captura) | Implementado, não homologado | HV.02 |
 | Nome da categoria a 1,125rem, peso 600, linha 1,3; etiquetas com preenchimento de 4 px 8 px; 12 px entre o texto e as etiquetas (cerca de 14 px na captura) | Medidos, não homologados | HV.02 |
-| A6: etiquetas de Competências (desde a 10.5E.R1, todas com ícone genérico) | Implementado, não homologado | 10.5I.H e HV.07 |
+| A6: etiquetas de Competências (desde a 10.5E.R1, todas com ícone genérico) | Implementado, não homologado | HV.07 (visual transferido da 10.5I.H) |
 | Composição nos dois temas, idiomas e larguras | Implementado, não homologado | HV.07, HV.08, HV.09, HV.10, HV.11 e HV.12 |
 | A7: revelação da introdução e de cada categoria | Implementado, não homologado | HV.04 (transferido da 10.5H.H) |
 
@@ -135,7 +135,7 @@ Padronização dos ícones de tecnologia aprovada pelo proprietário em 2026-12-
 |---|---|---|
 | Os 22 ícones genéricos escolhidos (legibilidade a 14 px, adequação semântica, ausência de semelhança com logotipos) | Implementado, não homologado | HV.06, HV.07 e HV.13 |
 | Traço de 1,5 px que não escala a 14 px (mais encorpado que o padrão do Lucide nessa medida), na cor do texto da etiqueta | Implementado, não homologado | HV.02 e HV.07 |
-| A6: todas as etiquetas com ícone; nos cases, a etiqueta mais larga muda a quebra das linhas em relação às capturas | Implementado, não homologado | HV.06, HV.07 e 10.5I.H |
+| A6: todas as etiquetas com ícone; nos cases, a etiqueta mais larga muda a quebra das linhas em relação às capturas | Implementado, não homologado | HV.06 e HV.07 (visual transferido da 10.5I.H) |
 | Ícones de marca retirados (FastAPI, TypeScript e MCP) e diferença em relação às capturas da 10.3B | Implementado, não homologado | HV.06 e HV.07 |
 
 ## Pendências trazidas da 10.5F
@@ -150,7 +150,7 @@ Contato e rodapé implementados em 2026-12-21, sem homologação visual. Valores
 | Faixa clara diagonal do Contato (base de 360 px), aproximação da captura | Implementado, não homologado | HV.07 e HV.08 |
 | Filete do rodapé com degrau suave de 13 px, entre 72% e 78% do comprimento; ausente até 760 px | Implementado, não homologado | HV.07 |
 | Direitos em uma linha a 768 px (a captura quebra em duas), por decisão do proprietário | Divergência aprovada, não homologada no resultado | HV.07 e HV.11 |
-| Quebras de linha da frase e da nota com a Hanken Grotesk; em EN não há captura de desktop | Implementado, não homologado | HV.02, HV.09 e 10.5I.H |
+| Quebras de linha da frase e da nota com a Hanken Grotesk; em EN não há captura de desktop | Implementado, não homologado | HV.02 e HV.09 (visual transferido da 10.5I.H) |
 | Revelação da frase e dos botões ao rolar | Implementado, não homologado | HV.13 (transferido da 10.5H.H) |
 
 Limitação de navegação transferida para a HV.12 por decisão do proprietário (2026-12-21): na carga direta de `#contact` a 390 px, a troca da fonte de reserva pela definitiva encolhe a página depois do alinhamento e, com a ancoragem de rolagem do Chrome, ela às vezes para 87 px antes do fim. `overflow-anchor: none` na página inteira eliminou o efeito nas medições, mas foi recusado; a HV.12 busca uma solução localizada e sem regressões. O título fica à vista e Contato fica ativo.

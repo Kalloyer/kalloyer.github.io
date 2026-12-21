@@ -318,17 +318,27 @@ test.describe('foco (D4) e rolagem suave (D1)', () => {
     expect(await page.evaluate(() => document.documentElement.style.scrollBehavior)).toBe('smooth');
   });
 
-  test('com movimento reduzido a rolagem é instantânea', async ({ page }) => {
+  test('com movimento reduzido a rolagem é instantânea', async ({ page, browserName }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
-    // Com movimento reduzido o salto é imediato: já no quadro seguinte ao clique.
-    const after = await page.evaluate(async () => {
+    // Um só salto, sem posição intermediária em nenhum quadro. O Firefox navega de forma
+    // assíncrona, então nele o salto pode não estar pronto já no quadro seguinte ao clique.
+    const frames = await page.evaluate(async () => {
+      const read = () => Math.round(document.getElementById('work').getBoundingClientRect().top);
+      const out = [[document.documentElement.style.scrollBehavior, read()]];
       document.querySelector('.hero .btn--primary').click();
-      await new Promise((r) => requestAnimationFrame(r));
-      return [document.documentElement.style.scrollBehavior, Math.round(document.getElementById('work').getBoundingClientRect().top)];
+      for (let i = 0; i < 40; i += 1) {
+        await new Promise((r) => requestAnimationFrame(r));
+        out.push([document.documentElement.style.scrollBehavior, read()]);
+      }
+      return out;
     });
-    expect(after).toEqual(['', 80]);
+    const start = frames[0][1];
+    expect(start).toBeGreaterThan(80);
+    expect(frames.every(([behavior]) => behavior === '')).toBe(true);
+    expect([...new Set(frames.map(([, top]) => top))]).toEqual([start, 80]);
+    if (browserName !== 'firefox') expect(frames[1]).toEqual(['', 80]);
   });
 });
 

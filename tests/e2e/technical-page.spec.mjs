@@ -3,6 +3,7 @@
 // temporário; header e hero têm testes próprios (header.spec.mjs, hero.spec.mjs).
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
+import { firstFamily } from '../helpers/engines.mjs';
 
 const ORIGIN = 'http://127.0.0.1:4178';
 const VIEWPORTS = [
@@ -121,8 +122,8 @@ test.describe('fontes auto-hospedadas e ícones', () => {
       sans: getComputedStyle(document.querySelector('h1')).fontFamily,
       mono: getComputedStyle(document.querySelector('.hero__stack')).fontFamily,
     }));
-    expect(families.sans.startsWith('"Hanken Grotesk Variable"')).toBe(true);
-    expect(families.mono.startsWith('"JetBrains Mono"')).toBe(true);
+    expect(firstFamily(families.sans)).toBe('Hanken Grotesk Variable');
+    expect(firstFamily(families.mono)).toBe('JetBrains Mono');
   });
 
   test('a fonte de texto cobre os caracteres de PT-BR e EN-US', async ({ page }) => {
