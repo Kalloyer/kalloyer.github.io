@@ -68,6 +68,12 @@ const langs = ['pt', 'en'] as const;
           }
         </div>
       </div>
+      {
+        /* Grade que reage ao cursor (10.5H.3, src/scripts/hero-grid.ts); em repouso vale a do CSS.
+           Fica depois do texto e antes do pipeline: pintado antes do texto, o canvas faria o
+           navegador trocar a suavização das letras a cada interação. */
+      }
+      <canvas class="hero__dots" data-hero-grid aria-hidden="true" />
       <div class="hero__pipeline">
         <Pipeline />
       </div>
@@ -84,11 +90,13 @@ const langs = ['pt', 'en'] as const;
     /* --header-cover (global.css): altura do header fixo, zero quando ele está no fluxo. */
     padding-top: calc(var(--header-cover) + var(--space-hero-padding-top));
     padding-bottom: var(--space-hero-padding-bottom);
-    /* Centro da máscara da grade: a região do pipeline em cada faixa do layout. */
-    --dots-mask: radial-gradient(ellipse 62% 66% at 76% 40%, #000 0, rgb(0 0 0 / 0.55) 45%, transparent 100%);
+    /* Raios e centro da máscara da grade: a região do pipeline em cada faixa do layout. O script
+       da grade lê os dois valores. */
+    --dots-mask-size: 62% 66%;
+    --dots-mask-at: 76% 40%;
   }
   /*
-   * Decoração do hero (DESIGN.md 9; color.*.dots e sheen), atrás do conteúdo e estática:
+   * Decoração do hero (DESIGN.md 9; color.*.dots e sheen), atrás do conteúdo; em repouso, estática:
    * grade pontilhada de 28px com máscara elíptica e faixa diagonal (cerca de 18 graus da
    * vertical, a partir de 73% da largura no topo), medidas nas capturas homologadas.
    */
@@ -103,7 +111,27 @@ const langs = ['pt', 'en'] as const;
     inset: 0;
     background-image: radial-gradient(circle at center, var(--c-dots) 1px, transparent 1.5px);
     background-size: 28px 28px;
-    mask-image: var(--dots-mask);
+    mask-image: radial-gradient(
+      ellipse var(--dots-mask-size) at var(--dots-mask-at),
+      #000 0,
+      rgb(0 0 0 / 0.55) 45%,
+      transparent 100%
+    );
+  }
+  /* Posição e tamanho do hero inteiro, dados pelo script. */
+  .hero__dots {
+    position: absolute;
+    display: none;
+    pointer-events: none;
+  }
+  @media screen {
+    .hero[data-grid-active] .hero__dots {
+      display: block;
+    }
+    /* No logo e no texto, a grade continua a do CSS, parada: nada se move atrás das letras. */
+    .hero[data-grid-active]::before {
+      clip-path: inset(0 calc(100% - var(--still-right)) calc(100% - var(--still-bottom)) 0);
+    }
   }
   .hero::after {
     top: 0;
@@ -123,6 +151,8 @@ const langs = ['pt', 'en'] as const;
     min-width: 0;
   }
   .hero__inner {
+    /* Origem das medidas do canvas da grade. */
+    position: relative;
     container: hero / inline-size;
   }
   /* layout.hero.columns: logo, divisor, texto e pipeline. */
@@ -183,7 +213,8 @@ const langs = ['pt', 'en'] as const;
 
   @media (max-width: 79.9375em) {
     .hero {
-      --dots-mask: radial-gradient(ellipse 60% 60% at 70% 72%, #000 0, rgb(0 0 0 / 0.55) 45%, transparent 100%);
+      --dots-mask-size: 60% 60%;
+      --dots-mask-at: 70% 72%;
     }
     .hero__grid {
       grid-template-columns: var(--hero-logo-width) 1px minmax(0, 1fr);
@@ -220,7 +251,8 @@ const langs = ['pt', 'en'] as const;
     .hero {
       padding-top: calc(var(--header-cover) + var(--space-hero-padding-top-compact));
       padding-bottom: var(--space-hero-padding-bottom-compact);
-      --dots-mask: radial-gradient(ellipse 80% 45% at 50% 78%, #000 0, rgb(0 0 0 / 0.55) 45%, transparent 100%);
+      --dots-mask-size: 80% 45%;
+      --dots-mask-at: 50% 78%;
     }
     .hero__grid {
       grid-template-columns: minmax(0, 1fr);

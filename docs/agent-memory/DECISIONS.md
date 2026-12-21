@@ -294,4 +294,21 @@ Revisão independente da 10.5G (sem achado bloqueante ou alto), aplicado: hero c
 | 390 px | pausado | 60 | 2,5% | 10,2% |
 | 390 px | fora da janela | 60 | 2,4% | 8,5% |
 
-Para as próximas subrodadas, sem antecipar: H.2 experimenta pulsos simultâneos e alternados, com fluxo contínuo natural e controle de pausa; H.3 afasta suavemente os pontos próximos ao cursor, com iluminação ciano localizada e discreta; H.4 cuida de integração, desempenho e acessibilidade. A H.2 foi autorizada em 2026-12-21; a H.3 também, depois do commit da H.2; a H.4 depende de autorização.
+12. H.3, escolhas do proprietário (2026-12-21): a luz ciano fica só nos pontos, sem halo no fundo; a pausa do pipeline para também a grade. Raio de 120 px e afastamento de até 6 px são valores iniciais, sujeitos à validação visual.
+13. H.3, implementação (sem dependências): a grade do CSS continua sendo a do repouso e o fallback; um canvas a substitui só enquanto há ponto fora do lugar, e `requestAnimationFrame` só é pedido enquanto algum se move. `devicePixelRatio` até 2. A máscara é aplicada ponto a ponto no canvas, com os raios e o centro lidos do CSS (`--dots-mask-size`, `--dots-mask-at`): como máscara do CSS sobre o canvas, custava cerca de 25 pontos de CPU a mais. O canvas fica depois do texto no HTML: antes dele, o Chrome trocava a suavização das letras a cada interação. Por isso a grade não reage atrás do logo e do texto.
+14. H.3, consumo (mesmo ambiente e método do item 11, 1440 px, amostras de 3,5 s; mouse em movimento contínuo, o pior caso). Sem deslocamento de layout em nenhum caso; na H.2, com o mouse em movimento e o pipeline ativo, 36,2%.
+
+| Estado | Quadros/s | Thread principal | CPU |
+|---|---|---|---|
+| tudo em repouso | 60 | 2,0% | 7,7% |
+| só o pipeline | 60 | 5,2% | 33,4% |
+| só a grade, com o mouse em movimento | 60 | 12,0% | 49,8% |
+| pipeline e grade | 60 | 14,6% | 67,6% |
+| pipeline e grade, densidade 2 | 60 | 22,7% | 89,6% |
+| pipeline e grade, 1920 px | 60 | 17,1% | 75,8% |
+
+15. H.3, revisão independente (sem achado crítico ou alto), aplicado: comparação automática do canvas com a grade do CSS em densidade 1 e 2, inclusive na borda da área parada; retorno à grade do CSS se faltar a máscara ou se o contexto do canvas se perder (não testado em navegador); densidade relida ao trocar de monitor; toque em aparelho híbrido não apaga a reação ao mouse. Fica registrado: ao pausar, os pontos voltam ao lugar aos poucos (cerca de 1 s), enquanto os pulsos congelam; caneta não aciona a grade.
+
+16. H.3, resultado técnico aprovado pelo proprietário (2026-12-21), com as áreas paradas atrás do logo e do texto e as limitações registradas: medições só no Chrome com renderização por software (repetidas na versão final: 68 a 70% com pipeline e grade juntos, 90% em densidade 2); falta medir com placa de vídeo, em Firefox e em Safari; recuperação do contexto do canvas não testada em navegador.
+
+Para as próximas subrodadas, sem antecipar: H.2 experimenta pulsos simultâneos e alternados, com fluxo contínuo natural e controle de pausa; H.3 afasta suavemente os pontos próximos ao cursor, com iluminação ciano localizada e discreta; H.4 cuida de integração, desempenho e acessibilidade. A H.2, a H.3 e a H.4 foram autorizadas em 2026-12-21.

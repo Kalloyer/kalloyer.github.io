@@ -1,0 +1,318 @@
+// 10.5H.3: grade do hero que reage ao cursor (DESIGN.md 6, 7 e 9; A7).
+import { test, expect } from '@playwright/test';
+
+const ORIGIN = 'http://127.0.0.1:4178';
+const VIEWPORTS = [[320, 720], [360, 800], [390, 844], [430, 932], [760, 1024], [761, 1024], [768, 1024], [1024, 768], [1279, 900], [1280, 900], [1440, 900], [1920, 1080]];
+
+async function open(page, { lang = 'pt', theme = 'dark' } = {}) {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.route('**/*', (route) => (route.request().url().startsWith(ORIGIN) ? route.continue() : route.abort()));
+  await page.addInitScript(([l, t]) => {
+    localStorage.setItem('kr-lang', l);
+    localStorage.setItem('kr-theme', t);
+    // Quadros pedidos pela página (as animações do CSS não passam por aqui).
+    window.frames_ = 0;
+    const native = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (f) => { window.frames_ += 1; return native(f); };
+  }, [lang, theme]);
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+}
+
+const isActive = (page) => page.evaluate(() => document.querySelector('.hero').hasAttribute('data-grid-active'));
+const expectActive = (page, value) => expect.poll(() => isActive(page)).toBe(value);
+
+/** Põe o cursor no pipeline, 40px abaixo do topo dele, e devolve a posição em relação ao hero. */
+async function hover(page) {
+  await page.locator('.pipeline-box').evaluate((e) => window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - 200, behavior: 'instant' }));
+  const at = await page.evaluate(() => {
+    const p = document.querySelector('.pipeline-box').getBoundingClientRect();
+    const h = document.querySelector('.hero').getBoundingClientRect();
+    const x = Math.round(p.left + p.width / 2);
+    const y = Math.round(p.top + 40);
+    return { x, y, px: x - h.left, py: y - h.top };
+  });
+  await page.mouse.move(at.x - 4, at.y);
+  await page.mouse.move(at.x, at.y);
+  return at;
+}
+
+/** Espera a página parar de pedir quadros. */
+async function settle(page) {
+  await expect.poll(async () => {
+    const before = await page.evaluate(() => window.frames_);
+    await page.waitForTimeout(150);
+    return (await page.evaluate(() => window.frames_)) - before;
+  }).toBe(0);
+}
+
+/** Centro e cor de cada ponto desenhado no canvas, por célula de 28px. */
+const dots = (page) => page.evaluate(() => {
+  const c = document.querySelector('[data-hero-grid]');
+  const ratio = c.width / c.getBoundingClientRect().width;
+  const { data } = c.getContext('2d').getImageData(0, 0, c.width, c.height);
+  const cells = new Map();
+  for (let i = 0; i < data.length; i += 4) {
+    const a = data[i + 3];
+    if (!a) continue;
+    const x = ((i / 4) % c.width + 0.5) / ratio;
+    const y = (Math.floor(i / 4 / c.width) + 0.5) / ratio;
+    const key = `${Math.floor(x / 28)},${Math.floor(y / 28)}`;
+    const d = cells.get(key) ?? { a: 0, x: 0, y: 0, r: 0, b: 0, cx: (Math.floor(x / 28) + 0.5) * 28, cy: (Math.floor(y / 28) + 0.5) * 28 };
+    d.a += a; d.x += a * x; d.y += a * y; d.r += a * data[i]; d.b += a * data[i + 2];
+    cells.set(key, d);
+  }
+  // Pontos quase apagados pela máscara não dão centro confiável.
+  return [...cells.values()].filter((d) => d.a > 60).map((d) => ({ cx: d.cx, cy: d.cy, dx: d.x / d.a - d.cx, dy: d.y / d.a - d.cy, blue: (d.b - d.r) / d.a }));
+});
+
+/** Valores de cor que diferem mais que o limite entre duas capturas. */
+const changedValues = (page, before, after, limit) => page.evaluate(async ([images, max]) => {
+  const [a, b] = await Promise.all(images.map(async (src) => {
+    const i = new Image();
+    i.src = `data:image/png;base64,${src}`;
+    await i.decode();
+    const c = new OffscreenCanvas(i.width, i.height).getContext('2d');
+    c.drawImage(i, 0, 0);
+    return c.getImageData(0, 0, i.width, i.height).data;
+  }));
+  return a.reduce((n, v, k) => n + (Math.abs(v - b[k]) > max), 0);
+}, [[before.toString('base64'), after.toString('base64')], limit]);
+
+test('em repouso vale a grade do CSS e nada é processado', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page);
+  await page.waitForTimeout(500);
+  const before = await page.evaluate(() => window.frames_);
+  await page.waitForTimeout(800);
+  expect(await page.evaluate(() => window.frames_)).toBe(before);
+  expect(await isActive(page)).toBe(false);
+  await expect(page.locator('[data-hero-grid]')).toBeHidden();
+  await expect(page.locator('[data-hero-grid]')).toHaveAttribute('aria-hidden', 'true');
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.hero'), '::before').clipPath)).toBe('none');
+});
+
+for (const theme of ['dark', 'light']) {
+  test(`${theme}: os pontos a até 120px se afastam até 6px, em ciano; os demais não mudam`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page, { theme });
+    const { px, py } = await hover(page);
+    await expectActive(page, true);
+    await settle(page); // cursor parado: nenhum quadro a mais
+    const list = await dots(page);
+    const near = [];
+    for (const d of list) {
+      const distance = Math.hypot(d.cx - px, d.cy - py);
+      const shift = Math.hypot(d.dx, d.dy);
+      expect(shift).toBeLessThan(6.3);
+      if (distance > 121) expect(shift, `ponto a ${distance}px`).toBeLessThan(0.3);
+      else near.push({ ...d, distance, shift, outward: d.dx * (d.cx - px) + d.dy * (d.cy - py) });
+    }
+    expect(near.length).toBeGreaterThan(40);
+    const close = near.filter((d) => d.distance > 14 && d.distance < 50);
+    for (const d of close) {
+      expect(d.shift).toBeGreaterThan(2.5);
+      expect(d.outward).toBeGreaterThan(0);
+      expect(d.blue).toBeGreaterThan(100);
+    }
+    expect(Math.max(...list.filter((d) => Math.hypot(d.cx - px, d.cy - py) > 121).map((d) => d.blue))).toBeLessThan(60);
+  });
+}
+
+for (const deviceScaleFactor of [1, 2]) {
+  test(`densidade ${deviceScaleFactor}: longe do cursor, o canvas é igual à grade do CSS, inclusive na borda da área parada`, async ({ browser }) => {
+    const context = await browser.newContext({ baseURL: ORIGIN, viewport: { width: 1440, height: 900 }, deviceScaleFactor });
+    const page = await context.newPage();
+    await open(page);
+    await page.waitForTimeout(1600);
+    // A primeira interação mede a área parada; as regiões ficam sobre as bordas dela, embaixo e à direita.
+    await hover(page);
+    await expectActive(page, true);
+    const [right, bottom, ratio] = await page.evaluate(() => {
+      const { style } = document.querySelector('.hero');
+      const c = document.querySelector('[data-hero-grid]');
+      return [parseFloat(style.getPropertyValue('--still-right')), parseFloat(style.getPropertyValue('--still-bottom')), c.width / c.getBoundingClientRect().width];
+    });
+    expect(ratio).toBe(deviceScaleFactor);
+    const clips = [{ x: right - 390, y: bottom - 28, width: 500, height: 112 }, { x: right - 18, y: 250, width: 40, height: 300 }];
+    await page.mouse.move(5, 895);
+    await expectActive(page, false);
+    const shots = () => Promise.all(clips.map((clip) => page.screenshot({ clip })));
+    const before = await shots();
+    await hover(page);
+    await expectActive(page, true);
+    await settle(page);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    const after = await shots();
+    for (const [i, shot] of before.entries()) expect(await changedValues(page, shot, after[i], 4), `região ${i}`).toBeLessThan(20);
+    expect(Math.max(...(await dots(page)).map((d) => Math.hypot(d.dx, d.dy)))).toBeLessThan(6.3);
+    await context.close();
+  });
+}
+
+test('sem a máscara no CSS, a grade do CSS continua valendo', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page);
+  await hover(page);
+  await expectActive(page, true);
+  await page.setViewportSize({ width: 1400, height: 900 }); // descarta as medidas
+  await expectActive(page, false);
+  await page.addStyleTag({ content: '.hero { --dots-mask-size: initial !important; }' });
+  await hover(page);
+  await settle(page);
+  expect(await isActive(page)).toBe(false);
+});
+
+test('sair do hero: os pontos voltam aos poucos, a grade do CSS reassume e o processamento para', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 700 });
+  await open(page);
+  await hover(page);
+  await expectActive(page, true);
+  await settle(page);
+  await page.locator('#about').scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollTo({ top: 300, behavior: 'instant' }));
+  await hover(page);
+  await settle(page);
+  const box = await page.locator('#about').boundingBox();
+  await page.mouse.move(700, Math.min(box.y + 30, 695));
+  expect(await isActive(page)).toBe(true); // ainda voltando
+  await expectActive(page, false);
+  await settle(page);
+});
+
+test('atrás do logo e do texto a grade não se move, e o texto é desenhado igual', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page);
+  await page.waitForTimeout(1600); // entrada do hero
+  const clip = await page.locator('.hero__text').boundingBox();
+  const before = await page.screenshot({ clip });
+  await hover(page);
+  await expectActive(page, true);
+  await settle(page);
+  const after = await page.screenshot({ clip });
+  expect(await page.evaluate(() => window.scrollY)).toBe(0); // mesma região nas duas capturas
+  const changed = await changedValues(page, before, after, 8);
+  expect(changed).toBeLessThan(60); // com o canvas atrás do texto, passa de 27 mil
+  const right = clip.x + clip.width;
+  const bottom = clip.y + clip.height;
+  expect((await dots(page)).filter((d) => d.cx < right && d.cy < bottom)).toEqual([]);
+});
+
+test('aba inativa, fora da janela, tema, tamanho e pausa devolvem a grade do CSS', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page);
+  const activate = async () => { await hover(page); await expectActive(page, true); };
+  const setHidden = (hidden) => page.evaluate((h) => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => h });
+    document.dispatchEvent(new Event('visibilitychange'));
+  }, hidden);
+
+  await activate();
+  await setHidden(true);
+  expect(await isActive(page)).toBe(false);
+  await settle(page);
+  await setHidden(false);
+
+  await activate();
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await expectActive(page, false);
+  await settle(page);
+
+  await activate();
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
+  await expectActive(page, false);
+  // As cores novas entram no próximo movimento: pontos em repouso com o cinza do tema claro.
+  await activate();
+  await settle(page);
+  const color = await page.evaluate(() => {
+    const c = document.querySelector('[data-hero-grid]');
+    const r = c.width / c.getBoundingClientRect().width;
+    return [...c.getContext('2d').getImageData(Math.round((28 * 48 + 14) * r), Math.round((28 * 9 + 14) * r), 1, 1).data];
+  });
+  expect(color[0]).toBeLessThan(40);
+  expect(color[3]).toBeGreaterThan(20);
+
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await expectActive(page, false);
+  await activate();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expectActive(page, false);
+
+  // A pausa do pipeline vale para o hero inteiro.
+  await activate();
+  await page.locator('[data-pipeline-toggle]').focus();
+  await page.keyboard.press('Enter');
+  await expectActive(page, false);
+  await hover(page);
+  await page.waitForTimeout(200);
+  expect(await isActive(page)).toBe(false);
+  await page.keyboard.press('Enter');
+  await activate();
+});
+
+test('movimento reduzido: não reage, nem quando a preferência muda com a grade ativa', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page);
+  await hover(page);
+  await expectActive(page, true);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expectActive(page, false);
+  await hover(page);
+  await page.waitForTimeout(200);
+  expect(await isActive(page)).toBe(false);
+  await settle(page);
+});
+
+test('toque: não reage', async ({ browser }) => {
+  const context = await browser.newContext({ baseURL: ORIGIN, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  await open(page);
+  const box = await page.locator('.pipeline-box').boundingBox();
+  await page.touchscreen.tap(box.x + box.width / 2, Math.min(box.y + 40, 800));
+  await page.waitForTimeout(200);
+  expect(await isActive(page)).toBe(false);
+  await context.close();
+});
+
+test('sem JavaScript: grade do CSS completa, sem canvas', async ({ browser }) => {
+  const context = await browser.newContext({ baseURL: ORIGIN, javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  await page.goto('/');
+  await page.mouse.move(1100, 250);
+  await expect(page.locator('[data-hero-grid]')).toBeHidden();
+  const grid = await page.evaluate(() => { const g = getComputedStyle(document.querySelector('.hero'), '::before'); return [g.backgroundSize, g.clipPath, g.visibility, g.backgroundImage.startsWith('radial-gradient'), g.maskImage.startsWith('radial-gradient')]; });
+  expect(grid).toEqual(['28px 28px', 'none', 'visible', true, true]);
+  await context.close();
+});
+
+for (const lang of ['pt', 'en']) {
+  for (const theme of ['dark', 'light']) {
+    test(`${lang}/${theme}: nas 12 larguras, o canvas cobre o hero sem mudar o layout nem os cliques`, async ({ page }) => {
+      await open(page, { lang, theme });
+      const layout = () => page.evaluate(() => {
+        const r = (s) => { const b = document.querySelector(s).getBoundingClientRect(); return [b.left, b.top + window.scrollY, b.width, b.height]; };
+        return { hero: r('.hero'), text: r('.hero__text'), pipeline: r('.pipeline-box'), overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      for (const [width, height] of VIEWPORTS) {
+        await page.setViewportSize({ width, height });
+        await page.mouse.move(0, 0);
+        await expectActive(page, false);
+        const before = await layout();
+        await hover(page);
+        await expectActive(page, true);
+        const after = await layout();
+        expect(after, `${width}px`).toEqual(before);
+        expect(after.overflow).toBe(0);
+        const fit = await page.evaluate(() => {
+          const c = document.querySelector('[data-hero-grid]').getBoundingClientRect();
+          const h = document.querySelector('.hero').getBoundingClientRect();
+          const button = document.querySelector('[data-pipeline-toggle]');
+          const b = button.getBoundingClientRect();
+          return { gap: Math.max(...['left', 'top', 'width', 'height'].map((k) => Math.abs(c[k] - h[k]))), clickable: b.bottom > window.innerHeight || button.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)) };
+        });
+        expect(fit.gap, `${width}px`).toBeLessThan(0.1);
+        expect(fit.clickable, `${width}px`).toBe(true);
+      }
+    });
+  }
+}
