@@ -261,15 +261,16 @@ test.describe('responsividade e integração (10.5E.3)', () => {
     await expect(page.locator('section#skills')).toBeFocused();
   });
 
-  test('revelação: introdução e cada categoria entram ao rolar; com movimento reduzido, visíveis desde o início', async ({ browser }) => {
+  test('revelação: divisor, título, introdução e cada categoria entram ao rolar; com movimento reduzido, visíveis desde o início', async ({ browser }) => {
     const motion = await browser.newContext({ reducedMotion: 'no-preference', viewport: { width: 1440, height: 900 } });
     const page = await motion.newPage();
     await open(page);
     const revealed = () => page.locator('#skills [data-reveal].is-revealed').count();
-    expect(await page.locator('#skills [data-reveal]').count()).toBe(6);
+    expect(await page.locator('#skills [data-reveal]').count()).toBe(9);
+    expect(await revealed()).toBe(0);
     await page.locator('#skills').scrollIntoViewIfNeeded();
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect.poll(revealed).toBe(6);
+    await expect.poll(revealed).toBe(9);
     await motion.close();
     const reduced = await browser.newContext({ reducedMotion: 'reduce' });
     const p2 = await reduced.newPage();

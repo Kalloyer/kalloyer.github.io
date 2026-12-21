@@ -199,6 +199,15 @@ const groupLabel = { individual: 'case.contrib.individual', guided: 'case.contri
     clip-path: polygon(0 0, calc(100% - var(--case-chamfer)) 0, 100% var(--case-chamfer), 100% 100%, 0 100%);
     transition: background-color var(--duration-base) var(--easing-out);
   }
+  /* A regra de [data-reveal] (global.css) substitui a transição acima: aqui valem as duas. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :global(html[data-js]) .case {
+      transition:
+        opacity var(--duration-entrance) var(--easing-out) var(--reveal-delay, 0ms),
+        transform var(--duration-entrance) var(--easing-out) var(--reveal-delay, 0ms),
+        background-color var(--duration-base) var(--easing-out);
+    }
+  }
   .case:hover,
   .case:focus-within,
   .case:has(> .case__surface > .case__details[open]) {

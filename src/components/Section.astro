@@ -5,7 +5,8 @@
 // conteúdo e sem filete. O conteúdo é um contêiner de consulta (sectionContent: 679 e 639px).
 // A seção recebe foco programático (tabindex="-1") e por isso leva o FocusFrame (10.5B.4.R1).
 // O slot "wide" (Projetos, 10.5D) fica abaixo da grade, na largura inteira do contêiner, como
-// nos mockups; fora da grade, o rótulo fixo não o acompanha.
+// nos mockups; fora da grade, o rótulo fixo não o acompanha. O divisor do topo e o rótulo são
+// revelados ao rolar, antes do conteúdo (10.5H.1; global.css e scripts/reveal.ts).
 import T from './T.astro';
 import FocusFrame from './FocusFrame.astro';
 
@@ -25,12 +26,13 @@ const wide = Astro.slots.has('wide');
 ---
 
 <section id={id} class:list={['section', className]} aria-labelledby={titleId} tabindex="-1">
+  <span class="section__rule" data-reveal="rule" aria-hidden="true"></span>
   <div class:list={['section__inner container-page section-y', { 'section__inner--has-wide': wide }]}>
-    <div class:list={['section__label', { 'section__label--static': !stickyLabel }]}>
+    <div class:list={['section__label', { 'section__label--static': !stickyLabel }]} data-reveal>
       <span class="section__number type-label" aria-hidden="true">{number}</span>
       <h2 id={titleId} class="section__title type-h2"><T k={titleKey} /></h2>
     </div>
-    <div class="section__body">
+    <div class="section__body" data-reveal="rule">
       <slot />
     </div>
   </div>
@@ -45,8 +47,23 @@ const wide = Astro.slots.has('wide');
 </section>
 
 <style>
+  /* A borda só reserva o 1px; quem aparece é a linha, que se desenha na revelação. Com cores
+     forçadas, o sistema pinta a borda. */
   .section {
-    border-top: 1px solid var(--c-border);
+    position: relative;
+    border-top: 1px solid transparent;
+  }
+  .section__rule {
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 1px;
+    pointer-events: none;
+  }
+  .section__rule::before {
+    content: '';
+    display: block;
+    height: 100%;
+    background: var(--c-border);
   }
   .section__inner {
     display: grid;
@@ -92,8 +109,28 @@ const wide = Astro.slots.has('wide');
   .section__body {
     min-width: 0;
     container-type: inline-size;
-    border-left: 1px solid var(--c-borderStrong);
+    --rule-hidden: scaleY(0);
+    position: relative;
+    border-left: 1px solid transparent;
     padding-left: var(--space-section-indent);
+  }
+  /* Filete vertical: como o divisor, uma linha sobre a borda, que se desenha de cima para baixo. */
+  .section__body::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 -1px;
+    width: 1px;
+    background: var(--c-borderStrong);
+    pointer-events: none;
+  }
+  /* No papel, o navegador costuma omitir fundos: as linhas voltam a ser as bordas. */
+  @media print {
+    .section {
+      border-top-color: var(--c-border);
+    }
+    .section__body {
+      border-left-color: var(--c-borderStrong);
+    }
   }
   @media (max-width: 56.25em) {
     .section__inner {
@@ -113,6 +150,9 @@ const wide = Astro.slots.has('wide');
     .section__body {
       border-left: 0;
       padding-left: 0;
+    }
+    .section__body::before {
+      display: none;
     }
     .section__wide {
       margin-top: var(--space-32);

@@ -386,10 +386,11 @@
 /*
  * Revelação por rolagem (DESIGN.md 6 e 7; motion.reveal): blocos com data-reveal entram com
  * opacidade e 14px uma vez (600ms), marcados com .is-revealed por src/scripts/reveal.ts, com
- * 60ms entre os que entram juntos. Só com JavaScript (data-js) e sem movimento reduzido; o
- * reforço de 4s também existe aqui, em CSS, para o caso de o script não rodar. Sem data-js
- * (sem JavaScript ou na recuperação do header) o conteúdo aparece direto. Só na tela: a
- * impressão mostra tudo, revelado ou não.
+ * 60ms entre os que entram juntos. Só com JavaScript (data-js) e sem movimento reduzido. Se o
+ * script não rodar (sem data-reveal-ready), o reforço de 4s mostra tudo. Sem data-js (sem
+ * JavaScript ou na recuperação do header) o conteúdo aparece direto. Só na tela: a impressão
+ * mostra tudo, revelado ou não. Os divisores (data-reveal="rule") não somem nem sobem: a
+ * linha se desenha da esquerda para a direita (10.5H.1), e o filete vertical, de cima para baixo.
  */
 @media screen and (prefers-reduced-motion: no-preference) {
   html[data-js] [data-reveal] {
@@ -397,9 +398,22 @@
       opacity var(--duration-entrance) var(--easing-out) var(--reveal-delay, 0ms),
       transform var(--duration-entrance) var(--easing-out) var(--reveal-delay, 0ms);
   }
-  html[data-js] [data-reveal]:not(.is-revealed) {
+  html[data-js] [data-reveal]:not(.is-revealed, [data-reveal='rule']) {
     opacity: 0;
     transform: translateY(var(--distance-reveal));
+  }
+  html[data-js] [data-reveal='rule']::before,
+  html[data-js] .section__label[data-reveal] .section__number::after {
+    transform-origin: 0 0;
+    transition: transform var(--duration-entrance) var(--easing-out) var(--reveal-delay, 0ms);
+  }
+  html[data-js] [data-reveal='rule']:not(.is-revealed)::before,
+  html[data-js] .section__label[data-reveal]:not(.is-revealed) .section__number::after {
+    transform: var(--rule-hidden, scaleX(0));
+  }
+  html[data-js]:not([data-reveal-ready]) [data-reveal]:not(.is-revealed, [data-reveal='rule']),
+  html[data-js]:not([data-reveal-ready]) [data-reveal='rule']:not(.is-revealed)::before,
+  html[data-js]:not([data-reveal-ready]) .section__label[data-reveal]:not(.is-revealed) .section__number::after {
     animation: reveal-fallback 0ms linear 4s forwards;
   }
 }

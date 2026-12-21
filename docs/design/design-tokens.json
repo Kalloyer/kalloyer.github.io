@@ -1046,7 +1046,7 @@
       "logo": "80ms",
       "reveal": "60ms"
     },
-    "reducedMotion": "Sem animação nem transição, rolagem instantânea, conteúdo visível desde o primeiro quadro, sem revelação por rolagem; o marcador 'js' não é aplicado.",
+    "reducedMotion": "Sem animação nem transição, rolagem instantânea, conteúdo visível desde o primeiro quadro, sem revelação por rolagem (as regras não valem; data-js continua no html).",
     "hero": {
       "$status": "homologado-prototipo",
       "$description": "Sequência de entrada (segundos após o carregamento) e pulsos do pipeline.",
@@ -1059,10 +1059,10 @@
       "currentJobRing": "2 pulsos"
     },
     "reveal": {
-      "$status": "homologado-prototipo",
+      "$status": "implementado-aguardando-homologacao",
       "observer": "IntersectionObserver, threshold 0,05, margem inferior de -8%",
       "fallbackMs": 4000,
-      "$description": "Classe html.js só quando não há movimento reduzido; reforço de 4s revela tudo."
+      "$description": "Só com data-js no html e sem movimento reduzido; reforço de 4s só se o script de revelação não rodar (10.5H.1, decisão do proprietário)."
     }
   },
   "accessibility": {

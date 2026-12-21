@@ -1,7 +1,7 @@
 ---
 // Sobre (#about, 01): primeira frase em destaque, quatro parágrafos em duas colunas com filete
 // superior (uma coluna quando o conteúdo tem menos de 680px) e destaques separados por filete
-// (DESIGN.md seção 8; CONTENT_ARCHITECTURE 2.3 e 7.1). Sem revelação por rolagem (DESIGN.md 7).
+// (DESIGN.md seção 8; CONTENT_ARCHITECTURE 2.3 e 7.1). Revelado ao rolar desde a 10.5H.1.
 import Section from './Section.astro';
 import T from './T.astro';
 
@@ -10,11 +10,11 @@ const facts = ['about.fact1', 'about.fact2', 'about.fact3'];
 ---
 
 <Section id="about" number="01" titleKey="about.title">
-  <p class="about__lead type-about-lead measure-highlight"><T k="about.p1" /></p>
+  <p class="about__lead type-about-lead measure-highlight" data-reveal><T k="about.p1" /></p>
   <div class="about__paragraphs">
-    {paragraphs.map((k) => <p class="about__paragraph type-body"><T k={k} /></p>)}
+    {paragraphs.map((k) => <p class="about__paragraph type-body" data-reveal><T k={k} /></p>)}
   </div>
-  <div class="about__facts">
+  <div class="about__facts" data-reveal>
     <p id="about-facts-title" class="about__facts-title type-label"><T k="about.facts.title" /></p>
     <ul class="slash-list about__facts-list" role="list" aria-labelledby="about-facts-title">
       {facts.map((k) => <li class="type-body-compact"><T k={k} /></li>)}

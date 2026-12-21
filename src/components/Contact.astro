@@ -60,7 +60,8 @@ const links = (['linkedin', 'github', 'showcase'] as const).map((key) => {
   :global(#contact) {
     position: relative;
     isolation: isolate;
-    overflow: clip;
+    /* Só na horizontal: na vertical, cortaria o divisor da seção, que fica sobre a borda. */
+    overflow-x: clip;
   }
   :global(#contact)::before,
   :global(#contact)::after {

@@ -183,7 +183,7 @@ test.describe('composição visual (10.5F.2)', () => {
         return {
           tri: [a.width, a.height, a.right, a.bottom, a.opacity, a.backgroundColor, a.zIndex, a.pointerEvents],
           sheen: [b.width, b.right, b.top, b.bottom, b.pointerEvents],
-          clip: getComputedStyle(s).overflow,
+          clip: getComputedStyle(s).overflowX,
         };
       });
       expect(d.tri).toEqual([tw, th, '0px', '0px', '0.92', 'rgb(0, 170, 252)', '-1', 'none']);
@@ -360,13 +360,14 @@ test.describe('navegação e integração (10.5F.3)', () => {
     });
   }
 
-  test('revelação: frase e links entram ao rolar; com movimento reduzido, visíveis desde o início', async ({ browser }) => {
+  test('revelação: divisor, título, frase e links entram ao rolar; com movimento reduzido, visíveis desde o início', async ({ browser }) => {
     const motion = await browser.newContext({ reducedMotion: 'no-preference', viewport: { width: 1440, height: 900 } });
     const page = await motion.newPage();
     await open(page);
-    expect(await page.locator('#contact [data-reveal]').count()).toBe(2);
+    expect(await page.locator('#contact [data-reveal]').count()).toBe(5);
+    expect(await page.locator('#contact [data-reveal].is-revealed').count()).toBe(0);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect.poll(() => page.locator('#contact [data-reveal].is-revealed').count()).toBe(2);
+    await expect.poll(() => page.locator('#contact [data-reveal].is-revealed').count()).toBe(5);
     await motion.close();
     const reduced = await browser.newContext({ reducedMotion: 'reduce' });
     const p2 = await reduced.newPage();

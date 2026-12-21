@@ -73,7 +73,7 @@ test.describe('estrutura compartilhada das seções', () => {
         document.getElementById('about').after(s);
         window.scrollTo(0, document.getElementById('about').getBoundingClientRect().top + scrollY + 200);
       });
-      expect(await page.locator('#about .section__label').evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBe(80);
+      await expect.poll(() => page.locator('#about .section__label').evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBe(80);
     });
   }
 
@@ -192,7 +192,7 @@ test.describe('Sobre (10.5C.1)', () => {
       return {
         reading: getComputedStyle(document.querySelector('.about__paragraph')).color === rgb(v('--c-reading')),
         rule: getComputedStyle(document.querySelector('.about__paragraph')).borderTopColor === rgb(v('--c-borderStrong')),
-        section: getComputedStyle(document.getElementById('about')).borderTopColor === rgb(v('--c-border')),
+        section: getComputedStyle(document.querySelector('#about .section__rule'), '::before').backgroundColor === rgb(v('--c-border')),
       };
     });
     expect(m).toEqual({ reading: true, rule: true, section: true });
@@ -357,7 +357,7 @@ test.describe('Experiência (10.5C.2)', () => {
   test('revelação: blocos entram uma vez ao aparecer; o pulso do cargo atual roda duas vezes', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
-    const state = () => page.locator('#experience [data-reveal]').evaluateAll((els) => els.map((e) => [e.classList.contains('is-revealed'), getComputedStyle(e).opacity]));
+    const state = () => page.locator('#experience .section__body [data-reveal]').evaluateAll((els) => els.map((e) => [e.classList.contains('is-revealed'), getComputedStyle(e).opacity]));
     // Fora da janela: ainda não revelados.
     expect((await state()).every(([r, o]) => !r && o === '0')).toBe(true);
     await page.locator('.tl-item--current').scrollIntoViewIfNeeded();
@@ -365,15 +365,18 @@ test.describe('Experiência (10.5C.2)', () => {
     await expect.poll(async () => (await page.locator('.tl-item--current').evaluate((e) => getComputedStyle(e).opacity))).toBe('1');
     const ring = await page.locator('.tl-node--current').evaluate((el) => el.getAnimations({ subtree: true }).map((a) => ({ name: a.animationName, iterations: a.effect.getTiming().iterations, duration: a.effect.getTiming().duration })));
     expect(ring).toEqual([{ name: expect.stringContaining('tl-ring'), iterations: 2, duration: 1200 }]);
-    // Reforço de 4s: o que não entrou na janela também fica revelado.
-    await expect.poll(async () => (await state()).every(([r, o]) => r && o === '1'), { timeout: 6000 }).toBe(true);
+    // O último item, ainda fora da janela, só aparece quando se rola até ele (10.5H.1).
+    expect((await state()).at(-1)).toEqual([false, '0']);
+    await page.locator('#experience .tl-item').last().scrollIntoViewIfNeeded();
+    await expect.poll(async () => (await state()).every(([r, o]) => r && o === '1')).toBe(true);
   });
 
-  test('reforço em CSS: um bloco nunca marcado pelo script aparece sozinho depois de 4s', async ({ page }) => {
+  test('reforço em CSS: se o script de revelação não rodar, o conteúdo aparece sozinho depois de 4s', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
-    // Bloco inserido depois da inicialização do script: só a regra CSS pode revelá-lo.
+    // Sem a marca do script e com um bloco que ele não conhece: só a regra CSS pode revelá-lo.
     await page.evaluate(() => {
+      document.documentElement.removeAttribute('data-reveal-ready');
       const p = Object.assign(document.createElement('p'), { id: 'teste-reveal', textContent: 'x' });
       p.setAttribute('data-reveal', '');
       document.querySelector('#experience .section__body').prepend(p);
@@ -390,6 +393,9 @@ test.describe('Experiência (10.5C.2)', () => {
     await open(page);
     await page.emulateMedia({ media: 'print' });
     expect(await page.locator('#experience [data-reveal]').evaluateAll((els) => els.every((e) => getComputedStyle(e).opacity === '1'))).toBe(true);
+    // Divisores como bordas: fundos costumam ser omitidos no papel.
+    const lines = await page.evaluate(() => [getComputedStyle(document.querySelector('#experience')).borderTopColor, getComputedStyle(document.querySelector('#experience .section__body')).borderLeftColor]);
+    for (const c of lines) expect(c).not.toBe('rgba(0, 0, 0, 0)');
   });
 
   test('carga direta em #experience: a seção abre revelada e com o link ativo', async ({ page }) => {
