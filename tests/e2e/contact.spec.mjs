@@ -247,17 +247,16 @@ test.describe('composição visual (10.5F.2)', () => {
     expect(m).toEqual({ rule: 'none', lefts: 1, ordered: true });
   });
 
-  test('direitos numa linha quando há espaço; com texto ampliado a 200% e em 320px, sem transbordar', async ({ page }) => {
+  test('direitos numa linha quando há espaço; com a fonte raiz a 200% (sem mover os breakpoints) e em 320px, sem transbordar', async ({ page }) => {
     await open(page);
     const lines = () => page.locator('.site-footer__rights').evaluate((el) => {
       const s = getComputedStyle(el);
       return Math.round(el.getBoundingClientRect().height / parseFloat(s.lineHeight));
     });
-    // Conteúdo do Contato e rodapé. O h2 fica de fora: a 200% os títulos de seção já transbordavam
-    // a 390 e 320px antes da 10.5F (HOMOLOGACAO_VISUAL_FINAL.md).
+    // Contato (inclusive o título, desde a 10.5G) e rodapé; a página inteira está em text-resize.spec.mjs.
     const overflow = () => page.evaluate(() => {
       const vw = document.documentElement.clientWidth;
-      return [...document.querySelectorAll('#site-footer *, #contact .section__body *')].some((el) => {
+      return [...document.querySelectorAll('#site-footer *, #contact *')].some((el) => {
         const b = el.getBoundingClientRect();
         return el.checkVisibility() && !el.closest('.sr-only') && (b.right > vw + 0.5 || b.left < -0.5);
       });

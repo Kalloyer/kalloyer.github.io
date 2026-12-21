@@ -1,5 +1,12 @@
 {
   "seo.title": "Kalleu Ribeiro | Data Engineering and Solutions Engineering",
+  "seo.description": "Portfolio of Kalleu Ribeiro: data engineering and solutions engineering, with case studies on layered pipelines, data quality and analytics applications.",
+  "seo.og.title": "Kalleu Ribeiro | Data Engineering and Solutions Engineering",
+  "seo.og.description": "Case studies on layered pipelines, data quality and analytics applications.",
+  "seo.og.site_name": "Kalleu Ribeiro",
+  "seo.og.locale": "en_US",
+  "seo.author": "Kalleu Ribeiro",
+  "seo.image.alt": "Kalleu Ribeiro logo",
   "a11y.skip": "Skip to main content",
   "a11y.logo_link": "Kalleu Ribeiro, home",
   "a11y.nav": "Main navigation",

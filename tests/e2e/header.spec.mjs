@@ -517,6 +517,22 @@ test.describe('tema (O1)', () => {
     expect(await page.evaluate(() => localStorage.getItem('kr-theme'))).toBe('dark');
   });
 
+  test('theme-color acompanha o tema e é igual ao fundo da página', async ({ page }) => {
+    await open(page);
+    const read = () => page.evaluate(() => {
+      const c = document.createElement('div');
+      c.style.color = document.querySelector('meta[name="theme-color"]').content;
+      document.body.append(c);
+      const out = [getComputedStyle(c).color, getComputedStyle(document.documentElement).backgroundColor];
+      c.remove();
+      return out;
+    });
+    for (const rgb of ['rgb(11, 15, 20)', 'rgb(246, 247, 245)', 'rgb(11, 15, 20)']) {
+      await expect.poll(read).toEqual([rgb, rgb]);
+      await page.locator('[data-theme-toggle]').click();
+    }
+  });
+
   test('o tema salvo vale antes da primeira pintura (sem flash)', async ({ page }) => {
     await open(page);
     await page.evaluate(() => localStorage.setItem('kr-theme', 'light'));
@@ -526,13 +542,14 @@ test.describe('tema (O1)', () => {
         if (document.body) {
           window.__firstTheme = document.documentElement.getAttribute('data-theme');
           window.__firstLang = document.documentElement.getAttribute('lang');
+          window.__firstColor = document.querySelector('meta[name="theme-color"]').content;
           obs.disconnect();
         }
       }).observe(document, { childList: true, subtree: true });
     });
     await page.evaluate(() => localStorage.setItem('kr-lang', 'en'));
     await page.reload();
-    expect(await page.evaluate(() => [window.__firstTheme, window.__firstLang])).toEqual(['light', 'en-US']);
+    expect(await page.evaluate(() => [window.__firstTheme, window.__firstLang, window.__firstColor])).toEqual(['light', 'en-US', '#F6F7F5']);
     await expect(page.locator('[data-theme-toggle]')).toHaveAttribute('aria-pressed', 'true');
   });
 });
@@ -550,12 +567,17 @@ test.describe('seção ativa (35%, Contato no fim, nenhuma sobre o hero)', () =>
     await expect(page.locator('[aria-current]')).toHaveAttribute('aria-current', 'location');
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect.poll(current).toEqual(['#contact']);
-    // Reavaliada após trocar o idioma e ao redimensionar.
-    await page.evaluate((y) => window.scrollTo(0, y - 900 * 0.35 + 2), await top('work'));
+    // Reavaliada após trocar o idioma e ao redimensionar. A altura das seções acima muda com o
+    // idioma, e a rolagem não a compensa (P4): 300px a mais em inglês levam o topo de work para
+    // baixo da linha, sem depender do comprimento dos textos.
+    await page.addStyleTag({ content: 'html[lang="en-US"] #about { padding-bottom: 300px; } html { overflow-anchor: none; }' });
+    await page.evaluate((y) => window.scrollTo(0, y - 900 * 0.35 + 100), await top('work'));
     await expect.poll(current).toEqual(['#work']);
     await page.locator('[data-lang-option="en"]').click();
+    await expect.poll(current).toEqual(['#experience']);
+    await page.locator('[data-lang-option="pt"]').click();
     await expect.poll(current).toEqual(['#work']);
-    // Com 300px de altura a linha de 35% cai para 105px e o topo de work (cerca de 317px) fica
+    // Com 300px de altura a linha de 35% cai para 105px e o topo de work (cerca de 215px) fica
     // abaixo dela: o redimensionamento recalcula e a ativa volta a ser experience.
     await page.setViewportSize({ width: 1440, height: 300 });
     await expect.poll(current).toEqual(['#experience']);

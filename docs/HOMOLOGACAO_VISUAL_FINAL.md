@@ -1,6 +1,6 @@
 # Homologação visual humana final (HV)
 
-Etapa do roadmap do proprietário, incluída em 2026-12-20. Acontece depois da implementação completa do site e antes do deploy da 10.7. A posição exata em relação à 10.6 segue o roadmap do proprietário. Não substitui as homologações intermediárias (10.5H.H, 10.5I.H, 10.6.H, 10.7.H e 10.9.H; a 10.5B.H e a 10.5D.H foram encerradas por transferência em 2026-12-20), que continuam valendo. Só o proprietário homologa, e testes automatizados não substituem a avaliação visual.
+Etapa do roadmap do proprietário, incluída em 2026-12-20. Acontece depois da implementação completa do site e antes do deploy da 10.7. Vem depois da 10.6 (dispositivos físicos), por decisão do proprietário de 2026-12-21. Em 2026-12-21 o proprietário aprovou visualmente a identidade geral e a composição do portfólio completo, incluindo o currículo; essa aprovação não substitui as subetapas abaixo. Não substitui as homologações intermediárias (10.5H.H, 10.5I.H, 10.6.H, 10.7.H e 10.9.H; a 10.5B.H e a 10.5D.H foram encerradas por transferência em 2026-12-20), que continuam valendo. Só o proprietário homologa, e testes automatizados não substituem a avaliação visual.
 
 ## Subetapas
 
@@ -155,4 +155,13 @@ Contato e rodapé implementados em 2026-12-21, sem homologação visual. Valores
 
 Limitação de navegação transferida para a HV.12 por decisão do proprietário (2026-12-21): na carga direta de `#contact` a 390 px, a troca da fonte de reserva pela definitiva encolhe a página depois do alinhamento e, com a ancoragem de rolagem do Chrome, ela às vezes para 87 px antes do fim. `overflow-anchor: none` na página inteira eliminou o efeito nas medições, mas foi recusado; a HV.12 busca uma solução localizada e sem regressões. O título fica à vista e Contato fica ativo.
 
-**Correção obrigatória de acessibilidade, antes da homologação final (HV.15) e do deploy da 10.7** (decisão do proprietário, 2026-12-21). Defeito anterior à 10.5F: com o texto a 200% (simulado pelo tamanho da fonte raiz), as ferramentas do header e os títulos `h2` transbordam a 390 e 320 px. Rodada de correção ainda não definida pelo proprietário; ao corrigir, incluir o header e os `h2` na verificação automatizada a 200%.
+**Correção obrigatória de acessibilidade, antes da homologação final (HV.15) e do deploy da 10.7** (decisão do proprietário, 2026-12-21). **Corrigido na 10.5G, aguardando homologação.** Defeito anterior à 10.5F: com o texto a 200% (simulado pelo tamanho da fonte raiz), as ferramentas do header e os títulos `h2` transbordam a 390 e 320 px.
+
+## Pendências trazidas da 10.5G
+
+| Item | Situação | Subetapa sugerida |
+|---|---|---|
+| Texto a 200%: menu recolhido e hero empilhado também no desktop, número acima do título de seção em telas estreitas, header com medidas fixas | Implementado e testado, não homologado | HV.02, HV.03, HV.12 e HV.13 |
+| Em telas muito estreitas com texto a 200%, "Competências" (medido a 320 px) e possivelmente outras palavras longas quebram no meio, sem hífen | Limitação registrada | HV.12 |
+| Menu com rolagem interna quando é mais alto que a janela | Implementado e testado, não homologado | HV.03 e HV.12 |
+| Novo texto do destaque de saúde no Sobre, uma linha mais curto em PT em parte das larguras | Texto aprovado; quebra não homologada | HV.05 e HV.09 |

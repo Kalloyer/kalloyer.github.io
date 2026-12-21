@@ -1,6 +1,7 @@
 // Testes de base da página (src/pages/index.astro): recursos locais, fontes, ícones, tokens,
 // contraste e contêiner. Desde a 10.5B.2 usam os elementos do hero no lugar do conteúdo técnico
 // temporário; header e hero têm testes próprios (header.spec.mjs, hero.spec.mjs).
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
 const ORIGIN = 'http://127.0.0.1:4178';
@@ -53,6 +54,22 @@ test.describe('carregamento e recursos locais', () => {
     await expect(page).toHaveTitle('Kalleu Ribeiro | Engenharia de Dados e Engenharia de Soluções');
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    // Metadados aprovados (10.5G), em PT-BR no HTML estático; sem hreflang (AC-I7).
+    const seo = JSON.parse(readFileSync('src/i18n/pt-BR/global.json', 'utf8'));
+    const head = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('meta[name], meta[property]')].map((m) => [m.name || m.getAttribute('property'), m.content])));
+    expect(head).toMatchObject({
+      description: seo['seo.description'], author: seo['seo.author'],
+      'og:type': 'website', 'og:url': 'https://kalloyer.github.io/', 'og:site_name': seo['seo.og.site_name'],
+      'og:locale': 'pt_BR', 'og:title': seo['seo.og.title'], 'og:description': seo['seo.og.description'],
+      'og:image': 'https://kalloyer.github.io/brand/og-image.png', 'og:image:alt': seo['seo.image.alt'], 'twitter:card': 'summary_large_image',
+    });
+    // A imagem existe e tem as medidas declaradas (largura e altura no cabeçalho do PNG).
+    const png = await (await page.request.get('/brand/og-image.png')).body();
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)].map(String)).toEqual([head['og:image:width'], head['og:image:height']]);
+    await expect(page.locator('link[hreflang]')).toHaveCount(0);
+    for (const href of await page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll((els) => els.map((l) => l.getAttribute('href')))) {
+      expect((await page.request.get(href)).status(), href).toBe(200);
+    }
   });
 
   test('só há requisições à origem local, sem falhas, sem 4xx/5xx e sem erros de console', async ({ page }) => {

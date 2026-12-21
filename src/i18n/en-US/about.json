@@ -6,7 +6,7 @@
   "about.p4": "I investigate where a number comes from before fixing it, I leave the exception visible instead of filling it with an approximate value, and I keep what the team's guidance defined separate from what I executed.",
   "about.p5": "Before that, I worked in data analysis, BI and B2B technical support. I hold a bachelor's degree in Information Systems from UNIPAR.",
   "about.facts.title": "Highlights",
-  "about.fact1": "A healthcare data product in production, developed predominantly by me, from ingestion to the application.",
+  "about.fact1": "A healthcare data product in production, a project I developed from ingestion to application.",
   "about.fact2": "Four case studies published in a public showcase.",
   "about.fact3": "Data quality with explicit rules and visible exceptions."
 }

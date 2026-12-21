@@ -11,6 +11,7 @@ Estado atual de trabalho.
 - 10.5D (Projetos e cases) implementada em 2026-12-20 nas subrodadas 10.5D.1 a 10.5D.5 e na rodada complementar 10.5D.R1 (nome acessível dos links do showcase, dica nas telas ampliadas), **encerrada tecnicamente em 2026-12-20** com o commit local `FEAT: implementar projetos e cases profissionais` (sem push). A 10.5D.H foi encerrada por transferência em 2026-12-20: nada da 10.5D está homologado visualmente; os itens seguem nas subetapas HV.
 - 10.5E (Competências técnicas) implementada em 2026-12-20 nas subrodadas 10.5E.1 a 10.5E.3, e a 10.5E.R1 (ícones genéricos do Lucide em todas as etiquetas de tecnologia; ícones de marca retirados; pendência de Kubernetes e Helm encerrada), resultado técnico aprovado e encerrado em commit local em 2026-12-20 (etiquetas dos cases a 0,75rem até 760 px corrigidas no encerramento); não homologadas visualmente.
 - 10.5F (Contato e rodapé) implementada em 2026-12-21 nas subrodadas 10.5F.1 a 10.5F.3, resultado técnico aprovado e encerrado em commit local em 2026-12-21 (sem push); não homologada visualmente. Não antecipar outras rodadas.
+- 10.5G (editorial, texto a 200% e metadados) implementada e encerrada tecnicamente em commit local em 2026-12-21 (sem push); não homologada em detalhe. Roadmap em `DECISIONS.md`.
 
 ## Arquivos relevantes
 
@@ -30,9 +31,9 @@ Estado atual de trabalho.
 - Pages com fonte Actions e sem publicação; workflow de deploy só na 10.7. Licença do código: sem licença por enquanto.
 - Homologações transferidas da 10.5B.H (não homologadas): A1 (HV.04 e HV.08), A9 (HV.03 e HV.13), A13 com a decisão definitiva dos 40px (HV.02), conferência inicial do A5 (10.5I.H e HV.02); A7 segue na 10.5H.H e na HV.04. Lista de refinamentos estéticos a avaliar em `docs/HOMOLOGACAO_VISUAL_FINAL.md` ("Pendências trazidas da 10.5B"); não iniciar refinamentos estéticos antes da HV.
 - Limitação a reavaliar na validação integrada do site completo, antes do deploy: até 860px, num carregamento que pinte a página antes do fim do HTML, a troca para o header pronto desloca o conteúdo em cerca de 50px.
-- Pendências da arquitetura nas etapas previstas: P4 (rolagem ao trocar de idioma, 10.5I); P5 (script do head inline com hash ou arquivo próprio, junto da política de segurança de conteúdo; o script do head precisa de hash ou nonce, senão `data-js` não é aplicado e PT/EN e tema ficam ocultos); metadado `theme-color` por tema (seção 6.2 da arquitetura).
+- Pendências da arquitetura nas etapas previstas: P4 (rolagem ao trocar de idioma, 10.5I); P5 (script do head inline com hash ou arquivo próprio, junto da política de segurança de conteúdo; o script do head precisa de hash ou nonce, senão `data-js` não é aplicado e PT/EN e tema ficam ocultos).
 - Critério de aceite da 10.5D cumprido: os links da Experiência (`#work-real-estate`, `#work-healthcare`) abrem os cases sob o header; o antigo `test.fixme` de `sections.spec.mjs` está ativo e cobre os dois links e o teclado (0 skipped no `make validate`). P3 decidida (opção A, `DECISIONS.md`).
-- **Correção obrigatória antes da homologação final e do deploy:** transbordamento das ferramentas do header e dos `h2` com texto a 200% a 390 e 320 px (decisão de 2026-12-21; rodada a definir pelo proprietário).
+- Transbordamento com texto a 200%: corrigido na 10.5G e coberto por `tests/e2e/text-resize.spec.mjs`; aguarda homologação na HV.
 - HV.12: rolagem na carga direta de `#contact` no mobile, com solução localizada; `overflow-anchor: none` na página inteira foi recusado.
 - Pendências da 10.5F para a HV, a 10.5H.H e a 10.5I.H: `docs/HOMOLOGACAO_VISUAL_FINAL.md` ("Pendências trazidas da 10.5F").
 - Pendências da 10.5E e da 10.5E.R1 para a HV, a 10.5I.H e o A7: `docs/HOMOLOGACAO_VISUAL_FINAL.md` ("Pendências trazidas da 10.5E" e "da 10.5E.R1").

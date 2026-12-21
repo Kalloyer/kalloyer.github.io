@@ -95,14 +95,20 @@ const wide = Astro.slots.has('wide');
     border-left: 1px solid var(--c-borderStrong);
     padding-left: var(--space-section-indent);
   }
-  @media (max-width: 900px) {
+  @media (max-width: 56.25em) {
     .section__inner {
       grid-template-columns: minmax(0, 1fr);
       row-gap: var(--space-32);
     }
     .section__label {
       position: static;
+      flex-wrap: wrap;
       padding-right: 0;
+    }
+    /* Ao lado do número enquanto a maior palavra couber; com o texto ampliado, desce. */
+    .section__title {
+      flex: 1 1 min-content;
+      min-width: 0;
     }
     .section__body {
       border-left: 0;

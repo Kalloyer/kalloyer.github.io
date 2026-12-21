@@ -248,3 +248,32 @@ Decisão do proprietário: resultado técnico da 10.5F aprovado, sem homologaç�
 1. `overflow-anchor: none` não é aplicado à página inteira.
 2. A rolagem na carga direta de `#contact` no mobile vai para a HV.12, que busca uma solução localizada e sem regressões.
 3. O transbordamento com texto a 200% (ferramentas do header e títulos `h2` a 390 e 320 px) é correção obrigatória de acessibilidade antes da homologação final e do deploy. A rodada dessa correção ainda não foi definida.
+
+## 2026-12-21: roadmap até a publicação
+
+Decisão do proprietário:
+- 10.5G: refinamento editorial, acessibilidade, texto a 200% e metadados.
+- 10.5H.1: transições suaves entre seções, acionadas pela rolagem, com revelação progressiva de títulos, conteúdos e divisores, sem interferir na rolagem nativa.
+- 10.5H.2: pipeline com transferência contínua no lugar das duas passadas, pulsos alternados nas entradas e saídas, brilho discreto do núcleo, controle acessível de pausa e suspensão fora da janela ou com a aba inativa.
+- 10.5H.3: grade pontilhada do hero responsiva ao cursor (afastamento, iluminação e retorno), só no hero e com ponteiro preciso, preservando grade, máscara e faixa diagonal.
+- 10.5H.4: fluidez, consumo de recursos, deslocamentos de layout e acessibilidade das animações. 10.5H.H: validação técnica das animações.
+- 10.5I: validação integrada. 10.6: dispositivos físicos. HV.01 a HV.15: depois da 10.6 e antes da 10.7. 10.8: sem escopo definitivo.
+Sem biblioteca de animação; sem JavaScript e com `prefers-reduced-motion`, tudo continua funcionando. A implementação da 10.5H depende de nova autorização. Todas as pendências anteriores e seus critérios de aceite continuam valendo.
+A 10.5H.2 altera regras vigentes do A7: "duas passadas e depois repouso" e "nunca decora em loop contínuo" (`DESIGN.md` 6). Os textos só mudam quando a implementação for autorizada.
+O proprietário aprovou visualmente a identidade geral e a composição do portfólio completo, incluindo o currículo, sem substituir as homologações detalhadas.
+
+## 2026-12-21: rodada 10.5G
+
+1. **Editorial:** `about.fact1` com o texto definido pelo proprietário nos dois idiomas, igual no conteúdo aprovado externo. No case de saúde, por decisão do proprietário: `hc.type.qualifier` passa a "Projeto autoral" / "Project I developed" e `hc.contrib.scope`, a "Desenvolvi o projeto, da ingestão e da modelagem ao Data App." / "I developed the project, from ingestion and modeling to the data app." Na Experiência, `exp.dadosfera.data.4` segue o mesmo padrão ("desenvolvi o projeto" / "I developed the project"). As contribuições conjuntas do case seguem listadas, sem mudança. Os currículos mantêm a redação anterior, por decisão. Currículos não alterados.
+2. **Texto a 200%:** breakpoints em `em` e consultas de contêiner de texto em `rem` (mesmos valores com a fonte padrão), `overflow-wrap: break-word` no `body`, título de seção que desce para baixo do número quando a palavra não cabe, medidas do header que não passam da barra de 64 px, menu com rolagem interna, hero que também empilha pela largura do contêiner em `rem` (`72.5rem`, só com texto ampliado) e legenda das figuras com largura limitada. Medido com a fonte padrão do navegador em 32 px. O defeito era maior que o registrado: também atingia o header de 861 a 1100 px, o nome no hero a partir de 1280 px e textos dos cases. Com a fonte padrão, a geometria ficou idêntica à do commit `cdbbef3` em 24 combinações (12 larguras, dois idiomas), fora o texto alterado.
+3. **Metadados:** descrição, autor e Open Graph aprovados, em PT-BR no HTML estático, mais `og:type`, `og:url`, `favicon.ico` e `apple-touch-icon`. `noindex` mantido. Imagem de compartilhamento própria, `public/brand/og-image.png` (1200 x 630), homologada pelo proprietário no lugar do `logo.png`, cujos segmentos brancos somem em fundo claro.
+4. **`theme-color`:** `#0B0F14` no escuro e `#F6F7F5` no claro, lidos dos tokens e atualizados no script do `head` e ao trocar o tema. A P5 continua aberta.
+Revisão independente da 10.5G (sem achado bloqueante ou alto), aplicado: hero com fonte de 24 e 32 px em janelas largas; folga para o anel de foco no menu; `100vh` como alternativa a `100dvh`; testes do menu e dos títulos mais precisos. Revisão do complemento, aplicado: hero em quatro colunas mantido na janela de 1280 px com barra de rolagem clássica.
+
+## 2026-12-21: decisões da 10.5H
+
+1. Movimento contínuo permitido só no pipeline, como exceção à regra "nunca decora em loop contínuo" (`DESIGN.md` 6).
+2. Textos do botão: "Pausar animação" / "Retomar animação" e "Pause animation" / "Resume animation".
+3. Botão discreto, só com ícone, acessível por teclado, no canto inferior direito do pipeline.
+4. A pausa vale só durante a visita atual, sem gravação no navegador.
+Para as próximas subrodadas, sem antecipar: H.2 experimenta pulsos simultâneos e alternados, com fluxo contínuo natural e controle de pausa; H.3 afasta suavemente os pontos próximos ao cursor, com iluminação ciano localizada e discreta; H.4 cuida de integração, desempenho e acessibilidade. A H.2 depende de autorização.

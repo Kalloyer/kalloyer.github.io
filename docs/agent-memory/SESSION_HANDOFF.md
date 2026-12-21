@@ -20,7 +20,7 @@
 - 10.5D (Projetos e cases) implementada em 2026-12-20 (subrodadas 10.5D.1 a 10.5D.5), com a rodada complementar 10.5D.R1, validada (`make validate`, matriz de 12 larguras, revisão independente, varredura de privacidade) e encerrada tecnicamente com o commit local `FEAT: implementar projetos e cases profissionais` (sem push); 10.5D.H encerrada por transferência para as subetapas HV. Decisões P3-A, A2, A3 e A4 em `DECISIONS.md`; pendências visuais em `docs/HOMOLOGACAO_VISUAL_FINAL.md`.
 - 10.5E (Competências técnicas) implementada em 2026-12-20 (10.5E.1 a 10.5E.3, mais a 10.5E.R1: ícones genéricos do Lucide em todas as etiquetas de tecnologia, mapa em `src/data/tech.ts`) e encerrada em commit local (resultado técnico aprovado em 2026-12-20; sem push). Decisões e valores medidos em `DECISIONS.md`; pendências em `docs/HOMOLOGACAO_VISUAL_FINAL.md`.
 - 10.5F (Contato e rodapé) implementada em 2026-12-21 (10.5F.1 a 10.5F.3) e encerrada tecnicamente com o commit local `FEAT: implementar contato e rodapé do portfólio` (sem push); não homologada visualmente. Decisões em `DECISIONS.md`; pendências em `docs/HOMOLOGACAO_VISUAL_FINAL.md`.
-- Antes da homologação final e do deploy: corrigir o transbordamento com texto a 200% (obrigatório; rodada a definir).
-- Próxima rodada: só com autorização; não há registro do escopo da 10.5G nem da 10.8, então consultar o proprietário.
+- 10.5G encerrada em 2026-12-21 com o commit local `FIX: aprimorar acessibilidade, conteúdo e metadados do portfólio` (sem push): texto a 200%, metadados, `theme-color`, imagem de compartilhamento e textos do case de saúde.
+- Próxima: 10.5H.1 (autorizada); H.2 a H.4 só com autorização, decisões em `DECISIONS.md`. A 10.8 segue sem escopo definitivo.
 - Migração para WSL2 encerrada no commit `e8955f20` (push e auditoria pós-push em 2026-12-20).
 - A cada atualização do Astro: conferir o critério de remoção do override (`DECISIONS.md`).

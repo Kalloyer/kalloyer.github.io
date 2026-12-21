@@ -35,7 +35,8 @@ Conferência por sobreposição com o original (IoU, 4x supersampling): segmento
 | `public/brand/logo-dark.svg` | Fundos escuros (tema padrão) | Segmentos `#FFFFFF`, ciano `#00AAFC` |
 | `public/brand/logo-light.svg` | Fundos claros | Segmentos `#0B0F14`, ciano `#00AAFC` |
 | `public/brand/logo-monochrome.svg` | Uma cor só (impressão, marca d'água, fundo ciano) | Tudo em `#0B0F14` |
-| `public/brand/logo.png` | Preview social, documentos | 1024x1188, transparente, variante escura (segmentos brancos somem em fundo claro) |
+| `public/brand/og-image.png` | Preview social (`og:image`) | 1200x630, opaca, fundo `#0B0F14` com logo, nome, posicionamento, grade, faixa e triângulo ciano; homologada em 2026-12-21 (10.5G) |
+| `public/brand/logo.png` | Documentos | 1024x1188, transparente, variante escura (segmentos brancos somem em fundo claro) |
 | `public/brand/favicon.svg` | Aba do navegador | Fundo próprio `#0B0F14`, frestas adaptadas |
 | `public/brand/favicon.ico` | Fallback | 16, 32 e 48 px, PNG embutido |
 | `public/brand/apple-touch-icon.png` | iOS | 180x180, opaco, sem cantos arredondados (o iOS arredonda) |
@@ -205,7 +206,7 @@ Alvos de toque de 44 px no mínimo (`target.min`), validados do mobile ao deskto
 
 ### 5.2 Responsividade (definitivo, validada no protótipo)
 
-Os pontos de quebra seguem o conteúdo, não aparelhos. Valores em `max-width`; aplicam-se de baixo para cima nesta ordem:
+Os pontos de quebra seguem o conteúdo, não aparelhos. Valores em `max-width`; aplicam-se de baixo para cima nesta ordem. Desde a 10.5G o CSS os escreve em `em` (consultas de contêiner de texto em `rem`), dividindo por 16: com a fonte padrão o resultado é o mesmo, e com o texto ampliado no navegador o layout muda antes de transbordar (WCAG 1.4.4). As consultas das molduras de imagem seguem em px, porque dependem da largura da imagem. O hero também empilha quando o contêiner, que para em 1280 px, tem até `72.5rem`: só ocorre com o texto ampliado. No header, `7.5vw` e `2.5vw` só limitam os espaços quando o texto está ampliado:
 
 | Largura | Mudança | Motivo |
 |---|---|---|
@@ -292,7 +293,7 @@ Direção visual: **Tech Geométrico em Ciano**. Incorpora o pipeline do mockup 
 | Case | Enquadramento homologado | Ícone de diagrama |
 |---|---|---|
 | Real Estate Data Platform | Desenvolvimento e remodelagem de dashboards, com contribuições na modelagem | camadas empilhadas |
-| Healthcare Data Product | Desenvolvimento de produto de dados, com atuação predominante na implementação | fontes convergindo para um nó |
+| Healthcare Data Product | Desenvolvimento de produto de dados, apresentado como projeto autoral desde a 10.5G (decisão do proprietário), com as contribuições conjuntas listadas | fontes convergindo para um nó |
 | Analytics Assistant | Implementação de componentes gráficos e integração coletiva | barras de análise |
 | Data Automation Architecture | Discovery, desenho e proposta de arquitetura, sem implementação produtiva comprovada | hub de nós |
 

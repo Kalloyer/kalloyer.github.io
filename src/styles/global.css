@@ -289,6 +289,8 @@
     line-height: var(--text-body-lh);
     letter-spacing: var(--text-body-ls);
     font-weight: var(--text-body-weight);
+    /* Só parte uma palavra que não cabe sozinha na linha (texto ampliado a 200%, 10.5G). */
+    overflow-wrap: break-word;
   }
   h1 {
     font-size: var(--text-display-size);
@@ -354,7 +356,7 @@
     scroll-padding-top: calc(var(--header-cover) + var(--header-offset));
   }
   /* Até 860px sem header pronto, o header fica no fluxo (layout de recuperação, 10.5B.4). */
-  @media (max-width: 860px) {
+  @media (max-width: 53.75em) {
     html:not([data-header-ready]) {
       --header-cover: 0px;
     }
@@ -461,7 +463,7 @@
   .text-link:hover .text-link__icon {
     transform: translate(2px, -2px);
   }
-  @media (max-width: 1099px) {
+  @media (max-width: 68.6875em) {
     .text-link {
       min-height: var(--space-touch-target);
     }
@@ -623,7 +625,7 @@
   .section-y {
     padding-block: var(--space-section-y);
   }
-  @media (max-width: 900px) {
+  @media (max-width: 56.25em) {
     .section-y {
       padding-block: var(--space-section-y-compact);
     }

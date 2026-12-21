@@ -1,5 +1,12 @@
 {
   "seo.title": "Kalleu Ribeiro | Engenharia de Dados e Engenharia de Soluções",
+  "seo.description": "Portfólio de Kalleu Ribeiro: engenharia de dados e de soluções, com estudos de caso sobre pipelines em camadas, qualidade de dados e aplicações analíticas.",
+  "seo.og.title": "Kalleu Ribeiro | Engenharia de Dados e Engenharia de Soluções",
+  "seo.og.description": "Estudos de caso sobre pipelines em camadas, qualidade de dados e aplicações analíticas.",
+  "seo.og.site_name": "Kalleu Ribeiro",
+  "seo.og.locale": "pt_BR",
+  "seo.author": "Kalleu Ribeiro",
+  "seo.image.alt": "Logotipo de Kalleu Ribeiro",
   "a11y.skip": "Ir para o conteúdo principal",
   "a11y.logo_link": "Kalleu Ribeiro, início",
   "a11y.nav": "Navegação principal",

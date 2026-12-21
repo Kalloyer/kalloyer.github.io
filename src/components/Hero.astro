@@ -25,50 +25,52 @@ const langs = ['pt', 'en'] as const;
 ---
 
 <section id="home" class="hero" tabindex="-1" aria-labelledby="hero-name">
-  <div class="hero__grid container-page">
-    <div class="hero__logo" aria-hidden="true">
-      <Logo class="hero__mark" />
-    </div>
-    <div class="hero__divider" aria-hidden="true"></div>
-    <div class="hero__text">
-      <h1 id="hero-name" class="hero__name type-display">
-        {
-          nameParts.map((part, i) => (
-            <Fragment>
-              {i > 0 && ' '}
-              <span class="hero__name-line">{part}</span>
-            </Fragment>
-          ))
-        }
-      </h1>
-      <p class="hero__positioning type-lead hero__in" style="--in: 4"><T k="hero.positioning" lang="en" /></p>
-      <p class="hero__role hero__in" style="--in: 5"><T k="hero.role" /></p>
-      <p class="hero__lead hero__in" style="--in: 6"><T k="hero.lead" /></p>
-      <p class="hero__stack type-label hero__in" style="--in: 7"><T k="hero.stack" /></p>
-      <div class="hero__actions hero__in" style="--in: 8">
-        <a class="btn btn--primary" href="#work" data-smooth-anchor>
-          <T k="hero.cta.projects" />
-          <ArrowUpRight class="btn__icon btn__icon--up-right" size={18} aria-hidden="true" />
-        </a>
-        {
-          langs.map((l) => (
-            <a
-              class="btn btn--secondary"
-              data-l={l}
-              lang={LANG_TAG[l]}
-              href={RESUME[l]}
-              type="application/pdf"
-              download
-            >
-              <span>{t(l, 'hero.cta.resume')}</span>
-              <ArrowDownToLine class="btn__icon btn__icon--down" size={18} aria-hidden="true" />
-            </a>
-          ))
-        }
+  <div class="hero__inner container-page">
+    <div class="hero__grid">
+      <div class="hero__logo" aria-hidden="true">
+        <Logo class="hero__mark" />
       </div>
-    </div>
-    <div class="hero__pipeline">
-      <Pipeline />
+      <div class="hero__divider" aria-hidden="true"></div>
+      <div class="hero__text">
+        <h1 id="hero-name" class="hero__name type-display">
+          {
+            nameParts.map((part, i) => (
+              <Fragment>
+                {i > 0 && ' '}
+                <span class="hero__name-line">{part}</span>
+              </Fragment>
+            ))
+          }
+        </h1>
+        <p class="hero__positioning type-lead hero__in" style="--in: 4"><T k="hero.positioning" lang="en" /></p>
+        <p class="hero__role hero__in" style="--in: 5"><T k="hero.role" /></p>
+        <p class="hero__lead hero__in" style="--in: 6"><T k="hero.lead" /></p>
+        <p class="hero__stack type-label hero__in" style="--in: 7"><T k="hero.stack" /></p>
+        <div class="hero__actions hero__in" style="--in: 8">
+          <a class="btn btn--primary" href="#work" data-smooth-anchor>
+            <T k="hero.cta.projects" />
+            <ArrowUpRight class="btn__icon btn__icon--up-right" size={18} aria-hidden="true" />
+          </a>
+          {
+            langs.map((l) => (
+              <a
+                class="btn btn--secondary"
+                data-l={l}
+                lang={LANG_TAG[l]}
+                href={RESUME[l]}
+                type="application/pdf"
+                download
+              >
+                <span>{t(l, 'hero.cta.resume')}</span>
+                <ArrowDownToLine class="btn__icon btn__icon--down" size={18} aria-hidden="true" />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <div class="hero__pipeline">
+        <Pipeline />
+      </div>
     </div>
   </div>
   <FocusFrame />
@@ -119,6 +121,9 @@ const langs = ['pt', 'en'] as const;
     width: 100%;
     max-width: var(--hero-pipeline-max);
     min-width: 0;
+  }
+  .hero__inner {
+    container: hero / inline-size;
   }
   /* layout.hero.columns: logo, divisor, texto e pipeline. */
   .hero__grid {
@@ -176,7 +181,7 @@ const langs = ['pt', 'en'] as const;
     margin-top: var(--space-32);
   }
 
-  @media (max-width: 1279px) {
+  @media (max-width: 79.9375em) {
     .hero {
       --dots-mask: radial-gradient(ellipse 60% 60% at 70% 72%, #000 0, rgb(0 0 0 / 0.55) 45%, transparent 100%);
     }
@@ -193,8 +198,25 @@ const langs = ['pt', 'en'] as const;
       max-width: var(--hero-pipeline-max-stacked);
     }
   }
+  /* Com o texto ampliado, as quatro colunas não cabem nem em janelas largas, porque o contêiner
+     para em 1280px: mesmas regras, pela largura do contêiner em rem (10.5G). O limite de 1160px
+     fica abaixo do menor contêiner em quatro colunas (janela de 1280px com barra de rolagem). */
+  @container hero (max-width: 72.5rem) {
+    .hero__grid {
+      grid-template-columns: var(--hero-logo-width) 1px minmax(0, 1fr);
+      column-gap: var(--space-hero-column-gap-compact);
+      row-gap: var(--space-hero-row-gap);
+    }
+    /* Segunda linha, a partir da coluna do texto (captura de 1024px). */
+    .hero__pipeline {
+      grid-column: 3;
+      grid-row: 2;
+      justify-self: start;
+      max-width: var(--hero-pipeline-max-stacked);
+    }
+  }
 
-  @media (max-width: 760px) {
+  @media (max-width: 47.5em) {
     .hero {
       padding-top: calc(var(--header-cover) + var(--space-hero-padding-top-compact));
       padding-bottom: var(--space-hero-padding-bottom-compact);

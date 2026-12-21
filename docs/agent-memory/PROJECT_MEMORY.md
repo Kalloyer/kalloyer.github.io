@@ -26,7 +26,7 @@ Memória estável do projeto. Atualize só com informação durável e confirmad
 - Scroll-spy em 35% da janela, sujeito à validação do header (A10); `aria-current="location"` só no link ativo.
 - Etiquetas de tecnologia: todas com ícone genérico do Lucide, mapeado em `src/data/tech.ts` (10.5E.R1); nenhum logotipo de marca versionado.
 - Container fluido de até 1280 px; tema escuro padrão.
-- Homologação visual final HV.01 a HV.15 antes do deploy da 10.7 (`docs/HOMOLOGACAO_VISUAL_FINAL.md`); testes não substituem a homologação humana. O transbordamento com texto a 200% (header e `h2`) deve estar corrigido antes da HV.15 e do deploy.
+- Homologação visual final HV.01 a HV.15 antes do deploy da 10.7 (`docs/HOMOLOGACAO_VISUAL_FINAL.md`); testes não substituem a homologação humana. A HV vem depois da 10.6. Breakpoints em `em` (10.5G): novos `@media` seguem a mesma unidade.
 
 ## Regras críticas
 

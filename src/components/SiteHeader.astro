@@ -140,7 +140,8 @@ const langs = [
     grid-template-columns: auto 1fr auto;
     grid-template-areas: 'logo nav tools';
     align-items: center;
-    column-gap: var(--space-24);
+    /* Os limites em vw só valem com o texto ampliado: na fonte padrão o token é menor. */
+    column-gap: min(var(--space-24), 7.5vw);
   }
 
   /* Logo: 32px de altura; hover e foco deslocam o segmento ciano na diagonal (18 unidades). */
@@ -152,10 +153,11 @@ const langs = [
     min-height: var(--space-touch-target);
     /* Alvo de 44px (DESIGN 5.1); a margem negativa mantém a navegação centrada em relação
        ao desenho do logo (28px), como no protótipo homologado. */
-    margin-inline-end: calc(var(--space-32) * 644 / 747 - var(--space-touch-target));
+    margin-inline-end: calc(var(--header-height) / 2 * 644 / 747 - var(--space-touch-target));
   }
   .site-header__logo :global(.site-header__mark) {
-    height: var(--space-32);
+    /* 32px: metade da barra, que tem altura fixa e não acompanha o texto ampliado. */
+    height: calc(var(--header-height) / 2);
     width: auto;
   }
   .site-header__logo :global(.k-pipeline) {
@@ -225,8 +227,9 @@ const langs = [
     align-items: center;
   }
   .lang__sep {
-    width: var(--space-8);
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    width: min(var(--space-8), 2.5vw);
     color: var(--c-borderStrong);
     font-family: var(--font-mono);
     font-size: var(--text-label-size);
@@ -288,16 +291,16 @@ const langs = [
     visibility: hidden;
   }
 
-  @media (max-width: 1099px) {
+  @media (max-width: 68.6875em) {
     .site-nav__list {
       gap: var(--space-24);
     }
     .site-tools {
-      gap: var(--space-8);
+      gap: min(var(--space-8), 2.5vw);
     }
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 53.75em) {
     /* Header pronto: botão de menu e painel fixo sob o header, fechado por padrão. */
     :global(html[data-header-ready]) .menu-toggle {
       display: inline-flex;
@@ -310,6 +313,12 @@ const langs = [
       justify-self: stretch;
       display: none;
       padding-block: var(--space-8) var(--space-16);
+      /* Painel mais alto que a janela (texto ampliado, celular deitado): rola por dentro. */
+      max-height: calc(100vh - var(--header-height));
+      max-height: calc(100dvh - var(--header-height));
+      overflow-y: auto;
+      /* Folga para o anel de foco (2px a 3px do link) ao rolar pelo teclado. */
+      scroll-padding-block: var(--space-8);
       background: var(--c-background);
       border-bottom: 1px solid var(--c-border);
       box-shadow: var(--panel-shadow);
@@ -391,7 +400,7 @@ const langs = [
   const langButtons = [...(header?.querySelectorAll<HTMLButtonElement>('[data-lang-option]') ?? [])];
   const navLinks = [...(nav?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? [])];
   const status = document.getElementById('lang-status');
-  const collapsed = window.matchMedia('(max-width: 860px)');
+  const collapsed = window.matchMedia('(max-width: 53.75em)');
 
   // Armazenamento protegido contra falha (modo privado, bloqueio): a página segue sem persistir.
   const store = {
@@ -432,7 +441,10 @@ const langs = [
   }
 
   function syncTheme() {
-    themeButton?.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
+    const light = root.dataset.theme === 'light';
+    themeButton?.setAttribute('aria-pressed', String(light));
+    const color = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (color) color.content = (light ? color.dataset.light : color.dataset.dark) ?? color.content;
   }
 
   // Menu recolhido: abre com foco no primeiro link; fecha ao navegar, com Esc e acima de 860px.
