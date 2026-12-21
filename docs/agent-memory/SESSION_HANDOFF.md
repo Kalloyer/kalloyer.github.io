@@ -25,6 +25,8 @@
 - 10.5H.2 encerrada em 2026-12-21 com o commit local `FEAT: implementar fluxo contínuo e controle de pausa no pipeline` (sem push); resultado técnico aprovado com as limitações registradas, não homologado em detalhe.
 - 10.5H.3 encerrada em 2026-12-21 com o commit local `FEAT: implementar grade interativa no hero do portfólio` (sem push); resultado técnico aprovado com as limitações registradas, não homologado em detalhe.
 - 10.5H.4 (diagnóstico, otimização, acessibilidade e compatibilidade das animações) encerrada em 2026-12-21 com o commit local `PERF: otimizar e validar as animações do portfólio` (sem push); não homologada em detalhe.
-- Próxima: 10.5H.H e 10.5I, só com autorização. Decisões em `DECISIONS.md`. A 10.8 segue sem escopo definitivo.
+- 10.5H.H encerrada por transferência em 2026-12-21, sem homologação visual: A7 na HV.04, na HV.08 e na HV.13, depois da 10.6.
+- Medições de preparação da 10.5I (2026-12-21, sem mudar o site): nenhum elemento focado por Tab fica inteiro sob o header em Chrome, Firefox e WebKit (1440 e 390 px, cases abertos); no Firefox, três controles param de 4 a 19 px abaixo da janela e, voltando com Shift+Tab, as molduras altas dos diagramas ficam em parte sob o header. Trocar o idioma desloca a seção lida em até 606 px a 390 px (P4). Precedência do idioma (A11) correta nos três.
+- 10.5I: plano aprovado em 2026-12-21; autorizada só a 10.5I.1 (navegadores). Decisões em `DECISIONS.md`. A 10.8 segue sem escopo definitivo.
 - Migração para WSL2 encerrada no commit `e8955f20` (push e auditoria pós-push em 2026-12-20).
 - A cada atualização do Astro: conferir o critério de remoção do override (`DECISIONS.md`).

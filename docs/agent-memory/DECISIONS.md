@@ -328,3 +328,7 @@ Revisão independente da 10.5G (sem achado bloqueante ou alto), aplicado: hero c
 23. H.4, contornos finos do pipeline com falhas na placa de vídeo: são do driver gráfico virtual do WSL2 (Mesa `d3d12`), não do SVG nem do CSS. Com o mesmo Chrome e a mesma página parada, o desenho sai íntegro com outro driver (`llvmpipe`) e com o `d3d12` sem rasterização pela placa; quebra só com o `d3d12` rasterizando, igual na H.2. Nada mudou no site. Não foi possível capturar no Chrome do Windows; conferir em tela real na 10.6.
 
 Para as próximas subrodadas, sem antecipar: H.2 experimenta pulsos simultâneos e alternados, com fluxo contínuo natural e controle de pausa; H.3 afasta suavemente os pontos próximos ao cursor, com iluminação ciano localizada e discreta; H.4 cuida de integração, desempenho e acessibilidade. A H.2, a H.3 e a H.4 foram autorizadas em 2026-12-21.
+
+## 2026-12-21: encerramento da 10.5H e da 10.5H.H
+
+O proprietário aprovou o encerramento técnico da 10.5H, com as limitações registradas (itens 1 a 23 acima), no commit local `56af079`. A 10.5H.H fica encerrada por transferência, sem homologação visual: a homologação das animações acontece depois da implementação completa e da validação em aparelhos físicos (10.6). O A7 vai para a HV.04, a HV.08 e a HV.13. Critérios, pendências e limitações preservados em `docs/HOMOLOGACAO_VISUAL_FINAL.md` ("Pendências trazidas da 10.5H.H").

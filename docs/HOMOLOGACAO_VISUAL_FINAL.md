@@ -1,6 +1,6 @@
 # Homologação visual humana final (HV)
 
-Etapa do roadmap do proprietário, incluída em 2026-12-20. Acontece depois da implementação completa do site e antes do deploy da 10.7. Vem depois da 10.6 (dispositivos físicos), por decisão do proprietário de 2026-12-21. Em 2026-12-21 o proprietário aprovou visualmente a identidade geral e a composição do portfólio completo, incluindo o currículo; essa aprovação não substitui as subetapas abaixo. Não substitui as homologações intermediárias (10.5H.H, 10.5I.H, 10.6.H, 10.7.H e 10.9.H; a 10.5B.H e a 10.5D.H foram encerradas por transferência em 2026-12-20), que continuam valendo. Só o proprietário homologa, e testes automatizados não substituem a avaliação visual.
+Etapa do roadmap do proprietário, incluída em 2026-12-20. Acontece depois da implementação completa do site e antes do deploy da 10.7. Vem depois da 10.6 (dispositivos físicos), por decisão do proprietário de 2026-12-21. Em 2026-12-21 o proprietário aprovou visualmente a identidade geral e a composição do portfólio completo, incluindo o currículo; essa aprovação não substitui as subetapas abaixo. Não substitui as homologações intermediárias (10.5I.H, 10.6.H, 10.7.H e 10.9.H; a 10.5B.H e a 10.5D.H foram encerradas por transferência em 2026-12-20, e a 10.5H.H, em 2026-12-21), que continuam valendo. Só o proprietário homologa, e testes automatizados não substituem a avaliação visual.
 
 ## Subetapas
 
@@ -50,7 +50,7 @@ Composição geral do header, do hero e do pipeline aprovada visualmente pelo pr
 | A13: tokens de espaçamento fora da escala, inclusive os acrescentados na 10.5B (20, 36, 40, 80 e 28 px) e o 40 px com origem provável em `heroRowGap` | Implementado, não homologado; decisão definitiva dos 40 px pendente | HV.02 |
 | A5: conferência inicial do hero com Hanken Grotesk (cargo, descrição, ritmo vertical) | Conferência inicial feita; revalidação completa na 10.5I | 10.5I.H e HV.02 |
 | A9: navegação sem JavaScript até 860 px (lista visível, também no layout de recuperação) | Implementado e testado, não homologado | HV.03 e HV.13 |
-| A7: valores inferidos de movimento (direção e escala da entrada do K, divisor, escala de entrada dos nós, pulsos de 0,7 s, cerca de 9,6 s no total, reinício ao cruzar 760 px) | Implementado, não homologado | 10.5H.H e HV.04 |
+| A7: valores inferidos de movimento (direção e escala da entrada do K, divisor, escala de entrada dos nós, pulsos de 0,7 s, cerca de 9,6 s no total, reinício ao cruzar 760 px) | Implementado, não homologado | HV.04 (transferido da 10.5H.H) |
 
 ### Refinamentos estéticos a avaliar
 
@@ -68,7 +68,7 @@ Sobre e Experiência implementados na 10.5C a partir das capturas homologadas de
 | Item | Situação | Subetapa sugerida |
 |---|---|---|
 | A13: `sectionLabelRule` (28 px), `aboutLeadGap` (44 px) e `aboutFactsGap` (28 px), medidos nas capturas | Implementado, não homologado | HV.02 |
-| A7: pulso do nó do cargo atual (anel de 1 a 2,5 vezes, 1200 ms, duas vezes depois da revelação) e unidades de revelação da Experiência (texto de abertura e cada item, 60 ms entre os que entram juntos) | Implementado, não homologado | 10.5H.H e HV.04 |
+| A7: pulso do nó do cargo atual (anel de 1 a 2,5 vezes, 1200 ms, duas vezes depois da revelação) e unidades de revelação da Experiência (texto de abertura e cada item, 60 ms entre os que entram juntos) | Implementado, não homologado | HV.04 (transferido da 10.5H.H) |
 | Links dos cases na Experiência | Resolvido na 10.5D: os dois links abrem os cases correspondentes sob o header (teste ativo em `sections.spec.mjs`) | HV.05 e HV.06 (transferido da 10.5D.H) |
 
 ### Refinamentos estéticos a avaliar
@@ -94,7 +94,7 @@ Projetos e cases implementados na 10.5D e na rodada complementar 10.5D.R1, a par
 | A6: etiquetas com e sem ícone nos cases (desde a 10.5E.R1, todas com ícone genérico) | Implementado nos cases, não homologado (transferido da 10.5D.H); Competências na 10.5E (ver abaixo) | HV.06 e 10.5I.H |
 | Composição dos cartões e dos detalhes (grade dos pares, ícones, figuras, molduras) nos dois temas, idiomas e larguras | Implementado, não homologado (transferido da 10.5D.H) | HV.06, HV.08, HV.09, HV.10, HV.11 e HV.12 |
 | A13: `caseGapCompact`, `casePaddingCompact` e `caseBlockGap`, medidos; `caseLimitPaddingX`, `caseFigurePadding` e `chipPadding`, inferidos | Implementado, não homologado | HV.02 |
-| A7: altura animada dos cases (400 ms), ícone do cartão subindo 4 px com brilho, transição da borda, giro dos chevrons, revelação dos cases | Implementado, não homologado | 10.5H.H e HV.04 |
+| A7: altura animada dos cases (400 ms), ícone do cartão subindo 4 px com brilho, transição da borda, giro dos chevrons, revelação dos cases | Implementado, não homologado | HV.04 (transferido da 10.5H.H) |
 | Larguras das figuras (900 px a principal de uma galeria, 820 px a única) e largura mínima do valor (619 px) abaixo da qual galeria e grupos viram coluna única | Inferidas, não homologadas | HV.10 e HV.11 |
 
 ### Refinamentos estéticos a avaliar
@@ -119,7 +119,7 @@ Competências técnicas implementadas na 10.5E a partir das capturas homologadas
 | Nome da categoria a 1,125rem, peso 600, linha 1,3; etiquetas com preenchimento de 4 px 8 px; 12 px entre o texto e as etiquetas (cerca de 14 px na captura) | Medidos, não homologados | HV.02 |
 | A6: etiquetas de Competências (desde a 10.5E.R1, todas com ícone genérico) | Implementado, não homologado | 10.5I.H e HV.07 |
 | Composição nos dois temas, idiomas e larguras | Implementado, não homologado | HV.07, HV.08, HV.09, HV.10, HV.11 e HV.12 |
-| A7: revelação da introdução e de cada categoria | Implementado, não homologado | 10.5H.H e HV.04 |
+| A7: revelação da introdução e de cada categoria | Implementado, não homologado | HV.04 (transferido da 10.5H.H) |
 
 ### Refinamentos estéticos a avaliar
 
@@ -151,11 +151,27 @@ Contato e rodapé implementados em 2026-12-21, sem homologação visual. Valores
 | Filete do rodapé com degrau suave de 13 px, entre 72% e 78% do comprimento; ausente até 760 px | Implementado, não homologado | HV.07 |
 | Direitos em uma linha a 768 px (a captura quebra em duas), por decisão do proprietário | Divergência aprovada, não homologada no resultado | HV.07 e HV.11 |
 | Quebras de linha da frase e da nota com a Hanken Grotesk; em EN não há captura de desktop | Implementado, não homologado | HV.02, HV.09 e 10.5I.H |
-| Revelação da frase e dos botões ao rolar | Implementado, não homologado | 10.5H.H e HV.13 |
+| Revelação da frase e dos botões ao rolar | Implementado, não homologado | HV.13 (transferido da 10.5H.H) |
 
 Limitação de navegação transferida para a HV.12 por decisão do proprietário (2026-12-21): na carga direta de `#contact` a 390 px, a troca da fonte de reserva pela definitiva encolhe a página depois do alinhamento e, com a ancoragem de rolagem do Chrome, ela às vezes para 87 px antes do fim. `overflow-anchor: none` na página inteira eliminou o efeito nas medições, mas foi recusado; a HV.12 busca uma solução localizada e sem regressões. O título fica à vista e Contato fica ativo.
 
 **Correção obrigatória de acessibilidade, antes da homologação final (HV.15) e do deploy da 10.7** (decisão do proprietário, 2026-12-21). **Corrigido na 10.5G, aguardando homologação.** Defeito anterior à 10.5F: com o texto a 200% (simulado pelo tamanho da fonte raiz), as ferramentas do header e os títulos `h2` transbordam a 390 e 320 px.
+
+## Pendências trazidas da 10.5H.H
+
+A 10.5H.H foi encerrada por transferência em 2026-12-21, por decisão do proprietário: nenhuma animação está homologada visualmente. A homologação acontece depois da implementação completa e da 10.6. Os itens estão nas tabelas deste documento, marcados "transferido da 10.5H.H"; valores em `docs/design/design-tokens.json` (`motion` e A7), limitações e medições em `docs/agent-memory/DECISIONS.md`.
+
+Critérios do A7, a avaliar em movimento e não por capturas, nos dois temas:
+
+| Critério | Subetapa |
+|---|---|
+| Entrada do hero: segmentos do K, divisor, nós e textos | HV.04 |
+| Pipeline: ritmo do fluxo contínuo, dois ou três pulsos, brilho do núcleo, versões completa e compacta | HV.04 e HV.08 |
+| Botão de pausa e retomada: lugar, ícone, congelamento dos pulsos e retorno da grade ao repouso | HV.04 e HV.13 |
+| Grade do hero ao cursor: raio, afastamento, ciano, retorno e áreas paradas atrás do logo e do texto | HV.04, HV.08 e HV.13 |
+| Transições entre as seções, linha do tempo, cases, Competências e Contato | HV.04 e HV.13 |
+| Movimento reduzido: página completa e parada | HV.13 |
+| Fluidez, bateria e aquecimento em aparelhos reais; Safari real; contornos do pipeline em tela real | 10.6, antes da HV.04 |
 
 ## Pendências trazidas da 10.5G
 
@@ -164,11 +180,11 @@ Limitação de navegação transferida para a HV.12 por decisão do proprietári
 | Texto a 200%: menu recolhido e hero empilhado também no desktop, número acima do título de seção em telas estreitas, header com medidas fixas | Implementado e testado, não homologado | HV.02, HV.03, HV.12 e HV.13 |
 | Em telas muito estreitas com texto a 200%, "Competências" (medido a 320 px) e possivelmente outras palavras longas quebram no meio, sem hífen | Limitação registrada | HV.12 |
 | Menu com rolagem interna quando é mais alto que a janela | Implementado e testado, não homologado | HV.03 e HV.12 |
-| 10.5H.1: transições entre as seções (divisor, filetes, título e conteúdo; 14 px, 600 ms, 60 ms entre os que entram juntos). Capturas de página inteira sem rolar mostram seções ocultas: rolar antes ou usar movimento reduzido | Implementado, não homologado | 10.5H.H, HV.04 e HV.13 |
-| 10.5H.2: fluxo contínuo do pipeline (ritmo, dois ou três pulsos, brilho do núcleo) e botão de pausa nas versões completa e compacta | Implementado, não homologado | 10.5H.H, HV.04, HV.08 e HV.13 |
+| 10.5H.1: transições entre as seções (divisor, filetes, título e conteúdo; 14 px, 600 ms, 60 ms entre os que entram juntos). Capturas de página inteira sem rolar mostram seções ocultas: rolar antes ou usar movimento reduzido | Implementado, não homologado | HV.04 e HV.13 (transferido da 10.5H.H) |
+| 10.5H.2: fluxo contínuo do pipeline (ritmo, dois ou três pulsos, brilho do núcleo) e botão de pausa nas versões completa e compacta | Implementado, não homologado | HV.04, HV.08 e HV.13 (transferido da 10.5H.H) |
 | 10.5H.2: consumo do fluxo contínuo em aparelhos reais (bateria, aquecimento e fluidez); baseline em `DECISIONS.md` | Pendente | 10.5H.4 e 10.6 |
-| 10.5H.3: grade do hero que reage ao cursor (raio de 120 px, afastamento de 6 px, intensidade do ciano, retorno e área parada atrás do logo e do texto), nos dois temas | Implementado, não homologado | 10.5H.H, HV.04, HV.08 e HV.13 |
+| 10.5H.3: grade do hero que reage ao cursor (raio de 120 px, afastamento de 6 px, intensidade do ciano, retorno e área parada atrás do logo e do texto), nos dois temas | Implementado, não homologado | HV.04, HV.08 e HV.13 (transferido da 10.5H.H) |
 | 10.5H.3 e 10.5H.4: fluidez e consumo da grade em computadores e celulares reais; Safari em aparelho real. Medido no Chrome com placa de vídeo e testado em Firefox e WebKit automatizados | Pendente nos aparelhos | 10.6 |
-| 10.5H.4: contornos finos dos nós do pipeline com falhas nos cantos na placa de vídeo em tela virtual (já na 10.5H.2): defeito do driver virtual do WSL2, não do site (`DECISIONS.md`, item 23); conferir em tela real | Causa identificada; tela real pendente | 10.5H.H e 10.6 |
+| 10.5H.4: contornos finos dos nós do pipeline com falhas nos cantos na placa de vídeo em tela virtual (já na 10.5H.2): defeito do driver virtual do WSL2, não do site (`DECISIONS.md`, item 23); conferir em tela real | Causa identificada; tela real pendente | 10.6 e HV.04 (transferido da 10.5H.H) |
 | Texto a 200% em Firefox e Safari: sem transbordar no Firefox e no WebKit automatizados (no WebKit, por simulação) | Verificado de forma automatizada; Safari real pendente | 10.6 e HV.12 |
 | Novo texto do destaque de saúde no Sobre, uma linha mais curto em PT em parte das larguras | Texto aprovado; quebra não homologada | HV.05 e HV.09 |

@@ -251,7 +251,7 @@ Grade do hero (10.5H.3, a homologar): os pontos seguem o cursor com suavização
 
 Com `prefers-reduced-motion: reduce`: sem animação nem transição, rolagem instantânea, sem revelação por rolagem, sem pulsos; o estado final aparece desde o primeiro quadro (as regras da revelação não valem, embora `data-js` continue no `html`); trocas de tema e idioma são instantâneas. Nenhuma informação pode depender de movimento. O mesmo vale quando o JavaScript falha: o conteúdo deve estar visível no HTML e a animação é aprimoramento progressivo. Verificado no protótipo (nome de animação `none` e conteúdo visível).
 
-Animações validadas tecnicamente em execução na 10.5H.4 (Chrome, Firefox e WebKit automatizados; `DECISIONS.md`, itens 17 a 23). Pendente: homologação pelo proprietário e aparelhos reais (A7).
+Animações validadas tecnicamente em execução na 10.5H.4 (Chrome, Firefox e WebKit automatizados; `DECISIONS.md`, itens 17 a 23). Pendente: aparelhos reais (10.6) e homologação pelo proprietário (A7, na HV.04, na HV.08 e na HV.13; 10.5H.H encerrada por transferência).
 
 ## 7. Componentes e animações (especificação própria)
 
@@ -395,7 +395,7 @@ Não executados na 10.3C. As rodadas 10.5x e 10.6 a 10.9 são as do roadmap do a
 | A4 | Ação de recolhimento ao final dos cases longos (**implementado na 10.5D**: "Recolher detalhes" nos quatro cases, foco devolvido ao summary; aguarda a homologação humana) | 10.5D | HV.06 e HV.13 (transferida da 10.5D.H) |
 | A5 | Revalidar todas as resoluções com Hanken Grotesk | 10.5I (conferência inicial em 10.5B) | 10.5I.H e HV.02 (conferência inicial transferida da 10.5B.H) |
 | A6 | Consistência visual das etiquetas de tecnologia (**implementado nos cases na 10.5D e em Competências na 10.5E; desde a 10.5E.R1 todas têm ícone genérico**; revisão integrada na 10.5I; aguarda a homologação humana) | 10.5D e 10.5I | HV.06 (cases, transferida da 10.5D.H) e 10.5I.H |
-| A7 | Validar as animações em execução real (validação técnica automatizada feita na 10.5H.4; não homologado) | 10.5H | 10.5H.H |
+| A7 | Validar as animações em execução real (**implementado e validado tecnicamente na 10.5H; aguarda a homologação humana**) | 10.5H | HV.04, HV.08 e HV.13 (transferida da 10.5H.H) |
 | A8 | Validar em dispositivos físicos, quando disponíveis | 10.6 | 10.6.H e 10.9.H |
 | A9 | Navegação mobile sem JavaScript (lista visível) (**implementado na 10.5B.1; aguarda a homologação humana**) | 10.5B | HV.03 e HV.13 (transferida da 10.5B.H) |
 | A10 | Provar que o header fixo não cobre elemento focado | 10.5I | 10.5I.H |
