@@ -1,4 +1,4 @@
-// 10.5H.3: grade do hero que reage ao cursor (DESIGN.md 6, 7 e 9; A7).
+// 10.5H.3 e 10.5H.4: grade do hero que reage ao cursor (DESIGN.md 6, 7 e 9; A7).
 import { test, expect } from '@playwright/test';
 
 const ORIGIN = 'http://127.0.0.1:4178';
@@ -46,17 +46,20 @@ async function settle(page) {
   }).toBe(0);
 }
 
-/** Centro e cor de cada ponto desenhado no canvas, por célula de 28px. */
+/** Centro e cor de cada ponto desenhado no canvas, por célula de 28px, em posições do hero. */
 const dots = (page) => page.evaluate(() => {
   const c = document.querySelector('[data-hero-grid]');
-  const ratio = c.width / c.getBoundingClientRect().width;
+  const box = c.getBoundingClientRect();
+  const hero = document.querySelector('.hero').getBoundingClientRect();
+  const [left, top] = [Math.round(box.left - hero.left), Math.round(box.top - hero.top)];
+  const ratio = c.width / box.width;
   const { data } = c.getContext('2d').getImageData(0, 0, c.width, c.height);
   const cells = new Map();
   for (let i = 0; i < data.length; i += 4) {
     const a = data[i + 3];
     if (!a) continue;
-    const x = ((i / 4) % c.width + 0.5) / ratio;
-    const y = (Math.floor(i / 4 / c.width) + 0.5) / ratio;
+    const x = left + ((i / 4) % c.width + 0.5) / ratio;
+    const y = top + (Math.floor(i / 4 / c.width) + 0.5) / ratio;
     const key = `${Math.floor(x / 28)},${Math.floor(y / 28)}`;
     const d = cells.get(key) ?? { a: 0, x: 0, y: 0, r: 0, b: 0, cx: (Math.floor(x / 28) + 0.5) * 28, cy: (Math.floor(y / 28) + 0.5) * 28 };
     d.a += a; d.x += a * x; d.y += a * y; d.r += a * data[i]; d.b += a * data[i + 2];
@@ -119,27 +122,43 @@ for (const theme of ['dark', 'light']) {
   });
 }
 
-for (const deviceScaleFactor of [1, 2]) {
-  test(`densidade ${deviceScaleFactor}: longe do cursor, o canvas é igual à grade do CSS, inclusive na borda da área parada`, async ({ browser }) => {
-    const context = await browser.newContext({ baseURL: ORIGIN, viewport: { width: 1440, height: 900 }, deviceScaleFactor });
+// 1441px com 1,5: a margem do contêiner cai em meio pixel.
+for (const [width, deviceScaleFactor] of [[1440, 1], [1440, 2], [1441, 1.5]]) {
+  test(`${width}px, densidade ${deviceScaleFactor}: longe do cursor, o canvas é igual à grade do CSS, inclusive na borda da área parada`, async ({ browser }) => {
+    const context = await browser.newContext({ baseURL: ORIGIN, viewport: { width, height: 900 }, deviceScaleFactor });
     const page = await context.newPage();
     await open(page);
     await page.waitForTimeout(1600);
-    // A primeira interação mede a área parada; as regiões ficam sobre as bordas dela, embaixo e à direita.
+    // As regiões ficam sobre as bordas da área parada (embaixo e à direita) e as do canvas.
     await hover(page);
     await expectActive(page, true);
-    const [right, bottom, ratio] = await page.evaluate(() => {
-      const { style } = document.querySelector('.hero');
+    // Passeio que faz a região do canvas entrar na área parada.
+    await page.mouse.move(840, 560, { steps: 12 });
+    await settle(page);
+    const { text, view, ratio } = await page.evaluate(() => {
       const c = document.querySelector('[data-hero-grid]');
-      return [parseFloat(style.getPropertyValue('--still-right')), parseFloat(style.getPropertyValue('--still-bottom')), c.width / c.getBoundingClientRect().width];
+      const r = c.getBoundingClientRect();
+      const t = document.querySelector('.hero__text').getBoundingClientRect();
+      return { text: { right: t.right, bottom: t.bottom }, view: { left: r.left, right: r.right, top: r.top, bottom: r.bottom }, ratio: c.width / r.width };
     });
     expect(ratio).toBe(deviceScaleFactor);
-    const clips = [{ x: right - 390, y: bottom - 28, width: 500, height: 112 }, { x: right - 18, y: 250, width: 40, height: 300 }];
+    const right = Math.ceil(text.right / 28) * 28;
+    const bottom = Math.ceil(text.bottom / 28) * 28;
+    expect(view.left).toBeLessThan(right);
+    expect(view.top).toBeLessThan(bottom);
+    const clips = [
+      { x: view.left - 60, y: bottom - 28, width: 100, height: 112 },
+      { x: right - 18, y: 250, width: 40, height: 180 },
+      { x: view.right - 20, y: 90, width: 40, height: 60 },
+    ];
+    const track = async () => { await hover(page); await page.mouse.move(840, 560, { steps: 12 }); };
     await page.mouse.move(5, 895);
     await expectActive(page, false);
     const shots = () => Promise.all(clips.map((clip) => page.screenshot({ clip })));
     const before = await shots();
-    await hover(page);
+    await track();
+    // Longe das regiões, sem sair do hero: a região do canvas não encolhe.
+    await page.mouse.move(1150, 560, { steps: 12 });
     await expectActive(page, true);
     await settle(page);
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
@@ -227,7 +246,8 @@ test('aba inativa, fora da janela, tema, tamanho e pausa devolvem a grade do CSS
   const color = await page.evaluate(() => {
     const c = document.querySelector('[data-hero-grid]');
     const r = c.width / c.getBoundingClientRect().width;
-    return [...c.getContext('2d').getImageData(Math.round((28 * 48 + 14) * r), Math.round((28 * 9 + 14) * r), 1, 1).data];
+    // Um ponto em repouso no canto da região: a folga em volta dos pontos em uso é de 4 células.
+    return [...c.getContext('2d').getImageData(Math.round((28 + 14) * r), Math.round(c.height - (28 + 14) * r), 1, 1).data];
   });
   expect(color[0]).toBeLessThan(40);
   expect(color[3]).toBeGreaterThan(20);
@@ -248,6 +268,74 @@ test('aba inativa, fora da janela, tema, tamanho e pausa devolvem a grade do CSS
   expect(await isActive(page)).toBe(false);
   await page.keyboard.press('Enter');
   await activate();
+});
+
+test('mover o cursor pelo hero não desloca o layout, e a região só cresce até o repouso', async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page);
+  await page.evaluate(() => {
+    window.shift_ = 0;
+    if (PerformanceObserver.supportedEntryTypes.includes('layout-shift')) new PerformanceObserver((l) => l.getEntries().forEach((e) => { window.shift_ += e.value; })).observe({ type: 'layout-shift' });
+  });
+  const area = () => page.evaluate(() => { const c = document.querySelector('[data-hero-grid]'); return c.width * c.height; });
+  await hover(page);
+  await expectActive(page, true);
+  let last = await area();
+  for (const [x, y] of [[1350, 200], [1350, 600], [900, 600], [900, 150]]) {
+    await page.mouse.move(x, y, { steps: 10 });
+    await page.waitForTimeout(60);
+    const now = await area();
+    expect(now).toBeGreaterThanOrEqual(last);
+    last = now;
+  }
+  if (browserName === 'chromium') expect(await page.evaluate(() => window.shift_)).toBe(0);
+  await page.mouse.move(720, 895);
+  await expectActive(page, false);
+  await hover(page);
+  await expectActive(page, true);
+  expect(await area()).toBeLessThan(last);
+});
+
+test('perda e recuperação do contexto do canvas: a grade do CSS reassume e a reação volta', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page);
+  await hover(page);
+  await expectActive(page, true);
+  // Eventos e estado simulados: o navegador não oferece como derrubar um contexto 2D.
+  await page.evaluate(() => {
+    const c = document.querySelector('[data-hero-grid]');
+    c.getContext('2d').isContextLost = () => true;
+    c.dispatchEvent(new Event('contextlost'));
+  });
+  expect(await isActive(page)).toBe(false);
+  await hover(page);
+  await settle(page);
+  expect(await isActive(page)).toBe(false);
+  await page.evaluate(() => {
+    const c = document.querySelector('[data-hero-grid]');
+    delete c.getContext('2d').isContextLost;
+    c.dispatchEvent(new Event('contextrestored'));
+  });
+  await hover(page);
+  await expectActive(page, true);
+  await settle(page);
+  expect((await dots(page)).length).toBeGreaterThan(60);
+});
+
+test('pausar devolve os pontos ao repouso em menos de 1,5s', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page);
+  await hover(page);
+  await expectActive(page, true);
+  await settle(page);
+  const ms = await page.evaluate(() => new Promise((done) => {
+    const start = performance.now();
+    document.querySelector('[data-pipeline-toggle]').click();
+    const hero = document.querySelector('.hero');
+    new MutationObserver(() => hero.hasAttribute('data-grid-active') || done(performance.now() - start)).observe(hero, { attributeFilter: ['data-grid-active'] });
+  }));
+  test.info().annotations.push({ type: 'retorno', description: `${Math.round(ms)}ms` });
+  expect(ms).toBeLessThan(1500);
 });
 
 test('movimento reduzido: não reage, nem quando a preferência muda com a grade ativa', async ({ page }) => {
@@ -287,7 +375,7 @@ test('sem JavaScript: grade do CSS completa, sem canvas', async ({ browser }) =>
 
 for (const lang of ['pt', 'en']) {
   for (const theme of ['dark', 'light']) {
-    test(`${lang}/${theme}: nas 12 larguras, o canvas cobre o hero sem mudar o layout nem os cliques`, async ({ page }) => {
+    test(`${lang}/${theme}: nas 12 larguras, o canvas fica só na região em uso, sem mudar o layout nem os cliques`, async ({ page }) => {
       await open(page, { lang, theme });
       const layout = () => page.evaluate(() => {
         const r = (s) => { const b = document.querySelector(s).getBoundingClientRect(); return [b.left, b.top + window.scrollY, b.width, b.height]; };
@@ -301,16 +389,26 @@ for (const lang of ['pt', 'en']) {
         await hover(page);
         await expectActive(page, true);
         const after = await layout();
-        expect(after, `${width}px`).toEqual(before);
+        // Tolerância de ponto flutuante: no Firefox, só rolar já muda a quinta casa decimal.
+        for (const key of ['hero', 'text', 'pipeline']) {
+          for (const [i, v] of after[key].entries()) expect(Math.abs(v - before[key][i]), `${width}px ${key}`).toBeLessThan(0.01);
+        }
+        expect(before.overflow).toBe(0);
         expect(after.overflow).toBe(0);
         const fit = await page.evaluate(() => {
           const c = document.querySelector('[data-hero-grid]').getBoundingClientRect();
           const h = document.querySelector('.hero').getBoundingClientRect();
           const button = document.querySelector('[data-pipeline-toggle]');
           const b = button.getBoundingClientRect();
-          return { gap: Math.max(...['left', 'top', 'width', 'height'].map((k) => Math.abs(c[k] - h[k]))), clickable: b.bottom > window.innerHeight || button.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)) };
+          const cell = (v) => Math.abs(v / 28 - Math.round(v / 28)) * 28;
+          const p = document.querySelector('.pipeline-box').getBoundingClientRect();
+          const [x, y] = [p.left + p.width / 2, p.top + 40];
+          return { off: Math.max(...[c.left - h.left, c.top - h.top, c.width, c.height].map(cell)), around: c.left < x && c.right > x && c.top < y && c.bottom > y, share: (c.width * c.height) / (h.width * h.height), clickable: b.bottom > window.innerHeight || button.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)) };
         });
-        expect(fit.gap, `${width}px`).toBeLessThan(0.1);
+        // Em células inteiras a partir do canto do hero, em volta do cursor e menor que o hero largo.
+        expect(fit.off, `${width}px`).toBeLessThan(0.1);
+        expect(fit.around, `${width}px`).toBe(true);
+        if (width >= 1024) expect(fit.share, `${width}px`).toBeLessThan(0.7);
         expect(fit.clickable, `${width}px`).toBe(true);
       }
     });

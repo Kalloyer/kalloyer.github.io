@@ -168,5 +168,7 @@ Limitação de navegação transferida para a HV.12 por decisão do proprietári
 | 10.5H.2: fluxo contínuo do pipeline (ritmo, dois ou três pulsos, brilho do núcleo) e botão de pausa nas versões completa e compacta | Implementado, não homologado | 10.5H.H, HV.04, HV.08 e HV.13 |
 | 10.5H.2: consumo do fluxo contínuo em aparelhos reais (bateria, aquecimento e fluidez); baseline em `DECISIONS.md` | Pendente | 10.5H.4 e 10.6 |
 | 10.5H.3: grade do hero que reage ao cursor (raio de 120 px, afastamento de 6 px, intensidade do ciano, retorno e área parada atrás do logo e do texto), nos dois temas | Implementado, não homologado | 10.5H.H, HV.04, HV.08 e HV.13 |
-| 10.5H.3: fluidez e consumo da grade em computadores reais, com placa de vídeo, e em Firefox e Safari | Pendente | 10.5H.4 e 10.6 |
+| 10.5H.3 e 10.5H.4: fluidez e consumo da grade em computadores e celulares reais; Safari em aparelho real. Medido no Chrome com placa de vídeo e testado em Firefox e WebKit automatizados | Pendente nos aparelhos | 10.6 |
+| 10.5H.4: contornos finos dos nós do pipeline com falhas nos cantos na placa de vídeo em tela virtual (já na 10.5H.2): defeito do driver virtual do WSL2, não do site (`DECISIONS.md`, item 23); conferir em tela real | Causa identificada; tela real pendente | 10.5H.H e 10.6 |
+| Texto a 200% em Firefox e Safari: sem transbordar no Firefox e no WebKit automatizados (no WebKit, por simulação) | Verificado de forma automatizada; Safari real pendente | 10.6 e HV.12 |
 | Novo texto do destaque de saúde no Sobre, uma linha mais curto em PT em parte das larguras | Texto aprovado; quebra não homologada | HV.05 e HV.09 |

@@ -118,9 +118,11 @@ const langs = ['pt', 'en'] as const;
       transparent 100%
     );
   }
-  /* Posição e tamanho do hero inteiro, dados pelo script. */
+  /* Posição e tamanho da região em uso, dados pelo script. */
   .hero__dots {
     position: absolute;
+    top: 0;
+    left: 0;
     display: none;
     pointer-events: none;
   }
@@ -128,9 +130,9 @@ const langs = ['pt', 'en'] as const;
     .hero[data-grid-active] .hero__dots {
       display: block;
     }
-    /* No logo e no texto, a grade continua a do CSS, parada: nada se move atrás das letras. */
+    /* A grade do CSS sai só da região do canvas; no logo e no texto ela continua, parada. */
     .hero[data-grid-active]::before {
-      clip-path: inset(0 calc(100% - var(--still-right)) calc(100% - var(--still-bottom)) 0);
+      clip-path: var(--grid-hole);
     }
   }
   .hero::after {

@@ -1,15 +1,22 @@
 // Grade do hero que reage ao cursor (10.5H.3; DESIGN.md 6, 7 e 9): os pontos a até 120px se
 // afastam até 6px e ganham ciano, e voltam ao lugar quando o cursor sai. Em repouso quem aparece
-// é a grade em CSS (.hero::before) e nada roda aqui; o canvas só a substitui (data-grid-active)
-// enquanto há ponto fora do lugar, menos atrás do logo e do texto, onde a grade fica parada; o quadro seguinte só é pedido enquanto algum se move.
+// é a grade em CSS (.hero::before) e nada roda aqui. Durante a interação, um canvas só do tamanho
+// da região em uso a substitui ali (data-grid-active): um canvas do hero inteiro obrigava o
+// navegador a copiar e recompor tudo a cada quadro (10.5H.4). Atrás do logo e do texto a grade fica
+// parada. O quadro seguinte só é pedido enquanto algum ponto se move.
 // Só com mouse e movimento permitido; a pausa do pipeline vale também para a grade.
 const CELL = 28;
 const RADIUS = 120;
 const PUSH = 6;
 const FOLLOW_MS = 100;
 const RETURN_MS = 180;
+// Diferença em px abaixo da qual o ponto é dado como parado: não se vê e encurta o retorno.
+const STILL = 0.15;
 const LIGHT_ALPHA = 0.75;
 const MAX_RATIO = 2;
+// Folga em volta dos pontos em uso. Redimensionar o canvas custa caro com placa de vídeo: a região
+// só cresce durante a interação e recomeça no repouso.
+const MARGIN = 4 * CELL;
 
 interface Dot {
   x: number;
@@ -28,8 +35,9 @@ if (hero && canvas && text && ctx) {
   const root = document.documentElement;
   const pipeline = hero.querySelector('[data-pipeline]');
   const allowed = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  const moved = new Map<string, Dot>();
+  const moved = new Map<number, Dot>();
   let pointer: { x: number; y: number } | null = null;
+  let active = false;
   let frame = 0;
   let last = 0;
   let ratio = 1;
@@ -38,7 +46,10 @@ if (hero && canvas && text && ctx) {
   let stillBottom = 0;
   // Máscara da grade, em px: raios e centro (--dots-mask-size e --dots-mask-at).
   let mask = [1, 1, 0, 0];
-  // Medidas ou cores mudaram desde o último desenho completo.
+  let size = [0, 0];
+  // Região coberta pelo canvas, em células inteiras: esquerda, topo, direita e base.
+  let view: number[] | null = null;
+  // Medidas ou cores mudaram desde a última medição.
   let stale = true;
   let gray: HTMLCanvasElement;
   let cyan: HTMLCanvasElement;
@@ -76,14 +87,14 @@ if (hero && canvas && text && ctx) {
   function draw({ x, y, dx, dy, light }: Dot) {
     const alpha = maskAt(x, y);
     if (!alpha) return;
-    const size = gray.width / ratio;
-    const left = x + dx - size / 2;
-    const top = y + dy - size / 2;
+    const side = gray.width / ratio;
+    const left = x + dx - side / 2;
+    const top = y + dy - side / 2;
     ctx!.globalAlpha = alpha * (1 - light);
-    ctx!.drawImage(gray, left, top, size, size);
+    ctx!.drawImage(gray, left, top, side, side);
     if (light > 0) {
       ctx!.globalAlpha = alpha * light;
-      ctx!.drawImage(cyan, left, top, size, size);
+      ctx!.drawImage(cyan, left, top, side, side);
     }
   }
 
@@ -91,55 +102,84 @@ if (hero && canvas && text && ctx) {
 
   const pixelRatio = () => Math.min(window.devicePixelRatio || 1, MAX_RATIO);
 
-  /** Mede o hero, cobre-o com o canvas e desenha a grade em repouso. Sem a máscara no CSS
-   * ou com o contexto perdido, devolve falso, e a grade do CSS continua valendo. */
-  function drawAll(): boolean {
-    const width = hero!.clientWidth;
-    const height = hero!.clientHeight;
+  /** Mede o hero e prepara os desenhos dos pontos. Sem a máscara no CSS ou com o contexto perdido,
+   * devolve falso, e a grade do CSS continua valendo. */
+  function measure(): boolean {
     const box = hero!.getBoundingClientRect();
     const style = getComputedStyle(hero!);
     mask = ['--dots-mask-size', '--dots-mask-at']
       .flatMap((name) => style.getPropertyValue(name).trim().split(/\s+/))
-      .map((value, i) => (parseFloat(value) / 100) * (i % 2 ? box.height : width));
+      .map((value, i) => (parseFloat(value) / 100) * (i % 2 ? box.height : box.width));
     if (mask.length !== 4 || !mask.every(Number.isFinite) || ctx!.isContextLost?.()) return false;
-    const origin = canvas!.closest('.hero__inner')!.getBoundingClientRect();
+    const inner = canvas!.closest('.hero__inner')!.getBoundingClientRect();
     const still = text!.getBoundingClientRect();
+    size = [box.width, box.height];
+    // Canto do hero, que pode cair em fração de pixel: por left e top o navegador o alinha à tela.
+    canvas!.style.left = `${box.left - inner.left}px`;
+    canvas!.style.top = `${box.top - inner.top}px`;
     stillRight = Math.ceil((still.right - box.left) / CELL) * CELL;
     stillBottom = Math.ceil((still.bottom - box.top) / CELL) * CELL;
-    hero!.style.setProperty('--still-right', `${stillRight}px`);
-    hero!.style.setProperty('--still-bottom', `${stillBottom}px`);
-    Object.assign(canvas!.style, {
-      left: `${box.left - origin.left}px`,
-      top: `${box.top - origin.top}px`,
-      width: `${width}px`,
-      height: `${box.height}px`,
-    });
     ratio = pixelRatio();
-    canvas!.width = Math.round(width * ratio);
-    canvas!.height = Math.round(height * ratio);
-    ctx!.setTransform(ratio, 0, 0, ratio, 0, 0);
     gray = sprite(themeColor('--c-dots'), 1);
     cyan = sprite(themeColor('--brand-cyan'), LIGHT_ALPHA);
-    for (let y = CELL / 2; y < height + CELL / 2; y += CELL) {
-      for (let x = CELL / 2; x < width + CELL / 2; x += CELL) {
+    view = null;
+    stale = false;
+    return true;
+  }
+
+  /** Mantém o canvas sobre os pontos em uso; ao mudar de região, desenha nela a grade em repouso. */
+  function fitView() {
+    let [left, top, right, bottom] = [Infinity, Infinity, 0, 0];
+    for (const { x, y } of moved.values()) {
+      left = Math.min(left, x - CELL / 2);
+      top = Math.min(top, y - CELL / 2);
+      right = Math.max(right, x + CELL / 2);
+      bottom = Math.max(bottom, y + CELL / 2);
+    }
+    if (view && left >= view[0] && top >= view[1] && right <= view[2] && bottom <= view[3]) return;
+    const cells = (v: number) => Math.ceil(v / CELL) * CELL;
+    view = [
+      Math.min(view?.[0] ?? Infinity, Math.max(0, left - MARGIN)),
+      Math.min(view?.[1] ?? Infinity, Math.max(0, top - MARGIN)),
+      Math.max(view?.[2] ?? 0, Math.min(cells(size[0]), right + MARGIN)),
+      Math.max(view?.[3] ?? 0, Math.min(cells(size[1]), bottom + MARGIN)),
+    ];
+    const [x0, y0, x1, y1] = view;
+    canvas!.width = Math.round((x1 - x0) * ratio);
+    canvas!.height = Math.round((y1 - y0) * ratio);
+    Object.assign(canvas!.style, {
+      // Por transform: mudar left e top a cada região contaria como deslocamento de layout. Eles só
+      // mudam em measure(), com o canvas oculto ou no mesmo lugar.
+      transform: `translate(${x0}px, ${y0}px)`,
+      width: `${x1 - x0}px`,
+      height: `${y1 - y0}px`,
+    });
+    ctx!.setTransform(ratio, 0, 0, ratio, -x0 * ratio, -y0 * ratio);
+    for (let y = y0 + CELL / 2; y < y1; y += CELL) {
+      for (let x = x0 + CELL / 2; x < x1; x += CELL) {
         if (!isStill(x, y)) draw({ x, y, dx: 0, dy: 0, light: 0 });
       }
     }
-    stale = false;
-    return true;
+    // A grade do CSS sai da região do canvas, menos na área parada (regra par-ímpar).
+    const rect = (l: number, t: number, r: number, b: number) => `M${l} ${t}H${r}V${b}H${l}Z`;
+    const kept = x0 < stillRight && y0 < stillBottom ? rect(x0, y0, Math.min(x1, stillRight), Math.min(y1, stillBottom)) : '';
+    const whole = rect(0, 0, size[0], size[1]);
+    const hole = rect(x0, y0, Math.min(x1, size[0]), Math.min(y1, size[1]));
+    hero!.style.setProperty('--grid-hole', `path(evenodd, '${whole}${hole}${kept}')`);
   }
 
   function rest() {
     cancelAnimationFrame(frame);
     frame = 0;
     last = 0;
+    view = null;
     hero!.removeAttribute('data-grid-active');
+    active = false;
   }
 
   /** Volta imediata à grade em CSS: fora da janela, aba inativa, outra largura ou outro tema. */
   function reset() {
     pointer = null;
-    if (moved.size) stale = true;
     moved.clear();
     rest();
   }
@@ -156,7 +196,7 @@ if (hero && canvas && text && ctx) {
     let py = 0;
     if (pointer) {
       // A densidade muda sem aviso quando a janela vai para outro monitor.
-      if ((stale || ratio !== pixelRatio()) && !drawAll()) {
+      if ((stale || ratio !== pixelRatio()) && !measure()) {
         reset();
         return;
       }
@@ -168,12 +208,13 @@ if (hero && canvas && text && ctx) {
         for (let col = from(px); col * CELL < Math.min(px + RADIUS, box.width); col += 1) {
           const x = (col + 0.5) * CELL;
           const y = (row + 0.5) * CELL;
-          const key = `${col},${row}`;
+          const key = row * 1000 + col;
           if (!isStill(x, y) && !moved.has(key) && Math.hypot(x - px, y - py) < RADIUS) moved.set(key, { x, y, dx: 0, dy: 0, light: 0 });
         }
       }
     }
 
+    if (moved.size) fitView();
     let moving = false;
     for (const [key, dot] of moved) {
       let tx = 0;
@@ -194,7 +235,7 @@ if (hero && canvas && text && ctx) {
       dot.dy += (ty - dot.dy) * follow;
       // A luz apaga no ritmo do cursor, sem deixar rastro.
       dot.light += (light - dot.light) * (1 - Math.exp(-dt / FOLLOW_MS));
-      if (Math.abs(tx - dot.dx) + Math.abs(ty - dot.dy) < 0.05 && Math.abs(light - dot.light) < 0.01) {
+      if (Math.abs(tx - dot.dx) + Math.abs(ty - dot.dy) < STILL && Math.abs(light - dot.light) < 0.03) {
         Object.assign(dot, { dx: tx, dy: ty, light });
         if (!light) moved.delete(key);
       } else {
@@ -209,7 +250,8 @@ if (hero && canvas && text && ctx) {
       rest();
       return;
     }
-    hero!.setAttribute('data-grid-active', '');
+    if (!active) hero!.setAttribute('data-grid-active', '');
+    active = true;
     if (moving) request();
     else last = 0;
   }

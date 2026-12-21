@@ -1057,7 +1057,7 @@
       "pipeline": "nós esquerdos 0,7; linhas 0,85; núcleo 0,95; nós direitos 1,1",
       "beams": "contínuo desde a 10.5H.2 (a homologar): ciclo de 3,6s; percurso de 1,4s, linear; entradas em 1,7, 4,1 e 2,9s e saídas em 4,3, 3,1 e 5,5s (de cima para baixo); 2 ou 3 pulsos ao mesmo tempo a partir da segunda partida; pausa do visitante e suspensão fora da janela ou com a aba inativa",
       "coreGlow": "10.5H.2 (a homologar): 1,2s, ease-in-out, a partir de 2,87s; até metade da opacidade do halo",
-      "grid": "10.5H.3 (a homologar): raio de 120px, afastamento de até 6px, pontos em brand.cyan com até 75% de opacidade; seguem o cursor com constante de 100ms e voltam com 180ms; só com mouse, sem processamento em repouso",
+      "grid": "10.5H.3 (a homologar): raio de 120px, afastamento de até 6px, pontos em brand.cyan com até 75% de opacidade; seguem o cursor com constante de 100ms e voltam com 180ms; só com mouse, sem processamento em repouso; repouso cerca de 0,7s depois da pausa (10.5H.4)",
       "currentJobRing": "2 pulsos"
     },
     "reveal": {
