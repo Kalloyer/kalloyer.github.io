@@ -149,10 +149,11 @@ test.describe('fontes auto-hospedadas e ícones', () => {
     // por imagem, a dica de rolagem (9: diagramas desde a 10.5D, telas desde a 10.5D.R1).
     // Competências (10.5E): um ícone por categoria (5). Etiquetas de tecnologia (10.5E.R1): um
     // ícone genérico por etiqueta, 26 nos cases e 23 em Competências (49).
-    // Contato (10.5F): a seta de cada um dos três links. Total 23 + 39 + 5 + 49 + 3 = 119.
+    // Contato (10.5F): a seta de cada um dos três links. Pipeline (10.5H.2): pausar e
+    // retomar (2). Total 23 + 39 + 5 + 49 + 3 + 2 = 121.
     const icons = page.locator('svg.lucide');
-    await expect(icons).toHaveCount(119);
-    for (let i = 0; i < 119; i++) {
+    await expect(icons).toHaveCount(121);
+    for (let i = 0; i < 121; i++) {
       await expect(icons.nth(i)).toHaveAttribute('stroke', 'currentColor');
       const hidden = await icons.nth(i).evaluate((el) => el.getAttribute('aria-hidden') === 'true' || !!el.closest('[aria-hidden="true"]'));
       expect(hidden, `ícone ${i}`).toBe(true);

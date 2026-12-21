@@ -93,19 +93,17 @@ test('carga direta em um case: para na posição certa, já revelado', async ({ 
 });
 
 test('se o script da página falhar, tudo aparece pelo reforço de 4s', async ({ page }) => {
-  // O módulo que contém a revelação passa a lançar erro antes de qualquer outra coisa.
-  await page.route('**/', async (route) => {
+  // O arquivo da aplicação passa a lançar erro antes de qualquer outra coisa.
+  let broken = 0;
+  await page.route('**/_astro/*.js', async (route) => {
     const response = await route.fetch();
-    let broken = 0;
-    const body = (await response.text()).replace(/(<script type="module">)([\s\S]*?)(<\/script>)/g, (all, a, code, b) => {
-      if (!code.includes('data-reveal-ready')) return all;
-      broken += 1;
-      return `${a}throw new Error('falha simulada');${b}`;
-    });
-    expect(broken).toBe(1);
-    await route.fulfill({ response, body });
+    if ((await response.text()).includes('data-reveal-ready')) broken += 1;
+    await route.fulfill({ response, body: "throw new Error('falha simulada');" });
   });
   await open(page);
+  expect(broken).toBe(1);
+  // Sem o controle de pausa não há movimento contínuo: pipeline estático, sem botão.
+  expect(await page.locator('.pipe-beam, .pipe-glow, .pipeline-toggle').evaluateAll((els) => els.every((e) => getComputedStyle(e).display === 'none'))).toBe(true);
   const hidden = () => page.locator('[data-reveal=""]').evaluateAll((els) => els.filter((e) => getComputedStyle(e).opacity !== '1').length);
   expect(await hidden()).toBeGreaterThan(0);
   await expect.poll(hidden, { timeout: 6000 }).toBe(0);
@@ -116,4 +114,37 @@ test('os cartões mantêm a transição da borda junto com a da revelação', as
   await open(page);
   const t = await page.locator('.case').first().evaluate((e) => [getComputedStyle(e).transitionProperty, getComputedStyle(e).transitionDuration]);
   expect(t).toEqual(['opacity, transform, background-color', '0.6s, 0.6s, 0.2s']);
+});
+
+// Arquivo da aplicação lento (10.5H.2): antes dos 4s, o conteúdo espera por ele; depois, já está
+// visível pelo reforço e não pode voltar a sumir.
+const slowScript = (page, ms) => page.route('**/_astro/*.js', async (route) => {
+  await new Promise((done) => { setTimeout(done, ms); });
+  await route.continue();
+});
+
+test('script que chega depois dos 4s: o conteúdo que o reforço mostrou não volta a sumir', async ({ page }) => {
+  // O teste segura o arquivo e só o libera depois de o reforço agir: não depende de cronômetro.
+  let release;
+  const held = new Promise((done) => { release = done; });
+  await page.route('**/_astro/*.js', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/', { waitUntil: 'commit' });
+  const hidden = () => page.locator('[data-reveal=""]').evaluateAll((els) => els.filter((e) => getComputedStyle(e).opacity !== '1').length);
+  await expect.poll(hidden, { timeout: 6000 }).toBe(0);
+  expect(await page.evaluate(() => document.documentElement.hasAttribute('data-reveal-ready'))).toBe(false);
+  release();
+  await expect(page.locator('html')).toHaveAttribute('data-reveal-ready', '', { timeout: 6000 });
+  expect(await hidden()).toBe(0);
+});
+
+test('script lento (1,5s) com link direto para um case: abre, revela e para na posição certa', async ({ page }) => {
+  await slowScript(page, 1500);
+  await open(page, '/#work-healthcare');
+  await expect(page.locator('#work-healthcare details')).toHaveAttribute('open', '');
+  await expect.poll(() => top(page, '#work-healthcare')).toBe(80);
+  await expect.poll(() => page.locator('#work-healthcare').evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
 });

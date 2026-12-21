@@ -292,7 +292,7 @@ test.describe('falha na inicialização do script do header', () => {
     await open(page);
     await page.evaluate(() => document.documentElement.removeAttribute('data-header-ready'));
     expect(await page.locator('.site-tools').evaluate((el) => getComputedStyle(el).visibility)).toBe('hidden');
-    expect(await page.getByRole('button').count()).toBe(0);
+    expect(await page.locator('#site-header').getByRole('button').count()).toBe(0);
     // O espaço continua reservado: a navegação não muda de lugar.
     expect((await box(page.locator('.site-tools'))).w).toBeGreaterThan(0);
     await page.locator('.site-nav__link').last().focus();

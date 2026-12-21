@@ -259,7 +259,7 @@ Decisão do proprietário:
 - 10.5H.4: fluidez, consumo de recursos, deslocamentos de layout e acessibilidade das animações. 10.5H.H: validação técnica das animações.
 - 10.5I: validação integrada. 10.6: dispositivos físicos. HV.01 a HV.15: depois da 10.6 e antes da 10.7. 10.8: sem escopo definitivo.
 Sem biblioteca de animação; sem JavaScript e com `prefers-reduced-motion`, tudo continua funcionando. A implementação da 10.5H dependia de nova autorização (H.1 e H.2 autorizadas em 2026-12-21). Todas as pendências anteriores e seus critérios de aceite continuam valendo.
-A 10.5H.2 altera regras vigentes do A7: "duas passadas e depois repouso" e "nunca decora em loop contínuo" (`DESIGN.md` 6). Os textos só mudam quando a implementação for autorizada.
+A 10.5H.2 altera regras vigentes do A7: "duas passadas e depois repouso" e "nunca decora em loop contínuo" (`DESIGN.md` 6). Os textos só mudam quando a implementação for autorizada. Textos alterados na implementação da 10.5H.2 (2026-12-21).
 O proprietário aprovou visualmente a identidade geral e a composição do portfólio completo, incluindo o currículo, sem substituir as homologações detalhadas.
 
 ## 2026-12-21: rodada 10.5G
@@ -280,4 +280,18 @@ Revisão independente da 10.5G (sem achado bloqueante ou alto), aplicado: hero c
 6. H.1, implementação (sem dependências): `data-reveal` no divisor, no rótulo e no corpo (filete vertical) de `Section.astro` e nos blocos do Sobre; divisores desenhados com `transform` sobre a borda transparente, sem mudar medidas. O módulo de scripts da página está a poucos bytes do limite de 4 KB que o Astro embute no HTML: a H.2 e a H.3 vão ultrapassá-lo, o que tira o script do HTML e se liga à P5. Decisão do proprietário (2026-12-21): o JavaScript de aplicação pode ir para arquivo próprio quando necessário, pelo processamento nativo do Astro; o script crítico de tema e idioma continua no `head` e a P5 segue aberta.
 7. H.1, revisão independente (sem achado crítico ou alto), aplicado: transição de 200 ms da borda dos cartões, perdida desde a 10.5D porque a regra de revelação a substituía; divisores na impressão; testes de falha real do script e de carga direta em um case.
 
-Para as próximas subrodadas, sem antecipar: H.2 experimenta pulsos simultâneos e alternados, com fluxo contínuo natural e controle de pausa; H.3 afasta suavemente os pontos próximos ao cursor, com iluminação ciano localizada e discreta; H.4 cuida de integração, desempenho e acessibilidade. A H.2 foi autorizada em 2026-12-21; a H.3 e a H.4 dependem de autorização.
+8. H.2, escolhas do proprietário (2026-12-21): até 760 px o botão fica logo abaixo do desenho, à direita, no espaço já vazio; fluxo em velocidade constante, com partidas alternadas; a pausa congela os pulsos onde estão.
+9. H.2, implementação: o JavaScript de aplicação passou do limite do Astro e saiu do HTML para um arquivo em `/_astro/` (os scripts do `head` e do header continuam embutidos; P5 aberta). Pulsos e botão dependem de `data-pipeline-ready`: sem o script não há movimento contínuo sem controle.
+10. H.2, revisão independente (sem achado crítico ou alto), aplicado: pulsos alinhados ao trocar de versão do desenho, atrasos na folha de estilo em vez de `style` no HTML (P5), impressão estática e testes com script lento. Fica registrado: com o header em falha e o arquivo da aplicação lento, a recuperação do header espera esse arquivo. A verificar na 10.5H.4 e na 10.6: troca de versão do desenho em Firefox e Safari e volta à tela depois de imprimir.
+11. H.2, baseline de consumo para a H.3 e a H.4 (2026-12-21; Chrome sem janela, renderização por software, WSL2 com 8 núcleos; CPU somada de todos os processos do navegador, em % de um núcleo; amostras de 4 s, só comparáveis no mesmo ambiente). Resultado técnico aprovado pelo proprietário, com as limitações acima.
+
+| Largura | Estado | Quadros/s | Thread principal | CPU |
+|---|---|---|---|---|
+| 1440 px | pipeline em movimento | 60 | 5,5% | 33,9% |
+| 1440 px | pausado | 60 | 2,1% | 7,7% |
+| 1440 px | fora da janela | 60 | 2,3% | 7,7% |
+| 390 px | pipeline em movimento | 60 | 6,6% | 31,1% |
+| 390 px | pausado | 60 | 2,5% | 10,2% |
+| 390 px | fora da janela | 60 | 2,4% | 8,5% |
+
+Para as próximas subrodadas, sem antecipar: H.2 experimenta pulsos simultâneos e alternados, com fluxo contínuo natural e controle de pausa; H.3 afasta suavemente os pontos próximos ao cursor, com iluminação ciano localizada e discreta; H.4 cuida de integração, desempenho e acessibilidade. A H.2 foi autorizada em 2026-12-21; a H.3 também, depois do commit da H.2; a H.4 depende de autorização.

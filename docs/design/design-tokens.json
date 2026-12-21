@@ -1049,13 +1049,14 @@
     "reducedMotion": "Sem animação nem transição, rolagem instantânea, conteúdo visível desde o primeiro quadro, sem revelação por rolagem (as regras não valem; data-js continua no html).",
     "hero": {
       "$status": "homologado-prototipo",
-      "$description": "Sequência de entrada (segundos após o carregamento) e pulsos do pipeline.",
+      "$description": "Sequência de entrada (segundos após o carregamento) e pulsos do pipeline; beams e coreGlow mudaram na 10.5H.2 e aguardam homologação.",
       "logo": "segmentos em 0,05; 0,13; 0,21; 0,29 (600ms cada)",
       "divider": "0,35",
       "name": "0,45 e 0,52",
       "text": "posicionamento 0,62; cargo 0,67; descrição 0,72; pilha 0,77; botões 0,82",
       "pipeline": "nós esquerdos 0,7; linhas 0,85; núcleo 0,95; nós direitos 1,1",
-      "beams": "entrada a partir de 1,7s e saída a partir de 2,4s; ciclo de 3,6s; 2 passadas; depois repouso",
+      "beams": "contínuo desde a 10.5H.2 (a homologar): ciclo de 3,6s; percurso de 1,4s, linear; entradas em 1,7, 4,1 e 2,9s e saídas em 4,3, 3,1 e 5,5s (de cima para baixo); 2 ou 3 pulsos ao mesmo tempo a partir da segunda partida; pausa do visitante e suspensão fora da janela ou com a aba inativa",
+      "coreGlow": "10.5H.2 (a homologar): 1,2s, ease-in-out, a partir de 2,87s; até metade da opacidade do halo",
       "currentJobRing": "2 pulsos"
     },
     "reveal": {
@@ -1406,7 +1407,7 @@
         "implementationRound": "10.5H",
         "humanApproval": "10.5H.H",
         "status": "pendente-implementacao",
-        "inferredValues": "10.5B.2 e 10.5B.3 (a homologar): segmentos do K entram do canto superior esquerdo, 36 unidades do viewBox; divisor em scaleY a partir do topo; nós do pipeline com opacidade e escala de 0,94, 500ms; linhas, anéis e brilho só com opacidade; pulsos com percurso de 0,7s e 18% do comprimento de cada conexão. 10.5C.2 (a homologar): pulso do nó do cargo atual como anel que cresce de 1 a 2,5 vezes e some (opacidade de 0,5 a 0), 1200ms, duas vezes, 600ms depois da revelação do item; halo de repouso de 4px em tintActive; blocos revelados na Experiência: o texto de abertura e cada item da linha do tempo, com 60ms entre os que entram juntos; o rótulo da seção não é revelado. 10.5D: ícone do case sobe 4px e ganha brilho (drop-shadow de 6px em accent a 45%, 200ms) em hover e foco; borda do cartão com transição de 200ms; altura do case animada em 400ms (duration.expand) só onde há ::details-content e interpolate-size; seta do summary gira 180° (300ms) e desce 2px em hover; a do recolher sobe 2px; tons dos ícones (muted a 60%, accent a 75%) e fundo do cartão (text a 4% sobre surface no canto superior esquerdo, até 45%) inferidos das capturas."
+        "inferredValues": "10.5B.2 e 10.5B.3 (a homologar): segmentos do K entram do canto superior esquerdo, 36 unidades do viewBox; divisor em scaleY a partir do topo; nós do pipeline com opacidade e escala de 0,94, 500ms; linhas, anéis e brilho só com opacidade; pulsos com 18% do comprimento de cada conexão (percurso de 0,7s até a 10.5H.1). 10.5H.2 (a homologar): fluxo contínuo de motion.hero.beams, brilho de motion.hero.coreGlow e botão de pausa de 44px com ícone de 18px. 10.5C.2 (a homologar): pulso do nó do cargo atual como anel que cresce de 1 a 2,5 vezes e some (opacidade de 0,5 a 0), 1200ms, duas vezes, 600ms depois da revelação do item; halo de repouso de 4px em tintActive; blocos revelados na Experiência: o texto de abertura e cada item da linha do tempo, com 60ms entre os que entram juntos; o rótulo da seção não é revelado. 10.5D: ícone do case sobe 4px e ganha brilho (drop-shadow de 6px em accent a 45%, 200ms) em hover e foco; borda do cartão com transição de 200ms; altura do case animada em 400ms (duration.expand) só onde há ::details-content e interpolate-size; seta do summary gira 180° (300ms) e desce 2px em hover; a do recolher sobe 2px; tons dos ícones (muted a 60%, accent a 75%) e fundo do cartão (text a 4% sobre surface no canto superior esquerdo, até 45%) inferidos das capturas."
       },
       {
         "id": "A8",

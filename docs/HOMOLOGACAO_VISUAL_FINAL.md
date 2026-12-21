@@ -165,4 +165,6 @@ Limitação de navegação transferida para a HV.12 por decisão do proprietári
 | Em telas muito estreitas com texto a 200%, "Competências" (medido a 320 px) e possivelmente outras palavras longas quebram no meio, sem hífen | Limitação registrada | HV.12 |
 | Menu com rolagem interna quando é mais alto que a janela | Implementado e testado, não homologado | HV.03 e HV.12 |
 | 10.5H.1: transições entre as seções (divisor, filetes, título e conteúdo; 14 px, 600 ms, 60 ms entre os que entram juntos). Capturas de página inteira sem rolar mostram seções ocultas: rolar antes ou usar movimento reduzido | Implementado, não homologado | 10.5H.H, HV.04 e HV.13 |
+| 10.5H.2: fluxo contínuo do pipeline (ritmo, dois ou três pulsos, brilho do núcleo) e botão de pausa nas versões completa e compacta | Implementado, não homologado | 10.5H.H, HV.04, HV.08 e HV.13 |
+| 10.5H.2: consumo do fluxo contínuo em aparelhos reais (bateria, aquecimento e fluidez); baseline em `DECISIONS.md` | Pendente | 10.5H.4 e 10.6 |
 | Novo texto do destaque de saúde no Sobre, uma linha mais curto em PT em parte das larguras | Texto aprovado; quebra não homologada | HV.05 e HV.09 |

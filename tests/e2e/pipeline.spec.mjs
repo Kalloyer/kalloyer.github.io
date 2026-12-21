@@ -200,7 +200,7 @@ test.describe('cores por tema e A1', () => {
 });
 
 test.describe('movimento (motion.hero, decisões 3A e 4A)', () => {
-  test('entrada nos tempos de motion.hero e pulsos com duas passadas que terminam', async ({ page }) => {
+  test('entrada nos tempos de motion.hero e pulsos contínuos, alternados e sincronizados com o núcleo', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
@@ -209,7 +209,7 @@ test.describe('movimento (motion.hero, decisões 3A e 4A)', () => {
       const anim = (q) => [...svg.querySelectorAll(q)].map((el) => {
         const a = el.getAnimations()[0];
         const timing = a.effect.getComputedTiming();
-        return { name: a.animationName, delay: timing.delay, duration: timing.duration, iterations: timing.iterations, end: timing.endTime };
+        return { name: a.animationName, delay: timing.delay, duration: timing.duration, iterations: timing.iterations === Infinity ? 'infinite' : timing.iterations };
       });
       return {
         left: anim('.pipe-in--left'),
@@ -218,51 +218,68 @@ test.describe('movimento (motion.hero, decisões 3A e 4A)', () => {
         right: anim('.pipe-in--right'),
         beamsIn: anim('.pipe-beam--in'),
         beamsOut: anim('.pipe-beam--out'),
+        glow: anim('.pipe-glow'),
       };
     });
-    const one = (list) => [...new Set(list.map((a) => JSON.stringify(a)))].map((s) => JSON.parse(s));
-    expect(one(t.left)).toEqual([{ name: 'pipe-node', delay: 700, duration: 500, iterations: 1, end: 1200 }]);
-    expect(one(t.lines)).toEqual([{ name: 'pipe-fade', delay: 850, duration: 500, iterations: 1, end: 1350 }]);
+    const one = (list) => [...new Set(list.map((a) => JSON.stringify(a)))].map((x) => JSON.parse(x));
+    expect(one(t.left)).toEqual([{ name: 'pipe-node', delay: 700, duration: 500, iterations: 1 }]);
+    expect(one(t.lines)).toEqual([{ name: 'pipe-fade', delay: 850, duration: 500, iterations: 1 }]);
     expect([...new Set(t.core.map((a) => a.delay))]).toEqual([950]);
     expect(new Set(t.core.map((a) => a.name))).toEqual(new Set(['pipe-fade', 'pipe-node']));
-    expect(one(t.right)).toEqual([{ name: 'pipe-node', delay: 1100, duration: 500, iterations: 1, end: 1600 }]);
-    // Duas passadas de 3,6s: as entradas terminam em 8,9s e as saídas em 9,6s; depois, repouso.
-    expect(one(t.beamsIn)).toEqual([{ name: 'pipe-beam', delay: 1700, duration: 3600, iterations: 2, end: 8900 }]);
-    expect(one(t.beamsOut)).toEqual([{ name: 'pipe-beam', delay: 2400, duration: 3600, iterations: 2, end: 9600 }]);
-    expect(t.beamsIn.length + t.beamsOut.length).toBe(6);
-
-    // Ao fim, nenhuma animação continua e o pulso volta ao estado oculto (fora do traço).
-    await page.evaluate(() => document.getAnimations().forEach((a) => a.finish()));
-    const rest = await page.evaluate(() => ({
-      running: document.getAnimations().filter((a) => a.playState !== 'finished').length,
-      offsets: [...document.querySelectorAll('.pipeline__svg--full .pipe-beam')].map((el) => getComputedStyle(el).strokeDashoffset),
-      opacity: [...document.querySelectorAll('.pipeline__svg--full .pipe-node')].map((el) => getComputedStyle(el).opacity),
-    }));
-    expect(rest.running).toBe(0);
-    expect(new Set(rest.offsets)).toEqual(new Set(['20px']));
-    expect(new Set(rest.opacity)).toEqual(new Set(['1']));
+    expect(one(t.right)).toEqual([{ name: 'pipe-node', delay: 1100, duration: 500, iterations: 1 }]);
+    // Uma partida de entrada a cada 1,2s; cada saída parte quando uma entrada chega (1,4s depois).
+    const flow = { name: 'pipe-beam', duration: 3600, iterations: 'infinite' };
+    expect(t.beamsIn).toEqual([1700, 4100, 2900].map((delay) => ({ ...flow, delay })));
+    expect(t.beamsOut).toEqual([4300, 3100, 5500].map((delay) => ({ ...flow, delay })));
+    expect(t.glow).toEqual([{ name: 'pipe-glow', delay: 2870, duration: 1200, iterations: 'infinite' }]);
   });
 
-  test('o pulso percorre a conexão do nó para o núcleo e some ao terminar o percurso', async ({ page }) => {
+  test('continuidade: em regime, sempre há dois ou três pulsos visíveis, e nas seis conexões', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    for (const [width, id] of [[1440, 'full'], [390, 'compact']]) {
+      await page.setViewportSize({ width, height: 900 });
+      await open(page);
+      const r = await page.evaluate((variant) => {
+        const beams = [...document.querySelectorAll(`.pipeline__svg--${variant} .pipe-beam`)];
+        const anims = beams.map((b) => b.getAnimations()[0]);
+        const glow = document.querySelector(`.pipeline__svg--${variant} .pipe-glow`).getAnimations()[0];
+        [...anims, glow].forEach((a) => a.pause());
+        const seen = new Set();
+        const counts = new Set();
+        const glows = [];
+        // Um ciclo inteiro em regime (a última saída parte em 5,5s), a cada 50ms.
+        for (let ms = 7000; ms < 10600; ms += 50) {
+          [...anims, glow].forEach((a) => { a.currentTime = ms; });
+          const visible = beams.map((b) => parseFloat(getComputedStyle(b).strokeDashoffset)).map((o, i) => (o < 18 && o > -100 ? i : -1)).filter((i) => i >= 0);
+          visible.forEach((i) => seen.add(i));
+          counts.add(visible.length);
+          glows.push(parseFloat(getComputedStyle(glow.effect.target).opacity));
+        }
+        return { seen: seen.size, min: Math.min(...counts), max: Math.max(...counts), glowMax: Math.max(...glows), glowMin: Math.min(...glows) };
+      }, id);
+      expect(r.seen, id).toBe(6);
+      expect(r.min, id).toBeGreaterThanOrEqual(2);
+      expect(r.max, id).toBeLessThanOrEqual(3);
+      // Brilho discreto: soma no máximo metade do halo de repouso.
+      expect(r.glowMin, id).toBeLessThan(0.05);
+      expect(r.glowMax, id).toBeGreaterThan(0.4);
+      expect(r.glowMax, id).toBeLessThanOrEqual(0.5);
+    }
+  });
+
+  test('o pulso percorre a conexão em velocidade constante, some ao terminar e recomeça', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await open(page);
-    const offsets = await page.evaluate(() => {
+    const o = await page.evaluate(() => {
       const a = document.querySelector('.pipeline__svg--full .pipe-beam--in').getAnimations()[0];
       a.pause();
-      return [1700, 1900, 2400, 3000, 5300 + 350].map((ms) => {
+      return [1700, 2050, 2400, 2750, 3101, 5000, 5301, 5650].map((ms) => {
         a.currentTime = ms;
         return parseFloat(getComputedStyle(a.effect.target).strokeDashoffset);
       });
     });
-    // Antes do percurso o traço está antes do início (20); avança e sai pelo fim (-102);
-    // na segunda passada (a partir de 5,3s) recomeça.
-    expect(offsets[0]).toBe(20);
-    expect(offsets[1]).toBeLessThan(20);
-    expect(offsets[1]).toBeGreaterThan(-102);
-    expect(offsets[2]).toBe(-102);
-    expect(offsets[3]).toBe(-102);
-    expect(offsets[4]).toBeGreaterThan(-102);
-    expect(offsets[4]).toBeLessThan(20);
+    // De 20 (antes do início) a -102 (depois do fim) em 1,4s; no ciclo seguinte (5,3s) recomeça.
+    [20, -10.5, -41, -71.5, -102, -102, 20, -10.5].forEach((v, i) => expect(o[i], `${i}`).toBeCloseTo(v, 0));
   });
 
   test('em repouso o traço do pulso fica fora da conexão com folga maior que a tampa redonda', async ({ page }) => {
@@ -283,8 +300,8 @@ test.describe('movimento (motion.hero, decisões 3A e 4A)', () => {
     expect(await page.locator('.pipeline__svg--full .pipe-beam').first().evaluate((el) => getComputedStyle(el).display)).toBe('inline');
     await page.evaluate(() => document.documentElement.removeAttribute('data-js'));
     const m = await page.evaluate(() => ({
-      display: [...document.querySelectorAll('.pipe-beam')].map((el) => getComputedStyle(el).display),
-      beamAnimations: document.getAnimations().filter((a) => a.effect.target.classList.contains('pipe-beam')).length,
+      display: [...document.querySelectorAll('.pipe-beam, .pipe-glow, .pipeline-toggle')].map((el) => getComputedStyle(el).display),
+      beamAnimations: document.getAnimations().filter((a) => a.effect.target.matches('.pipe-beam, .pipe-glow')).length,
     }));
     expect(new Set(m.display)).toEqual(new Set(['none']));
     expect(m.beamAnimations).toBe(0);
@@ -295,7 +312,7 @@ test.describe('movimento (motion.hero, decisões 3A e 4A)', () => {
     await open(page);
     const m = await page.evaluate(() => ({
       animations: document.getAnimations().length,
-      beams: [...document.querySelectorAll('.pipe-beam')].map((el) => getComputedStyle(el).display),
+      beams: [...document.querySelectorAll('.pipe-beam, .pipe-glow, .pipeline-toggle')].map((el) => getComputedStyle(el).display),
       opacity: [...document.querySelectorAll('.pipeline__svg--full .pipe-node, .pipeline__svg--full .pipe-line, .pipeline__svg--full .pipe-ring')].map((el) => getComputedStyle(el).opacity),
     }));
     expect(m.animations).toBe(0);
@@ -308,7 +325,7 @@ test.describe('movimento (motion.hero, decisões 3A e 4A)', () => {
     const page = await context.newPage();
     await page.goto('/');
     await expect(page.locator('.pipeline__svg--full')).toBeVisible();
-    const beams = await page.locator('.pipe-beam').evaluateAll((els) => els.map((el) => getComputedStyle(el).display));
+    const beams = await page.locator('.pipe-beam, .pipe-glow, .pipeline-toggle').evaluateAll((els) => els.map((el) => getComputedStyle(el).display));
     expect(new Set(beams)).toEqual(new Set(['none']));
     // A entrada termina em 1,6s; o estado final é o completo.
     await expect.poll(() => page.locator('.pipeline__svg--full .pipe-in--right').last().evaluate((el) => getComputedStyle(el).opacity), { timeout: 5000 }).toBe('1');
@@ -330,6 +347,174 @@ test.describe('movimento (motion.hero, decisões 3A e 4A)', () => {
     expect(m.halo).toBe('1');
     expect(new Set(m.offsets)).toEqual(new Set(['20px']));
   });
+});
+
+test.describe('pausa e suspensão (10.5H.2)', () => {
+  const toggle = (page) => page.locator('[data-pipeline-toggle]');
+  const states = (page) => page.evaluate(() => [...new Set(document.querySelector('[data-pipeline]').getAnimations({ subtree: true })
+    .filter((a) => a.effect.target.matches('.pipe-beam, .pipe-glow')).map((a) => a.playState))]);
+  const offsets = (page) => page.evaluate(() => [...document.querySelectorAll('.pipe-beam')].filter((e) => e.getClientRects().length || e.closest('svg').getClientRects().length).map((e) => getComputedStyle(e).strokeDashoffset));
+
+  for (const [lang, pause, resume] of [['pt', 'Pausar animação', 'Retomar animação'], ['en', 'Pause animation', 'Resume animation']]) {
+    test(`${lang}: o botão congela os pulsos, muda de nome e retoma do mesmo ponto, pelo teclado`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await open(page, { lang });
+      await expect(toggle(page)).toHaveAccessibleName(pause);
+      expect(await states(page)).toEqual(['running']);
+      // Tab a partir do currículo chega ao botão, com anel de 2px.
+      await page.locator('.hero__actions .btn--secondary:visible').focus();
+      await page.keyboard.press('Tab');
+      await expect(toggle(page)).toBeFocused();
+      expect(await page.evaluate(() => [getComputedStyle(document.activeElement).outlineWidth, getComputedStyle(document.activeElement).outlineStyle])).toEqual(['2px', 'solid']);
+      await page.waitForTimeout(2500);
+      await page.keyboard.press('Enter');
+      await expect(toggle(page)).toHaveAccessibleName(resume);
+      await expect(toggle(page)).toBeFocused();
+      expect(await states(page)).toEqual(['paused']);
+      // O navegador efetiva a pausa no quadro seguinte: espera a confirmação antes de ler.
+      await page.evaluate(() => Promise.all([...document.querySelectorAll('.pipe-beam')].flatMap((e) => e.getAnimations()).map((x) => x.ready)));
+      const frozen = await offsets(page);
+      expect(frozen.some((o) => parseFloat(o) < 18 && parseFloat(o) > -100)).toBe(true);
+      const times = () => page.evaluate(() => [...document.querySelectorAll('.pipeline__svg--full .pipe-beam')].map((e) => e.getAnimations()[0].currentTime));
+      const before = await times();
+      await page.waitForTimeout(1500);
+      expect(await offsets(page)).toEqual(frozen);
+      await page.keyboard.press('Space');
+      await expect(toggle(page)).toHaveAccessibleName(pause);
+      expect(await states(page)).toEqual(['running']);
+      // Continua do ponto em que parou: os 1500ms da pausa não contam.
+      const after = await times();
+      after.forEach((v, i) => expect(v - before[i]).toBeLessThan(1000));
+    });
+  }
+
+  test('a pausa vale para a visita: persiste ao trocar tema, idioma, largura e ao rolar; não é gravada', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    const stored = () => page.evaluate(() => [{ ...localStorage }, { ...sessionStorage }, document.cookie]);
+    const before = await stored();
+    await toggle(page).click();
+    expect(await stored()).toEqual(before);
+    await page.locator('[data-theme-toggle]').click();
+    await page.locator('[data-lang-option="en"]').click();
+    await expect(toggle(page)).toHaveAccessibleName('Resume animation');
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await states(page)).toEqual(['paused']);
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+    await expect(page.locator('[data-pipeline]')).toHaveAttribute('data-idle', '');
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await expect(page.locator('[data-pipeline]')).not.toHaveAttribute('data-idle', '');
+    expect(await states(page)).toEqual(['paused']);
+    // Depois das trocas, só mudaram o tema e o idioma.
+    expect(await stored()).toEqual([{ ...before[0], 'kr-theme': 'light', 'kr-lang': 'en' }, before[1], before[2]]);
+    await page.reload();
+    await expect(page.locator('[data-pipeline]')).toHaveAttribute('data-pipeline-ready', '');
+    await expect(page.locator('[data-pipeline]')).not.toHaveAttribute('data-paused', '');
+    expect(await states(page)).toEqual(['running']);
+  });
+
+  test('girar o celular (troca de versão) mantém os pulsos no mesmo ponto, em pausa ou em movimento', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page);
+    await page.locator('.pipeline').scrollIntoViewIfNeeded();
+    const time = (id) => page.evaluate((v) => {
+      const anims = [...document.querySelectorAll(`.pipeline__svg--${v} .pipe-beam, .pipeline__svg--${v} .pipe-glow`)].flatMap((e) => e.getAnimations());
+      const list = anims.map((a) => a.currentTime);
+      return { n: list.length, spread: Math.max(...list) - Math.min(...list), t: list[0], visible: [...document.querySelectorAll(`.pipeline__svg--${v} .pipe-beam`)].filter((e) => { const o = parseFloat(getComputedStyle(e).strokeDashoffset); return o < 18 && o > -100; }).length };
+    }, id);
+    await page.waitForTimeout(3300);
+    await toggle(page).click();
+    await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.ready)));
+    const before = await time('compact');
+    expect(before.visible).toBeGreaterThan(0);
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect.poll(async () => Math.abs((await time('full')).t - before.t)).toBeLessThan(250);
+    const after = await time('full');
+    expect([after.n, after.spread]).toEqual([7, 0]);
+    expect(after.visible).toBeGreaterThan(0);
+    expect(await states(page)).toEqual(['paused']);
+    // Em movimento: a outra versão entra já no ponto do fluxo, sem recomeçar.
+    await toggle(page).click();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect.poll(async () => (await time('compact')).t).toBeGreaterThan(before.t);
+    expect((await time('compact')).spread).toBeLessThan(1);
+  });
+
+  test('impressão: diagrama estático, sem pulsos nem botão', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await open(page);
+    await page.emulateMedia({ reducedMotion: 'no-preference', media: 'print' });
+    expect(await page.locator('.pipe-beam, .pipe-glow, .pipeline-toggle').evaluateAll((els) => els.every((e) => getComputedStyle(e).display === 'none'))).toBe(true);
+  });
+
+  test('suspende fora da janela e com a aba inativa, e retoma sozinho', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    expect(await states(page)).toEqual(['running']);
+    await page.evaluate(() => window.scrollTo({ top: 2000, behavior: 'instant' }));
+    await expect.poll(() => states(page)).toEqual(['paused']);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await expect.poll(() => states(page)).toEqual(['running']);
+    const hide = (hidden) => page.evaluate((v) => {
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => v });
+      document.dispatchEvent(new Event('visibilitychange'));
+    }, hidden);
+    await hide(true);
+    expect(await states(page)).toEqual(['paused']);
+    await hide(false);
+    expect(await states(page)).toEqual(['running']);
+    // Suspensão não é pausa do visitante: o botão continua oferecendo "Pausar".
+    await expect(toggle(page)).toHaveAccessibleName('Pausar animação');
+  });
+
+  test('ligar o movimento reduzido durante a visita retira pulsos e botão', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await open(page);
+    await expect(toggle(page)).toBeVisible();
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(toggle(page)).toBeHidden();
+    expect(await states(page)).toEqual([]);
+  });
+
+  for (const lang of ['pt', 'en']) {
+    for (const theme of ['dark', 'light']) {
+      test(`botão de 44px no canto inferior direito, sem cobrir nós nem mudar o hero, nas 12 larguras (${lang}, ${theme})`, async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await open(page, { lang, theme });
+        for (const width of [320, 360, 390, 430, 600, 760, 761, 768, 1024, 1280, 1440, 1920]) {
+          await page.setViewportSize({ width, height: 900 });
+          const m = await page.evaluate(() => {
+            const r = (el) => el.getBoundingClientRect();
+            const btn = document.querySelector('[data-pipeline-toggle]');
+            const svg = [...document.querySelectorAll('.pipeline__svg')].find((el) => el.getClientRects().length);
+            const b = r(btn);
+            const hero = document.querySelector('.hero');
+            const height = r(hero).height;
+            btn.style.display = 'none';
+            const without = r(hero).height;
+            btn.style.removeProperty('display');
+            const hit = [...svg.querySelectorAll('.pipe-node > rect, .pipe-line')].concat([...document.querySelectorAll('.hero__text > *, .hero__actions > *')]).filter((el) => {
+              const n = r(el);
+              return n.width && n.left < b.right && n.right > b.left && n.top < b.bottom && n.bottom > b.top;
+            }).length;
+            return { size: [b.width, b.height], right: b.right - r(svg).right, above: b.top - Math.max(...[...svg.querySelectorAll('.pipe-node > rect')].map((n) => r(n).bottom)), inside: r(hero).bottom - b.bottom, hit, delta: height - without, color: getComputedStyle(btn).color, bg: getComputedStyle(document.body).backgroundColor, over: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+          });
+          const tag = `${width}`;
+          expect(m.size, tag).toEqual([44, 44]);
+          expect(Math.abs(m.right), tag).toBeLessThan(0.5);
+          expect(m.above, tag).toBeGreaterThan(0);
+          expect(m.inside, tag).toBeGreaterThanOrEqual(0);
+          expect([m.hit, m.delta], tag).toEqual([0, 0]);
+          expect(m.over, tag).toBeLessThanOrEqual(0);
+          expect(contrast(m.color, m.bg), tag).toBeGreaterThan(3);
+        }
+      });
+    }
+  }
 });
 
 test.describe('decorações do hero (decisão 5A)', () => {

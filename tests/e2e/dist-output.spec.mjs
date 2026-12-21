@@ -1,4 +1,4 @@
-// O build estático contém só o esperado: uma página, só JavaScript próprio embutido e sem rotas extras.
+// O build estático contém só o esperado: uma página, só JavaScript próprio e sem rotas extras.
 import { test, expect } from '@playwright/test';
 
 test('o dist expõe só a página técnica (sem rotas extras) e os assets públicos', async ({ request }) => {
@@ -11,13 +11,26 @@ test('o dist expõe só a página técnica (sem rotas extras) e os assets públi
   }
 });
 
-test('só há JavaScript próprio e embutido (sem arquivo externo, CDN ou terceiro)', async ({ page }) => {
+test('só há JavaScript próprio: crítico e header embutidos, aplicação em um arquivo local (sem CDN ou terceiro)', async ({ page, request }) => {
+  const requested = [];
+  page.on('request', (r) => { if (r.resourceType() === 'script') requested.push(r.url()); });
   await page.goto('/');
-  const scripts = await page.locator('script').evaluateAll((els) => els.map((s) => ({ src: s.getAttribute('src'), type: s.type })));
-  // O script bloqueante do <head> (tema, idioma, marcador de JS), o módulo do header e o da
-  // rolagem suave das âncoras (D1).
+  const scripts = await page.locator('script').evaluateAll((els) => els.map((s) => ({ src: s.getAttribute('src'), type: s.type, head: !!s.closest('head'), critical: s.textContent.includes('kr-theme') && s.textContent.includes('data-js') })));
+  // O script bloqueante do <head> (tema, idioma, marcador de JS), o módulo do header e, desde a
+  // 10.5H.2 (decisão do proprietário), o da aplicação em arquivo próprio gerado pelo Astro.
   expect(scripts.length).toBe(3);
-  expect(scripts.every((s) => s.src === null)).toBe(true);
+  const inline = scripts.filter((s) => s.src === null);
+  const external = scripts.filter((s) => s.src !== null);
+  expect(inline.length).toBe(2);
+  expect(scripts[0]).toEqual({ src: null, type: '', head: true, critical: true });
+  expect(external.length).toBe(1);
+  expect(external[0].type).toBe('module');
+  expect(external[0].src).toMatch(/^\/_astro\/[\w.-]+\.js$/);
+  // Nenhum outro script é pedido, e o arquivo não importa nada de fora.
+  expect(requested.map((u) => new URL(u).pathname)).toEqual([external[0].src]);
+  expect(new URL(requested[0]).origin).toBe(new URL(page.url()).origin);
+  const code = await (await request.get(external[0].src)).text();
+  expect(code).not.toMatch(/https?:\/\/|\bimport\b/);
 });
 
 test('sem JavaScript o conteúdo e a navegação continuam disponíveis (A9)', async ({ browser }) => {
