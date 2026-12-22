@@ -258,15 +258,15 @@ test('aba inativa, fora da janela, tema, tamanho e pausa devolvem a grade do CSS
   await page.setViewportSize({ width: 1440, height: 900 });
   await expectActive(page, false);
 
-  // A pausa do pipeline vale para o hero inteiro.
+  // O controle do rodapé vale para a grade (acionado sem rolar, com o hero à vista).
+  const toggle = () => page.evaluate(() => document.querySelector('[data-motion-toggle]').click());
   await activate();
-  await page.locator('[data-pipeline-toggle]').focus();
-  await page.keyboard.press('Enter');
+  await toggle();
   await expectActive(page, false);
   await hover(page);
   await page.waitForTimeout(200);
   expect(await isActive(page)).toBe(false);
-  await page.keyboard.press('Enter');
+  await toggle();
   await activate();
 });
 
@@ -331,7 +331,7 @@ test('perda e recuperação do contexto do canvas: a grade do CSS reassume e a r
   expect((await dots(page)).length).toBeGreaterThan(60);
 });
 
-test('pausar devolve os pontos ao repouso em menos de 1,5s', async ({ page }) => {
+test('desativar no rodapé devolve a grade ao repouso na hora', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page);
   await hover(page);
@@ -339,12 +339,12 @@ test('pausar devolve os pontos ao repouso em menos de 1,5s', async ({ page }) =>
   await settle(page);
   const ms = await page.evaluate(() => new Promise((done) => {
     const start = performance.now();
-    document.querySelector('[data-pipeline-toggle]').click();
+    document.querySelector('[data-motion-toggle]').click();
     const hero = document.querySelector('.hero');
     new MutationObserver(() => hero.hasAttribute('data-grid-active') || done(performance.now() - start)).observe(hero, { attributeFilter: ['data-grid-active'] });
   }));
   test.info().annotations.push({ type: 'retorno', description: `${Math.round(ms)}ms` });
-  expect(ms).toBeLessThan(1500);
+  expect(ms).toBeLessThan(300);
 });
 
 test('movimento reduzido: não reage, nem quando a preferência muda com a grade ativa', async ({ page }) => {
@@ -407,7 +407,7 @@ for (const lang of ['pt', 'en']) {
         const fit = await page.evaluate(() => {
           const c = document.querySelector('[data-hero-grid]').getBoundingClientRect();
           const h = document.querySelector('.hero').getBoundingClientRect();
-          const button = document.querySelector('[data-pipeline-toggle]');
+          const button = document.querySelector('.hero__actions a');
           const b = button.getBoundingClientRect();
           const cell = (v) => Math.abs(v / 28 - Math.round(v / 28)) * 28;
           const p = document.querySelector('.pipeline-box').getBoundingClientRect();

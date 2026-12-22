@@ -305,7 +305,7 @@ test.describe('movimento (motion.hero, decisões 3A e 4A)', () => {
     expect(await page.locator('.pipeline__svg--full .pipe-beam').first().evaluate((el) => getComputedStyle(el).display)).toBe('inline');
     await page.evaluate(() => document.documentElement.removeAttribute('data-js'));
     const m = await page.evaluate(() => ({
-      display: [...document.querySelectorAll('.pipe-beam, .pipe-glow, .pipeline-toggle')].map((el) => getComputedStyle(el).display),
+      display: [...document.querySelectorAll('.pipe-beam, .pipe-glow')].map((el) => getComputedStyle(el).display),
       beamAnimations: document.getAnimations().filter((a) => a.effect.target.matches('.pipe-beam, .pipe-glow')).length,
     }));
     expect(new Set(m.display)).toEqual(new Set(['none']));
@@ -317,7 +317,7 @@ test.describe('movimento (motion.hero, decisões 3A e 4A)', () => {
     await open(page);
     const m = await page.evaluate(() => ({
       animations: document.getAnimations().length,
-      beams: [...document.querySelectorAll('.pipe-beam, .pipe-glow, .pipeline-toggle')].map((el) => getComputedStyle(el).display),
+      beams: [...document.querySelectorAll('.pipe-beam, .pipe-glow')].map((el) => getComputedStyle(el).display),
       opacity: [...document.querySelectorAll('.pipeline__svg--full .pipe-node, .pipeline__svg--full .pipe-line, .pipeline__svg--full .pipe-ring')].map((el) => getComputedStyle(el).opacity),
     }));
     expect(m.animations).toBe(0);
@@ -330,7 +330,7 @@ test.describe('movimento (motion.hero, decisões 3A e 4A)', () => {
     const page = await context.newPage();
     await page.goto('/');
     await expect(page.locator('.pipeline__svg--full')).toBeVisible();
-    const beams = await page.locator('.pipe-beam, .pipe-glow, .pipeline-toggle').evaluateAll((els) => els.map((el) => getComputedStyle(el).display));
+    const beams = await page.locator('.pipe-beam, .pipe-glow').evaluateAll((els) => els.map((el) => getComputedStyle(el).display));
     expect(new Set(beams)).toEqual(new Set(['none']));
     // A entrada termina em 1,6s; o estado final é o completo.
     await expect.poll(() => page.locator('.pipeline__svg--full .pipe-in--right').last().evaluate((el) => getComputedStyle(el).opacity), { timeout: 5000 }).toBe('1');
@@ -354,73 +354,141 @@ test.describe('movimento (motion.hero, decisões 3A e 4A)', () => {
   });
 });
 
-test.describe('pausa e suspensão (10.5H.2)', () => {
-  const toggle = (page) => page.locator('[data-pipeline-toggle]');
+test.describe('controle no rodapé e suspensão (10.5H.2; HV.R1)', () => {
+  const toggle = (page) => page.locator('[data-motion-toggle]');
+  const motion = (page) => page.evaluate(() => document.documentElement.dataset.motion);
+  const choice = (page) => page.evaluate(() => localStorage.getItem('kr-motion'));
   const states = (page) => page.evaluate(() => [...new Set(document.querySelector('[data-pipeline]').getAnimations({ subtree: true })
     .filter((a) => a.effect.target.matches('.pipe-beam, .pipe-glow')).map((a) => a.playState))]);
-  const offsets = (page) => page.evaluate(() => [...document.querySelectorAll('.pipe-beam')].filter((e) => e.getClientRects().length || e.closest('svg').getClientRects().length).map((e) => getComputedStyle(e).strokeDashoffset));
+  const ring = (page) => page.evaluate(() => document.querySelector('.tl-node--current').getAnimations({ subtree: true }).map((a) => [a.playState, a.effect.getComputedTiming().iterations === Infinity]));
+  const goTop = (page) => page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  const showNode = (page) => page.evaluate(() => document.querySelector('.tl-item--current').scrollIntoView({ block: 'center', behavior: 'instant' }));
 
-  for (const [lang, pause, resume] of [['pt', 'Pausar animação', 'Retomar animação'], ['en', 'Pause animation', 'Resume animation']]) {
-    test(`${lang}: o botão congela os pulsos, muda de nome e retoma do mesmo ponto, pelo teclado`, async ({ page }) => {
+  test('nenhum controle no hero; um só no rodapé', async ({ page }) => {
+    await open(page);
+    expect(await page.locator('.hero button').count()).toBe(0);
+    expect(await page.locator('[data-motion-toggle]').count()).toBe(1);
+    expect(await page.locator('footer [data-motion-toggle]').count()).toBe(1);
+  });
+
+  for (const [lang, pause, play] of [['pt', 'Pausar animações', 'Ativar animações'], ['en', 'Pause animations', 'Turn on animations']]) {
+    test(`${lang}: pelo teclado, para e retoma pipeline e ponto atual; muda de nome, mantém o foco e é lembrado`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.setViewportSize({ width: 1440, height: 900 });
       await open(page, { lang });
       await expect(toggle(page)).toHaveAccessibleName(pause);
       expect(await states(page)).toEqual(['running']);
-      // Tab a partir do currículo chega ao botão, com anel de 2px.
-      await page.locator('.hero__actions .btn--secondary:visible').focus();
+      await toggle(page).focus();
+      await page.keyboard.press('Shift+Tab');
       await page.keyboard.press('Tab');
       await expect(toggle(page)).toBeFocused();
       expect(await page.evaluate(() => [getComputedStyle(document.activeElement).outlineWidth, getComputedStyle(document.activeElement).outlineStyle])).toEqual(['2px', 'solid']);
-      await page.waitForTimeout(2500);
       await page.keyboard.press('Enter');
-      await expect(toggle(page)).toHaveAccessibleName(resume);
+      await expect(toggle(page)).toHaveAccessibleName(play);
       await expect(toggle(page)).toBeFocused();
-      expect(await states(page)).toEqual(['paused']);
-      // O navegador efetiva a pausa no quadro seguinte: espera a confirmação antes de ler.
-      await page.evaluate(() => Promise.all([...document.querySelectorAll('.pipe-beam')].flatMap((e) => e.getAnimations()).map((x) => x.ready)));
-      const frozen = await offsets(page);
-      expect(frozen.some((o) => parseFloat(o) < 18 && parseFloat(o) > -100)).toBe(true);
-      const times = () => page.evaluate(() => [...document.querySelectorAll('.pipeline__svg--full .pipe-beam')].map((e) => e.getAnimations()[0].currentTime));
-      const before = await times();
-      await page.waitForTimeout(1500);
-      expect(await offsets(page)).toEqual(frozen);
+      expect([await states(page), await ring(page), await choice(page)]).toEqual([[], [], 'off']);
+      // O diagrama e o ponto continuam inteiros, só sem movimento.
+      await expect.poll(() => page.locator('.pipeline__svg--full .pipe-node').evaluateAll((els) => els.every((e) => getComputedStyle(e).opacity === '1'))).toBe(true);
+      await page.reload();
+      await expect(toggle(page)).toHaveAccessibleName(play);
+      expect(await states(page)).toEqual([]);
+      await toggle(page).focus();
       await page.keyboard.press('Space');
       await expect(toggle(page)).toHaveAccessibleName(pause);
-      expect(await states(page)).toEqual(['running']);
-      // Continua do ponto em que parou: os 1500ms da pausa não contam.
-      const after = await times();
-      after.forEach((v, i) => expect(v - before[i]).toBeLessThan(1000));
+      // De volta ao padrão do sistema, nada fica gravado.
+      expect(await choice(page)).toBeNull();
+      await goTop(page);
+      await expect.poll(() => states(page)).toEqual(['running']);
+      await showNode(page);
+      await expect.poll(() => ring(page)).toEqual([['running', true]]);
     });
   }
 
-  test('a pausa vale para a visita: persiste ao trocar tema, idioma, largura e ao rolar; não é gravada', async ({ page }) => {
+  test('sistema com movimento reduzido: abre parado; ativar no rodapé vale só para o movimento contínuo e é lembrado', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    await expect(toggle(page)).toHaveAccessibleName('Ativar animações');
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+    await toggle(page).click();
+    expect(await choice(page)).toBe('on');
+    for (const again of [false, true]) {
+      if (again) await page.reload();
+      await expect(toggle(page)).toHaveAccessibleName('Pausar animações');
+      await goTop(page);
+      await expect.poll(() => states(page)).toEqual(['running']);
+      // A regra global de movimento reduzido não zera a duração nem a repetição.
+      const flow = await page.evaluate(() => [...document.querySelectorAll('.pipeline__svg--full .pipe-beam')].map((e) => e.getAnimations()[0].effect.getComputedTiming()).map((t) => [t.duration, t.iterations === Infinity]));
+      expect(flow).toEqual(Array(6).fill([3600, true]));
+      const dash = () => page.evaluate(() => [...document.querySelectorAll('.pipeline__svg--full .pipe-beam')].map((e) => getComputedStyle(e).strokeDashoffset).join());
+      const first = await dash();
+      await expect.poll(dash, { timeout: 4000 }).not.toBe(first);
+      await showNode(page);
+      await expect.poll(() => ring(page)).toEqual([['running', true]]);
+      // Entradas, transições e rolagem suave seguem o sistema.
+      expect(await page.evaluate(() => document.getAnimations().filter((a) => a.effect.getComputedTiming().iterations !== Infinity).length)).toBe(0);
+      expect(await page.evaluate(() => [getComputedStyle(document.querySelector('.btn')).transitionDuration.split(', ').every((d) => d === '0s'), getComputedStyle(document.documentElement).scrollBehavior])).toEqual([true, 'auto']);
+    }
+    await toggle(page).click();
+    expect([await motion(page), await choice(page)]).toEqual(['off', null]);
+  });
+
+  test('a preferência do sistema mudando durante a visita vale, menos contra uma escolha da pessoa', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await open(page);
+    expect(await motion(page)).toBe('on');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect.poll(() => motion(page)).toBe('off');
+    expect(await states(page)).toEqual([]);
+    // Espera o evento da preferência chegar antes de ler.
+    const system = async (value) => {
+      const seen = page.evaluate(() => new Promise((done) => { window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => requestAnimationFrame(() => done(true)), { once: true }); }));
+      await page.evaluate(() => 1);
+      await page.emulateMedia({ reducedMotion: value });
+      await seen;
+    };
+    await toggle(page).click();
+    expect(await motion(page)).toBe('on');
+    for (const value of ['no-preference', 'reduce']) {
+      await system(value);
+      expect(await motion(page), `ativado, ${value}`).toBe('on');
+    }
+    await page.evaluate(() => localStorage.setItem('kr-motion', 'off'));
+    await page.reload();
+    for (const value of ['no-preference', 'reduce', 'no-preference']) {
+      await system(value);
+      expect(await motion(page), `pausado, ${value}`).toBe('off');
+    }
+  });
+
+  test('valor gravado inválido ou armazenamento bloqueado: segue o sistema, e o controle funciona', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.addInitScript(() => localStorage.setItem('kr-motion', 'xyz'));
+    await open(page);
+    expect(await motion(page)).toBe('on');
+    await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('bloqueado'); } }));
+    await page.reload();
+    expect(await motion(page)).toBe('on');
+    await toggle(page).click();
+    expect(await motion(page)).toBe('off');
+    await expect(toggle(page)).toHaveAccessibleName('Ativar animações');
+  });
+
+  test('a escolha segue ao trocar tema, idioma, largura e ao rolar', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
-    const stored = () => page.evaluate(() => [{ ...localStorage }, { ...sessionStorage }, document.cookie]);
-    const before = await stored();
     await toggle(page).click();
-    expect(await stored()).toEqual(before);
     await page.locator('[data-theme-toggle]').click();
     await page.locator('[data-lang-option="en"]').click();
-    await expect(toggle(page)).toHaveAccessibleName('Resume animation');
+    await expect(toggle(page)).toHaveAccessibleName('Turn on animations');
     await page.setViewportSize({ width: 390, height: 844 });
-    expect(await states(page)).toEqual(['paused']);
-    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
-    await expect(page.locator('[data-pipeline]')).toHaveAttribute('data-idle', '');
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await goTop(page);
     await expect(page.locator('[data-pipeline]')).not.toHaveAttribute('data-idle', '');
-    expect(await states(page)).toEqual(['paused']);
-    // Depois das trocas, só mudaram o tema e o idioma.
-    expect(await stored()).toEqual([{ ...before[0], 'kr-theme': 'light', 'kr-lang': 'en' }, before[1], before[2]]);
-    await page.reload();
-    await expect(page.locator('[data-pipeline]')).toHaveAttribute('data-pipeline-ready', '');
-    await expect(page.locator('[data-pipeline]')).not.toHaveAttribute('data-paused', '');
-    expect(await states(page)).toEqual(['running']);
+    expect([await motion(page), await states(page)]).toEqual(['off', []]);
   });
 
-  test('girar o celular (troca de versão) mantém os pulsos no mesmo ponto, em pausa ou em movimento', async ({ page }) => {
+  test('girar o celular (troca de versão) mantém os pulsos no mesmo ponto do fluxo', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page);
@@ -428,94 +496,107 @@ test.describe('pausa e suspensão (10.5H.2)', () => {
     const time = (id) => page.evaluate((v) => {
       const anims = [...document.querySelectorAll(`.pipeline__svg--${v} .pipe-beam, .pipeline__svg--${v} .pipe-glow`)].flatMap((e) => e.getAnimations());
       const list = anims.map((a) => a.currentTime);
-      return { n: list.length, spread: Math.max(...list) - Math.min(...list), t: list[0], visible: [...document.querySelectorAll(`.pipeline__svg--${v} .pipe-beam`)].filter((e) => { const o = parseFloat(getComputedStyle(e).strokeDashoffset); return o < 18 && o > -100; }).length };
+      return { n: list.length, spread: Math.max(...list) - Math.min(...list), t: list[0], at: performance.now(), visible: [...document.querySelectorAll(`.pipeline__svg--${v} .pipe-beam`)].filter((e) => { const o = parseFloat(getComputedStyle(e).strokeDashoffset); return o < 18 && o > -100; }).length };
     }, id);
     await page.waitForTimeout(3300);
-    await toggle(page).click();
-    await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.ready)));
     const before = await time('compact');
     expect(before.visible).toBeGreaterThan(0);
     await page.setViewportSize({ width: 844, height: 390 });
-    await expect.poll(async () => Math.abs((await time('full')).t - before.t)).toBeLessThan(250);
+    await page.locator('.pipeline').scrollIntoViewIfNeeded();
+    // O fluxo não recomeça: avança no máximo o tempo que passou desde a leitura anterior.
+    await expect.poll(async () => (await time('full')).t).toBeGreaterThan(before.t);
     const after = await time('full');
-    expect([after.n, after.spread]).toEqual([7, 0]);
+    expect(after.t - before.t).toBeLessThan(after.at - before.at + 250);
+    expect([after.n, after.spread < 1]).toEqual([7, true]);
     expect(after.visible).toBeGreaterThan(0);
-    expect(await states(page)).toEqual(['paused']);
-    // Em movimento: a outra versão entra já no ponto do fluxo, sem recomeçar.
-    await toggle(page).click();
-    await page.setViewportSize({ width: 390, height: 844 });
-    await expect.poll(async () => (await time('compact')).t).toBeGreaterThan(before.t);
-    expect((await time('compact')).spread).toBeLessThan(1);
   });
 
-  test('impressão: diagrama estático, sem pulsos nem botão', async ({ page }) => {
+  test('o tempo fora da janela não conta: ao trocar de versão, o fluxo segue de onde parou', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    const time = (id) => page.evaluate((v) => document.querySelector(`.pipeline__svg--${v} .pipe-beam`).getAnimations()[0].currentTime, id);
+    await page.evaluate(() => window.scrollTo({ top: 3000, behavior: 'instant' }));
+    await expect.poll(() => states(page)).toEqual(['paused']);
+    const stopped = await time('full');
+    await page.waitForTimeout(2500);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('[data-pipeline]')).toHaveAttribute('data-idle', '');
+    await expect.poll(async () => Math.abs((await time('compact')) - stopped)).toBeLessThan(400);
+  });
+
+  test('impressão: diagrama estático, sem pulsos nem controle', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await open(page);
     await page.emulateMedia({ reducedMotion: 'no-preference', media: 'print' });
-    expect(await page.locator('.pipe-beam, .pipe-glow, .pipeline-toggle').evaluateAll((els) => els.every((e) => getComputedStyle(e).display === 'none'))).toBe(true);
+    expect(await page.locator('.pipe-beam, .pipe-glow, .motion-toggle').evaluateAll((els) => els.every((e) => getComputedStyle(e).display === 'none'))).toBe(true);
+    expect(await ring(page)).toEqual([]);
   });
 
-  test('suspende fora da janela e com a aba inativa, e retoma sozinho', async ({ page }) => {
+  test('pipeline e ponto atual param fora da janela e com a aba inativa, e voltam sozinhos', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
     expect(await states(page)).toEqual(['running']);
-    await page.evaluate(() => window.scrollTo({ top: 2000, behavior: 'instant' }));
+    await showNode(page);
     await expect.poll(() => states(page)).toEqual(['paused']);
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    await expect.poll(() => states(page)).toEqual(['running']);
+    await expect.poll(() => ring(page)).toEqual([['running', true]]);
     const hide = (hidden) => page.evaluate((v) => {
       Object.defineProperty(document, 'hidden', { configurable: true, get: () => v });
       document.dispatchEvent(new Event('visibilitychange'));
     }, hidden);
     await hide(true);
+    expect(await ring(page)).toEqual([['paused', true]]);
+    await hide(false);
+    expect(await ring(page)).toEqual([['running', true]]);
+    await goTop(page);
+    await expect.poll(() => states(page)).toEqual(['running']);
+    await expect.poll(() => ring(page)).toEqual([['paused', true]]);
+    await hide(true);
     expect(await states(page)).toEqual(['paused']);
     await hide(false);
     expect(await states(page)).toEqual(['running']);
-    // Suspensão não é pausa do visitante: o botão continua oferecendo "Pausar".
-    await expect(toggle(page)).toHaveAccessibleName('Pausar animação');
-  });
-
-  test('ligar o movimento reduzido durante a visita retira pulsos e botão', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await open(page);
-    await expect(toggle(page)).toBeVisible();
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await expect(toggle(page)).toBeHidden();
-    expect(await states(page)).toEqual([]);
+    // Suspensão não é escolha da pessoa.
+    await expect(toggle(page)).toHaveAccessibleName('Pausar animações');
   });
 
   for (const lang of ['pt', 'en']) {
     for (const theme of ['dark', 'light']) {
-      test(`botão de 44px no canto inferior direito, sem cobrir nós nem mudar o hero, nas 12 larguras (${lang}, ${theme})`, async ({ page }) => {
+      test(`controle do rodapé: 44px, discreto, sem sobrepor nem transbordar, nas 12 larguras (${lang}, ${theme})`, async ({ page }) => {
         await page.emulateMedia({ reducedMotion: 'no-preference' });
         await open(page, { lang, theme });
         for (const width of [320, 360, 390, 430, 600, 760, 761, 768, 1024, 1280, 1440, 1920]) {
           await page.setViewportSize({ width, height: 900 });
-          const m = await page.evaluate(() => {
-            const r = (el) => el.getBoundingClientRect();
-            const btn = document.querySelector('[data-pipeline-toggle]');
-            const svg = [...document.querySelectorAll('.pipeline__svg')].find((el) => el.getClientRects().length);
-            const b = r(btn);
-            const hero = document.querySelector('.hero');
-            const height = r(hero).height;
-            btn.style.display = 'none';
-            const without = r(hero).height;
-            btn.style.removeProperty('display');
-            const hit = [...svg.querySelectorAll('.pipe-node > rect, .pipe-line')].concat([...document.querySelectorAll('.hero__text > *, .hero__actions > *')]).filter((el) => {
-              const n = r(el);
-              return n.width && n.left < b.right && n.right > b.left && n.top < b.bottom && n.bottom > b.top;
-            }).length;
-            return { size: [b.width, b.height], right: b.right - r(svg).right, above: b.top - Math.max(...[...svg.querySelectorAll('.pipe-node > rect')].map((n) => r(n).bottom)), inside: r(hero).bottom - b.bottom, hit, delta: height - without, color: getComputedStyle(btn).color, bg: getComputedStyle(document.body).backgroundColor, over: document.documentElement.scrollWidth - document.documentElement.clientWidth };
-          });
-          const tag = `${width}`;
-          expect(m.size, tag).toEqual([44, 44]);
-          expect(Math.abs(m.right), tag).toBeLessThan(0.5);
-          expect(m.above, tag).toBeGreaterThan(0);
-          expect(m.inside, tag).toBeGreaterThanOrEqual(0);
-          expect([m.hit, m.delta], tag).toEqual([0, 0]);
-          expect(m.over, tag).toBeLessThanOrEqual(0);
-          expect(contrast(m.color, m.bg), tag).toBeGreaterThan(3);
+          for (const state of ['on', 'off']) {
+            await page.evaluate((v) => { document.documentElement.dataset.motion = v; }, state);
+            const m = await page.evaluate(() => {
+              const r = (el) => el.getBoundingClientRect();
+              const btn = document.querySelector('[data-motion-toggle]');
+              const footer = document.querySelector('.site-footer');
+              const b = r(btn);
+              const height = r(footer).height;
+              btn.style.display = 'none';
+              const without = r(footer).height;
+              btn.style.removeProperty('display');
+              const label = [...btn.querySelectorAll('.motion-toggle__state')].filter((e) => e.checkVisibility());
+              const hit = [...document.querySelectorAll('.site-footer p, .site-footer__brand')].filter((el) => {
+                const range = document.createRange();
+                range.selectNodeContents(el);
+                return [...range.getClientRects()].some((n) => n.width && n.left < b.right && n.right > b.left && n.top < b.bottom && n.bottom > b.top);
+              }).length;
+              return { w: b.width, h: b.height, labels: label.length, lines: r(label[0]).height, inside: b.left >= 0 && b.right <= document.documentElement.clientWidth && b.bottom <= r(footer).bottom, hit, delta: height - without, color: getComputedStyle(btn).color, bg: getComputedStyle(document.body).backgroundColor, over: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+            });
+            const tag = `${width} ${state}`;
+            expect(m.h, tag).toBe(44);
+            expect(m.w, tag).toBeGreaterThan(44);
+            expect([m.labels, m.hit, m.inside], tag).toEqual([1, 0, true]);
+            expect(m.lines, tag).toBeLessThan(24);
+            // Com espaço, o rodapé não cresce; em tablet, a nota pode ganhar uma linha, e em pilha entra a do controle.
+            if (width >= 1024) expect(Math.abs(m.delta), tag).toBeLessThan(0.5);
+            else expect(m.delta, tag).toBeLessThanOrEqual(44.5);
+            expect(m.over, tag).toBeLessThanOrEqual(0);
+            expect(contrast(m.color, m.bg), tag).toBeGreaterThan(4.5);
+          }
         }
       });
     }

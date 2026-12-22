@@ -1,6 +1,6 @@
 # Roteiro da homologação visual (HV.01 a HV.15)
 
-Para o proprietário percorrer o site no computador, enviar capturas e dizer o que quer mudar. **Nada aqui está homologado.** O detalhe de cada item, com medidas, está em [`HOMOLOGACAO_VISUAL_FINAL.md`](HOMOLOGACAO_VISUAL_FINAL.md); a lista única, em [`PENDENCIAS.md`](PENDENCIAS.md).
+Para o proprietário percorrer o site no computador, enviar capturas e dizer o que quer mudar. **A composição visual foi homologada em 2026-12-22**; as perguntas marcadas com "decidir" aguardam confirmação (H-13 em `PENDENCIAS.md`). O detalhe de cada item, com medidas, está em [`HOMOLOGACAO_VISUAL_FINAL.md`](HOMOLOGACAO_VISUAL_FINAL.md); a lista única, em [`PENDENCIAS.md`](PENDENCIAS.md).
 
 ## Como fazer
 
@@ -31,17 +31,17 @@ As perguntas marcadas com **decidir** precisam de resposta; o resto é livre.
 | Comportamento | Fazer | Decidir | HV |
 |---|---|---|---|
 | Entrada | Recarregar no topo: K, divisor, nós, textos | Ritmo e ordem (A7) | HV.04 |
-| Pipeline | Olhar por 1 min; pausar e retomar | Velocidade, quantidade de pulsos, brilho; lugar do botão de pausa | HV.04 |
+| Pipeline | Se abrir parado, "Ativar animações" no rodapé (o Windows pode estar com os efeitos desligados); olhar por 1 min | Velocidade, quantidade de pulsos, brilho; lugar do controle no rodapé | HV.04 |
 | Grade ao cursor | Mover o mouse pelo hero | Alcance e intensidade do ciano | HV.04, HV.13 |
-| Rolagem | Descer devagar até o fim | Surgimento das seções e pulso do cargo atual | HV.04, HV.13 |
+| Rolagem | Descer devagar até o fim | Surgimento das seções e halo contínuo do cargo atual | HV.04, HV.13 |
 | Cases | Abrir e fechar; passar o mouse | Velocidade; ao fechar, o par volta a duas colunas antes do fim da animação (E-08) | HV.04, HV.06 |
-| Imagens | Ampliar e reduzir; Esc | "Reduzir imagem" (A3); no Analytics Assistant, o T-04 | HV.06, HV.13 |
+| Imagens | Ampliar e reduzir; Esc | "Reduzir imagem" (A3) | HV.06, HV.13 |
 | Menu e links | Ir a cada seção; abrir `/#work-healthcare` | Nenhuma | HV.03, HV.13 |
 | Teclado | Tab pela página inteira | Aparência do foco, inclusive o tracejado das seções | HV.13 |
 
 ## Passagem 3: tema claro, em 1440 px
 
-Repetir a passagem 1 olhando só cor e contraste. **Decidir:** tom das conexões inativas do pipeline, hoje mais fortes que a rota ativa (A1); fundo do botão de ampliar; triângulo e faixa do Contato. HV.08.
+Repetir a passagem 1 olhando só cor e contraste, inclusive a variante clara dos três diagramas (HV.R3). **Decidir:** tom das conexões inativas do pipeline, hoje mais fortes que a rota ativa (A1); fundo do botão de ampliar; triângulo e faixa do Contato. HV.08.
 
 ## Passagem 4: inglês, em 1440 e 390 px
 

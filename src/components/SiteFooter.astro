@@ -4,6 +4,10 @@
 // decisões da 10.5F). Em linha acima de 760px; em pilha e sem filete até 760px.
 // O ano dos direitos é gerado no build (o HTML fica completo sem JavaScript), a partir do
 // valor de referência de footer.rights. Medidas em layout.footer e space.component.footer*.
+// Controle do movimento contínuo (HV.R1; src/scripts/motion.ts): só com JavaScript, em texto
+// discreto e alvo de 44px, ao lado dos direitos; as margens negativas não aumentam o rodapé.
+import Pause from '@lucide/astro/icons/pause';
+import Play from '@lucide/astro/icons/play';
 import Logo from './Logo.astro';
 import T from './T.astro';
 import { pair } from '../i18n';
@@ -30,6 +34,10 @@ const yearly = { pt: rights.pt.replace(/\b(19|20)\d{2}\b/, year), en: rights.en.
     </div>
     <div class="site-footer__bottom">
       <p class="site-footer__note type-caption"><T k="footer.note" /></p>
+      <button type="button" class="motion-toggle type-caption" data-motion-toggle>
+        <span class="motion-toggle__state motion-toggle__state--pause"><Pause size={14} aria-hidden="true" /><T k="footer.motion.pause" /></span>
+        <span class="motion-toggle__state motion-toggle__state--play"><Play size={14} aria-hidden="true" /><T k="footer.motion.play" /></span>
+      </button>
       <p class="site-footer__rights type-caption" data-footer-year={year}>
         {
           yearly.pt === yearly.en ? (
@@ -112,8 +120,54 @@ const yearly = { pt: rights.pt.replace(/\b(19|20)\d{2}\b/, year), en: rights.en.
     color: var(--c-muted);
     white-space: nowrap;
   }
+  .motion-toggle {
+    flex: none;
+    display: none;
+    align-items: center;
+    min-width: var(--space-touch-target);
+    min-height: var(--space-touch-target);
+    margin-left: auto;
+    margin-block: calc((var(--text-caption-size) * var(--text-caption-lh) - var(--space-touch-target)) / 2);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: none;
+    color: var(--c-muted);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--duration-fast) var(--easing-out);
+  }
+  .motion-toggle:hover {
+    color: var(--c-text);
+  }
+  .motion-toggle__state {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+  :global(html[data-js]) .motion-toggle {
+    display: inline-flex;
+  }
+  /* Só aparece quando funciona; o lugar já fica reservado. */
+  :global(html:not([data-motion])) .motion-toggle {
+    visibility: hidden;
+  }
+  :global(html[data-motion='on']) .motion-toggle__state--play,
+  :global(html:not([data-motion='on'])) .motion-toggle__state--pause {
+    display: none;
+  }
+  @media print {
+    :global(html[data-js]) .motion-toggle {
+      display: none;
+    }
+  }
 
   @media (max-width: 47.5em) {
+    .motion-toggle {
+      order: 1;
+      margin-left: 0;
+      margin-block: 0 calc(-1 * var(--space-12));
+    }
     .site-footer__top {
       flex-direction: column;
       align-items: flex-start;

@@ -7,7 +7,7 @@ import { measureContrast, measureFocusRing } from '../helpers/contrast.mjs';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'];
 const THEMES = ['dark', 'light'];
-const CONTROLS = 'main a[href], main button, main summary, main [tabindex="0"], footer a[href], .site-header a[href], .site-header button';
+const CONTROLS = 'main a[href], main button, main summary, main [tabindex="0"], footer a[href], footer button, .site-header a[href], .site-header button';
 // Decorativos e aria-hidden, sem informação própria: a barra entre PT e EN e o desenho do pipeline.
 const DECORATIVE = (m) => m.hidden && (m.name === 'lang__sep' || m.kind === 'ícone decorativo' || m.kind === 'segmento de marca do logo');
 // Na página inteira, tudo o que é visível precisa ter sido medido.
@@ -52,10 +52,10 @@ for (const theme of THEMES) for (const lang of ['pt', 'en']) for (const width of
     await page.evaluate(() => document.querySelectorAll('[data-reveal]').forEach((e) => e.classList.add('is-revealed')));
     await page.waitForTimeout(1500);
     await audit('página, animação rodando');
-    const pause = page.locator('.pipeline-toggle');
+    const pause = page.locator('[data-motion-toggle]');
     if (await pause.isVisible()) {
       await pause.click();
-      await audit('animação pausada');
+      await audit('animações pausadas');
     }
     if (width <= 860) {
       await openMenu(page);
@@ -345,5 +345,78 @@ for (const lang of ['pt', 'en']) {
     check(await names(), new Set());
     const broken = await page.evaluate(() => [...document.querySelectorAll('[aria-labelledby]')].flatMap((e) => e.getAttribute('aria-labelledby').split(' ').filter((id) => !document.getElementById(id))));
     expect(broken).toEqual([]);
+  });
+}
+
+test('impressão: header só na primeira página e atalho oculto, sem nada fixo sobre o texto (T-05, HV.R4)', async ({ page }) => {
+  await open(page, { theme: 'dark', lang: 'pt', width: 1440 });
+  await page.emulateMedia({ media: 'print' });
+  const r = await page.evaluate(() => ({
+    fixed: [...document.querySelectorAll('body *')].filter((e) => e.checkVisibility() && getComputedStyle(e).position === 'fixed').map((e) => e.className),
+    skip: getComputedStyle(document.querySelector('.skip-link')).display,
+    header: getComputedStyle(document.querySelector('.site-header')).position,
+  }));
+  expect(r.fixed).toEqual([]);
+  expect(r.skip).toBe('none');
+  expect(r.header).toBe('absolute');
+  // Na largura do papel, com o menu aberto: o painel também não cobre o texto.
+  await page.emulateMedia({ media: 'screen' });
+  await page.setViewportSize({ width: 760, height: 900 });
+  await openMenu(page);
+  await expect(page.locator('.site-nav')).toBeVisible();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.site-nav')).toBeHidden();
+});
+
+test('impressão durante a entrada do hero: textos e pipeline completos, e a entrada não se repete depois (T-05, HV.R4)', async ({ page }) => {
+  await open(page, { theme: 'dark', lang: 'pt', width: 1440, motion: 'no-preference' });
+  const hidden = () => page.evaluate(() => [...document.querySelectorAll('.hero__text *, .pipeline__svg--full .pipe-in:not(.pipe-halo), .hero .k-seg')].filter((e) => getComputedStyle(e).opacity !== '1').length);
+  // Entrada recomeçada: é o que o navegador pode fazer ao montar as páginas.
+  await page.evaluate(() => document.getAnimations().forEach((a) => { if (a.effect.getComputedTiming().iterations !== Infinity) a.currentTime = 0; }));
+  expect(await hidden()).toBeGreaterThan(0);
+  await page.emulateMedia({ media: 'print', reducedMotion: 'no-preference' });
+  expect(await hidden()).toBe(0);
+  await page.emulateMedia({ media: 'screen', reducedMotion: 'no-preference' });
+  await page.waitForTimeout(1800);
+  await page.emulateMedia({ media: 'print', reducedMotion: 'no-preference' });
+  await page.emulateMedia({ media: 'screen', reducedMotion: 'no-preference' });
+  expect(await hidden()).toBe(0);
+});
+
+for (const [scheme, theme] of [['light', 'dark'], ['dark', 'light'], ['light', 'light'], ['dark', 'dark']]) {
+  test(`contraste forçado ${scheme}, tema ${theme}: logo inteiro, idioma e seção ativos identificados (T-06, HV.R4)`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'a emulação de contraste forçado só existe no Chrome');
+    await open(page, { theme, lang: 'pt', width: 1440 });
+    await page.emulateMedia({ forcedColors: 'active', colorScheme: scheme });
+    const read = () => page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement('i'));
+      probe.style.color = 'CanvasText';
+      const ink = getComputedStyle(probe).color;
+      probe.remove();
+      return {
+        ink: [...new Set([...document.querySelectorAll('.k-seg:not(.k-pipeline)')].map((e) => getComputedStyle(e).fill === ink))],
+        lang: Object.fromEntries([...document.querySelectorAll('[data-lang-option]')].map((b) => [b.dataset.langOption, getComputedStyle(b).textDecorationLine])),
+      };
+    });
+    expect(await read()).toEqual({ ink: [true], lang: { pt: 'underline', en: 'none' } });
+    await page.locator('[data-lang-option="en"]').click();
+    expect((await read()).lang).toEqual({ pt: 'none', en: 'underline' });
+    // Seção ativa: o traço existe só nela e não se confunde com o fundo.
+    await page.evaluate(() => document.querySelector('#work').scrollIntoView({ behavior: 'instant' }));
+    await expect(page.locator('.site-nav__link[aria-current="location"]')).toHaveAttribute('href', '#work');
+    const lines = () => page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement('i'));
+      probe.style.backgroundColor = 'Canvas';
+      const canvas = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return [...document.querySelectorAll('.site-nav__link')].filter((a) => {
+        const line = getComputedStyle(a, '::after');
+        return new DOMMatrix(line.transform).a === 1 && line.backgroundColor !== canvas;
+      }).map((a) => a.hash);
+    });
+    await expect.poll(lines).toEqual(['#work']);
+    // Fora desse modo, nada muda.
+    await page.emulateMedia({ forcedColors: 'none' });
+    expect((await read()).lang).toEqual({ pt: 'none', en: 'none' });
   });
 }

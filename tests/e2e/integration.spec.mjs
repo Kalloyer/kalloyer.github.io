@@ -512,7 +512,7 @@ test.describe('composição integrada', () => {
     }
   });
 
-  test('pelo teclado: pular para o conteúdo, header, ações do hero e botão de pausa; o desenho do pipeline não recebe foco', async ({ page }) => {
+  test('pelo teclado: pular para o conteúdo, header e ações do hero, sem controle de movimento no hero; o desenho do pipeline não recebe foco', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page);
     const order = [];
@@ -528,6 +528,7 @@ test.describe('composição integrada', () => {
     expect(order).toContain('Ver projetos');
     expect(order).toContain('Currículo');
     expect(order).not.toContain('PIPELINE');
-    expect(order[order.indexOf('Currículo') + 1]).toBe('Pausar animação');
+    // O controle das animações fica no rodapé (HV.R1).
+    expect(order.join()).not.toMatch(/anima/i);
   });
 });

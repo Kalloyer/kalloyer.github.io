@@ -51,3 +51,14 @@ export function withLang(search, lang) {
   if (!match) return null;
   return `${search.slice(0, match.index)}${match[1]}lang=${lang}${search.slice(match.index + match[0].length)}`;
 }
+
+/**
+ * Posição inteira de rolagem mais próxima do destino. No empate de meio pixel, a de menor
+ * movimento: assim a ida e a volta se anulam, e trocas seguidas não acumulam 1 px (L-14).
+ * A folga de 0,01 absorve o ruído da conta em ponto flutuante.
+ */
+export function nearestScroll(from, target) {
+  const start = Math.round(from);
+  const by = target - start;
+  return start + Math.sign(by) * Math.max(0, Math.ceil(Math.abs(by) - 0.51));
+}

@@ -30,7 +30,8 @@ test('os 12 estilos tipográficos nomeados têm as quatro variáveis e uma class
   // heroColumnGap e heroColumnGapCompact na 10.5B.2; heroRowGap e heroRowGapCompact na 10.5B.3)
   // + 4 medidas + 12 estilos x 4. Componentes: 28 desde a 10.5E (skillRowPaddingY);
   // 31 desde a 10.5F (contactActionsGap, footerPaddingY e footerItemGap).
-  assert.equal(expectedVars(tokens).length, 10 + 31 + 4 + 12 * 4);
+  // 30 desde a HV.R2, sem caseLimitPaddingX (bloco Limite retirado).
+  assert.equal(expectedVars(tokens).length, 10 + 30 + 4 + 12 * 4);
 });
 
 // Cópia mínima do projeto em diretório temporário, para provar que a verificação falha.

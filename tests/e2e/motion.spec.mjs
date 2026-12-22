@@ -3,7 +3,7 @@
 import { test, expect } from '@playwright/test';
 
 const ORIGIN = 'http://127.0.0.1:4178';
-const NAMES = { pt: ['Pausar animação', 'Retomar animação'], en: ['Pause animation', 'Resume animation'] };
+const NAMES = { pt: ['Pausar animações', 'Ativar animações'], en: ['Pause animations', 'Turn on animations'] };
 
 async function open(page, { lang = 'pt', path = '/' } = {}) {
   const errors = [];
@@ -29,7 +29,8 @@ async function moveOverHero(page) {
   }).toPass({ timeout: 4000 });
 }
 
-const loops = (page) => page.evaluate(() => document.getAnimations().filter((a) => a.effect.getComputedTiming().iterations === Infinity).map((a) => a.playState));
+// Laços do pipeline; o ponto do cargo atual, em outra seção, fica suspenso fora da janela.
+const loops = (page) => page.evaluate(() => document.getAnimations().filter((a) => a.effect.target.closest('[data-pipeline]') && a.effect.getComputedTiming().iterations === Infinity).map((a) => a.playState));
 
 /** Percorre a página e devolve o que tem texto ou imagem e continua transparente. */
 async function stuck(page) {
@@ -80,7 +81,8 @@ for (const lang of ['pt', 'en']) {
     await expect.poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length)).toBe(0);
     await page.keyboard.press('Space');
     await expect(page.getByRole('button', { name: pause, exact: true })).toBeFocused();
-    await expect.poll(() => loops(page)).not.toContain('paused');
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await expect.poll(async () => new Set(await loops(page))).toEqual(new Set(['running']));
   });
 }
 
@@ -92,14 +94,14 @@ test('o brilho e os pulsos não piscam: menos de um ciclo por segundo, longe do 
   expect(Math.min(...durations)).toBeGreaterThan(1000);
 });
 
-test('imprimir com a grade ativa: grade do CSS inteira, sem canvas, pulsos ou botão', async ({ page }) => {
+test('imprimir com a grade ativa: grade do CSS inteira, sem canvas, pulsos ou controle', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page);
   await moveOverHero(page);
   await page.emulateMedia({ media: 'print', reducedMotion: 'no-preference' });
   expect(await page.evaluate(() => [
     getComputedStyle(document.querySelector('.hero'), '::before').clipPath,
-    ...['[data-hero-grid]', '.pipe-beam', '.pipe-glow', '.pipeline-toggle'].map((s) => getComputedStyle(document.querySelector(s)).display),
+    ...['[data-hero-grid]', '.pipe-beam', '.pipe-glow', '.motion-toggle'].map((s) => getComputedStyle(document.querySelector(s)).display),
   ])).toEqual(['none', 'none', 'none', 'none', 'none']);
 });
 
@@ -110,7 +112,7 @@ test('movimento reduzido ligado durante as animações: tudo para e nada fica es
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect.poll(() => isActive(page)).toBe(false);
   await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0);
-  await expect(page.locator('[data-pipeline-toggle]')).toBeHidden();
+  await expect(page.locator('[data-motion-toggle]')).toHaveAccessibleName(NAMES.pt[1]);
   await stuck(page);
 });
 

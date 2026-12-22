@@ -103,8 +103,9 @@ test('se o script da página falhar, tudo aparece pelo reforço de 4s', async ({
   });
   await open(page);
   expect(broken).toBe(1);
-  // Sem o controle de pausa não há movimento contínuo: pipeline estático, sem botão.
-  expect(await page.locator('.pipe-beam, .pipe-glow, .pipeline-toggle').evaluateAll((els) => els.every((e) => getComputedStyle(e).display === 'none'))).toBe(true);
+  // Sem o controle do rodapé não há movimento contínuo: pipeline estático, sem botão.
+  expect(await page.locator('.pipe-beam, .pipe-glow').evaluateAll((els) => els.every((e) => getComputedStyle(e).display === 'none'))).toBe(true);
+  await expect(page.locator('[data-motion-toggle]')).toBeHidden();
   const hidden = () => page.locator('[data-reveal=""]').evaluateAll((els) => els.filter((e) => getComputedStyle(e).opacity !== '1').length);
   expect(await hidden()).toBeGreaterThan(0);
   await expect.poll(hidden, { timeout: 6000 }).toBe(0);

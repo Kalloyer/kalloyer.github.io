@@ -5,7 +5,7 @@
 // - Cartão chanfrado (16px) em duas camadas de clip-path: a externa pinta a borda (borderStrong;
 //   accent a 55% em hover, foco e aberto) e a interna recorta 0,41px a mais. Barra de 88x2px
 //   em accent no topo, de 0 a 1 em scaleX (400ms).
-// - Blocos do detalhe na ordem do contrato (4.3): Limite (só na proposta), contexto, objetivo
+// - Blocos do detalhe na ordem do contrato (4.3): contexto, objetivo
 //   ou objetivos da proposta, contribuição (escopo e grupos), solução ou arquitetura proposta,
 //   decisão técnica, imagens, tecnologias e link público.
 // - "Recolher detalhes" (A4) ao final, oculto sem JavaScript; fecha o case e devolve o foco ao
@@ -73,14 +73,6 @@ const groupLabel = { individual: 'case.contrib.individual', guided: 'case.contri
         <ChevronDown class="case__chevron" size={18} aria-hidden="true" />
       </summary>
       <div class="case__body">
-        {
-          data.proposal && (
-            <div class="case-block case-block--limit">
-              <p class="case-block__label type-label"><T k="case.limit.label" /></p>
-              <p class="case-block__value type-body"><T k={`${k}.limit`} /></p>
-            </div>
-          )
-        }
         <div class="case-block">
           <p class="case-block__label type-label"><T k="case.context" /></p>
           <p class="case-block__value case-block__text type-body"><T k={`${k}.context`} /></p>
@@ -399,17 +391,6 @@ const groupLabel = { individual: 'case.contrib.individual', guided: 'case.contri
   .case-block__text {
     max-width: var(--measure-long);
   }
-  /* Limite (proposta): primeiro bloco, em caixa própria. */
-  .case-block--limit {
-    margin-block: var(--space-4) var(--space-32);
-    padding: var(--space-16) var(--space-case-limit-padding-x);
-    border: 1px solid var(--c-borderStrong);
-    border-radius: var(--radius-md);
-    background: var(--c-surfaceAlt);
-  }
-  .case-block--limit + .case-block {
-    border-top: 1px solid var(--c-border);
-  }
   .case-contrib,
   .case-images {
     container: case-value / inline-size;
@@ -466,6 +447,20 @@ const groupLabel = { individual: 'case.contrib.individual', guided: 'case.contri
     /* Ampliada a 200%, a tela transborda a moldura: mesma dica do A2, com texto próprio (10.5D.R1). */
     .case-images :global(.case-figure--screen.is-zoomed .case-figure__hint) {
       display: flex;
+    }
+  }
+  /* Tela única (fora de galeria): já ocupa toda a largura até 820px, e "ocupar o conteúdo" não a
+     aumentaria. Até 900px de conteúdo, também vai a 200%, com rolagem e dica (T-04, HV.R4). Em px, como
+     o teto de 820px; só na tela, porque no papel a moldura não rola. */
+  @media screen {
+    @container case-value (max-width: 900px) {
+      .case-images > :global(.case-figure--screen.is-zoomed .case-figure__img) {
+        width: 200%;
+        max-width: none;
+      }
+      .case-images > :global(.case-figure--screen.is-zoomed .case-figure__hint) {
+        display: flex;
+      }
     }
   }
   .case-chips {

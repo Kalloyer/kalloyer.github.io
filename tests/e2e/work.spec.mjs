@@ -219,7 +219,6 @@ test.describe('expansão e conteúdo dos cases (10.5D.2)', () => {
         const a = page.locator(`#work-${c.slug}`);
         const labels = await a.locator('.case-block__label').evaluateAll((els) => els.map((e) => e.innerText.trim()));
         const expected = [
-          ...(c.proposal ? ['case.limit.label'] : []),
           'case.context',
           c.proposal ? 'case.goal.proposal' : 'case.goal',
           'case.contrib',
@@ -344,7 +343,7 @@ test.describe('imagens e ampliação (10.5D.3)', () => {
     if (browserName === 'firefox') await page.locator('#work-analytics-assistant img[data-l="pt"]').scrollIntoViewIfNeeded();
     await expect.poll(() => caseImages(requests)).toEqual(['analytics-assistant/chart-responses-mockup-conceptual.pt-br.webp']);
     await openAll(page);
-    for (const img of await page.locator('#work img[data-l="pt"]').all()) {
+    for (const img of await page.locator('#work img[data-l="pt"]:not([data-theme-only="light"])').all()) {
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
     }
@@ -353,7 +352,7 @@ test.describe('imagens e ampliação (10.5D.3)', () => {
     expect(pt.every((u) => u.includes('.pt-br.'))).toBe(true);
     // Trocar para EN baixa só as variantes EN das imagens que entram na tela.
     await page.locator('[data-lang-option="en"]').click();
-    for (const img of await page.locator('#work img[data-l="en"]').all()) {
+    for (const img of await page.locator('#work img[data-l="en"]:not([data-theme-only="light"])').all()) {
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
     }
@@ -366,7 +365,7 @@ test.describe('imagens e ampliação (10.5D.3)', () => {
     const requests = [];
     await open(page, { lang: 'en', requests });
     await openAll(page);
-    for (const img of await page.locator('#work img[data-l="en"]').all()) {
+    for (const img of await page.locator('#work img[data-l="en"]:not([data-theme-only="light"])').all()) {
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
     }
@@ -382,12 +381,16 @@ test.describe('imagens e ampliação (10.5D.3)', () => {
         const base = `img.${c.key}.${id}`;
         const fig = page.locator(`#fig-${c.key}-${id}`).locator('xpath=..');
         for (const lang of ['pt', 'en']) {
-          const img = fig.locator(`img[data-l="${lang}"]`);
-          expect(await img.getAttribute('alt')).toBe(W[lang][`${base}.alt`]);
-          expect(await img.getAttribute('loading')).toBe('lazy');
-          expect(Number(await img.getAttribute('width'))).toBeGreaterThan(0);
-          expect(Number(await img.getAttribute('height'))).toBeGreaterThan(0);
-          expect(await img.getAttribute('src')).toMatch(new RegExp(`\\.${lang === 'pt' ? 'pt-br' : 'en-us'}\\.(svg|webp)$`));
+          const themes = await fig.locator(`img[data-l="${lang}"]`).evaluateAll((els) => els.map((e) => e.dataset.themeOnly ?? null));
+          expect(themes).toEqual(id === 'arch' ? ['dark', 'light'] : [null]);
+          for (const theme of themes) {
+            const img = fig.locator(`img[data-l="${lang}"]${theme ? `[data-theme-only="${theme}"]` : ''}`);
+            expect(await img.getAttribute('alt')).toBe(W[lang][`${base}.alt`]);
+            expect(await img.getAttribute('loading')).toBe('lazy');
+            expect(Number(await img.getAttribute('width'))).toBeGreaterThan(0);
+            expect(Number(await img.getAttribute('height'))).toBeGreaterThan(0);
+            expect(await img.getAttribute('src')).toMatch(new RegExp(`\\.${lang === 'pt' ? 'pt-br' : 'en-us'}${theme === 'light' ? '\\.light' : ''}\\.(svg|webp)$`));
+          }
         }
         for (const lang of ['pt', 'en']) {
           expect(await fig.locator(`.case-figure__type [data-l="${lang}"]`).textContent()).toBe(W[lang][`${base}.type`]);
@@ -395,10 +398,11 @@ test.describe('imagens e ampliação (10.5D.3)', () => {
         }
       }
     }
-    expect(await page.locator('#work img').count()).toBe(18);
+    // Nove figuras em dois idiomas; os três diagramas, também em dois temas (HV.R3).
+    expect(await page.locator('#work img').count()).toBe(24);
   });
 
-  test('larguras a 1440: diagrama de abertura até 900px, figura única até 820px, moldura com 10px e fundo escuro nos dois temas', async ({ page }) => {
+  test('larguras a 1440: diagrama de abertura até 900px, figura única até 820px, moldura com 10px; fundo do tema nos diagramas e escuro nas telas', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     for (const theme of ['dark', 'light']) {
       await open(page, { theme });
@@ -406,9 +410,9 @@ test.describe('imagens e ampliação (10.5D.3)', () => {
       const m = await page.evaluate(() => {
         const w = (sel) => Math.round(document.querySelector(sel).getBoundingClientRect().width);
         const frame = getComputedStyle(document.querySelector('#fig-re-arch'));
-        return { lead: w('#fig-re-arch'), single: w('#fig-aa-mockup'), da: w('#fig-da-arch'), padding: frame.padding, bg: frame.backgroundColor, radius: frame.borderRadius };
+        return { lead: w('#fig-re-arch'), single: w('#fig-aa-mockup'), da: w('#fig-da-arch'), padding: frame.padding, bg: frame.backgroundColor, screen: getComputedStyle(document.querySelector('#fig-aa-mockup')).backgroundColor, radius: frame.borderRadius };
       });
-      expect(m).toEqual({ lead: 900, single: 820, da: 820, padding: '10px', bg: 'rgb(11, 15, 20)', radius: '8px' });
+      expect(m).toEqual({ lead: 900, single: 820, da: 820, padding: '10px', bg: theme === 'light' ? 'rgb(246, 247, 245)' : 'rgb(11, 15, 20)', screen: 'rgb(11, 15, 20)', radius: '8px' });
       await page.unrouteAll({ behavior: 'ignoreErrors' });
     }
   });
@@ -501,7 +505,7 @@ test.describe('imagens e ampliação (10.5D.3)', () => {
     const diagram = page.locator('#fig-re-arch').locator('xpath=..');
     await diagram.locator('[data-figure-zoom]').click();
     const d = await page.evaluate(() => ({
-      img: Math.round(document.querySelector('#fig-re-arch img[data-l="pt"]').getBoundingClientRect().width),
+      img: Math.round(document.querySelector('#fig-re-arch img[data-l="pt"][data-theme-only="dark"]').getBoundingClientRect().width),
       page: document.documentElement.scrollWidth <= window.innerWidth,
     }));
     expect(d).toEqual({ img: 1100, page: true });
@@ -528,6 +532,80 @@ test.describe('imagens e ampliação (10.5D.3)', () => {
     await expect(hint.locator('svg.lucide')).toHaveAttribute('aria-hidden', 'true');
     await page.locator('#work-analytics-assistant [data-figure-zoom]').click();
     await expect(hint).toBeHidden();
+  });
+
+  test('diagramas acompanham o tema: só a variante em uso aparece e é baixada, sem mudar dimensões nem ampliação (HV.R3)', async ({ page, browser }) => {
+    const requests = [];
+    page.on('request', (r) => { if (r.url().endsWith('.svg') && r.url().includes('/images/cases/')) requests.push(r.url().split('/cases/')[1]); });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page);
+    await openAll(page);
+    const names = ['re', 'hc', 'da'];
+    const shown = async (target = page) => {
+      const out = [];
+      for (const key of names) {
+        const frame = target.locator(`#fig-${key}-arch`);
+        await frame.scrollIntoViewIfNeeded();
+        const visible = () => frame.locator('img').evaluateAll((els) => els.filter((e) => e.checkVisibility()).map((e) => ({ src: e.getAttribute('src').split('/cases/')[1], ok: e.complete && e.naturalWidth === 1200, w: Math.round(e.getBoundingClientRect().width), h: Math.round(e.getBoundingClientRect().height), alt: e.alt })));
+        await expect.poll(async () => (await visible()).map((v) => v.ok)).toEqual([true]);
+        out.push((await visible())[0]);
+      }
+      return out;
+    };
+    const dark = await shown();
+    expect(requests.length).toBe(3);
+    expect(requests.some((u) => u.includes('.light.'))).toBe(false);
+    await page.locator('#fig-da-arch').locator('xpath=..').locator('[data-figure-zoom]').click();
+    const zoomed = (await shown())[2];
+    await page.locator('[data-theme-toggle]').click();
+    const light = await shown();
+    expect(light[2]).toEqual({ ...zoomed, src: zoomed.src.replace('.svg', '.light.svg') });
+    await page.locator('#fig-da-arch').locator('xpath=..').locator('[data-figure-zoom]').click();
+    expect(await shown()).toEqual(dark.map((d) => ({ ...d, src: d.src.replace('.svg', '.light.svg') })));
+    await page.locator('[data-lang-option="en"]').click();
+    expect((await shown()).every((d) => d.src.endsWith('.en-us.light.svg'))).toBe(true);
+    expect(new Set(requests).size).toBe(9);
+    // Visita nova com o claro salvo: a escura nunca é pedida. Contexto próprio, porque o WebKit repõe do
+    // cache, ao recarregar, as imagens já usadas na página.
+    const context = await browser.newContext({ baseURL: new URL(page.url()).origin, viewport: { width: 1440, height: 900 } });
+    const fresh = await context.newPage();
+    const asked = [];
+    fresh.on('request', (r) => { if (r.url().endsWith('.svg') && r.url().includes('/images/cases/')) asked.push(r.url()); });
+    await open(fresh, { theme: 'light' });
+    await openAll(fresh);
+    await shown(fresh);
+    expect(asked.length).toBe(3);
+    expect(asked.every((u) => u.includes('.light.'))).toBe(true);
+    await context.close();
+  });
+
+  test('ampliar sempre aumenta: nas nove imagens, de 320 a 1920px (T-04, HV.R4)', async ({ page }) => {
+    await open(page);
+    await openAll(page);
+    const small = [];
+    for (const width of [320, 390, 768, 960, 1000, 1010, 1024, 1100, 1180, 1240, 1280, 1366, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      small.push(...await page.evaluate((w) => {
+        const out = [];
+        for (const fig of document.querySelectorAll('[data-case-figure]')) {
+          const img = [...fig.querySelectorAll('img')].find((e) => e.checkVisibility());
+          const button = fig.querySelector('[data-figure-zoom]');
+          const before = img.getBoundingClientRect().width;
+          button.click();
+          const gain = img.getBoundingClientRect().width / before;
+          const frame = fig.querySelector('[data-figure-frame]');
+          const hint = fig.querySelector('.case-figure__hint').checkVisibility();
+          const scrolls = frame.scrollWidth > frame.clientWidth;
+          if (gain < 1.08) out.push(`${w} ${frame.id}: ${gain.toFixed(2)}`);
+          if (scrolls !== hint) out.push(`${w} ${frame.id}: rolagem ${scrolls}, dica ${hint}`);
+          if (document.documentElement.scrollWidth > document.documentElement.clientWidth) out.push(`${w} ${frame.id}: a página transborda`);
+          button.click();
+          if (Math.abs(img.getBoundingClientRect().width - before) > 0.5) out.push(`${w} ${frame.id}: não voltou`);
+        }
+        return out;
+      }, width));
+    }
+    expect(small).toEqual([]);
   });
 
   test('dica das telas ampliadas: em EN, e ausente quando a tela ampliada cabe na moldura', async ({ page }) => {
@@ -673,8 +751,10 @@ test.describe('integração (10.5D.5)', () => {
     const tree = await page.locator('#work-data-automation').ariaSnapshot();
     expect(tree).toContain('heading "Data Automation Architecture" [level=3]');
     expect(tree).toContain(`- group`);
-    expect(tree).toContain(W.en['da.limit']);
-    expect(tree).not.toContain(W.pt['da.limit']);
+    // Sem o bloco Limite (HV.R2), o case segue identificado como proposta.
+    expect(tree).toContain(W.en['case.type.proposal']);
+    expect(tree).toContain(W.en['case.solution.proposal']);
+    expect(await page.locator('#work-data-automation').innerText()).not.toMatch(/\blimit\b|not a production/i);
     expect(tree).toContain(`region "${W.en['img.da.arch.type']} Data Automation Architecture"`);
     expect(tree).toContain(`button "${W.en['case.collapse']}: Data Automation Architecture"`);
     const refs = await page.evaluate(() => {

@@ -260,7 +260,7 @@
       }
     },
     "frame": {
-      "$description": "Moldura dos diagramas e das telas demonstrativas: fundo escuro nos dois temas; as imagens não são recoloridas.",
+      "$description": "Moldura das telas demonstrativas: fundo escuro nos dois temas; as telas não são recoloridas. Desde a HV.R3 a moldura dos diagramas usa color.<tema>.background, igual a este valor no escuro, e cada tema tem a própria variante do diagrama.",
       "background": {
         "$type": "color",
         "$value": "#0B0F14",
@@ -624,11 +624,6 @@
         "$value": "{layout.case.blockGap}",
         "$description": "Entre o rótulo e o conteúdo dos blocos do case (10.5D)."
       },
-      "caseLimitPaddingX": {
-        "$value": "20px",
-        "$description": "Recuo horizontal da caixa Limite (Data Automation), medido na captura de 1440; o vertical é space.16 (10.5D; HV.02).",
-        "$status": "implementado-aguardando-homologacao"
-      },
       "caseFigurePadding": {
         "$value": "{layout.case.figurePadding}",
         "$description": "Respiro da moldura das imagens (10.5D)."
@@ -693,6 +688,7 @@
           "559px"
         ],
         "caseBlock": [
+          "900px",
           "619px",
           "519px"
         ]
@@ -1101,6 +1097,7 @@
       "logo": "80ms",
       "reveal": "60ms"
     },
+    "continuousControl": "HV.R1: botão de texto no rodapé para pipeline, nó do cargo atual e grade; padrão do sistema, com escolha da pessoa prevalecendo e guardada no navegador (kr-motion).",
     "reducedMotion": "Sem animação nem transição, rolagem instantânea, conteúdo visível desde o primeiro quadro, sem revelação por rolagem (as regras não valem; data-js continua no html).",
     "hero": {
       "$status": "homologado-prototipo",
@@ -1110,10 +1107,10 @@
       "name": "0,45 e 0,52",
       "text": "posicionamento 0,62; cargo 0,67; descrição 0,72; pilha 0,77; botões 0,82",
       "pipeline": "nós esquerdos 0,7; linhas 0,85; núcleo 0,95; nós direitos 1,1",
-      "beams": "contínuo desde a 10.5H.2 (a homologar): ciclo de 3,6s; percurso de 1,4s, linear; entradas em 1,7, 4,1 e 2,9s e saídas em 4,3, 3,1 e 5,5s (de cima para baixo); 2 ou 3 pulsos ao mesmo tempo a partir da segunda partida; pausa do visitante e suspensão fora da janela ou com a aba inativa",
+      "beams": "contínuo desde a 10.5H.2 (a homologar): ciclo de 3,6s; percurso de 1,4s, linear; entradas em 1,7, 4,1 e 2,9s e saídas em 4,3, 3,1 e 5,5s (de cima para baixo); 2 ou 3 pulsos ao mesmo tempo a partir da segunda partida; traço de 3px (2,5px na compacta; HV.R1); controle no rodapé (motion.continuousControl) e suspensão fora da janela ou com a aba inativa",
       "coreGlow": "10.5H.2 (a homologar): 1,2s, ease-in-out, a partir de 2,87s; até metade da opacidade do halo",
-      "grid": "10.5H.3 (a homologar): raio de 120px, afastamento de até 6px, pontos em brand.cyan com até 75% de opacidade; seguem o cursor com constante de 100ms e voltam com 180ms; só com mouse, sem processamento em repouso; repouso cerca de 0,7s depois da pausa (10.5H.4)",
-      "currentJobRing": "2 pulsos"
+      "grid": "10.5H.3 (a homologar): raio de 120px, afastamento de até 6px, pontos em brand.cyan com até 75% de opacidade; seguem o cursor com constante de 100ms e voltam com 180ms; só com mouse, sem processamento em repouso; repouso imediato ao desativar no rodapé (HV.R1)",
+      "currentJobRing": "contínuo (HV.R1): halo de 1 a 2,5 vezes, 2,4s por ciclo, só no cargo atual"
     },
     "reveal": {
       "$status": "implementado-aguardando-homologacao",
@@ -1530,7 +1527,7 @@
           "40": "space.component.heroRowGap",
           "44": "space.component.touchTarget; space.component.aboutLeadGap; máximo de space.component.caseBlockGap",
           "52": "space.component.menuLinkTarget",
-          "20": "space.component.buttonPaddingX; space.component.caseGapCompact; space.component.caseLimitPaddingX; horizontal de space.component.casePaddingCompact; space.component.footerItemGap",
+          "20": "space.component.buttonPaddingX; space.component.caseGapCompact; horizontal de space.component.casePaddingCompact; space.component.footerItemGap",
           "80": "space.component.heroPaddingTop",
           "56": "space.component.heroPaddingBottomCompact; mínimo de space.component.sectionYCompact; máximo de space.component.sectionIndent",
           "88": "space.component.sectionY",

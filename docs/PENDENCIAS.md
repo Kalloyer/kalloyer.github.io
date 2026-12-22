@@ -14,13 +14,7 @@ Lista única do que falta até a publicação, consolidada na 10.5I.5 e atualiza
 
 ## Defeitos técnicos
 
-Achados na 10.6, sem correção: as três propostas esperam decisão do proprietário e cabem nas subrodadas da HV.
-
-| Id | Descrição | Evidência e impacto | Prioridade | Etapa | Critério de aceite | Proposta |
-|---|---|---|---|---|---|---|
-| T-04 | "Ampliar imagem" sem efeito no Analytics Assistant | Entre cerca de 1012 e 1240 px de janela, a figura já ocupa toda a largura: o botão muda para "Reduzir imagem" e a imagem não cresce. As outras oito ampliam | Média | HV.06 e HV.10, com o L-04 | Todo botão visível aumenta a imagem | Ampliar além da moldura, com rolagem interna, como nas larguras menores; ou esconder o botão quando não há ganho |
-| T-05 | Impressão com texto coberto | O header e "Ir para o conteúdo principal", fixos, se repetem em cada página sobre o texto; o pipeline não aparece. O currículo em PDF atende quem quer imprimir | Baixa | Antes da 10.7, ou aceite | Nenhum texto coberto | Na impressão, header no fluxo da página e atalho oculto; conferir o pipeline |
-| T-06 | Contraste forçado: logo e idioma ativo | Emulado: no esquema claro, com o site no tema escuro, só a parte ciano do logo aparece; nos dois, PT e EN ficam iguais (o leitor de tela recebe o estado) | Baixa | HV.13 | Logo inteiro e idioma ativo distinguível | Logo na cor do texto do sistema e sublinhado no idioma ativo, só nesse modo |
+Nenhum em aberto. T-04 (ampliar sem efeito no Analytics Assistant), T-05 (impressão com texto coberto e hero incompleto) e T-06 (logo, idioma ativo e, no menu largo, seção ativa no contraste forçado) foram corrigidos na HV.R4, em 2026-12-22, com testes, e aprovados na homologação visual da mesma data.
 
 T-01 (salto na troca das fontes) e T-02 (salto do header na inicialização) foram corrigidos na 10.5I.5; o que resta deles é V-01. O deslocamento de cerca de 50 px do header, que seria reavaliado antes do deploy, era o T-02. T-03 (link direto para um case mudava a página depois da pintura) foi corrigido na 10.5I.6.
 
@@ -31,7 +25,7 @@ T-01 (salto na troca das fontes) e T-02 (salto do header na inicialização) for
 | L-01 | A fonte de reserva ajustada depende das fontes do aparelho | Sem Arial, Liberation Sans nem Roboto acessível pelo nome, o texto salta como antes. O WebKit do Linux não acha o negrito pelo nome: 62 px a 390 e 11 px a 1440, contra 575 e 310 | Baixa | Nenhuma | Medido no Windows real (10.6); os outros sistemas, dispensados | Nenhuma |
 | L-02 | Texto a 200% em tela de 320 px: "Competências" e outras palavras longas quebram no meio, sem hífen | Medido na 10.5G; o texto continua legível e nada transborda | Baixa | HV.12 | Aceite ou nova regra de quebra | Decisão na HV.12 |
 | L-03 | Diagramas com rolagem interna entre 761 e cerca de 1130 px | Largura mínima de 720 px mantida pela legibilidade, com dica de rolagem | Baixa | HV.06 e HV.11 | Confirmação do proprietário | Decisão de 2026-12-22, a confirmar |
-| L-04 | Colunas das galerias a 619 px, contra 520 (duas imagens) e 720 px (três) do `DESIGN.md` | Mantido temporariamente; a ampliação a 200% usa o mesmo limite | Média | HV.10 e HV.11 | Um valor definitivo, igual no CSS, no JSON e no `DESIGN.md` | Decisão do proprietário |
+| L-04 | Colunas das galerias a 619 px, contra 520 (duas imagens) e 720 px (três) do `DESIGN.md` | Mantido temporariamente; a ampliação a 200% das galerias usa o mesmo limite (a tela única do Analytics Assistant, 900 px desde a HV.R4) | Média | HV.10 e HV.11 | Um valor definitivo, igual no CSS, no JSON e no `DESIGN.md` | Decisão do proprietário |
 | L-05 | Texto dentro dos diagramas SVG usa as fontes do sistema | São carregados como imagem; a aparência varia por sistema | Baixa | HV.06 | Aceite, ou nova versão dos arquivos | Novo arquivo exige novo SHA-256 e aprovação |
 | L-06 | Rolagem suave do logo e do link do hero pode parar no meio, no WebKit automatizado, ao trocar o idioma durante a viagem | Suspensão da ancoragem só na navegação pelo menu, por decisão da 10.5I.3.R1 | Baixa | HV.12 | Aceite: Safari real dispensado | Decisão do proprietário |
 | L-07 | Recarga completa de uma entrada antiga do histórico volta ao `?lang` que ela tinha | É um novo acesso, e o parâmetro da URL prevalece (A11) | Baixa | Nenhuma | Aceito na 10.5I.3.R1 | Nenhuma |
@@ -39,7 +33,9 @@ T-01 (salto na troca das fontes) e T-02 (salto do header na inicialização) for
 | L-09 | Contornos dos nós do pipeline com falhas na placa de vídeo do WSL2 | Causa no driver virtual, não no site | Baixa | HV.04 | Contornos íntegros na tela do proprietário | Nenhuma |
 | L-10 | Com o header em falha e o arquivo da aplicação lento, a volta ao layout sem JavaScript espera esse arquivo | Só em falha dupla; a lista de links fica visível o tempo todo | Baixa | Nenhuma | Links acessíveis durante a espera (testado) | Nenhuma |
 | L-12 | Caneta não aciona a grade do hero | A grade responde só a mouse; é decoração, sem perda de conteúdo | Baixa | HV.04 | Aceite, ou suporte pedido pelo proprietário | Nenhuma |
-| L-13 | CLS sem folga em `#fig-hc-lookup` a 390 px, no Windows | 0,098 em 16 de 16 cargas (0,075 no Linux): os botões de ampliar surgem com a aplicação e empurram a legenda. Abaixo da meta de 0,1 | Baixa | HV.12 | Aceite, ou espaço reservado para o botão | Decisão do proprietário |
+| L-13 | CLS sem folga em `#fig-hc-lookup` a 390 px, no Windows | 0,098 em 16 de 16 cargas (0,075 no Linux): os botões de ampliar surgem com a aplicação e empurram a legenda. Abaixo da meta de 0,1 | Baixa | HV.12 | Mantido em monitoramento por decisão do proprietário (HV.R4, 2026-12-22): voltar a ele se passar de 0,1 | Nenhuma |
+| L-14 | WebKit: 1 px depois da troca de idioma | A 320 px com texto a 200%, na posição 3/6 do teste, ao trocar para EN, o WebKit automatizado reposiciona a página 1 px, uma vez, sem mudança de layout; igual na versão `a905afb` (9992 para 9991). O acúmulo de 1 px por ida e volta, no empate de meio pixel, era do site e foi corrigido | Baixa | Se o navegador mudar | Resíduo de até 1 px, sem repetição | **Aceito pelo proprietário (2026-12-22)**, só nesse cenário |
+| L-15 | Override `domutils` 4.1.2 | Corrige cinco advisories da cadeia do svgo. O `css-select` 6 sozinho, sem o adaptador do svgo, não funciona com ele; o projeto não o usa assim | Baixa | A cada atualização do Astro | Remover quando a versão nativa for segura | Critério em `DECISIONS.md` |
 | L-11 | Override `css-what` 8.1.0 | Corrige advisories da cadeia do svgo | Baixa | A cada atualização do Astro | Remover quando a versão nativa for segura | Critério em `DECISIONS.md` |
 
 ## Validações da 10.6
@@ -69,7 +65,7 @@ O proprietário dispensou em 2026-12-22 os aparelhos físicos, os testes extensi
 
 ## Homologações pendentes
 
-Prioridade alta em todas, porque são etapas obrigatórias do roadmap. Critério de aceite comum: aprovação explícita do proprietário, item a item, pelo ciclo de `HOMOLOGACAO_VISUAL_FINAL.md`; só ele decide. Nenhuma tem defeito conhecido.
+Prioridade alta em todas, porque são etapas obrigatórias do roadmap. A composição visual foi homologada em 2026-12-22; as linhas H-02 a H-12 ficam até a confirmação pedida em H-13. Critério de aceite comum: aprovação explícita do proprietário, item a item, pelo ciclo de `HOMOLOGACAO_VISUAL_FINAL.md`; só ele decide. Nenhuma tem defeito conhecido.
 
 | Id | O que homologar | Evidência e impacto | Etapa | Depende de |
 |---|---|---|---|---|
@@ -85,7 +81,7 @@ Prioridade alta em todas, porque são etapas obrigatórias do roadmap. Critério
 | H-10 | PT e EN: quebras de linha com a Hanken Grotesk | EN sem captura de desktop em parte das seções | HV.09 | 10.6 |
 | H-11 | Desktop, tablet e celular, com o alinhamento das colunas de 901 a 1050 px (rótulo até 30 px mais largo na Experiência) | Sem transbordar em 22 larguras; composição não aprovada | HV.10, HV.11 e HV.12 | L-02, L-03, L-04 e V-04 |
 | H-12 | Interações e acessibilidade: foco, menu, troca de idioma na leitura, movimento reduzido, nitidez dos ícones a 14 px | Testado com axe, teclado e medição de contraste | HV.13 | V-02 e V-03 |
-| H-13 | Revisão integrada e homologação final | Última conferência antes de publicar | HV.14 e HV.15 | H-02 a H-12 |
+| H-13 | Revisão integrada e homologação final | **Composição visual definitiva aprovada em 2026-12-22** (`DECISIONS.md`). Falta só confirmar se ela encerra H-02 a H-12 como estão, com L-02, L-03, L-04 e os refinamentos E | HV.14 e HV.15 | Confirmação do proprietário |
 | H-14 | Aceite da 10.6 simplificada | Parecer em `ROTEIRO_10_6.md`; aparelhos físicos dispensados | 10.6.H | **Dado em 2026-12-22**, com as limitações reportadas |
 | H-15 | Publicação e, depois dela, o site publicado | Confirmam no endereço real o que foi aprovado aqui | 10.7.H e 10.9.H | H-13 e P-01 a P-06 |
 

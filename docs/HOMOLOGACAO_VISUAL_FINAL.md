@@ -70,7 +70,7 @@ Sobre e Experiência implementados na 10.5C a partir das capturas homologadas de
 | Item | Situação | Subetapa sugerida |
 |---|---|---|
 | A13: `sectionLabelRule` (28 px), `aboutLeadGap` (44 px) e `aboutFactsGap` (28 px), medidos nas capturas | Implementado, não homologado | HV.02 |
-| A7: pulso do nó do cargo atual (anel de 1 a 2,5 vezes, 1200 ms, duas vezes depois da revelação) e unidades de revelação da Experiência (texto de abertura e cada item, 60 ms entre os que entram juntos) | Implementado, não homologado | HV.04 (transferido da 10.5H.H) |
+| A7: pulso do nó do cargo atual (halo de 1 a 2,5 vezes, contínuo, 2,4 s por ciclo desde a HV.R1) e unidades de revelação da Experiência (texto de abertura e cada item, 60 ms entre os que entram juntos) | Implementado, não homologado | HV.04 (transferido da 10.5H.H) |
 | Links dos cases na Experiência | Resolvido na 10.5D: os dois links abrem os cases correspondentes sob o header (teste ativo em `sections.spec.mjs`) | HV.05 e HV.06 (transferido da 10.5D.H) |
 
 ### Refinamentos estéticos a avaliar
@@ -95,7 +95,7 @@ Projetos e cases implementados na 10.5D e na rodada complementar 10.5D.R1, a par
 | A4: "Recolher detalhes" ao final dos quatro cases | Implementado, não homologado (transferido da 10.5D.H) | HV.06 e HV.13 |
 | A6: etiquetas com e sem ícone nos cases (desde a 10.5E.R1, todas com ícone genérico) | Implementado nos cases, não homologado (transferido da 10.5D.H); Competências na 10.5E (ver abaixo) | HV.06 (visual transferido da 10.5I.H) |
 | Composição dos cartões e dos detalhes (grade dos pares, ícones, figuras, molduras) nos dois temas, idiomas e larguras | Implementado, não homologado (transferido da 10.5D.H) | HV.06, HV.08, HV.09, HV.10, HV.11 e HV.12 |
-| A13: `caseGapCompact`, `casePaddingCompact` e `caseBlockGap`, medidos; `caseLimitPaddingX`, `caseFigurePadding` e `chipPadding`, inferidos | Implementado, não homologado | HV.02 |
+| A13: `caseGapCompact`, `casePaddingCompact` e `caseBlockGap`, medidos; `caseFigurePadding` e `chipPadding`, inferidos (`caseLimitPaddingX` retirado na HV.R2) | Implementado, não homologado | HV.02 |
 | A7: altura animada dos cases (400 ms), ícone do cartão subindo 4 px com brilho, transição da borda, giro dos chevrons, revelação dos cases | Implementado, não homologado | HV.04 (transferido da 10.5H.H) |
 | Larguras das figuras (900 px a principal de uma galeria, 820 px a única) e largura mínima do valor (619 px) abaixo da qual galeria e grupos viram coluna única | Inferidas, não homologadas | HV.10 e HV.11 |
 
@@ -173,7 +173,7 @@ Critérios do A7, a avaliar em movimento e não por capturas, nos dois temas:
 |---|---|
 | Entrada do hero: segmentos do K, divisor, nós e textos | HV.04 |
 | Pipeline: ritmo do fluxo contínuo, dois ou três pulsos, brilho do núcleo, versões completa e compacta | HV.04 e HV.08 |
-| Botão de pausa e retomada: lugar, ícone, congelamento dos pulsos e retorno da grade ao repouso | HV.04 e HV.13 |
+| Controle das animações no rodapé (HV.R1): lugar, texto e efeito sobre pipeline, cargo atual e grade | HV.04 e HV.13 |
 | Grade do hero ao cursor: raio, afastamento, ciano, retorno e áreas paradas atrás do logo e do texto | HV.04, HV.08 e HV.13 |
 | Transições entre as seções, linha do tempo, cases, Competências e Contato | HV.04 e HV.13 |
 | Movimento reduzido: página completa e parada | HV.13 |
@@ -187,7 +187,7 @@ Critérios do A7, a avaliar em movimento e não por capturas, nos dois temas:
 | Em telas muito estreitas com texto a 200%, "Competências" (medido a 320 px) e possivelmente outras palavras longas quebram no meio, sem hífen | Limitação registrada | HV.12 |
 | Menu com rolagem interna quando é mais alto que a janela | Implementado e testado, não homologado | HV.03 e HV.12 |
 | 10.5H.1: transições entre as seções (divisor, filetes, título e conteúdo; 14 px, 600 ms, 60 ms entre os que entram juntos). Capturas de página inteira sem rolar mostram seções ocultas: rolar antes ou usar movimento reduzido | Implementado, não homologado | HV.04 e HV.13 (transferido da 10.5H.H) |
-| 10.5H.2: fluxo contínuo do pipeline (ritmo, dois ou três pulsos, brilho do núcleo) e botão de pausa nas versões completa e compacta | Implementado, não homologado | HV.04, HV.08 e HV.13 (transferido da 10.5H.H) |
+| 10.5H.2: fluxo contínuo do pipeline (ritmo, dois ou três pulsos, brilho do núcleo) nas versões completa e compacta; o controle passou ao rodapé na HV.R1 | Implementado, não homologado | HV.04, HV.08 e HV.13 (transferido da 10.5H.H) |
 | 10.5H.2: consumo do fluxo contínuo em aparelhos reais (bateria, aquecimento e fluidez); baseline em `DECISIONS.md` | Pendente | 10.5H.4 e 10.6 |
 | 10.5H.3: grade do hero que reage ao cursor (raio de 120 px, afastamento de 6 px, intensidade do ciano, retorno e área parada atrás do logo e do texto), nos dois temas | Implementado, não homologado | HV.04, HV.08 e HV.13 (transferido da 10.5H.H) |
 | 10.5H.3 e 10.5H.4: fluidez e consumo da grade em computadores e celulares reais; Safari em aparelho real. Medido no Chrome com placa de vídeo e testado em Firefox e WebKit automatizados | Pendente nos aparelhos | 10.6 |
@@ -248,3 +248,14 @@ Comparação do site com as 27 capturas do protótipo (fora do repositório), na
 | HV.12 | 320 e 390 px: as mesmas diferenças de fonte, botões e ícones | b e d |
 
 A comparação da imagem ampliada a 390 px e do diagrama rolado usou outra imagem e outra posição de rolagem: vale para a composição, não para o alinhamento exato.
+
+## Rodada HV.R (2026-12-22)
+
+O proprietário aprovou a composição visual geral, ressalvados quatro ajustes. **Homologação visual definitiva da composição concedida em 2026-12-22**, com base nos PDFs revisados pelo proprietário e na validação dele das animações e do controle no rodapé. As decisões específicas das subetapas, que ele não citou, constam em `PENDENCIAS.md` (H-13).
+
+| Subrodada | O que mudou | O que olhar | HV |
+|---|---|---|---|
+| HV.R1, animações | Botão de pausa fora do hero; controle no rodapé; pulsos mais grossos; halo contínuo no cargo atual | Com o Windows sem "Efeitos de animação", o site abre parado: usar "Ativar animações" no rodapé. Ritmo e brilho dos pulsos, suavidade do halo, lugar do controle | HV.04, HV.05, HV.07, HV.13 |
+| HV.R2, conteúdo | Bloco "Limite" retirado do Data Automation, em PT e EN | Início do detalhe do case | HV.06, HV.09 |
+| HV.R3, diagramas | Variante clara dos três diagramas de arquitetura, em PT e EN | Os três diagramas no tema claro, reduzidos e ampliados | HV.06, HV.08 |
+| HV.R4, correções | T-04, T-05 e T-06 | Ampliar o Analytics Assistant entre 1010 e 1280 px; impressão | HV.06, HV.10, HV.13 |

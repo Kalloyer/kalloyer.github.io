@@ -605,3 +605,35 @@ Repetições no cenário do defeito, na versão final: 1.330 cargas (520 com os 
 - **Achados, sem correção:** T-04 (ampliar sem efeito), T-05 (impressão), T-06 (contraste forçado) e L-13 (CLS sem folga). Os três primeiros escaparam das suítes: elas não comparavam o tamanho da imagem antes e depois em 1024 px, não olhavam páginas impressas nem o contraste forçado.
 - **HV:** o proprietário navega no computador por `docs/ROTEIRO_HV.md`, envia capturas e pedidos; depois, subrodadas de ajuste. Nenhum refinamento estético foi antecipado.
 - **10.6.H, 2026-12-22:** aceita com as limitações reportadas. O proprietário aprovou a composição visual geral, ressalvados os ajustes HV.R1 (animações), HV.R2 (conteúdo), HV.R3 (diagramas) e HV.R4 (T-04 a T-06). Não é a aprovação visual definitiva, que antecede a publicação.
+
+## 2026-12-22: rodada HV.R
+
+Pedido do proprietário depois da 10.6.H. Quatro subrodadas, cada uma com revisão independente; encerrada em 2026-12-22 com a homologação visual definitiva (abaixo).
+
+- **Causa do pipeline parado:** o Windows do proprietário está com "Efeitos de animação" desligado, o Chrome informa `prefers-reduced-motion: reduce` e o site obedecia. Não era defeito de inicialização. O Playwright impõe "sem preferência" mesmo por CDP: para ler a preferência real, usar o protocolo direto.
+- **HV.R1, decisões do proprietário:** controle único no rodapé para pipeline, cargo atual e grade; o padrão é o sistema, mas a pessoa pode ativar por cima dele; a escolha é lembrada no navegador (`kr-motion`) e apagada ao voltar ao padrão. Só o movimento contínuo tem essa exceção (`.motion-loop`).
+- **HV.R2:** bloco "Limite" retirado, com as chaves `case.limit.label` e `da.limit` e o token `caseLimitPaddingX`. O case continua declarado como proposta no tipo, no resumo, nos títulos do detalhe, na legenda e no diagrama. Conteúdo aprovado externo sincronizado.
+- **HV.R3:** variantes claras dos três diagramas, por decisão do proprietário (o pedido citava o Data Automation; os outros dois tinham a mesma necessidade). Substitui a decisão da 10.2.Z, "sem variante clara". Só cores mudam, por papel; as capturas das aplicações não foram tocadas.
+- **HV.R4:** T-04 (tela única amplia a 200% até 900 px de conteúdo), T-05 (header só na primeira página, atalho oculto e entradas concluídas no papel) e T-06 (`CanvasText` no logo e sublinhado no idioma ativo). L-13 em monitoramento.
+- **Correções finais (2026-12-22), resultados técnicos aprovados:**
+  - **L-14:** o proprietário aceitou até 1 px só no cenário comprovado (WebKit, 320 px, texto a 200%, posição 3/6, para EN); os demais seguem exatos. Ao verificar o acúmulo, apareceu um defeito do site, igual em `a905afb`: com o destino em meio pixel exato, `Math.round` subia na ida e na volta (1 px por ida e volta; 20 px em 20). `nearestScroll` (`lib/reading.js`) passa a escolher o menor movimento no empate.
+  - **Contraste forçado:** o traço da seção ativa ficava da cor do fundo no menu largo; passa a `LinkText` só nesse modo. No menu recolhido, a "/" já aparecia.
+  - **Validação final (2026-12-22):** `make validate` OK (Chrome 546 de 546, unitários 60 de 60, `npm audit` com 0 vulnerabilidades) e `make validate-browsers` sem falhas (Firefox 533 e WebKit 534 aprovados; 13 e 12 não aplicáveis). Revisão independente sem achado grave.
+
+## 2026-12-22: override de domutils
+
+Decisão (correção pontual autorizada pelo proprietário; sem `npm audit fix --force`): `overrides` ganha `"domutils": "4.1.2"`, ao lado do `css-what`.
+Motivo: GHSA-42h4-gpjh-8xhf (alta), GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762, GHSA-5pwf-qwq7-cwxj e GHSA-pvqx-4ghw-x6gp, publicados na mesma data, em astro 7.4.14 → svgo 4.1.0 → css-select 6.0.0 → domutils 3.2.2; corrigidos a partir da 4.1.0. Entre a 4.1.0 e a 4.1.2 só muda a leitura de feeds.
+Lockfile: domutils 3.2.2 → 4.1.2 e o que só ele usa (dom-serializer 2.0.0 → 3.2.0, entities 4.5.0 → 9.0.0, domhandler 6.0.1 e domelementtype 3.0.0 aninhados). Nenhuma outra dependência muda.
+Compatibilidade: svgo com saída idêntica antes e depois em 17 SVGs e 21 seletores; ele passa o próprio adaptador ao css-select.
+Risco residual: domutils 4 não exporta mais `isTag`, e o css-select 6 com o adaptador padrão falha com erro. O projeto não o usa assim, e o svgo nem é carregado (`experimental.svgOptimizer` desligado). Se um dia for preciso, avaliar css-select 7.
+Remoção: testar retirando o override e regerando só o lockfile; retirá-lo de vez quando, sem ele, `npm ls domutils` resolver só versões ≥ 4.1.0 e `npm audit` continuar limpo.
+Impacto: `package.json`, `package-lock.json`, `AGENTS.md`. Não integra o `dist/`.
+
+## 2026-12-22: homologação visual definitiva e encerramento da HV.R
+
+- **Concessão do proprietário:** aprovação definitiva da composição visual apresentada, com base nos PDFs que ele revisou e na validação dele das animações e do controle no rodapé. Encerra a HV.R e autoriza um commit local único, sem push nem deploy.
+- **Evidências:** comparativos antes e depois das quatro subrodadas (fora do repositório), preview em `127.0.0.1:4177`, `make validate` e `make validate-browsers` sem falhas, revisão independente de cada subrodada e dos ajustes finais.
+- **O que a concessão não muda:** aparelhos reais, Safari real, leitor de tela e temas de contraste do Windows seguem dispensados, e não testados; L-13 segue em monitoramento; L-14 e a compatibilidade do override de `domutils` (L-15) seguem como registradas.
+- **Sem registro item a item:** o proprietário não citou as subetapas HV.01 a HV.15 nem as decisões marcadas em `ROTEIRO_HV.md` (L-02, L-03, L-04, A1, A13 e os refinamentos E). O site fica como está; a confirmação de que isso as encerra é pedida antes da 10.7.
+- Design, animações, textos e currículos ficam congelados até nova autorização.

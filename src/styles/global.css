@@ -156,7 +156,6 @@
   --space-case-gap-compact: 20px;
   --space-case-padding-compact: 22px 20px 6px;
   --space-case-block-gap: clamp(24px, 3vw, 44px);
-  --space-case-limit-padding-x: 20px;
   --space-case-figure-padding: 10px;
   --space-chip-padding: 6px 10px;
   /* Colunas das seções acima de 900px (layout.labelColumn e layout.contentColumn). */
@@ -425,10 +424,23 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* No papel, entradas já concluídas: ao trocar para o layout de impressão elas podem recomeçar, e o
+   desenho e os textos do hero sairiam em branco (T-05). Zerar o tempo, em vez de retirar a animação,
+   evita que a entrada se repita na tela depois de imprimir. */
+@media print {
   *,
   *::before,
   *::after {
+    animation-delay: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+/* .motion-loop: movimento contínuo, que segue data-motion (motion.ts) e só existe com ele ativo. */
+@media (prefers-reduced-motion: reduce) {
+  :not(.motion-loop),
+  :not(.motion-loop)::before,
+  :not(.motion-loop)::after {
     transition-duration: 0ms !important;
     animation-duration: 0ms !important;
     animation-iteration-count: 1 !important;
@@ -606,6 +618,12 @@
   .skip-link:focus-visible,
   .skip-link:focus {
     transform: none;
+  }
+  /* No papel, a posição fixa o repetia em toda página, sobre o texto (T-05). */
+  @media print {
+    .skip-link {
+      display: none;
+    }
   }
   .type-display {
     font-size: var(--text-display-size);

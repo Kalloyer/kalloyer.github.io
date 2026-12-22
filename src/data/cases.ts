@@ -1,6 +1,7 @@
 // Estrutura dos quatro cases (CONTENT_ARCHITECTURE 4.3 e 4.4; IMAGE_INVENTORY 1 e 2).
 // Só a forma: os textos vêm das chaves bilíngues aprovadas (src/i18n/*/work.json), e as
-// imagens são as nove autorizadas, uma por idioma (18 arquivos em public/images/cases/).
+// imagens são as nove autorizadas, uma por idioma e, nos três diagramas, também por tema
+// (24 arquivos em public/images/cases/).
 
 export type ContribGroup = 'individual' | 'guided' | 'shared' | 'collective';
 export type CaseIcon = 'layers' | 'funnel' | 'bars' | 'hub';
@@ -118,6 +119,8 @@ export const CASES: CaseData[] = [
 /** Os dois pares da grade (CONTENT_ARCHITECTURE 4.6): Real Estate e Healthcare; Analytics e Data Automation. */
 export const PAIRS = [CASES.slice(0, 2), CASES.slice(2, 4)];
 
-/** Caminho público do asset no idioma (pt-br ou en-us). */
-export const imageSrc = (img: CaseImage, lang: 'pt' | 'en') =>
-  `/images/cases/${img.file}.${lang === 'pt' ? 'pt-br' : 'en-us'}.${img.ext}`;
+export type Theme = 'dark' | 'light';
+
+/** Caminho público do asset no idioma (pt-br ou en-us) e, nos diagramas, no tema (.light no claro). */
+export const imageSrc = (img: CaseImage, lang: 'pt' | 'en', theme: Theme = 'dark') =>
+  `/images/cases/${img.file}.${lang === 'pt' ? 'pt-br' : 'en-us'}${theme === 'light' ? '.light' : ''}.${img.ext}`;

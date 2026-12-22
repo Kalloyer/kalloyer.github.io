@@ -4,7 +4,7 @@
 // da região em uso a substitui ali (data-grid-active): um canvas do hero inteiro obrigava o
 // navegador a copiar e recompor tudo a cada quadro (10.5H.4). Atrás do logo e do texto a grade fica
 // parada. O quadro seguinte só é pedido enquanto algum ponto se move.
-// Só com mouse e movimento permitido; a pausa do pipeline vale também para a grade.
+// Só com mouse e movimento ativo (data-motion, motion.ts): o controle do rodapé vale para a grade.
 const CELL = 28;
 const RADIUS = 120;
 const PUSH = 6;
@@ -33,8 +33,7 @@ const ctx = canvas?.getContext('2d');
 
 if (hero && canvas && text && ctx) {
   const root = document.documentElement;
-  const pipeline = hero.querySelector('[data-pipeline]');
-  const allowed = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const allowed = window.matchMedia('(hover: hover) and (pointer: fine)');
   const moved = new Map<number, Dot>();
   let pointer: { x: number; y: number } | null = null;
   let active = false;
@@ -263,7 +262,7 @@ if (hero && canvas && text && ctx) {
     request();
   };
   hero.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse' || !allowed.matches || pipeline?.hasAttribute('data-paused')) return;
+    if (event.pointerType !== 'mouse' || !allowed.matches || root.dataset.motion !== 'on' || !root.hasAttribute('data-js')) return;
     pointer = { x: event.clientX, y: event.clientY };
     request();
   }, { passive: true });
@@ -272,14 +271,11 @@ if (hero && canvas && text && ctx) {
 
   allowed.addEventListener('change', reset);
   document.addEventListener('visibilitychange', () => document.hidden && reset());
-  if (pipeline) {
-    new MutationObserver(() => pipeline.hasAttribute('data-paused') && release()).observe(pipeline, { attributeFilter: ['data-paused'] });
-  }
   const refresh = () => {
     reset();
     stale = true;
   };
-  new MutationObserver(refresh).observe(root, { attributeFilter: ['data-theme'] });
+  new MutationObserver(refresh).observe(root, { attributeFilter: ['data-theme', 'data-motion'] });
   window.addEventListener('resize', refresh);
   canvas.addEventListener('contextlost', refresh);
   canvas.addEventListener('contextrestored', refresh);

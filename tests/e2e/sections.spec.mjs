@@ -355,7 +355,7 @@ test.describe('Experiência (10.5C.2)', () => {
     expect((await h()).every((v) => v >= 44)).toBe(true);
   });
 
-  test('revelação: blocos entram uma vez ao aparecer; o pulso do cargo atual roda duas vezes', async ({ page }) => {
+  test('revelação: blocos entram uma vez ao aparecer; o halo contínuo existe apenas no cargo atual', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
     const state = () => page.locator('#experience .section__body [data-reveal]').evaluateAll((els) => els.map((e) => [e.classList.contains('is-revealed'), getComputedStyle(e).opacity]));
@@ -365,7 +365,8 @@ test.describe('Experiência (10.5C.2)', () => {
     await expect.poll(async () => (await state())[1][0]).toBe(true);
     await expect.poll(async () => (await page.locator('.tl-item--current').evaluate((e) => getComputedStyle(e).opacity))).toBe('1');
     const ring = await page.locator('.tl-node--current').evaluate((el) => el.getAnimations({ subtree: true }).map((a) => ({ name: a.animationName, iterations: a.effect.getTiming().iterations, duration: a.effect.getTiming().duration })));
-    expect(ring).toEqual([{ name: expect.stringContaining('tl-ring'), iterations: 2, duration: 1200 }]);
+    expect(ring).toEqual([{ name: expect.stringContaining('tl-ring'), iterations: Infinity, duration: 2400 }]);
+    expect(await page.locator('.tl-node:not(.tl-node--current)').evaluateAll((els) => els.flatMap((e) => e.getAnimations({ subtree: true })).length)).toBe(0);
     // O último item, ainda fora da janela, só aparece quando se rola até ele (10.5H.1).
     expect((await state()).at(-1)).toEqual([false, '0']);
     await page.locator('#experience .tl-item').last().scrollIntoViewIfNeeded();

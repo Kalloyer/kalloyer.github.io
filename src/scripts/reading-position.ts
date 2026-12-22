@@ -12,7 +12,7 @@
  *
  * Fica no arquivo da aplicação: se ele falhar, o idioma troca do mesmo jeito, sem esta correção.
  */
-import { chooseAnchor, correction, withLang } from './lib/reading.js';
+import { chooseAnchor, correction, nearestScroll, withLang } from './lib/reading.js';
 
 const root = document.documentElement;
 const BLOCKS = 'p, li, h1, h2, h3, h4, dt, dd, figure, blockquote, summary, pre';
@@ -46,8 +46,8 @@ function readingAnchor(line: number) {
 function restore(reading: NonNullable<ReturnType<typeof readingAnchor>>) {
   const after = box(reading.el);
   if (after.height === 0) return;
-  // Destino arredondado: o WebKit trunca a rolagem fracionária; assim o erro fica em 0,5 px.
-  const top = Math.round(window.scrollY + correction(reading.before, after, reading.anchor));
+  // Destino arredondado: o WebKit trunca a rolagem fracionária; assim o erro fica em cerca de 0,5 px.
+  const top = nearestScroll(window.scrollY, window.scrollY + correction(reading.before, after, reading.anchor));
   if (top !== Math.round(window.scrollY)) window.scrollTo({ top, behavior: 'instant' });
 }
 

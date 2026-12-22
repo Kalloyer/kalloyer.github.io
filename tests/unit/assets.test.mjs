@@ -31,10 +31,10 @@ test('todo arquivo de public/ confere com o manifesto SHA-256, sem faltas nem ex
   assert.deepEqual({ missing, extra, changed }, { missing: [], extra: [], changed: [] });
 });
 
-test('os 18 assets de cases batem com os hashes do IMAGE_INVENTORY.md', () => {
+test('os 24 assets de cases batem com os hashes do IMAGE_INVENTORY.md', () => {
   const inventory = readFileSync('docs/design/IMAGE_INVENTORY.md', 'utf8');
   const rows = [...inventory.matchAll(/^\| `([^`]+\.(?:svg|webp))` \| [^|]+\| [^|]+\| [^|]+\| [^|]+\| `([0-9a-f]{64})` \|/gm)];
-  assert.equal(rows.length, 18);
+  assert.equal(rows.length, 24);
   for (const [, file, hash] of rows) {
     assert.equal(sha(`public/images/cases/${file}`), hash, file);
   }

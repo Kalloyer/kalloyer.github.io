@@ -5,7 +5,5 @@
   "hero.lead": "I build data pipelines and analytics products with a focus on data quality and traceability.",
   "hero.stack": "Python, SQL, Snowflake, dbt",
   "hero.cta.projects": "View work",
-  "hero.cta.resume": "Résumé",
-  "hero.pipeline.pause": "Pause animation",
-  "hero.pipeline.resume": "Resume animation"
+  "hero.cta.resume": "Résumé"
 }

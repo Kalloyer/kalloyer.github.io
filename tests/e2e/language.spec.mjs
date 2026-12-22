@@ -76,7 +76,7 @@ async function switchLanguage(page, to) {
       history: history.length,
       open: [...document.querySelectorAll('details')].map((d) => d.open).join(),
       zoom: [...document.querySelectorAll('.case-figure')].map((f) => f.classList.contains('is-zoomed')).join(),
-      paused: document.querySelector('[data-pipeline]')?.hasAttribute('data-paused'),
+      paused: document.documentElement.dataset.motion,
       menu: document.querySelector('[data-menu-toggle]')?.getAttribute('aria-expanded'),
       theme: document.documentElement.dataset.theme ?? 'dark',
     });
@@ -108,9 +108,18 @@ async function switchLanguage(page, to) {
   return result;
 }
 
-function checkSwitch(r, to, label) {
+/**
+ * `residual`: só no cenário da L-14 (aprovado pelo proprietário em 2026-12-22). O WebKit reposiciona a
+ * página 1 px depois da troca, sem mudança de layout; o mesmo acontecia na versão a905afb.
+ */
+function checkSwitch(r, to, label, residual = false) {
   expect(r.focus, `${label}: foco no seletor`).toBe(to);
-  expect(r.later, `${label}: sem salto depois da troca`).toBe(r.y);
+  if (residual) {
+    expect(Math.abs(r.later - r.y), `${label}: resíduo de até 1 px (L-14)`).toBeLessThanOrEqual(1);
+    expect(Math.abs(r.error + r.later - r.y), `${label}: erro final do bloco em leitura`).toBeLessThanOrEqual(1);
+  } else {
+    expect(r.later, `${label}: sem salto depois da troca`).toBe(r.y);
+  }
   const { search: s0, ...keep0 } = r.before;
   const { search: s1, ...keep1 } = r.after;
   expect({ ...keep1, y: undefined }, `${label}: estados preservados`).toEqual({ ...keep0, y: undefined });
@@ -119,7 +128,7 @@ function checkSwitch(r, to, label) {
   expect(Math.abs(r.error), `${label}: erro do bloco em leitura (${r.rule}${r.clamped ? ', no limite da página' : ''})`).toBeLessThanOrEqual(1);
 }
 
-async function walkPositions(page, label) {
+async function walkPositions(page, label, residualAt = null) {
   const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
   const rules = new Set();
   for (let i = 1; i <= 6; i += 1) {
@@ -127,7 +136,12 @@ async function walkPositions(page, label) {
       await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), Math.round((max * i) / 7));
       await frames(page);
       const r = await switchLanguage(page, to);
-      checkSwitch(r, to, `${label}, posição ${i}/6 para ${to}`);
+      const residual = residualAt === `${i}/6 ${to}`;
+      checkSwitch(r, to, `${label}, posição ${i}/6 para ${to}`, residual);
+      if (residual) {
+        await page.waitForTimeout(500);
+        expect(await page.evaluate(() => scrollY), `${label}: parada depois do resíduo`).toBe(r.later);
+      }
       rules.add(r.rule);
     }
   }
@@ -148,15 +162,35 @@ test.describe('P4: posição de leitura ao trocar o idioma', () => {
         expect(errors).toEqual([]);
       });
     }
-    test(`${width}x${height}, texto a 200% e cases abertos`, async ({ fontPage }) => {
+    test(`${width}x${height}, texto a 200% e cases abertos`, async ({ fontPage, browserName }) => {
       test.setTimeout(60000);
       const page = await fontPage({ font: 32 });
       const errors = await prepare(page, { width, height });
       await openCases(page, false);
-      await walkPositions(page, `${width}px 200%`);
+      await walkPositions(page, `${width}px 200%`, browserName === 'webkit' && width === 320 ? '3/6 en' : null);
       expect(errors).toEqual([]);
     });
   }
+
+  test('trocas seguidas não acumulam deslocamento, inclusive no empate de meio pixel (L-14)', async ({ fontPage }) => {
+    test.setTimeout(60000);
+    const page = await fontPage({ font: 32 });
+    await prepare(page, { width: 320, height: 700 });
+    await openCases(page, false);
+    // No WebKit, 10163 a 10165 caíam no empate: 1 px a mais a cada ida e volta.
+    for (const y of [3388, 10163, 10164, 10165]) {
+      await page.evaluate((v) => window.scrollTo({ top: v, behavior: 'instant' }), y);
+      await frames(page);
+      await switchLanguage(page, 'en');
+      const first = (await switchLanguage(page, 'pt')).later;
+      let last;
+      for (let i = 0; i < 5; i += 1) {
+        await switchLanguage(page, 'en');
+        last = (await switchLanguage(page, 'pt')).later;
+      }
+      expect(Math.abs(last - first), `posição ${y}, cinco idas e voltas`).toBeLessThanOrEqual(1);
+    }
+  });
 
   test('com as animações de entrada em curso, a correção não depende delas', async ({ page }) => {
     test.setTimeout(60000);
@@ -602,15 +636,15 @@ test.describe('estados preservados na troca de idioma e de tema', () => {
     await expect(button).toBeFocused();
   });
 
-  test('pausa do pipeline, telas ampliadas e seção ativa ficam; rótulos mudam de idioma', async ({ page, browserName }) => {
+  test('pausa das animações, telas ampliadas e seção ativa ficam; rótulos mudam de idioma', async ({ page, browserName }) => {
     await prepare(page, { width: 1440, height: 900, motion: 'no-preference' });
-    const toggle = page.locator('[data-pipeline-toggle]');
+    const toggle = page.locator('[data-motion-toggle]');
     await toggle.click();
-    await expect(page.locator('[data-pipeline]')).toHaveAttribute('data-paused', '');
+    await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
     const pauseName = await toggle.evaluate((e) => e.innerText);
     await switchLanguage(page, 'en');
     await page.locator('[data-theme-toggle]').click();
-    await expect(page.locator('[data-pipeline]')).toHaveAttribute('data-paused', '');
+    await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
     expect(await toggle.evaluate((e) => e.innerText)).not.toBe(pauseName);
     await switchLanguage(page, 'pt');
     await openCases(page, true);

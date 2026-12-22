@@ -1,6 +1,8 @@
 {
   "footer.name": "Kalleu Ribeiro",
   "footer.positioning": "Data Engineering & Solutions Engineering",
+  "footer.motion.pause": "Pause animations",
+  "footer.motion.play": "Turn on animations",
   "footer.note": "Project demonstrations use fictional data and are not screenshots of products. Client and product names are generalized.",
   "footer.rights": "© 2026 Kalleu Ribeiro"
 }

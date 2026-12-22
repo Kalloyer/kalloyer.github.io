@@ -3,11 +3,7 @@
 // Decorativo e aria-hidden: dois SVGs próprios, o completo (560 x 400) e o compacto
 // (300 x 150, até 760px), com os mesmos seis nós, núcleo, conexões, rota ativa e pulsos.
 // Geometria medida nas capturas homologadas de 1440, 1024 e 390px.
-// Fluxo contínuo com botão de pausa desde a 10.5H.2 (src/scripts/pipeline.ts); o botão fica
-// fora do desenho decorativo, que continua aria-hidden.
-import T from './T.astro';
-import Pause from '@lucide/astro/icons/pause';
-import Play from '@lucide/astro/icons/play';
+// Fluxo contínuo desde a 10.5H.2 (src/scripts/pipeline.ts); o controle fica no rodapé (HV.R1).
 import PanelsTopLeft from '@lucide/astro/icons/panels-top-left';
 import CodeXml from '@lucide/astro/icons/code-xml';
 import FileText from '@lucide/astro/icons/file-text';
@@ -80,15 +76,15 @@ const VARIANTS = [
           </radialGradient>
         </defs>
         <circle class="pipe-halo pipe-in pipe-in--core" cx={v.cx} cy={v.cy} r={v.halo} fill={`url(#pipe-halo-${v.id})`} />
-        <circle class="pipe-glow" cx={v.cx} cy={v.cy} r={v.halo} fill={`url(#pipe-halo-${v.id})`} />
+        <circle class="pipe-glow motion-loop" cx={v.cx} cy={v.cy} r={v.halo} fill={`url(#pipe-halo-${v.id})`} />
         <g class="pipe-in pipe-in--lines">
           {[...v.inPaths, ...v.outPaths].map((d, i) => (
             <path class:list={['pipe-line', { 'pipe-line--active': i % 3 === ACTIVE }]} d={d} />
           ))}
         </g>
         <g class="pipe-beams">
-          {v.inPaths.map((d) => <path class="pipe-beam pipe-beam--in" d={d} pathLength="100" />)}
-          {v.outPaths.map((d) => <path class="pipe-beam pipe-beam--out" d={d} pathLength="100" />)}
+          {v.inPaths.map((d) => <path class="pipe-beam pipe-beam--in motion-loop" d={d} pathLength="100" />)}
+          {v.outPaths.map((d) => <path class="pipe-beam pipe-beam--out motion-loop" d={d} pathLength="100" />)}
         </g>
         <g class="pipe-in pipe-in--lines">
           {v.rings.map((x) => <circle class="pipe-ring" cx={x} cy={v.cy} r={v.ring} />)}
@@ -130,10 +126,6 @@ const VARIANTS = [
       </svg>
     ))}
   </div>
-  <button type="button" class="pipeline-toggle" data-pipeline-toggle>
-    <span class="pipeline-toggle__pause"><Pause size={18} aria-hidden="true" /><span class="sr-only"><T k="hero.pipeline.pause" /></span></span>
-    <span class="pipeline-toggle__resume"><Play size={18} aria-hidden="true" /><span class="sr-only"><T k="hero.pipeline.resume" /></span></span>
-  </button>
 </div>
 
 <style>
@@ -211,50 +203,13 @@ const VARIANTS = [
     filter: drop-shadow(0 0 10px color-mix(in srgb, var(--pipe-active) calc(var(--c-haloOpacity) * 60%), transparent));
   }
 
-  /* Pausa e retomada: só o ícone, 44px, no canto livre abaixo dos nós de saída; na versão
-     compacta, no espaço vazio logo abaixo do desenho. Não altera medidas do hero. */
-  .pipeline-toggle {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    display: none;
-    place-items: center;
-    width: var(--space-touch-target);
-    height: var(--space-touch-target);
-    padding: 0;
-    border: 0;
-    border-radius: var(--radius-md);
-    background: none;
-    color: var(--c-muted);
-    cursor: pointer;
-    transition: color var(--duration-fast) var(--easing-out);
-  }
-  .pipeline-toggle:hover {
-    color: var(--c-text);
-  }
-  .pipeline-toggle:focus-visible {
-    outline-offset: var(--focus-offset-inset);
-  }
-  .pipeline-toggle :global(svg) {
-    display: block;
-  }
-  [data-paused] .pipeline-toggle__pause,
-  [data-pipeline]:not([data-paused]) .pipeline-toggle__resume {
-    display: none;
-  }
-  @media (max-width: 47.5em) {
-    .pipeline-toggle {
-      top: 100%;
-      bottom: auto;
-    }
-  }
-
   /*
    * Pulsos (10.5H.2): um traço curto (18% de cada conexão, pathLength 100) percorre as seis
    * conexões continuamente, em velocidade constante: ciclo de 3,6s, percurso de 1,4s (38,889%) e uma
-   * partida a cada 1,2s, com dois ou três pulsos ao mesmo tempo. O brilho do núcleo sobe quando
+   * partida a cada 1,2s, com dois ou três pulsos ao mesmo tempo. O traço é mais grosso que as
+   * linhas para se ver também na rota ativa, que é do mesmo ciano (HV.R1). O brilho do núcleo sobe quando
    * a frente de um pulso chega (1,17s depois da partida) e desce até a chegada seguinte. Só com
-   * JavaScript, movimento permitido e o controle de pausa pronto (data-pipeline-ready); no
+   * JavaScript, movimento ativo e o controle do rodapé pronto (data-motion, motion.ts); no
    * estado base ficam ocultos, então nos outros casos o diagrama fica estático e completo.
    */
   .pipe-glow {
@@ -265,48 +220,49 @@ const VARIANTS = [
     display: none;
     fill: none;
     stroke: var(--pipe-active);
-    stroke-width: 2;
+    stroke-width: 3;
     stroke-linecap: round;
     stroke-dasharray: 18 200;
     stroke-dashoffset: 20;
-    filter: drop-shadow(0 0 3px var(--pipe-active));
+    filter: drop-shadow(0 0 4px var(--pipe-active));
   }
-  /* Só na tela: no papel, o diagrama sai estático e sem botão. */
-  @media screen and (prefers-reduced-motion: no-preference) {
-    :global(html[data-js]) [data-pipeline-ready] .pipe-beam {
+  /* Conexões curtas: a tampa redonda precisa caber na folga de repouso. */
+  .pipeline__svg--compact .pipe-beam {
+    stroke-width: 2.5;
+  }
+  /* Só na tela: no papel, o diagrama sai estático. */
+  @media screen {
+    :global(html[data-js][data-motion='on']) [data-pipeline-ready] .pipe-beam {
       display: inline;
       animation: pipe-beam 3.6s linear infinite;
     }
     /* Partidas por linha (entradas e depois saídas, de cima para baixo), em ordem alternada: uma
        entrada a cada 1,2s; cada saída, quando uma entrada chega ao núcleo. */
-    :global(html[data-js]) [data-pipeline-ready] .pipe-beam:nth-child(1) {
+    :global(html[data-js][data-motion='on']) [data-pipeline-ready] .pipe-beam:nth-child(1) {
       animation-delay: 1.7s;
     }
-    :global(html[data-js]) [data-pipeline-ready] .pipe-beam:nth-child(2) {
+    :global(html[data-js][data-motion='on']) [data-pipeline-ready] .pipe-beam:nth-child(2) {
       animation-delay: 4.1s;
     }
-    :global(html[data-js]) [data-pipeline-ready] .pipe-beam:nth-child(3) {
+    :global(html[data-js][data-motion='on']) [data-pipeline-ready] .pipe-beam:nth-child(3) {
       animation-delay: 2.9s;
     }
-    :global(html[data-js]) [data-pipeline-ready] .pipe-beam:nth-child(4) {
+    :global(html[data-js][data-motion='on']) [data-pipeline-ready] .pipe-beam:nth-child(4) {
       animation-delay: 4.3s;
     }
-    :global(html[data-js]) [data-pipeline-ready] .pipe-beam:nth-child(5) {
+    :global(html[data-js][data-motion='on']) [data-pipeline-ready] .pipe-beam:nth-child(5) {
       animation-delay: 3.1s;
     }
-    :global(html[data-js]) [data-pipeline-ready] .pipe-beam:nth-child(6) {
+    :global(html[data-js][data-motion='on']) [data-pipeline-ready] .pipe-beam:nth-child(6) {
       animation-delay: 5.5s;
     }
-    :global(html[data-js]) [data-pipeline-ready] .pipe-glow {
+    :global(html[data-js][data-motion='on']) [data-pipeline-ready] .pipe-glow {
       display: inline;
       animation: pipe-glow 1.2s ease-in-out 2.87s infinite;
     }
-    /* Pausa do visitante, fora da janela ou aba inativa: congela e continua do mesmo ponto. */
-    :global(html[data-js]) [data-pipeline-ready]:is([data-paused], [data-idle]) :is(.pipe-beam, .pipe-glow) {
+    /* Fora da janela ou aba inativa: congela e continua do mesmo ponto. */
+    :global(html[data-js][data-motion='on']) [data-pipeline-ready][data-idle] :is(.pipe-beam, .pipe-glow) {
       animation-play-state: paused;
-    }
-    :global(html[data-js]) [data-pipeline-ready] .pipeline-toggle {
-      display: grid;
     }
   }
   @media (prefers-reduced-motion: no-preference) {

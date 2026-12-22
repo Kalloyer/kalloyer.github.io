@@ -270,6 +270,17 @@ const langs = [
   .lang__btn[aria-pressed='true'] {
     color: var(--c-accent);
   }
+  /* Contraste forçado: a cor some, e o sublinhado passa a indicar o idioma ativo (T-06). */
+  @media (forced-colors: active) {
+    /* O traço da seção ativa sumia no fundo; cor de sistema, igual à do link. */
+    .site-nav__link::after {
+      background: LinkText;
+    }
+    .lang__btn[aria-pressed='true'] {
+      text-decoration: underline 2px;
+      text-underline-offset: 4px;
+    }
+  }
   .tool :global(.icon) {
     display: block;
   }
@@ -388,6 +399,17 @@ const langs = [
       flex-wrap: wrap;
       column-gap: var(--space-24);
       row-gap: 0;
+    }
+  }
+
+  /* No papel, um elemento fixo se repete em toda página e cobre o texto (T-05). Assim fica só
+     na primeira, no espaço que o conteúdo já reserva para ele. */
+  @media print {
+    .site-header {
+      position: absolute;
+    }
+    :global(html[data-header-ready]) .site-nav.is-open {
+      display: none;
     }
   }
 </style>

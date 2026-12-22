@@ -29,7 +29,9 @@ As suítes não foram repetidas, porque o código não mudou: valem as da 10.5I.
 
 ## 2. Achados
 
-Nenhum impede o uso. Nada foi corrigido; propostas em [`PENDENCIAS.md`](PENDENCIAS.md).
+Nenhum impede o uso. T-04, T-05 e T-06 foram corrigidos depois, na HV.R4; L-13 segue em monitoramento.
+
+**Correção (HV.R1):** o teste de animação desta validação usou o Playwright, que ignora a preferência do sistema. No Windows do proprietário os efeitos de animação estão desligados, então o site abria parado: o teste provou que as animações funcionam, não que apareciam ali.
 
 - **T-04:** na imagem do Analytics Assistant, entre cerca de 1012 e 1240 px de janela, "Ampliar imagem" muda de estado e não amplia.
 - **T-05:** na impressão, o header e "Ir para o conteúdo principal" se repetem em toda página e cobrem texto; o pipeline não aparece.

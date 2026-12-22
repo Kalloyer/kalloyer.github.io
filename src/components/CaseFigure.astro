@@ -1,14 +1,17 @@
 ---
 // Imagem de case (CONTENT_ARCHITECTURE 4.3 e 4.6; IMAGE_INVENTORY 5; PROTOTYPE_NOTES 4.2 e 4.8).
 // - Uma imagem por idioma, em par (data-l), com carregamento preguiçoso: a do idioma inativo
-//   fica fora da renderização e não é baixada; dentro do case fechado nenhuma é baixada.
-// - Moldura escura nos dois temas (color.frame), borda borderStrong, raio de 8px, 10px de
-//   respiro; as telas conservam cores e composição.
+//   fica fora da renderização e não é baixada; dentro do case fechado nenhuma é baixada (sem
+//   JavaScript, o navegador ignora o carregamento preguiçoso).
+// - Diagramas: também uma por tema (data-theme-only), pelo mesmo mecanismo; a moldura usa o
+//   fundo do tema (HV.R3).
+// - Telas: moldura escura nos dois temas (color.frame); conservam cores e composição. Em todas,
+//   borda borderStrong, raio de 8px e 10px de respiro.
 // - Diagramas: largura mínima de 720px dentro da moldura, que rola na horizontal e é uma
 //   região focável com o nome do tipo; a dica de rolagem (A2) só aparece quando a moldura é
 //   mais estreita que o diagrama (consulta de contêiner, sem script).
 // - Telas e mockup: a mesma dica, com texto próprio (img.scroll.hint.image, 10.5D.R1), só
-//   ampliadas e quando transbordam (200% até 619px de largura do valor; regra em Case.astro).
+//   ampliadas e quando transbordam (200% até 619px de largura do valor, ou 900px na tela única; regras em Case.astro).
 //   Sem JavaScript não há ampliação, logo a dica não aparece.
 // - Ampliação na página (sem modal): botão de 44px oculto sem JavaScript (atributo hidden,
 //   retirado por src/scripts/cases.ts); ampliado, mostra "Reduzir imagem" ao lado do ícone (A3).
@@ -17,7 +20,7 @@ import Minimize2 from '@lucide/astro/icons/minimize-2';
 import MoveHorizontal from '@lucide/astro/icons/move-horizontal';
 import T from './T.astro';
 import { pair, LANG_TAG, type Lang } from '../i18n';
-import { imageSrc, type CaseImage } from '../data/cases';
+import { imageSrc, type CaseImage, type Theme } from '../data/cases';
 
 interface Props {
   caseKey: string;
@@ -37,6 +40,7 @@ const legendId = `${frameId}-legend`;
 const labelledBy = `${byLegend ? legendId : typeId} ${titleId}`;
 const diagram = image.kind === 'diagram';
 const alt = pair(`${base}.alt`);
+const themes: (Theme | undefined)[] = diagram ? ['dark', 'light'] : [undefined];
 ---
 
 <figure
@@ -57,19 +61,20 @@ const alt = pair(`${base}.alt`);
     data-labelledby={labelledBy}
   >
     {
-      (['pt', 'en'] as Lang[]).map((lang) => (
+      (['pt', 'en'] as Lang[]).flatMap((lang) => themes.map((theme) => (
         <img
           class="case-figure__img"
           data-l={lang}
+          data-theme-only={theme}
           lang={LANG_TAG[lang]}
-          src={imageSrc(image, lang)}
+          src={imageSrc(image, lang, theme)}
           alt={alt[lang]}
           width={image.width}
           height={image.height}
           loading="lazy"
           decoding="async"
         />
-      ))
+      )))
     }
   </div>
   <figcaption class="case-figure__caption">
@@ -135,6 +140,14 @@ const alt = pair(`${base}.alt`);
   }
   .case-figure--diagram .case-figure__img {
     min-width: var(--case-diagram-min);
+  }
+  .case-figure--diagram .case-figure__frame {
+    background: var(--c-background);
+  }
+  /* A variante do outro tema não é renderizada nem, com JavaScript, baixada (lazy). Sem ele vale a escura. */
+  :global(:root:not([data-theme='light'])) .case-figure__img[data-theme-only='light'],
+  :global(:root[data-theme='light']) .case-figure__img[data-theme-only='dark'] {
+    display: none;
   }
   .case-figure__caption {
     display: flex;
@@ -205,7 +218,7 @@ const alt = pair(`${base}.alt`);
 
   /*
    * Ampliada: a figura ocupa a largura inteira do conteúdo do case. Diagramas passam a 1100px
-   * e telas a 200% quando a galeria tem uma coluna; a moldura rola na horizontal.
+   * e telas a 200% quando a galeria tem uma coluna (a tela única, até 900px); a moldura rola na horizontal.
    */
   .case-figure.is-zoomed {
     grid-column: 1 / -1;

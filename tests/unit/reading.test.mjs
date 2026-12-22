@@ -1,7 +1,7 @@
 // 10.5I.3: bloco em leitura (P4, decisão 1-B) e ?lang atualizado só quando já existe (A11, 2-B).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { chooseAnchor, correction, withLang } from '../../src/scripts/lib/reading.js';
+import { chooseAnchor, correction, nearestScroll, withLang } from '../../src/scripts/lib/reading.js';
 
 const b = (top, height) => ({ top, height });
 
@@ -33,6 +33,21 @@ test('correção: devolve o ponto preservado ao mesmo lugar da janela', () => {
   assert.equal(correction(b(0, 100), b(30, 160), fraction), 60);
   assert.equal(correction(b(0, 100), b(0, 100), fraction), 0);
   assert.equal(correction(b(100, 40), b(70, 90), { index: 0, mode: 'offset', fraction: 0 }), -30);
+});
+
+test('rolagem inteira: a mais próxima; no meio pixel, a de menor movimento, sem acumular na ida e volta (L-14)', () => {
+  assert.equal(nearestScroll(100, 172.4), 172);
+  assert.equal(nearestScroll(100, 172.6), 173);
+  assert.equal(nearestScroll(100, 172.5), 172);
+  assert.equal(nearestScroll(100, 27.5), 28);
+  assert.equal(nearestScroll(100, 100.5), 100);
+  assert.equal(nearestScroll(100, 99.4), 99);
+  assert.equal(nearestScroll(100.4, 100.4), 100);
+  for (const step of [172.5, 172.5 + 1e-9, 172.5 - 1e-9, 0.5, 33.25, 33.75]) {
+    let y = 10000;
+    for (let i = 0; i < 50; i += 1) y = nearestScroll(nearestScroll(y, y + step), nearestScroll(y, y + step) - step);
+    assert.equal(y, 10000, `passo ${step}`);
+  }
 });
 
 test('?lang: troca só o primeiro, preserva o resto byte a byte; sem ele, null', () => {
