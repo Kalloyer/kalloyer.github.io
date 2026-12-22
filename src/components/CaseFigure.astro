@@ -24,11 +24,17 @@ interface Props {
   image: CaseImage;
   /** Primeira figura de uma galeria (diagrama de abertura, até 900px) ou figura única (820px). */
   lead?: boolean;
+  /** Título do case, que entra no nome acessível da moldura. */
+  titleId: string;
+  /** O tipo se repete no case: a legenda, que começa por ele, identifica a moldura. */
+  byLegend?: boolean;
 }
-const { caseKey, image, lead = false } = Astro.props;
+const { caseKey, image, lead = false, titleId, byLegend = false } = Astro.props;
 const base = `img.${caseKey}.${image.id}`;
 const frameId = `fig-${caseKey}-${image.id}`;
 const typeId = `${frameId}-type`;
+const legendId = `${frameId}-legend`;
+const labelledBy = `${byLegend ? legendId : typeId} ${titleId}`;
 const diagram = image.kind === 'diagram';
 const alt = pair(`${base}.alt`);
 ---
@@ -47,7 +53,8 @@ const alt = pair(`${base}.alt`);
     data-figure-frame
     role={diagram ? 'region' : undefined}
     tabindex={diagram ? '0' : undefined}
-    aria-labelledby={diagram ? typeId : undefined}
+    aria-labelledby={diagram ? labelledBy : undefined}
+    data-labelledby={labelledBy}
   >
     {
       (['pt', 'en'] as Lang[]).map((lang) => (
@@ -68,7 +75,7 @@ const alt = pair(`${base}.alt`);
   <figcaption class="case-figure__caption">
     <span class="case-figure__text">
       <span id={typeId} class="case-figure__type type-label"><T k={`${base}.type`} /></span>
-      <span class="case-figure__legend type-caption"><T k={`${base}.caption`} /></span>
+      <span id={legendId} class="case-figure__legend type-caption"><T k={`${base}.caption`} /></span>
     </span>
     <button
       type="button"

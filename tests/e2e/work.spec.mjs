@@ -169,7 +169,8 @@ test.describe('Projetos: seção e cards (10.5D.1)', () => {
       border: getComputedStyle(el).backgroundColor,
       bar: getComputedStyle(el.querySelector('.case__bar')).transform,
     }));
-    expect((await state()).bar).toBe('matrix(0, 0, 0, 1, 0, 0)');
+    // Em repouso, depois de qualquer transição em curso (o WebKit chegou a ler 0,000004; 10.5I.2).
+    await expect.poll(async () => (await state()).bar).toBe('matrix(0, 0, 0, 1, 0, 0)');
     await card.locator('summary').focus();
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
@@ -198,6 +199,9 @@ test.describe('expansão e conteúdo dos cases (10.5D.2)', () => {
     await page.locator('#work-real-estate summary').click();
     expect((await m()).open).toEqual([false, true, false, false]);
     // Só um case do par aberto: o par continua em coluna única, na ordem do DOM e sem lacunas.
+    // Medido depois das animações finitas (a revelação do segundo case ainda podia estar no meio
+    // dos 14px; 2 em 20 no Firefox, também na versão anterior; 10.5I.2).
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))));
     const g = await page.evaluate(() => {
       const [a, b] = [...document.querySelectorAll('.cases__pair')[0].children].map((c) => c.getBoundingClientRect());
       return { sameWidth: Math.round(a.width) === Math.round(b.width), gap: Math.round(b.top - a.bottom) };
@@ -415,7 +419,8 @@ test.describe('imagens e ampliação (10.5D.3)', () => {
     const frame = page.locator('#fig-hc-arch');
     await expect(frame).toHaveAttribute('role', 'region');
     await expect(frame).toHaveAttribute('tabindex', '0');
-    await expect(frame).toHaveAccessibleName(W.pt['img.hc.arch.type']);
+    // Tipo e título do case (10.5I.2.R1).
+    await expect(frame).toHaveAccessibleName(`${W.pt['img.hc.arch.type']} ${W.pt['hc.name']}`);
     const m = await frame.evaluate((el) => ({ scroll: el.scrollWidth > el.clientWidth, page: document.documentElement.scrollWidth <= window.innerWidth }));
     expect(m).toEqual({ scroll: true, page: true });
     const hint = page.locator('#work-healthcare .case-figure--diagram .case-figure__hint');
@@ -562,15 +567,16 @@ test.describe('fragmentos e links (10.5D.4)', () => {
     await openAll(page);
     for (const sel of ['#work-healthcare .case__link', '#fig-hc-arch', '#work-healthcare .case-figure__zoom']) {
       const r = await page.locator(sel).first().evaluate((el) => {
-        const body = el.closest('.case__body').getBoundingClientRect();
+        // 10.5I.2: ::details-content recorta só na vertical (a folga de 6px da 10.5D ficava dentro
+        // do recorte e não evitava o corte). Dos lados, o limite é o recorte do próprio cartão
+        // (clip-path do .case); o anel ocupa 3px de afastamento mais 2px de traço. A parte do anel
+        // de fato desenhada é medida nos pixels em accessibility.spec.mjs.
+        const content = getComputedStyle(el.closest('details'), '::details-content');
+        const card = el.closest('.case').getBoundingClientRect();
         const b = el.getBoundingClientRect();
-        // O recorte de ::details-content coincide com a caixa do corpo (margem lateral de -6px
-        // compensada pela folga); o anel ocupa 3px de afastamento mais 2px de traço.
-        const left = body.left + 6;
-        const right = body.right - 6;
-        return { fitsLeft: b.left - 5 >= body.left - 0.5, fitsRight: b.right + 5 <= body.right + 0.5, inside: b.left >= left - 0.5 && b.right <= right + 0.5 };
+        return { clipsSides: content.overflowX !== 'visible', fitsLeft: b.left - 5 >= card.left - 0.5, fitsRight: b.right + 5 <= card.right + 0.5 };
       });
-      expect(r, sel).toEqual({ fitsLeft: true, fitsRight: true, inside: true });
+      expect(r, sel).toEqual({ clipsSides: false, fitsLeft: true, fitsRight: true });
     }
   });
 
@@ -640,7 +646,7 @@ test.describe('integração (10.5D.5)', () => {
     expect(tree).toContain(`- group`);
     expect(tree).toContain(W.en['da.limit']);
     expect(tree).not.toContain(W.pt['da.limit']);
-    expect(tree).toContain(`region "${W.en['img.da.arch.type']}"`);
+    expect(tree).toContain(`region "${W.en['img.da.arch.type']} Data Automation Architecture"`);
     expect(tree).toContain(`button "${W.en['case.collapse']}: Data Automation Architecture"`);
     const refs = await page.evaluate(() => {
       const ids = [...document.querySelectorAll('[id]')].map((e) => e.id);

@@ -1434,11 +1434,11 @@
       {
         "id": "A10",
         "origin": "identificado na consolidação 10.3C",
-        "adjustment": "Provar que o header fixo não cobre elemento focado por Tab (AC-N5); não foi testado em todas as seções.",
+        "adjustment": "Provar que o header fixo não cobre elemento focado por Tab (AC-N5). Implementado na 10.5I.2 e verificado em Chrome, Firefox e WebKit.",
         "decision": "2026-12-21: controles comuns integralmente visíveis; moldura maior que a janela pode ficar em parte coberta, com indicador de foco perceptível e navegação funcional.",
-        "implementationRound": "10.5I",
+        "implementationRound": "10.5I.2",
         "humanApproval": "10.5I.H",
-        "status": "pendente-implementacao"
+        "status": "implementado-aguardando-homologacao"
       },
       {
         "id": "A11",

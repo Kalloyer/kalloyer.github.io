@@ -125,7 +125,7 @@ function setZoom(figure: HTMLElement, zoomed: boolean) {
     if (zoomed) {
       frame.setAttribute('role', 'region');
       frame.setAttribute('tabindex', '0');
-      frame.setAttribute('aria-labelledby', figure.querySelector('.case-figure__type')?.id ?? '');
+      frame.setAttribute('aria-labelledby', frame.dataset.labelledby ?? '');
       frame.dataset.zoomRegion = 'true';
     } else {
       frame.removeAttribute('role');

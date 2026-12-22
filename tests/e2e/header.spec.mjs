@@ -385,8 +385,8 @@ test.describe('foco ao navegar pelo menu', () => {
     await expect(page.locator('[data-menu-toggle]')).toBeFocused();
   });
 
-  // Falhas reais do Firefox, encontradas na 10.5I.1 e a decidir na 10.5I.2 (DECISIONS.md). Só o
-  // sintoma passa por knownFailure; as pré-condições valem em todos os navegadores.
+  // REAL-1 a REAL-4 (DECISIONS.md), corrigidas na 10.5I.2: quem navega é o navegador, e o site só
+  // marca o indicador e recupera o foco sem lugar.
   const quadro = (page, id) => page.evaluate((i) => {
     const frame = document.querySelector(`#${i} > .focus-frame`);
     return { display: getComputedStyle(frame).display, folga: frame.querySelector('.focus-frame__top').getBoundingClientRect().top - document.querySelector('.site-header').getBoundingClientRect().bottom };
@@ -407,42 +407,67 @@ test.describe('foco ao navegar pelo menu', () => {
       expect(m.folga).toBeGreaterThanOrEqual(-0.5);
     });
 
-    test(`menu aberto com o mouse e Enter sem Tab: ${id} mostra o indicador de foco`, async ({ page, browserName }, testInfo) => {
+    test(`menu aberto com o mouse e Enter sem Tab: ${id} mostra o indicador de foco`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await open(page);
       await page.locator('[data-menu-toggle]').click();
       await page.locator(`.site-nav__link[href="#${id}"]`).press('Enter');
       await expect(page.locator(`#${id}`)).toBeFocused();
       const m = await quadro(page, id);
-      expect(['block', 'none']).toContain(m.display);
-      knownFailure(testInfo, browserName === 'firefox', 'REAL-1: sem Tab, o Firefox ainda considera o mouse e não mostra o indicador', m.display === 'block');
-      if (browserName !== 'firefox') expect(m.folga).toBeGreaterThanOrEqual(-0.5);
+      expect(m.display).toBe('block');
+      expect(m.folga).toBeGreaterThanOrEqual(-0.5);
     });
   }
 
+  /** O foco está no primeiro controle visível do conteúdo depois da seção. */
+  const isNextAfter = (page, id) => page.evaluate((i) => {
+    const section = document.getElementById(i);
+    const next = [...document.querySelectorAll('main a[href], main button, main summary, main [tabindex="0"]')]
+      .find((e) => e.checkVisibility({ visibilityProperty: true }) && section.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING);
+    if (!next) throw new Error('nenhum controle depois da seção');
+    return document.activeElement === next;
+  }, id);
+
+  test('fragmento que já está na URL: o Tab também segue da seção', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/#skills');
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('[data-menu-toggle]').press('Enter');
+    await page.locator('.site-nav__link[href="#skills"]').press('Enter');
+    await expect(page.locator('#skills')).toBeFocused();
+    await page.keyboard.press('Tab');
+    expect(await isNextAfter(page, 'skills')).toBe(true);
+  });
+
+  test('menu e link com o mouse: o site não força o indicador, e ele some ao sair da seção', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page);
+    const section = page.locator('#about');
+    await page.locator('[data-menu-toggle]').press('Enter');
+    await page.locator('.site-nav__link[href="#about"]').press('Enter');
+    await expect(section).toHaveAttribute('data-keyboard-focus', '');
+    await page.keyboard.press('Tab');
+    await expect(section).not.toHaveAttribute('data-keyboard-focus');
+    await page.locator('[data-menu-toggle]').click();
+    await page.locator('.site-nav__link[href="#about"]').click();
+    await expect(section).toBeFocused();
+    await expect(section).not.toHaveAttribute('data-keyboard-focus');
+  });
+
   for (const id of ['about', 'experience', 'work', 'skills', 'contact']) {
-    test(`pelo menu recolhido, o Tab depois de ${id} segue para o próximo controle da página`, async ({ page, browserName }, testInfo) => {
+    test(`pelo menu recolhido, o Tab depois de ${id} segue para o próximo controle da página`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await open(page);
       await page.locator('[data-menu-toggle]').press('Enter');
       await page.locator(`.site-nav__link[href="#${id}"]`).press('Enter');
       await expect(page.locator(`#${id}`)).toBeFocused();
-      // REAL-4 (DECISIONS.md, a resolver na I.2.1): o site foca a seção de novo depois do foco nativo,
-      // e um Tab entre os dois é desfeito. Espera o temporizador do site, já na fila.
-      await page.evaluate(() => new Promise((done) => { setTimeout(done, 0); }));
+      // Tab imediato, sem espera: o site não pode mexer no foco depois da navegação nativa (REAL-4).
       await page.keyboard.press('Tab');
-      const isNext = await page.evaluate((i) => {
-        const section = document.getElementById(i);
-        const next = [...document.querySelectorAll('main a[href], main button, main summary, main [tabindex="0"]')]
-          .find((e) => e.checkVisibility({ visibilityProperty: true }) && section.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING);
-        if (!next) throw new Error('nenhum controle depois da seção');
-        return document.activeElement === next;
-      }, id);
-      knownFailure(testInfo, browserName === 'firefox' && ['about', 'skills'].includes(id), 'REAL-3: em seção sem controles, o Tab do Firefox volta ao começo da página', isNext);
+      expect(await isNextAfter(page, id)).toBe(true);
     });
   }
 
-  test('destino que existe mas não aceita foco: o foco vai ao botão de menu', async ({ page, browserName }, testInfo) => {
+  test('destino que existe mas não aceita foco: o foco vai ao botão de menu', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page);
     // Seção real ocultada só neste teste (sem criar seções provisórias).
@@ -452,10 +477,73 @@ test.describe('foco ao navegar pelo menu', () => {
     await page.locator('.site-nav__link[href="#skills"]').press('Enter');
     await expect(button).toHaveAttribute('aria-expanded', 'false');
     expect(await page.evaluate(() => window.location.hash)).toBe('#skills');
-    if (browserName !== 'firefox') await expect(button).toBeFocused();
-    await page.waitForTimeout(500);
-    const focused = await button.evaluate((b) => document.activeElement === b);
-    knownFailure(testInfo, browserName === 'firefox', 'REAL-2: a navegação nativa do Firefox por fragmento tira o foco do botão; o site não tem seção oculta', focused);
+    await expect(button).toBeFocused();
+    // E continua lá depois de a navegação terminar (o Firefox navega depois do clique).
+    await page.waitForTimeout(300);
+    await expect(button).toBeFocused();
+  });
+
+  test('destino oculto cujo fragmento já é o da URL: o foco vai ao botão de menu', async ({ page, browserName }) => {
+    // Dispensado só no Firefox, por decisão do proprietário (2026-12-21, 10.5I.2.R1): cenário
+    // sintético, sem seção oculta no site. Lá a navegação tira o foco depois, sem evento (REAL-2b,
+    // DECISIONS.md). Conta como não aplicável, nunca como aprovado.
+    test.skip(browserName === 'firefox', 'REAL-2b dispensada: destino oculto com o fragmento já na URL não existe no site (decisão de 2026-12-21)');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/#skills');
+    await page.evaluate(() => { document.getElementById('skills').hidden = true; });
+    const button = page.locator('[data-menu-toggle]');
+    await button.press('Enter');
+    await page.locator('.site-nav__link[href="#skills"]').press('Enter');
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(button).toBeFocused();
+    await page.waitForTimeout(300);
+    await expect(button).toBeFocused();
+  });
+
+  test('menu recolhido: fica aberto enquanto o foco anda pelo header e fecha quando ele sai, sem movê-lo', async ({ page, browserName }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page);
+    const button = page.locator('[data-menu-toggle]');
+    const tab = `${browserName === 'webkit' ? 'Alt+' : ''}Tab`;
+    await button.press('Enter');
+    await expect(page.locator('.site-nav__link').first()).toBeFocused();
+    // Links, PT, EN, tema e o botão: o painel continua aberto.
+    for (let i = 0; i < 8; i += 1) {
+      await page.keyboard.press(tab);
+      await expect(button).toHaveAttribute('aria-expanded', 'true');
+    }
+    await expect(button).toBeFocused();
+    // Shift+Tab volta pelas ferramentas até o último link, ainda aberto.
+    for (let i = 0; i < 4; i += 1) await page.keyboard.press(`Shift+${tab}`);
+    await expect(page.locator('.site-nav__link').last()).toBeFocused();
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    // Do botão para o conteúdo: fecha, e o foco fica no primeiro controle do conteúdo.
+    await button.focus();
+    await page.keyboard.press(tab);
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    const focused = await page.evaluate(() => ({ inMain: Boolean(document.activeElement.closest('main')), first: document.activeElement === [...document.querySelectorAll('main a[href], main button')].find((e) => e.checkVisibility()) }));
+    expect(focused).toEqual({ inMain: true, first: true });
+    // Do conteúdo, Shift+Tab volta ao botão; o painel continua fechado até a pessoa abri-lo.
+    await page.keyboard.press(`Shift+${tab}`);
+    await expect(button).toBeFocused();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('menu recolhido aberto: clicar no conteúdo leva o foco para fora e fecha; o botão ainda alterna', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page);
+    const button = page.locator('[data-menu-toggle]');
+    await button.click();
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await page.mouse.click(200, 700);
+    await expect(page.locator('#home')).toBeFocused();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    // Abrir e fechar pelo botão continua igual, e clicar dentro do header não fecha.
+    await button.click();
+    await page.locator('[data-lang-option="en"]').first().click();
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await button.click();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
   });
 
   test('clique com modificador não fecha o painel nem move o foco', async ({ page }) => {

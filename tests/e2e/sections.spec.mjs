@@ -555,7 +555,7 @@ test.describe('integração das seções (10.5C.3)', () => {
     // Nenhum id duplicado na página.
     expect(await page.evaluate(() => { const ids = [...document.querySelectorAll('[id]')].map((e) => e.id); return ids.filter((x, i) => ids.indexOf(x) !== i); })).toEqual([]);
     // aria-labelledby aponta para ids existentes.
-    expect(await page.evaluate(() => [...document.querySelectorAll('[aria-labelledby]')].filter((e) => !document.getElementById(e.getAttribute('aria-labelledby'))).length)).toBe(0);
+    expect(await page.evaluate(() => [...document.querySelectorAll('[aria-labelledby]')].filter((e) => e.getAttribute('aria-labelledby').split(' ').filter(Boolean).some((id) => !document.getElementById(id))).length)).toBe(0);
   });
 
   test('em EN, as regiões e listas têm os nomes em inglês e o lang de cada texto é en-US', async ({ page }) => {

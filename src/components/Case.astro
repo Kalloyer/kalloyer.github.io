@@ -40,6 +40,11 @@ if (!data.techAsText && tech.pt !== tech.en) throw new Error(`tecnologias difere
 const chips = data.techAsText ? [] : techChips(tech.pt);
 
 const [lead, ...gallery] = data.images;
+// Nome das molduras (10.5I.2.R1): tipo e título do case; se o tipo se repete no case, a legenda,
+// que começa pelo tipo, no lugar dele. Só textos que já existem na página.
+const typeText = (img: (typeof data.images)[number]) => pair(`img.${k}.${img.id}.type`).pt;
+const repeated = (img: (typeof data.images)[number]) => data.images.filter((o) => typeText(o) === typeText(img)).length > 1;
+const titleId = `${id}-title`;
 const groupLabel = { individual: 'case.contrib.individual', guided: 'case.contrib.guided', shared: 'case.contrib.shared', collective: 'case.contrib.collective' };
 ---
 
@@ -139,12 +144,12 @@ const groupLabel = { individual: 'case.contrib.individual', guided: 'case.contri
         <div class="case-block">
           <p class="case-block__label type-label"><T k="case.images" /></p>
           <div class="case-block__value case-images">
-            <CaseFigure caseKey={k} image={lead} lead={gallery.length > 0} />
+            <CaseFigure caseKey={k} image={lead} lead={gallery.length > 0} titleId={titleId} byLegend={repeated(lead)} />
             {
               gallery.length > 0 && (
                 <div class="case-gallery" data-count={gallery.length}>
                   {gallery.map((img) => (
-                    <CaseFigure caseKey={k} image={img} />
+                    <CaseFigure caseKey={k} image={img} titleId={titleId} byLegend={repeated(img)} />
                   ))}
                 </div>
               )
@@ -296,19 +301,15 @@ const groupLabel = { individual: 'case.contrib.individual', guided: 'case.contri
   }
   .case__details::details-content {
     block-size: 0;
-    overflow: clip;
+    /* Só na vertical, para a expansão. Recortar também dos lados cortava o anel de foco (2px a
+       3px) dos controles rentes às laterais: link, molduras e ampliar (10.5I.2). */
+    overflow-y: clip;
     transition:
       block-size var(--duration-expand) var(--easing-out),
       content-visibility var(--duration-expand) allow-discrete;
   }
   .case__details[open]::details-content {
     block-size: auto;
-  }
-  /* ::details-content recorta (overflow: clip) o anel de foco de 2px a 3px dos controles rentes
-     às laterais (link, molduras, ampliar): o corpo ganha 6px de folga lateral, sem mudar o layout. */
-  .case__body {
-    margin-inline: -6px;
-    padding-inline: 6px;
   }
   /* A regra global de movimento reduzido (*, ::before, ::after) não alcança ::details-content. */
   @media (prefers-reduced-motion: reduce) {

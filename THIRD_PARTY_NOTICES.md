@@ -64,4 +64,4 @@ Alguns ícones do Lucide derivam do projeto Feather (MIT, Copyright (c) 2013-pre
 
 ## Dependências de desenvolvimento e build
 
-Não são redistribuídas no site gerado (`dist/`): astro 7.4.14 (MIT), typescript 6.0.3 (Apache-2.0), @astrojs/check 0.9.12 (MIT), tailwindcss e @tailwindcss/vite 4.3.5 (MIT). Entre as transitivas instaladas há pacotes sob LGPL-3.0-or-later (binários nativos opcionais do `sharp`) e MPL-2.0 (`lightningcss`), usados só no build. O CSS gerado mantém o aviso MIT do Tailwind. `npm audit`: 0 vulnerabilidades em 2026-12-07.
+Não são redistribuídas no site gerado (`dist/`): astro 7.4.14 (MIT), typescript 6.0.3 (Apache-2.0), @astrojs/check 0.9.12 (MIT), tailwindcss e @tailwindcss/vite 4.3.5 (MIT) e, só nos testes, @axe-core/playwright e axe-core 4.14.1 (MPL-2.0). Entre as transitivas instaladas há pacotes sob LGPL-3.0-or-later (binários nativos opcionais do `sharp`) e MPL-2.0 (`lightningcss`), usados só no build. O CSS gerado mantém o aviso MIT do Tailwind. `npm audit`: 0 vulnerabilidades em 2026-12-21.

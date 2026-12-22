@@ -39,7 +39,7 @@ O proprietário aprova cada item antes de a próxima fase depender dele: 10.5I.H
 
 ## Dependências
 
-- Dependências diretas atuais: astro, typescript, @astrojs/check, tailwindcss, @tailwindcss/vite, @lucide/astro e, de desenvolvimento, @playwright/test (10.4D), em versões exatas, com `package-lock.json` versionado. Override transitivo vigente: `css-what` 8.1.0 (motivo e critério de remoção em `docs/agent-memory/DECISIONS.md`); não acrescente outros sem aprovação. Qualquer outro pacote (React, Motion, lint) só na rodada correspondente, com versão fixa, licença verificada e `npm audit` revisado; nunca `npm audit fix --force`.
+- Dependências diretas atuais: astro, typescript, @astrojs/check, tailwindcss, @tailwindcss/vite, @lucide/astro e, de desenvolvimento, @playwright/test (10.4D) e @axe-core/playwright (10.5I.2), em versões exatas, com `package-lock.json` versionado. Override transitivo vigente: `css-what` 8.1.0 (motivo e critério de remoção em `docs/agent-memory/DECISIONS.md`); não acrescente outros sem aprovação. Qualquer outro pacote (React, Motion, lint) só na rodada correspondente, com versão fixa, licença verificada e `npm audit` revisado; nunca `npm audit fix --force`.
 - Node via `.nvmrc`; não alterar o Node padrão global.
 - Sem CDN, sem fontes remotas, sem scripts de terceiros. Ícones e fontes auto-hospedados (`DESIGN.md` seções 3.1 e 11.1).
 - Não atualizar Node nem ferramentas globais. Sem Quarto, LaTeX ou instalações para renderizar os currículos sem autorização.

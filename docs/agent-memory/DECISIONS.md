@@ -371,3 +371,46 @@ Comportamentos reais do Firefox, sem correção na I.1 (seis testes de `header.s
 Prova de detecção: 17 defeitos propositais em cópias do `dist/` fora do repositório, todos acusados pelos testes correspondentes em Firefox e WebKit; os testes de falha conhecida acusaram quando o defeito sumiu.
 
 Revisão independente da I.1 (sem achado crítico ou alto), aplicado: só o sintoma de cada falha real é aceito, com pré-condições valendo também no Firefox (antes, `test.fail` aceitaria qualquer falha); na revisão complementar, o sintoma passou a ser medido antes, para que erro de seletor ou de página não conte como falha conhecida, e o resumo passou a mostrar o total por navegador; testes interrompidos contados como não executados; tolerância do teste de 12 larguras da grade reduzida de 0,01 para 0,001 px (a rolagem no Firefox muda até 0,00006 px); resumo sem "OK" quando há falha conhecida. Não aplicado: comparar a lista inteira de fontes, porque o teste original também só conferia a primeira, e agora por igualdade. A suíte de Firefox e WebKit usa 3 processos; o teste de rolagem corrigido passou 30 de 30 vezes nessa carga.
+
+## 2026-12-21: 10.5I.2 (acessibilidade)
+
+I.1 aprovada e encerrada; I.2 autorizada (I.2.1 a I.2.5), com instalação exata de `@axe-core/playwright` 4.14.1. Commit da I.2 e início da I.3 só com autorização.
+
+**Foco (REAL-1 a REAL-4 corrigidas; testes normais, sem falha conhecida).** Causa raiz: o site focava a seção por conta própria depois do clique no menu. A navegação nativa por fragmento já leva o foco à seção e posiciona o próximo Tab nos três navegadores. No Firefox, que navega depois do clique, o foco extra chegava antes e o Tab voltava ao começo; no Chrome, chegava depois e desfazia um Tab imediato.
+- O site só recupera o foco que ficou sem lugar (destino oculto, ausente ou não focado), ao receber `hashchange`, sem espera fixa.
+- Destino visível com o fragmento já atual fica com o foco nativo.
+- Indicador: a seção aberta por link acionado pelo teclado recebe `data-keyboard-focus`. O sinal é `pointerType` vazio no clique; `detail` não serve, porque o Firefox informa 1.
+- Destino oculto com o fragmento que já está na URL: não há `hashchange`; o site recupera o foco no ciclo seguinte (`setTimeout` de 0, uma vez, sem medir tempo). Funciona no Chrome e no WebKit; no Firefox, a navegação tira o foco depois, sem evento (REAL-2b; dispensada na 10.5I.2.R1, abaixo).
+
+**axe 4.14.1** (MPL-2.0; só ele e `axe-core` 4.14.1 entraram no lockfile, integridade e assinaturas conferidas, sem script de instalação, ausente do `dist/`). Nenhuma violação A ou AA nos dois temas, dois idiomas, 1440, 768 e 390 px, nos estados página, animação pausada, menu, cases abertos e imagens ampliadas, em Chrome, Firefox e WebKit; sem exclusões.
+- Incompletas: só `color-contrast` (fundo com gradiente ou pseudo-elemento), cobertas pela medição por pixels.
+- Boa prática, fora de A/AA: `landmark-unique`, molduras de diagrama com o mesmo nome acessível em cases diferentes; resolvida na 10.5I.2.R1 (abaixo).
+- Avaliação manual pendente: leitor de tela, contraste forçado, zoom do navegador; etapa de execução definida na 10.5I.2.R1 (abaixo).
+
+**Contraste por pixels:** valores em `DESIGN.md` 2.3; nenhuma cor ou token mudou.
+
+**Anel de foco nos cases (achado):** `::details-content` recortava as laterais do anel do link, das molduras e do botão de ampliar; a folga de 6 px da 10.5D ficava dentro do recorte e não tinha efeito. Agora recorta só na vertical, e a folga saiu. Geometria do conteúdo idêntica em 12 larguras, dois temas, com e sem ampliação.
+
+**A10:** o Firefox deixava controles até 19 px abaixo da janela e molduras que cabiam na tela em parte sob o header. `src/scripts/focus-visibility.ts` completa a rolagem depois do Tab: o que cabe no espaço livre (entre o header e o fim da janela; o painel do menu aberto também contava, até a 10.5I.2.R1) fica inteiro, com o anel; o que não cabe precisa mostrar ao menos metade desse espaço, senão o topo vai para logo abaixo do header. Com rolagem suave, espera o `scrollend` (ou 1,5 s) para não interrompê-la. Nenhum controle cortado em Tab e Shift+Tab, em cinco cenários e com texto a 200% (simulado no WebKit).
+
+**Menu recolhido aberto (achado):** Shift+Tab levava o foco a controles inteiramente atrás do painel, nos três navegadores. O contrato do menu (CONTENT_ARCHITECTURE 3) define quando ele fecha, e perder o foco não está entre os casos; por isso o painel aberto passou a contar como área coberta na rolagem depois do Tab, sem mudar o contrato. Substituído na 10.5I.2.R1 pelo fechamento do painel (abaixo).
+
+**Revisão independente (sem achado crítico ou alto), aplicado:** ícones medidos pela tinta real, com o motivo de cada exclusão; nada visível deixa de ser medido em silêncio; o percurso A10 exige a volta completa e nenhum controle esquecido; marca de teclado limpa quando o foco não chega; 24 posições de rolagem para o header. Dois testes antigos corrigidos: o do anel nos cases supunha o recorte na caixa do corpo e passava com o anel cortado (agora acusa a versão anterior); o do par de cases media durante a revelação e falhava 2 em 20 no Firefox também na versão anterior.
+
+**Revisão complementar (sem achado crítico ou alto), aplicado:** a correção de A10 interrompia a rolagem suave das âncoras quando o Tab vinha logo depois (o controle acabava na borda de baixo, e não centralizado como o navegador o põe); a isenção de "parte secundária" de ícone ficou só para o segmento `.k-pipeline` do logo; o teste do medidor achou e corrigiu um defeito dele (o preto `rgb(0, 0, 0)` era tomado por transparente); contraste por pixels também em EN a 768 px; hover e pressionado exigem medição. Limite: com o menu aberto em paisagem (844x390) o painel ocupa 353 px e os controles ficam só em parte visíveis (31 a 37 de 44 px); a correção é a decisão de fechar o painel quando o foco sai dele. Teste intermitente anterior corrigido: barra do card lida no meio da transição no WebKit (0,000004), agora com espera pelo valor exato.
+
+**Prova de detecção:** foco extra, marca de teclado, recorte do anel, visibilidade, contraste sólido e em gradiente, controle sem nome, imagem sem alternativa e rolagem suave interrompida (no Chrome e no WebKit; o Firefox não a interrompia): todos acusados em cópias do `dist/`.
+
+## 2026-12-21: 10.5I.2.R1 (ajustes finais da I.2)
+
+O proprietário aprovou o resultado técnico da I.2 e as três recomendações.
+
+**Menu recolhido fecha quando o foco sai** (muda o contrato do menu, CONTENT_ARCHITECTURE 3, por decisão do proprietário). O conjunto é o header inteiro, e não só o painel: entre os links e o botão de menu ficam PT, EN e tema, e o Shift+Tab que vem do conteúdo passa pelo botão e pelas ferramentas antes dos links. Fecha no `focusin` fora do header, sem mover o foco (a ordem de Tab e Shift+Tab é a nativa; nada volta ao botão), venha o foco do teclado, do leitor de tela, de clique ou de toque. Clicar no conteúdo que recebe foco (`main` e seções, `tabindex="-1"`) fecha o painel: segue a letra do critério aprovado. Clique em área que não recebe foco (texto do rodapé, fundo do header) não move o foco e não fecha; fechar também nesses casos ampliaria o contrato (não feito). Uma primeira versão mantinha o painel aberto no clique; a revisão independente apontou que isso contrariava o critério e deixava o painel aberto com leitor de tela por toque, e ela saiu. Botão de menu, clique em link, clique com modificador, Esc, âncoras e redimensionamento seguem como antes; clicar dentro do header não fecha. Com isso o painel saiu da área coberta de `focus-visibility.ts`. Em 844x390, antes 31 a 37 de 44 px visíveis: agora nenhum controle cortado em Tab e Shift+Tab, também a 390x844 e com texto a 200%, nos três navegadores.
+
+**Molduras dos diagramas:** nome acessível = tipo da figura + título do case (`aria-labelledby`, textos existentes, nada visível mudou). Quando o tipo se repete no mesmo case (as demonstrações sintéticas), a legenda, que começa pelo tipo, entra no lugar dele. Os 9 nomes ficam únicos nos dois idiomas; o axe passa a exigir `landmark-unique` nos testes.
+
+**REAL-2b dispensada** só no Firefox e só no cenário sintético (destino oculto cujo fragmento já está na URL), que não existe no site: nenhuma seção fica oculta. O teste fica no código com `test.skip` no Firefox e o motivo; o relatório o conta como não aplicável, não como aprovado. Chrome e WebKit continuam testando o caso; destinos existentes, ausentes, não focáveis e ocultos com fragmento novo seguem testados nos três. Limite: no Firefox, se um dia houver seção oculta navegável pelo menu com o fragmento já na URL, o foco se perde (sem evento para corrigir).
+
+**Avaliação manual (leitor de tela, contraste forçado, zoom real do navegador):** execução na 10.6, com os dispositivos e sistemas reais (NVDA ou Narrador no Windows, TalkBack no Android, VoiceOver no iOS, temas de contraste do Windows, zoom de 200% e 400% no navegador); registro e homologação na HV.13. Não substituída pelos testes automatizados.
+
+**Prova de detecção:** menu que não fecha (8 acusações por navegador) e moldura sem o título do case (12), em cópias do `dist/`, Firefox e WebKit. Testes diretos dos 9 nomes em PT e EN, com telas ampliadas e reduzidas; o teste antigo da árvore em EN passou a esperar o novo nome.

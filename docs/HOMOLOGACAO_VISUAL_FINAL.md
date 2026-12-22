@@ -155,6 +155,8 @@ Contato e rodapé implementados em 2026-12-21, sem homologação visual. Valores
 
 Limitação de navegação transferida para a HV.12 por decisão do proprietário (2026-12-21): na carga direta de `#contact` a 390 px, a troca da fonte de reserva pela definitiva encolhe a página depois do alinhamento e, com a ancoragem de rolagem do Chrome, ela às vezes para 87 px antes do fim. `overflow-anchor: none` na página inteira eliminou o efeito nas medições, mas foi recusado; a HV.12 busca uma solução localizada e sem regressões. O título fica à vista e Contato fica ativo.
 
+**Trazido da 10.5I.2 (2026-12-21), para a HV.06 e a HV.13:** anel de foco agora inteiro nos controles dos cases (antes cortado dos lados); quadro tracejado da seção aberta pelo menu com o teclado; pequena rolagem extra depois do Tab quando o controle ficaria cortado; o menu recolhido fecha quando o foco sai do header (teclado, leitor de tela ou clique em conteúdo que recebe foco; 10.5I.2.R1); molduras de diagrama nomeadas com o título do case; no resumo do case ("Ver detalhes"), o anel interno encosta na primeira letra (já era assim). Avaliação manual de leitor de tela, contraste forçado do sistema e zoom real do navegador: execução na 10.6, registro e homologação na HV.13. Verificado de forma automatizada, não homologado.
+
 **Correção obrigatória de acessibilidade, antes da homologação final (HV.15) e do deploy da 10.7** (decisão do proprietário, 2026-12-21). **Corrigido na 10.5G, aguardando homologação.** Defeito anterior à 10.5F: com o texto a 200% (simulado pelo tamanho da fonte raiz), as ferramentas do header e os títulos `h2` transbordam a 390 e 320 px.
 
 ## Pendências trazidas da 10.5H.H

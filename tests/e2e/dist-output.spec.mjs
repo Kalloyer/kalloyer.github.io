@@ -31,6 +31,8 @@ test('só há JavaScript próprio: crítico e header embutidos, aplicação em u
   expect(new URL(requested[0]).origin).toBe(new URL(page.url()).origin);
   const code = await (await request.get(external[0].src)).text();
   expect(code).not.toMatch(/https?:\/\/|\bimport\b/);
+  // A ferramenta de auditoria (10.5I.2) é só de desenvolvimento: nada dela no que é publicado.
+  for (const text of [code, await (await request.get('/')).text()]) expect(text).not.toMatch(/axe-core|axe\.run|deque/i);
 });
 
 test('sem JavaScript o conteúdo e a navegação continuam disponíveis (A9)', async ({ browser }) => {

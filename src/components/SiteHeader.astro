@@ -447,7 +447,14 @@ const langs = [
     if (color) color.content = (light ? color.dataset.light : color.dataset.dark) ?? color.content;
   }
 
-  // Menu recolhido: abre com foco no primeiro link; fecha ao navegar, com Esc e acima de 860px.
+  // Menu recolhido: abre com foco no primeiro link; fecha ao navegar, com Esc, acima de 860px e
+  // (10.5I.2.R1) quando o foco vai para fora do header. O conjunto é o header inteiro, e não só o
+  // painel: entre os links e o botão de menu ficam idioma e tema, e Shift+Tab do conteúdo volta
+  // pelo botão e pelas ferramentas até os links. O foco segue para onde a pessoa o levou, por
+  // teclado, leitor de tela, clique ou toque (o clique no conteúdo foca a seção, tabindex="-1").
+  document.addEventListener('focusin', (event) => {
+    if (isOpen() && !header?.contains(event.target as Node)) closeMenu();
+  });
   const isOpen = () => nav?.classList.contains('is-open') ?? false;
   function openMenu() {
     nav?.classList.add('is-open');
@@ -462,21 +469,43 @@ const langs = [
   }
 
   /**
-   * Depois de navegar pelo painel, o link focado some com o painel: o foco vai para a seção
-   * de destino (que passa a aceitar foco programático) ou, se ela não existir, para o botão
-   * de menu. A navegação por fragmento segue a do navegador (nada é impedido).
+   * Depois de navegar pelo painel, o link focado some com o painel. Quem leva o foco à seção
+   * (tabindex="-1") e posiciona o próximo Tab é a navegação nativa por fragmento: focar a seção
+   * também por aqui desfazia um Tab imediato e, no Firefox, que navega depois do clique, devolvia
+   * o Tab ao começo da página (10.5I.2). Esta função só age, terminada a navegação, se o foco
+   * ficou sem lugar: destino que o navegador não focou ou, se ele não existe ou está oculto, o
+   * botão de menu.
    */
-  function focusDestination(link: HTMLAnchorElement) {
-    const target = document.getElementById(link.hash.slice(1));
-    if (!target) {
-      menuButton?.focus();
-      return;
-    }
-    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-    target.focus({ preventScroll: true });
-    // Destino que não aceita foco (oculto, por exemplo): mesmo fallback do destino ausente.
-    if (document.activeElement !== target) menuButton?.focus();
+  let pendingHash: string | null = null;
+  const focusIsLost = () => {
+    const active = document.activeElement;
+    return !active || active === document.body || nav?.contains(active) === true;
+  };
+  function recoverFocus(hash: string) {
+    if (!focusIsLost()) return;
+    document.getElementById(hash.slice(1))?.focus({ preventScroll: true });
+    if (!focusIsLost()) return;
+    document.querySelector('[data-keyboard-focus]')?.removeAttribute('data-keyboard-focus');
+    menuButton?.focus();
   }
+  window.addEventListener('hashchange', () => {
+    if (pendingHash !== null && pendingHash === window.location.hash) recoverFocus(pendingHash);
+    pendingHash = null;
+  });
+
+  /**
+   * Link acionado pelo teclado: a seção mostra o indicador mesmo que o último foco tenha vindo do
+   * mouse (menu aberto com o mouse e Enter), caso em que o Firefox não o mostra. Com o mouse, vale
+   * a regra do navegador. O clique por teclado tem pointerType vazio nos três navegadores; o
+   * detail não serve, porque o Firefox informa 1.
+   */
+  function markKeyboardFocus(target: HTMLElement, event: MouseEvent) {
+    target.toggleAttribute('data-keyboard-focus', (event as PointerEvent).pointerType === '');
+  }
+  document.addEventListener('focusout', (event) => {
+    // Trocar de janela também dispara focusout; o foco volta para a seção depois.
+    if (document.hasFocus()) (event.target as Element).removeAttribute('data-keyboard-focus');
+  });
 
   // Seção ativa: regra dos 35%, Contato no fim e nenhum link sobre o hero.
   function updateActive() {
@@ -540,9 +569,15 @@ const langs = [
       // Clique com modificador abre outra aba ou janela: o painel e o foco ficam como estão.
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (!isOpen()) return;
+      const target = document.getElementById(a.hash.slice(1));
+      if (target) {
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        markKeyboardFocus(target, event);
+      }
       closeMenu();
-      // Depois da navegação nativa por fragmento (ação padrão do clique), que pode mexer no foco.
-      window.setTimeout(() => focusDestination(a), 0);
+      if (a.hash !== window.location.hash) pendingHash = a.hash;
+      // Fragmento já atual: não há hashchange; só o destino que não aceita foco precisa de ajuda.
+      else if (!target?.getClientRects().length) window.setTimeout(() => recoverFocus(a.hash), 0);
     });
   }
 

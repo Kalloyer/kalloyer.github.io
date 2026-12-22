@@ -340,7 +340,9 @@
     pointer-events: none;
   }
   main[tabindex='-1']:focus-visible > .focus-frame,
-  section[tabindex='-1']:focus-visible > .focus-frame {
+  section[tabindex='-1']:focus-visible > .focus-frame,
+  /* Seção aberta pelo menu com o teclado (SiteHeader, 10.5I.2). */
+  section[data-keyboard-focus]:focus > .focus-frame {
     display: block;
   }
   .focus-frame__top {
