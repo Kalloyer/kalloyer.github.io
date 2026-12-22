@@ -54,18 +54,15 @@ O proprietário dispensou em 2026-12-22 os aparelhos físicos, os testes extensi
 
 ## Editoriais
 
-ED-01 a ED-03 (autoria e contribuições dos cases 1 a 3 no showcase) resolvidas em 2026-12-22, no commit `323f039` do `data-engineering-showcase`, publicado e conferido. LinkedIn e currículos só mudam pela mão ou com autorização do proprietário. A **ED.H segue aberta**.
+ED-01 a ED-03 (autoria e contribuições dos cases 1 a 3 no showcase) resolvidas em 2026-12-22, no commit `323f039` do `data-engineering-showcase`, publicado e conferido. ED-04a a ED-04d (redação do Healthcare, contribuições no Analytics Assistant, nomes dos quatro cases e conferência dos seis projetos) aplicadas no LinkedIn em 2026-12-22, com autorização, e conferidas ao reabrir; antes e depois em `docs/agent-memory/DECISIONS.md`. LinkedIn e currículos só mudam pela mão ou com autorização do proprietário. A **ED.H segue aberta**.
 
 | Id | Descrição | Prioridade | Etapa | Critério de aceite |
 |---|---|---|---|---|
-| ED-04 | LinkedIn: o proprietário revisou os PDFs em PT e EN e confirmou cargos, períodos, formação, idiomas e experiências principais | Média | ED | Os cinco itens abaixo |
-| ED-04a | Padronizar a redação do Healthcare Data Product | Média | ED | Mesmo posicionamento do site e do showcase |
-| ED-04b | Analytics Assistant: contribuição individual e coletiva | Média | ED | As duas explícitas |
-| ED-04c | Nomes dos cases padronizados | Média | ED | Iguais aos do site |
-| ED-04d | Conferir os quatro projetos não expandidos nos PDFs | Média | ED | Textos lidos por inteiro e comparados |
 | ED-04e | Site na seção Em destaque | Baixa | Depois do deploy (10.8) | Link para `https://kalloyer.github.io/` |
-| ED-05 | Currículos preservados | Média | A decidir | Nenhuma mudança sem autorização; a divergência no case de saúde fica registrada |
-| ED-06 | Modelagem em camadas no Real Estate: o showcase diz "I carried out"; o site e os currículos, que o autor contribuiu com ela | Média | ED.H | Aceitar a diferença, ou alinhar os textos: decisão do proprietário |
+| ED-05 | Healthcare: os currículos dizem "responsável predominante" e "primary developer"; site, showcase e LinkedIn dizem "desenvolvi o projeto" | Média | ED.H | Manter, ou autorizar a mudança e gerar os PDFs de novo: decisão do proprietário |
+| ED-06 | Modelagem em camadas no Real Estate: showcase e LinkedIn dizem que o autor a executou sob orientação do time; site e currículos, que contribuiu com ela. O acervo privado registra "executei", com confirmação do autor | Média | ED.H | Formulação confirmada pelo proprietário e igual nos quatro materiais |
+| ED-07 | Real Estate no LinkedIn (projeto, Sobre e experiência): DAG, planilhas, regras de leads e componentes do Data App aparecem como individuais; site, showcase e currículos os tratam como compartilhados | Alta | ED.H | Redação aprovada e aplicada em PT e EN |
+| ED-08 | Healthcare no LinkedIn: não cita as contribuições coletivas (validação do CFM, migração e capacitação) | Baixa | ED.H | Acrescentar ou aceitar: decisão do proprietário |
 
 ## Publicação
 

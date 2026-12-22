@@ -43,4 +43,5 @@ Estado atual de trabalho.
 - Pendências da 10.5D (transferidas da 10.5D.H) para a HV, a 10.5I.H e o A7: `docs/HOMOLOGACAO_VISUAL_FINAL.md` ("Pendências trazidas da 10.5D").
 - Pendências da 10.5C para a HV e o A7: `docs/HOMOLOGACAO_VISUAL_FINAL.md` ("Pendências trazidas da 10.5C").
 - Contratos internos para as próximas seções: usar `Section.astro` (já inclui o `FocusFrame`) e `data-reveal` para a revelação; contratos da 10.5B: toda seção com `tabindex="-1"` inclui `<FocusFrame />` como último filho; textos só aprovados em `src/i18n/<idioma>/<seção>.json` com paridade; `--header-cover` para a área coberta pelo header.
+- Rodada editorial: ED.1 a ED.4 aplicadas em 2026-12-22 (showcase `323f039` e LinkedIn); faltam as decisões ED-05 a ED-08 e a ED.H.
 - Homologações humanas futuras: ED.H, 10.7.H, 10.9.H. **HV.01 a HV.15 encerradas em 2026-12-22 (HV.H)**, com a composição atual: superam toda menção acima a item "não homologado" ou pendente na HV. As dispensas da 10.6 continuam não testadas.

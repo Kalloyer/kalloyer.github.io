@@ -9,7 +9,8 @@ Escrito em 2026-12-22, depois do encerramento da HV.R (`9d393b4`). **O roteiro e
 - [x] HV.R: ajustes da homologação, com a composição visual definitiva aprovada
 - [x] HV.H: HV.01 a HV.15 encerradas em 2026-12-22, com a composição atual
 - [x] ED.1 a ED.3: showcase alinhado e publicado (`323f039`)
-- [ ] ED.4: LinkedIn, com itens restantes em `PENDENCIAS.md` (ED-04)
+- [x] ED.4: refinamentos aprovados aplicados no LinkedIn e conferidos
+- [ ] ED-05 a ED-08: decisões de redação do proprietário (`PENDENCIAS.md`)
 - [ ] ED.H: aceite da rodada editorial
 - [ ] 10.7.1: licença (decisões já tomadas)
 - [ ] 10.7.2: segurança de conteúdo
@@ -30,7 +31,7 @@ Concedido pelo proprietário em 2026-12-22 para HV.01 a HV.15, com a composiçã
 
 Antes da publicação, porque o site aponta para o showcase e para o LinkedIn. O showcase é outro repositório, e o LinkedIn só o proprietário edita. **Currículos preservados.**
 
-**Situação em 2026-12-22:** ED.1 a ED.3 aplicadas; ED.4 com a coerência principal confirmada pelo proprietário e itens restantes. A tabela traz o levantamento inicial.
+**Situação em 2026-12-22:** ED.1 a ED.3 aplicadas; ED.4 com os refinamentos aprovados aplicados; a comparação dos quatro materiais deixou as decisões ED-05 a ED-08. A tabela traz o levantamento inicial.
 
 | Id | Item | Situação conferida (só leitura) | Trabalho |
 |---|---|---|---|
@@ -102,4 +103,4 @@ Aprovadas em 2026-12-22. Nenhuma foi implementada ainda.
 | 11 | Auditoria integral do histórico antes de qualquer push do portfólio | 10.7.6, ou antes, se a CI exigir push |
 | 12 | Escopo da 10.8 como descrito acima | 10.8 |
 
-Em aberto: itens restantes do LinkedIn, a diferença do ED-06 e os textos PT e EN da página 404.
+Em aberto: decisões ED-05 a ED-08 e os textos PT e EN da página 404.
