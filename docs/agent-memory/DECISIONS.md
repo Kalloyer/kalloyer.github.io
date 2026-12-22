@@ -470,3 +470,25 @@ O proprietário aprovou os resultados técnicos e as duas recomendações.
 **Encerramento (2026-12-22):** medições repetidas na versão final, 184 trocas por navegador (as cinco larguras, os três estados, interrupção e fim da página): erro máximo de 0,5 px em Chrome, Firefox e WebKit, sem salto posterior. `make validate` com 443 testes de navegador aprovados; `make validate-browsers` sem falha nova, com um cenário não aplicável no Firefox (REAL-2b, já dispensada). Segunda revisão independente sem bloqueio; os três pontos baixos, todos em testes, foram corrigidos.
 
 **Prova de detecção:** 15 defeitos em cópias do `dist/`, todos acusados no Firefox e no WebKit: os nove anteriores (sem correção, bloco errado, correção durante a viagem, modo suave tomado como viagem, `checkVisibility` obrigatório, `?lang` não atualizado, nova entrada no histórico, voltar sem ajuste e ajuste sem escolha) e seis da R1 (ancoragem não suspensa, devolvida só no limite, nunca devolvida, interrupção ignorada, suspensa fora do menu e voltar depois de recarregar). Os dois cenários antes não aplicáveis no WebKit agora são testes normais.
+
+## 2026-12-22: rodada 10.5I.4 (tipografia, etiquetas, tokens e comparação com as capturas)
+
+Decisões do proprietário: corrigir só violações de tokens, contratos ou regras documentadas, com as divergências estéticas transferidas para as HV; preservar os tamanhos e espaçamentos documentados das etiquetas; medir o carregamento das fontes e só propor.
+
+**Corrigido (regra escrita, sem mudança de contrato):** listas dos cases em `bodyCompact` (`Case.astro`) e fundo `zoomBg` no botão de ampliar (`CaseFigure.astro`). Teste em `work.spec.mjs`, que falha no código anterior.
+
+**A5:** todo texto num papel tipográfico, salvo as ênfases de peso e o nome da categoria registrados no `DESIGN.md` 3.2, em 12 larguras, dois temas e dois idiomas; só Hanken Grotesk e JetBrains Mono desenhadas (Chrome, 390 e 1440 px).
+
+**A6:** etiquetas uniformes em Chrome, Firefox e WebKit: ícone de 14 px, traço de 1,5 px, 6 px até o texto, uma linha, 8 px entre etiquetas; 6/10 px de preenchimento nos cases e 4/8 px em Competências.
+
+**Limites de largura:** sem rolagem horizontal da página, com cases abertos, em 22 larguras nos dois lados de cada ponto de quebra (320 a 1440 px), PT e EN. Os limites das galerias e a largura mínima do diagrama divergem ou têm fontes em conflito (`docs/HOMOLOGACAO_VISUAL_FINAL.md`); ver o encerramento, abaixo.
+
+**Carregamento das fontes (Chrome; proposta, nada implementado).** Em carga normal, deslocamento acumulado (CLS) de até 0,040, abaixo de 0,1. Com rede lenta simulada (150 ms e cerca de 200 KB/s), a carga direta de `#contact` chega a 0,67 a 390 px e 0,22 a 1440 px, com a posição final correta. O preload sozinho não reduz o deslocamento. Uma fonte de reserva com `size-adjust` o leva a 0,001 e 0,002 em `#contact`, e a 0,019 e 0,002 na abertura da página. O ajuste foi calculado para a DejaVu Sans, a reserva deste computador: Windows, macOS, Android e iOS pedem fatores próprios, ainda não medidos. Transferido para a 10.5I.5 (abaixo).
+
+**Validação (2026-12-22):** `make validate` com 444 testes de navegador aprovados e nenhuma vulnerabilidade; `make validate-browsers` sem falha nova em Firefox e WebKit (REAL-2b não aplicável no Firefox, já dispensada). Revisão independente sem bloqueio; os pontos de documentação foram corrigidos e os que dependem de decisão estão em `docs/HOMOLOGACAO_VISUAL_FINAL.md`.
+
+**Encerramento (2026-12-22):** o proprietário aprovou os resultados técnicos e decidiu:
+1. Manter temporariamente os limites atuais das galerias (619 px); a divergência com o `DESIGN.md` 5.2 e com os tokens é decidida na HV.10 e na HV.11.
+2. Manter a largura mínima e a rolagem dos diagramas no tablet, pela legibilidade; confirmar na HV.06 e na HV.11.
+3. Levar o diagnóstico e a proposta da fonte de reserva para a 10.5I.5: o CLS de 0,67 em rede lenta é pendência técnica, não só estética.
+4. As demais divergências seguem para as respectivas HV. Nada foi homologado visualmente.

@@ -136,7 +136,7 @@ Ambas são **OFL-1.1**: a API do GitHub confirma `OFL-1.1` nos repositórios `ma
 
 No protótipo homologado, Hanken Grotesk não estava instalada e as capturas usam Inter como substituta; JetBrains Mono estava instalada. As quebras de linha e as larguras podem mudar com a fonte real, por isso todas as resoluções devem ser revalidadas na implementação (A5).
 
-Auto-hospedagem (adotada na 10.4B, sem CDN): `public/fonts/hanken-grotesk/HankenGrotesk-Variable.woff2` (WOFF2 variável, eixo `wght`) e `public/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2` e `JetBrainsMono-Medium.woff2`, copiados sem alteração dos repositórios oficiais (origem, versões e SHA-256 em `THIRD_PARTY_NOTICES.md`). O JetBrains Mono oficial não distribui WOFF2 variável, por isso usa os pesos estáticos 400 e 500 (os únicos que os tokens usam em mono). As fontes não foram subconjuntadas. Nos arquivos de `public/fonts/` ficam o texto da OFL e o aviso de copyright. Pendente: `size-adjust` dos fallbacks, preload e a homologação visual (10.5).
+Auto-hospedagem (adotada na 10.4B, sem CDN): `public/fonts/hanken-grotesk/HankenGrotesk-Variable.woff2` (WOFF2 variável, eixo `wght`) e `public/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2` e `JetBrainsMono-Medium.woff2`, copiados sem alteração dos repositórios oficiais (origem, versões e SHA-256 em `THIRD_PARTY_NOTICES.md`). O JetBrains Mono oficial não distribui WOFF2 variável, por isso usa os pesos estáticos 400 e 500 (os únicos que os tokens usam em mono). As fontes não foram subconjuntadas. Nos arquivos de `public/fonts/` ficam o texto da OFL e o aviso de copyright. Carregamento medido na 10.5I.4 (`DECISIONS.md`): `size-adjust` da fonte de reserva e preload seguem como proposta, sem implementação, para a 10.5I.5; a homologação visual fica para a HV.
 
 - `font-display: swap` (configurado). Subconjunto latino e preload só da fonte de texto regular e do peso do título: a avaliar na 10.5.
 - O JetBrains Mono é o estático Regular e Medium (o JSON lista `JetBrains Mono` sem o sufixo Variable).
@@ -158,6 +158,8 @@ Auto-hospedagem (adotada na 10.4B, sem CDN): `public/fonts/hanken-grotesk/Hanken
 | bodyCompact (listas, navegação, botões) | 0,9375rem | 1,60 | 0 | 400 |
 | caption (legendas, notas do rodapé) | 0,8125rem | 1,50 | 0 | 400 |
 | chip (etiquetas de tecnologia, mono) | 0,78rem nos cases e 0,72rem em Competências acima de 760 px; 0,75rem em todas até 760 px (`layout.chip.sizeCompact` e `layout.skillRow.chipSizeCompact`; cases corrigidos no encerramento da 10.5E) | 1,40 | 0 | 400 |
+
+Ênfases em uso sobre os papéis acima, só de peso (registradas na 10.5I.4, a homologar na HV.02): 500 no cargo do hero (`body`); 600 nos botões, no controle de abrir e recolher os cases, em "Reduzir imagem", nos títulos dos grupos de contribuição e no nome do rodapé. O nome da categoria em Competências segue `layout.skillRow.titleSize`. Todas as listas de texto usam `bodyCompact`, inclusive as dos cases (corrigidas na 10.5I.4).
 
 Largura de leitura: alvo de 68ch; parágrafos e listas dos cases chegam a 74ch; frases de destaque ficam entre 44 e 60ch. Passos principais com razão acima de 1,25. Texto corrido nunca abaixo de 14 px; legendas de 13 px e o rótulo mono de 12 px só em caixa alta curta ou texto de apoio.
 
@@ -219,7 +221,7 @@ Os pontos de quebra seguem o conteúdo, não aparelhos. Valores em `max-width`; 
 | até 860 px | Menu recolhido: botão de 44 px; painel fixo sob o header com as cinco âncoras (alvo de 52 px) | "Experiência" e "Competências" mais as ferramentas não cabem em uma linha |
 | até 760 px | Cartões em coluna única, ícone de 84 px à direita do texto, rótulos dos blocos empilhados; hero em coluna com logo de 84 px; pipeline compacto (SVG próprio de 300 x 150, mesmos nós, rota ativa e pulsos); botões do hero e do contato em largura cheia; rodapé em pilha; diagramas com rolagem interna | Largura útil de 288 a 358 px |
 
-**Consultas de contêiner** (largura do próprio bloco, mantidas porque o conteúdo as justifica): Sobre e Competências empilham quando o conteúdo da seção tem menos de 680 px; a linha do tempo põe o período acima do cargo abaixo de 640 px; as duas listas da Dadosfera empilham abaixo de 560 px; os três e dois grupos de contribuição empilham abaixo de 620 px; as galerias de imagens passam a uma coluna abaixo de 720 px (três imagens) ou 520 px (duas). Assim 1024 e 1440 px não ficam estreitos nem mudam.
+**Consultas de contêiner** (largura do próprio bloco, mantidas porque o conteúdo as justifica): Sobre e Competências empilham quando o conteúdo da seção tem menos de 680 px; a linha do tempo põe o período acima do cargo abaixo de 640 px; as duas listas da Dadosfera empilham abaixo de 560 px; os três e dois grupos de contribuição empilham abaixo de 620 px; as galerias de imagens passam a uma coluna abaixo de 720 px (três imagens) ou 520 px (duas); a implementação usa 619 px em todas, valor mantido temporariamente até a decisão na HV.10 e na HV.11 (2026-12-22). Assim 1024 e 1440 px não ficam estreitos nem mudam.
 
 **Resoluções de homologação (as sete)**: 320x720, 390x844, 430x932, 768x1024, 1024x768, 1440x900 e 1920x1080, nos dois temas e nos dois idiomas. Em todas: sem rolagem horizontal da página, inclusive com os quatro cases abertos.
 
@@ -331,7 +333,7 @@ O protótipo validou os dois textos com dois arquivos de estado e não é incorp
 
 **Definitivo**: página única com âncoras; Tech Geométrico em Ciano com pipeline animado e simplicidade editorial; container fluido de até 1280 px; Hanken Grotesk e JetBrains Mono auto-hospedadas (revalidar com a fonte real); logo K Pipeline oficial em SVG; ciano `#00AAFC`; favicon adaptado; linha do tempo profissional minimalista; cartões chanfrados em grade 2x2 no desktop com expansão inline em largura completa e sem lacunas; categorias de Competências com ícones Lucide e todas as etiquetas de tecnologia com ícone genérico do Lucide (seção 11; 10.5E.R1); tema escuro padrão com alternativa clara; navegação responsiva com menu recolhido até 860 px; animações moderadas e `prefers-reduced-motion`; componentes próprios inspirados no 21st.dev; PT-BR padrão e EN-US na mesma URL; quatro cases na mesma página; Astro estático e sem backend inicialmente; o enquadramento dos quatro cases (seção 8.1).
 
-**Pendente de implementação**: A1 a A10 (seção 12); A13 está implementada (10.5A) e aguarda a homologação na HV.02; A11 e A12 foram encerradas na 10.3.Z.2.
+**Pendente de implementação**: só a A8 (seção 12); A1 a A7, A9 e A10 estão implementadas e aguardam homologação; A13 está implementada (10.5A) e aguarda a homologação na HV.02; A11 e A12 foram encerradas na 10.3.Z.2.
 
 ## 11. Ícones de tecnologia
 
@@ -397,15 +399,15 @@ Não executados na 10.3C. As rodadas 10.5x e 10.6 a 10.9 são as do roadmap do a
 | A2 | Indicar a rolagem horizontal interna dos diagramas no mobile (**implementado na 10.5D**: ícone e texto só quando há rolagem; na 10.5D.R1, o mesmo padrão nas telas ampliadas que transbordam, com `img.scroll.hint.image`; aguarda a homologação humana) | 10.5D | HV.06, HV.12 e HV.13 (transferida da 10.5D.H) |
 | A3 | Tornar evidente o controle para reduzir imagens ampliadas (**implementado na 10.5D**: "Reduzir imagem" junto ao ícone; aguarda a homologação humana) | 10.5D | HV.06 e HV.13 (transferida da 10.5D.H) |
 | A4 | Ação de recolhimento ao final dos cases longos (**implementado na 10.5D**: "Recolher detalhes" nos quatro cases, foco devolvido ao summary; aguarda a homologação humana) | 10.5D | HV.06 e HV.13 (transferida da 10.5D.H) |
-| A5 | Revalidar todas as resoluções com Hanken Grotesk | 10.5I (conferência inicial em 10.5B) | HV.02 e HV.09 (visual, transferida da 10.5I.H); 10.5I.H só no aceite técnico |
-| A6 | Consistência visual das etiquetas de tecnologia (**implementado nos cases na 10.5D e em Competências na 10.5E; desde a 10.5E.R1 todas têm ícone genérico**; revisão integrada na 10.5I; aguarda a homologação humana) | 10.5D e 10.5I | HV.06 e HV.07 (visual, transferida da 10.5D.H e da 10.5I.H); 10.5I.H só no aceite técnico |
+| A5 | Revalidar todas as resoluções com Hanken Grotesk (**revalidado tecnicamente na 10.5I.4**; aguarda a homologação humana) | 10.5I (conferência inicial em 10.5B) | HV.02 e HV.09 (visual, transferida da 10.5I.H); 10.5I.H só no aceite técnico |
+| A6 | Consistência visual das etiquetas de tecnologia (**implementado nos cases na 10.5D e em Competências na 10.5E; desde a 10.5E.R1 todas têm ícone genérico**; revisão integrada feita na 10.5I.4, sem defeito; aguarda a homologação humana) | 10.5D e 10.5I | HV.06 e HV.07 (visual, transferida da 10.5D.H e da 10.5I.H); 10.5I.H só no aceite técnico |
 | A7 | Validar as animações em execução real (**implementado e validado tecnicamente na 10.5H; aguarda a homologação humana**) | 10.5H | HV.04, HV.08 e HV.13 (transferida da 10.5H.H) |
 | A8 | Validar em dispositivos físicos, quando disponíveis | 10.6 | 10.6.H e 10.9.H |
 | A9 | Navegação mobile sem JavaScript (lista visível) (**implementado na 10.5B.1; aguarda a homologação humana**) | 10.5B | HV.03 e HV.13 (transferida da 10.5B.H) |
 | A10 | Provar que o header fixo não cobre elemento focado (critério de 2026-12-21: controles inteiros à vista; moldura maior que a janela pode ficar em parte coberta, com indicador perceptível e navegação funcional). **Implementado na 10.5I.2, nos três navegadores** | 10.5I | 10.5I.H |
 | A11 | Precedência entre idioma salvo e `?lang` (**encerrada na 10.3.Z.2**: parâmetro válido, preferência salva, PT-BR; verificar com AC-I8) | 10.5 (i18n) | 10.5I.H |
 | A12 | Crédito da Free Art License do logotipo do Bash (**encerrada na 10.3.Z.2**: ícone removido, sem obrigação de crédito) | n/a | n/a |
-| A13 | Mapear valores de espaçamento fora da escala (**implementado na 10.5A; aguarda a homologação humana**; o 40 px tem origem provável desde a 10.5B.3, `heroRowGap`; decisão definitiva na HV.02) | 10.5A | HV.02 (transferida da 10.5B.H) |
+| A13 | Mapear valores de espaçamento fora da escala (**implementado na 10.5A; auditado na 10.5I.4, sem alteração; aguarda a homologação humana**; o 40 px tem origem provável desde a 10.5B.3, `heroRowGap`; decisão definitiva na HV.02) | 10.5A | HV.02 (transferida da 10.5B.H) |
 
 A9 a A13 foram identificados na consolidação e não constavam na lista de oito itens da rodada. Pendências aplicáveis após a 10.3.Z.2: A1 a A10; A13 implementada na 10.5A e A9 na 10.5B.1; A1 tem decisão de 2026-12-20 (token próprio, valor inicial `#838E92`) e implementação na 10.5B.3. Em 2026-12-20 o proprietário aprovou a composição geral da 10.5B e encerrou a 10.5B.H por transferência: A1, A9 e A13 seguem para as subetapas indicadas na tabela e a conferência inicial do A5 para a 10.5I.H, todos com aprovação humana pendente.
 

@@ -91,7 +91,7 @@ const groupLabel = { individual: 'case.contrib.individual', guided: 'case.contri
           </p>
           {
             data.goals ? (
-              <ul class="case-block__value case-block__text slash-list type-body" role="list" aria-labelledby={`${id}-goal`}>
+              <ul class="case-block__value case-block__text slash-list type-body-compact" role="list" aria-labelledby={`${id}-goal`}>
                 {range(data.goals).map((i) => (
                   <li><T k={`${k}.goal.${i}`} /></li>
                 ))}
@@ -109,7 +109,7 @@ const groupLabel = { individual: 'case.contrib.individual', guided: 'case.contri
               {data.groups.map(([g, n]) => (
                 <div class="case-contrib__group">
                   <p id={`${id}-${g}`} class="case-contrib__title type-body"><T k={groupLabel[g]} /></p>
-                  <ul class="slash-list type-body" role="list" aria-labelledby={`${id}-${g}`}>
+                  <ul class="slash-list type-body-compact" role="list" aria-labelledby={`${id}-${g}`}>
                     {range(n).map((i) => (
                       <li><T k={`${k}.contrib.${g}.${i}`} /></li>
                     ))}
@@ -125,7 +125,7 @@ const groupLabel = { individual: 'case.contrib.individual', guided: 'case.contri
           </p>
           <div class="case-block__value case-block__text">
             <p class="case-solution__intro type-body"><T k={`${k}.solution.intro`} /></p>
-            <ul class="slash-list type-body" role="list" aria-labelledby={`${id}-solution`}>
+            <ul class="slash-list type-body-compact" role="list" aria-labelledby={`${id}-solution`}>
               {range(data.solution).map((i) => (
                 <li><T k={`${k}.solution.${i}`} /></li>
               ))}

@@ -48,7 +48,7 @@ Composição geral do header, do hero e do pipeline aprovada visualmente pelo pr
 |---|---|---|
 | A1: tom `pipelineInactive` (`#838E92`) no claro; a rota ativa em ciano tem contraste menor que as conexões inativas | Implementado, não homologado | HV.04 e HV.08 |
 | A13: tokens de espaçamento fora da escala, inclusive os acrescentados na 10.5B (20, 36, 40, 80 e 28 px) e o 40 px com origem provável em `heroRowGap` | Implementado, não homologado; decisão definitiva dos 40 px pendente | HV.02 |
-| A5: conferência inicial do hero com Hanken Grotesk (cargo, descrição, ritmo vertical) | Conferência inicial feita; revalidação completa na 10.5I | HV.02 e HV.09 (visual transferido da 10.5I.H) |
+| A5: conferência inicial do hero com Hanken Grotesk (cargo, descrição, ritmo vertical) | Revalidação técnica completa na 10.5I.4; visual não homologado | HV.02 e HV.09 (visual transferido da 10.5I.H) |
 | A9: navegação sem JavaScript até 860 px (lista visível, também no layout de recuperação) | Implementado e testado, não homologado | HV.03 e HV.13 |
 | A7: valores inferidos de movimento (direção e escala da entrada do K, divisor, escala de entrada dos nós, pulsos de 0,7 s, cerca de 9,6 s no total, reinício ao cruzar 760 px) | Implementado, não homologado | HV.04 (transferido da 10.5H.H) |
 
@@ -192,3 +192,57 @@ Critérios do A7, a avaliar em movimento e não por capturas, nos dois temas:
 | 10.5H.4: contornos finos dos nós do pipeline com falhas nos cantos na placa de vídeo em tela virtual (já na 10.5H.2): defeito do driver virtual do WSL2, não do site (`DECISIONS.md`, item 23); conferir em tela real | Causa identificada; tela real pendente | 10.6 e HV.04 (transferido da 10.5H.H) |
 | Texto a 200% em Firefox e Safari: sem transbordar no Firefox e no WebKit automatizados (no WebKit, por simulação) | Verificado de forma automatizada; Safari real pendente | 10.6 e HV.12 |
 | Novo texto do destaque de saúde no Sobre, uma linha mais curto em PT em parte das larguras | Texto aprovado; quebra não homologada | HV.05 e HV.09 |
+
+## Pendências trazidas da 10.5I.4
+
+Comparação do site com as 27 capturas do protótipo (fora do repositório), na mesma largura, tema, idioma e estado, em 2026-12-22. Nada abaixo está aprovado. Classes: **a** decisão posterior aprovada; **b** diferença legítima de fonte (as capturas usam Inter); **c** violação do design system, corrigida na rodada; **d** refinamento estético pendente.
+
+### Altura das páginas e dos cases
+
+| Estado | Captura | Site | Causas |
+|---|---|---|---|
+| 1440 PT, cases fechados | 5806 px | 5597 px | b (menos linhas em Sobre, Experiência e Projetos), a (textos da 10.5G, ícones nas etiquetas), d |
+| 768 PT, cases fechados | 6677 px | 6491 px | as mesmas |
+| 390 PT, cases fechados | 8575 px | 8236 px | as mesmas |
+| 390 EN, cases fechados | 8261 px | 8059 px | as mesmas |
+| Real Estate aberto, 1440 | cerca de 2996 px | 3077 px (3132 antes da correção) | a (A4, 48 px), c, d (texto dos cases) |
+| Healthcare aberto, 1440 | cerca de 3284 px | 3368 px (3464 antes) | as mesmas |
+| Healthcare aberto, 768 | cerca de 4973 px | 5341 px (5523 antes) | diagrama a 720 px com rolagem, contra ajustado à moldura; A4; dica do A2; etiquetas com ícone |
+| Real Estate aberto, 390 | cerca de 4389 px | 4584 px (4802 antes) | A4, dica do A2, etiquetas com ícone, d |
+
+### Corrigido na 10.5I.4 (classe c)
+
+1. Listas dos cases em `body` (16 px, linha 1,65) contra `bodyCompact` (15 px, linha 1,60) do `DESIGN.md`, seção 3.2. Resultado a homologar na HV.02 e na HV.06.
+2. Botão de ampliar com fundo transparente contra o token `zoomBg` do `DESIGN.md`, seção 2. Resultado a homologar na HV.06 e na HV.08.
+
+### Mantido por decisão do proprietário (2026-12-22), a decidir ou confirmar na HV
+
+1. Colunas das galerias, em que o site usa 619 px para todas. **Duas imagens** (Real Estate): `DESIGN.md` 5.2 e `design-tokens.json` concordam em uma coluna abaixo de 520 px; o site diverge dos dois, mas os 619 px já estavam registrados aqui como inferidos, a homologar (10.5D). **Três imagens** (Healthcare): o `DESIGN.md` diz 720 px e o JSON não traz esse valor; a 1024 px o site mostra três colunas em 645 px. A ampliação a 200% usa o mesmo limite de 619 px e precisa ser decidida junto. **Decisão:** limites atuais mantidos temporariamente; valor definitivo na HV.10 e na HV.11.
+2. Diagrama entre 761 e cerca de 1130 px de janela: o `DESIGN.md` 5.2 prevê a largura mínima de 720 px "no mobile", mas o token `layout.case.diagramMinWidth` não restringe a largura de tela; o site a aplica sempre, com a dica do A2 quando não cabe; a captura de 768 mostra o diagrama inteiro, menor. **Decisão:** manter a largura mínima e a rolagem no tablet, pela legibilidade; confirmar na HV.06 e na HV.11.
+
+### Inventário por subetapa
+
+| Subetapa | Divergência | Classe |
+|---|---|---|
+| HV.02 | Quebras de linha e larguras de texto em todas as seções | b |
+| HV.02 | Cargo no hero e na linha do tempo a 16 px, contra 17 a 18 px; introdução de Projetos a 16 px, contra 17 a 18 px | d |
+| HV.02 | Parágrafos dos cases a 16 px, contra cerca de 15 px | d |
+| HV.02 | Objetivos do Data Automation: lista em `bodyCompact` com limite de 74ch cerca de 6% mais estreito que o dos parágrafos, e rótulo cerca de 1 px fora do centro da primeira linha | d |
+| HV.02 | 8 px entre itens de lista, contra cerca de 10 px; cerca de 4 px a mais entre rótulo e título; filete do número da seção cerca de 3 px mais baixo | d |
+| HV.03 | Nenhum item ativo sobre o hero (nas capturas, "Sobre" ativo) | a |
+| HV.03 | Links do painel do menu em `lead` (cerca de 18 px, próximo das capturas), enquanto o `DESIGN.md` 3.2 cita `bodyCompact` para navegação; exceção a confirmar | d |
+| HV.03 | Ícones de menu, de fechar e de tema maiores ou mais encorpados | d |
+| HV.04 | K do logo e pipeline cerca de 4 px mais baixos; espessura dos ícones e das conexões; ângulo da faixa diagonal; 12 px entre os botões, contra 14 px; ícone de download maior | d |
+| HV.05 | Textos revisados na 10.5G | a |
+| HV.05 | Nós vazados mais grossos, losangos menores e linha encostada nos nós; seta dos links maior; título e lista de "Em destaque" mais afastados; cerca de 32 px entre título e conteúdo até 900 px | d |
+| HV.06 | "Projeto autoral", "Recolher detalhes", dicas de rolagem e "Reduzir imagem" | a |
+| HV.06 | Todas as etiquetas com ícone genérico, com outra quebra de linhas | a |
+| HV.06 | Botão de ampliar no alto da legenda (nas capturas, embaixo); mais espaço entre título e resumo do cartão; traço dos ícones dos cartões a 768 e 390 px | d |
+| HV.07 | Etiquetas com ícone genérico em Competências | a |
+| HV.07 | Desenho dos ícones `layers-2` e `sun`; ângulo da faixa no Contato | d |
+| HV.08 | Tema claro com as mesmas divergências do escuro; conexões inativas do pipeline mais escuras (A1) | a e d |
+| HV.09 | EN: mesmas causas do PT; quebras próprias do idioma | b |
+| HV.11 | Direitos do rodapé em uma linha a 768 px | a |
+| HV.12 | 320 e 390 px: as mesmas diferenças de fonte, botões e ícones | b e d |
+
+A comparação da imagem ampliada a 390 px e do diagrama rolado usou outra imagem e outra posição de rolagem: vale para a composição, não para o alinhamento exato.

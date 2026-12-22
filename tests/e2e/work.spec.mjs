@@ -8,6 +8,7 @@ import { chipIcons, expectedTechIcon } from './tech-icons.mjs';
 const ORIGIN = config.use.baseURL;
 const json = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
 const W = { pt: json('../../src/i18n/pt-BR/work.json'), en: json('../../src/i18n/en-US/work.json') };
+const TOKENS = json('../../docs/design/design-tokens.json');
 const CASES = [
   { slug: 'real-estate', key: 're', proposal: false, images: ['arch', 'unit', 'app'] },
   { slug: 'healthcare', key: 'hc', proposal: false, images: ['arch', 'est', 'pro', 'lookup'] },
@@ -409,6 +410,34 @@ test.describe('imagens e ampliação (10.5D.3)', () => {
       });
       expect(m).toEqual({ lead: 900, single: 820, da: 820, padding: '10px', bg: 'rgb(11, 15, 20)', radius: '8px' });
       await page.unrouteAll({ behavior: 'ignoreErrors' });
+    }
+  });
+
+  test('regras do DESIGN.md: listas em bodyCompact e botão de ampliar com o fundo zoomBg, nos dois temas (10.5I.4)', async ({ page }) => {
+    const { $value, lineHeight, weight } = TOKENS.font.size.bodyCompact;
+    const compact = [parseFloat($value) * 16, lineHeight, weight].join('/');
+    for (const theme of ['dark', 'light']) {
+      await open(page, { theme });
+      await openAll(page);
+      const r = await page.evaluate((bg) => {
+        const probe = document.body.appendChild(document.createElement('i'));
+        probe.style.backgroundColor = bg;
+        const expected = getComputedStyle(probe).backgroundColor;
+        probe.remove();
+        const lists = [...document.querySelectorAll('.slash-list > li')];
+        return {
+          expected,
+          zoom: [...new Set([...document.querySelectorAll('.case-figure__zoom')].map((b) => getComputedStyle(b).backgroundColor))],
+          work: lists.filter((li) => li.closest('#work')).length,
+          lists: [...new Set(lists.map((li) => {
+            const s = getComputedStyle(li);
+            return [parseFloat(s.fontSize), Math.round((parseFloat(s.lineHeight) / parseFloat(s.fontSize)) * 100) / 100, s.fontWeight].join('/');
+          }))],
+        };
+      }, TOKENS.color[theme].zoomBg.$value);
+      expect(r.zoom, theme).toEqual([r.expected]);
+      expect(r.work, theme).toBeGreaterThan(20);
+      expect(r.lists, theme).toEqual([compact]);
     }
   });
 

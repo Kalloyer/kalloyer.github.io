@@ -629,7 +629,7 @@
       "menuCollapsed": "860px",
       "cardsSingleColumn": "760px",
       "containerQueries": {
-        "$description": "Consultas de contêiner (largura do próprio bloco, max-width).",
+        "$description": "Consultas de contêiner (largura do próprio bloco, max-width). As galerias dos cases usam 619px, com duas ou três imagens; mantido temporariamente, a decidir na HV.10 e na HV.11 (2026-12-22).",
         "sectionContent": [
           "679px",
           "639px"
@@ -1387,7 +1387,9 @@
         "implementationRound": "10.5I (verificação inicial em 10.5B)",
         "humanApproval": "HV.02 e HV.09 (visual); 10.5I.H (aceite técnico)",
         "transfer": "conferência inicial da 10.5B.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
-        "status": "pendente-implementacao",
+        "status": "implementado-aguardando-homologacao",
+        "implementedIn": "10.5I.4 (revalidação técnica)",
+        "implementation": "10.5I.4 (2026-12-22): 12 larguras, dois temas e dois idiomas, cases abertos: todo texto num papel tipográfico (exceções registradas em DESIGN.md 3.2), só Hanken Grotesk e JetBrains Mono desenhadas, sem rolagem horizontal. Corrigido: listas dos cases em bodyCompact. Diferenças para as 27 capturas em docs/HOMOLOGACAO_VISUAL_FINAL.md.",
         "initialCheck": "10.5B.2 (2026-12-20): hero nas 7 larguras e nos dois idiomas comparado com as capturas; quebras iguais em 320, 1024, 1440 e 1920 (PT) e 1440 (EN), exceto o cargo a 390 (protótipo em duas linhas) e a descrição a 1024 e 1440 (uma a duas palavras de diferença no fim da primeira linha); ritmo vertical a até 9px do protótipo."
       },
       {
@@ -1398,7 +1400,7 @@
         "humanApproval": "HV.06 e HV.07 (visual); 10.5I.H (aceite técnico)",
         "transfer": "10.5D.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
         "implementedIn": "10.5D (cases), 10.5E (Competências) e 10.5E.R1 (ícones genéricos em todas as etiquetas)",
-        "implementation": "Etiquetas com a mesma altura, borda e preenchimento em cada seção (cases: chipPadding; Competências: layout.skillRow.chipPadding, 0,72rem); desde a 10.5E.R1 todas têm ícone genérico do Lucide de 14 px, o mesmo para a mesma tecnologia nas duas seções; Analytics Assistant com tecnologias em frase; revisão integrada na 10.5I.",
+        "implementation": "Etiquetas com a mesma altura, borda e preenchimento em cada seção (cases: chipPadding; Competências: layout.skillRow.chipPadding, 0,72rem); desde a 10.5E.R1 todas têm ícone genérico do Lucide de 14 px, o mesmo para a mesma tecnologia nas duas seções; Analytics Assistant com tecnologias em frase; revisão integrada na 10.5I.4, em Chrome, Firefox e WebKit, sem defeito.",
         "status": "implementado-aguardando-homologacao"
       },
       {
@@ -1465,6 +1467,7 @@
         "transfer": "10.5B.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado; a decisão definitiva dos 40px também fica para a HV.02",
         "status": "implementado-aguardando-homologacao",
         "implementedIn": "10.5A",
+        "audit": "10.5I.4 (2026-12-22): auditado sem alteração de valores; 40px e demais decisões seguem para a HV.02.",
         "mapping": {
           "28": "space.component.caseGap; space.component.heroRowGapCompact; space.component.sectionLabelRule; space.component.aboutFactsGap; space.component.skillRowPaddingY; space.component.contactActionsGap",
           "30": "space.component.casePadding (30px 32px 8px)",
