@@ -635,5 +635,12 @@ Impacto: `package.json`, `package-lock.json`, `AGENTS.md`. Não integra o `dist/
 - **Concessão do proprietário:** aprovação definitiva da composição visual apresentada, com base nos PDFs que ele revisou e na validação dele das animações e do controle no rodapé. Encerra a HV.R e autoriza um commit local único, sem push nem deploy.
 - **Evidências:** comparativos antes e depois das quatro subrodadas (fora do repositório), preview em `127.0.0.1:4177`, `make validate` e `make validate-browsers` sem falhas, revisão independente de cada subrodada e dos ajustes finais.
 - **O que a concessão não muda:** aparelhos reais, Safari real, leitor de tela e temas de contraste do Windows seguem dispensados, e não testados; L-13 segue em monitoramento; L-14 e a compatibilidade do override de `domutils` (L-15) seguem como registradas.
-- **Sem registro item a item:** o proprietário não citou as subetapas HV.01 a HV.15 nem as decisões marcadas em `ROTEIRO_HV.md` (L-02, L-03, L-04, A1, A13 e os refinamentos E). O site fica como está; a confirmação de que isso as encerra é pedida antes da 10.7.
+- **Sem registro item a item:** o proprietário não citou as subetapas HV.01 a HV.15 nem as decisões marcadas em `ROTEIRO_HV.md` (L-02, L-03, L-04, A1, A13 e os refinamentos E). O site fica como está; a confirmação veio em seguida (HV.H, abaixo).
 - Design, animações, textos e currículos ficam congelados até nova autorização.
+
+## 2026-12-22: HV.H, decisões de publicação e rodada editorial
+
+- **HV.H:** o proprietário encerrou HV.01 a HV.15 com a composição atual; L-02, L-03, L-04 (619 px nas galerias), A1, A13 e E-01 a E-08 ficam como estão. Dispensas continuam não testadas.
+- **Publicação, decidido e não implementado:** MIT só para o código próprio, com textos, imagens, currículos e identidade visual reservados e as licenças de terceiros preservadas; endereço `https://kalloyer.github.io/`; deploy manual depois da validação completa; vulnerabilidade alta ou crítica bloqueia o deploy; auditoria integral do histórico antes de qualquer push; CSP por gerador próprio, sem dependência nova (confirmado); escopo da 10.8 como em `PLANO_PUBLICACAO.md` (confirmado).
+- **ED.1 a ED.3:** textos aprovados, aplicados e publicados no showcase (`323f039`), com revisão independente: três grupos de contribuição no Real Estate, "Implementation — project I developed" no Healthcare e individual contra coletivo no Analytics Assistant. "Project I developed" descreve o desenvolvimento, não propriedade intelectual exclusiva.
+- **ED.4:** o proprietário revisou os PDFs do LinkedIn em PT e EN e confirmou a coerência de cargos, períodos, formação, idiomas e experiências principais. O que falta está em `PENDENCIAS.md` (ED-04). O perfil não é alterado por agentes.

@@ -6,7 +6,7 @@ Site pessoal bilíngue (PT-BR padrão, EN-US na mesma URL), página única, prev
 
 ## Estado
 
-Etapas 10.4B a 10.5A: stack técnica, operação local (Makefile, porta 5177) e infraestrutura de testes e validação configuradas (Astro, TypeScript, Tailwind CSS 4, Lucide e fontes auto-hospedadas); a 10.5A acrescentou a fundação visual em `src/styles/global.css` (variáveis de espaçamento e de leitura, estilos `.type-*` e primitivas de layout, todos gerados a partir de `design-tokens.json`; A13 implementada, aguardando a homologação na HV.02), com uma página técnica mínima que valida o build. A 10.5B implementou o header, o hero e o pipeline (composição geral aprovada; homologações específicas pendentes) a 10.5C, Sobre e Experiência, a 10.5D, Projetos e cases, a 10.5E, Competências técnicas, e a 10.5F, Contato e rodapé (não homologadas visualmente). Todas as seções da página estão implementadas.
+Etapas 10.4B a 10.5A: stack técnica, operação local (Makefile, porta 5177) e infraestrutura de testes e validação configuradas (Astro, TypeScript, Tailwind CSS 4, Lucide e fontes auto-hospedadas); a 10.5A acrescentou a fundação visual em `src/styles/global.css` (variáveis de espaçamento e de leitura, estilos `.type-*` e primitivas de layout, todos gerados a partir de `design-tokens.json`; A13 implementada e homologada), com uma página técnica mínima que valida o build. A 10.5B implementou o header, o hero e o pipeline (homologados) a 10.5C, Sobre e Experiência, a 10.5D, Projetos e cases, a 10.5E, Competências técnicas, e a 10.5F, Contato e rodapé (homologadas). Todas as seções da página estão implementadas.
 
 **GitHub Pages:** o GitHub habilitou o serviço automaticamente ao primeiro push (repositórios `usuário.github.io`) e não permite desativá-lo. A configuração foi corrigida para a fonte **GitHub Actions** e a publicação inicial foi retirada (Unpublish site); o domínio não serve conteúdo. O serviço continua existente. Não há workflow de deploy; a publicação definitiva fica condicionada à etapa 10.7.
 
@@ -114,7 +114,7 @@ Limitações: no `make validate`, o Playwright usa o Google Chrome do sistema (`
 | tailwindcss, @tailwindcss/vite | 4.3.5 | MIT |
 | @lucide/astro | 1.88.0 | ISC |
 
-Limitações verificadas: TypeScript 7 ainda não é aceito pelo `@astrojs/check` (peer `^5 || ^6`), por isso o 6.0.3; o JetBrains Mono oficial não publica WOFF2 variável, então usa-se Regular (400) e Medium (500) estáticos; as fontes completas não foram subconjuntadas. A homologação visual das fontes é da etapa 10.5. Licenças e hashes em [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+Limitações verificadas: TypeScript 7 ainda não é aceito pelo `@astrojs/check` (peer `^5 || ^6`), por isso o 6.0.3; o JetBrains Mono oficial não publica WOFF2 variável, então usa-se Regular (400) e Medium (500) estáticos; as fontes completas não foram subconjuntadas. As fontes foram homologadas na HV.H. Licenças e hashes em [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ## Decisões principais
 

@@ -1,6 +1,6 @@
 # Roteiro da homologação visual (HV.01 a HV.15)
 
-Para o proprietário percorrer o site no computador, enviar capturas e dizer o que quer mudar. **A composição visual foi homologada em 2026-12-22**; as perguntas marcadas com "decidir" aguardam confirmação (H-13 em `PENDENCIAS.md`). O detalhe de cada item, com medidas, está em [`HOMOLOGACAO_VISUAL_FINAL.md`](HOMOLOGACAO_VISUAL_FINAL.md); a lista única, em [`PENDENCIAS.md`](PENDENCIAS.md).
+Para o proprietário percorrer o site no computador, enviar capturas e dizer o que quer mudar. **Encerrado em 2026-12-22 (HV.H):** o proprietário manteve a composição atual em todas as perguntas marcadas com "decidir". Fica como registro. O detalhe de cada item, com medidas, está em [`HOMOLOGACAO_VISUAL_FINAL.md`](HOMOLOGACAO_VISUAL_FINAL.md); a lista única, em [`PENDENCIAS.md`](PENDENCIAS.md).
 
 ## Como fazer
 

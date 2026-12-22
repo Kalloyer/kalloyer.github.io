@@ -1,5 +1,5 @@
 {
-  "$description": "Tokens do site de Kalleu Ribeiro, consolidados na rodada 10.3C a partir do protótipo homologado (10.3A.1.H desktop; 10.3B.H mobile, tablet e tema claro). $status: 'homologado' = definido e homologado na 10.1D; 'homologado-prototipo' = usado no protótipo homologado; 'pendente-implementacao' = ajuste ainda a resolver. Os ajustes pendentes estão em implementationAdjustments. DESIGN.md é o texto correspondente; divergência entre os dois é erro.",
+  "$description": "Tokens do site de Kalleu Ribeiro, consolidados na rodada 10.3C a partir do protótipo homologado (10.3A.1.H desktop; 10.3B.H mobile, tablet e tema claro). $status: 'homologado' = definido e homologado na 10.1D, ou implementado e homologado na HV.H (2026-12-22); 'homologado-prototipo' = usado no protótipo homologado; 'pendente-implementacao' = ajuste ainda a resolver. Os ajustes pendentes estão em implementationAdjustments. DESIGN.md é o texto correspondente; divergência entre os dois é erro.",
   "color": {
     "brand": {
       "cyan": {
@@ -214,7 +214,7 @@
       "pipelineInactive": {
         "$type": "color",
         "$value": "#838E92",
-        "$status": "implementado-aguardando-homologacao",
+        "$status": "homologado",
         "$description": "A1: bordas dos nós inativos e conexões inativas do pipeline no tema claro; 3,13:1 sobre background e 3,36:1 sobre surface. Decisão de 2026-12-20; tom a confirmar na HV.04 e na HV.08 (10.5B.H encerrada por transferência)."
       },
       "headerBg": {
@@ -355,7 +355,7 @@
           }
         ]
       },
-      "$status": "implementado-aguardando-homologacao"
+      "$status": "homologado"
     },
     "weight": {
       "regular": {
@@ -522,7 +522,7 @@
     },
     "component": {
       "$description": "Tokens semânticos de espaçamento por componente (A13). Os que apontam para outro token (`{caminho}`) reaproveitam o valor já existente, sem duplicá-lo; os com `$value` próprio estavam só em texto (descrições, DESIGN.md) e passam a ter nome. Os valores homologados não foram aproximados da escala de 4 px.",
-      "$status": "implementado-aguardando-homologacao",
+      "$status": "homologado",
       "sectionY": {
         "$value": "{layout.section.paddingY}",
         "$description": "88px: espaçamento vertical das seções acima de 900px."
@@ -639,12 +639,12 @@
       "footerPaddingY": {
         "$value": "36px",
         "$description": "Espaço vertical do rodapé, medido em 1440, 768 e 390 (10.5F, método do A13; HV.02).",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       },
       "footerItemGap": {
         "$value": "20px",
         "$description": "Espaço entre logo, nome, filete e posicionamento no rodapé, medido em 1440 (10.5F; HV.02).",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       }
     }
   },
@@ -679,7 +679,7 @@
       "menuCollapsed": "860px",
       "cardsSingleColumn": "760px",
       "containerQueries": {
-        "$description": "Consultas de contêiner (largura do próprio bloco, max-width). As galerias dos cases usam 619px, com duas ou três imagens; mantido temporariamente, a decidir na HV.10 e na HV.11 (2026-12-22).",
+        "$description": "Consultas de contêiner (largura do próprio bloco, max-width). As galerias dos cases usam 619px, com duas ou três imagens; limite atual, aceito na HV.H (2026-12-22).",
         "sectionContent": [
           "679px",
           "639px"
@@ -721,19 +721,19 @@
       "labelRule": {
         "$value": "28px",
         "$description": "Filete entre o número e o título do rótulo de seção, medido nas capturas homologadas de 1440 e 390 (10.5C.1, método do A13; confirmar na HV.02).",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       }
     },
     "about": {
       "leadGap": {
         "$value": "44px",
         "$description": "Sobre: entre a primeira frase em destaque e os parágrafos; cerca de 44px nas capturas de 1440 e 390 (10.5C.1, método do A13; confirmar na HV.02).",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       },
       "factsGap": {
         "$value": "28px",
         "$description": "Sobre: espaço acima do rótulo dos destaques e entre as colunas dos destaques; cerca de 28px nas capturas de 1440 e 390 (10.5C.1, método do A13; confirmar na HV.02).",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       }
     },
     "header": {
@@ -777,7 +777,7 @@
       "rowGap": {
         "$value": "40px",
         "$description": "Entre o texto e o pipeline no hero em duas linhas (761 a 1279px), medido na captura de 1024px (10.5B.3); provável origem dos 40px do A13.",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       },
       "rowGapCompact": {
         "$value": "28px",
@@ -869,22 +869,22 @@
       "blockGap": {
         "$value": "clamp(24px, 3vw, 44px)",
         "$description": "Espaço entre o rótulo (200px) e o conteúdo dos blocos do case: 43px a 1440 e cerca de 24px a 768 nas capturas homologadas (10.5D, método do A13; confirmar na HV.02).",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       },
       "figureMax": {
         "$value": "820px",
         "$description": "Largura máxima da figura única do case (Analytics Assistant e Data Automation), medida na captura de 1440 (10.5D; HV.02).",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       },
       "figureLeadMax": {
         "$value": "900px",
         "$description": "Largura máxima do diagrama de abertura dos cases com galeria (Real Estate e Healthcare), medida na captura de 1440 (10.5D; HV.02).",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       },
       "figurePadding": {
         "$value": "10px",
         "$description": "Respiro entre a moldura e a imagem, medido na captura de 1440 (10.5D, método do A13; HV.02).",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       }
     },
     "skillRow": {
@@ -896,12 +896,12 @@
       "paddingY": {
         "$value": "28px",
         "$description": "Espaço vertical de cada categoria, medido nas capturas de 1440 e 390 (28px acima; cerca de 26px abaixo das etiquetas; 10.5E, método do A13; HV.02).",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       },
       "titleSize": {
         "$value": "1.125rem",
         "$description": "Nome da categoria (h3, peso 600, linha 1,3), medido na captura de 1440 (altura das maiúsculas de 13px; 10.5E; HV.02).",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       },
       "chipSize": {
         "$value": "0.72rem",
@@ -916,7 +916,7 @@
       "chipPadding": {
         "$value": "4px 8px",
         "$description": "Preenchimento das etiquetas de Competências, medido nas capturas de 1440 e 390 (etiqueta de 27 a 28px de altura contra 33px nos cases; 10.5E; HV.02).",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       }
     },
     "measure": {
@@ -943,7 +943,7 @@
       "padding": {
         "$value": "6px 10px",
         "$description": "Preenchimento das etiquetas de tecnologia dos cases, medido na captura de 1440 (10.5D, método do A13; HV.02). Competências usa layout.skillRow.chipPadding (10.5E).",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       },
       "sizeCompact": {
         "$value": "0.75rem",
@@ -956,37 +956,37 @@
       "actionsGap": {
         "$value": "28px",
         "$description": "Espaço entre a frase de convite e os botões (1440 e 390).",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       },
       "triangleWidth": {
         "$value": "174px",
         "$description": "Triângulo ciano decorativo no canto inferior direito, acima de 760px (1440 e 768).",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       },
       "triangleHeight": {
         "$value": "107px",
         "$description": "Altura do triângulo acima de 760px.",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       },
       "triangleWidthCompact": {
         "$value": "94px",
         "$description": "Largura do triângulo até 760px (390).",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       },
       "triangleHeightCompact": {
         "$value": "57px",
         "$description": "Altura do triângulo até 760px.",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       },
       "triangleOpacity": {
         "$value": "0.92",
         "$description": "Opacidade do ciano da marca (#00AAFC) no triângulo, igual nos dois temas (cor medida: #009EE9 no escuro e #14B1FC no claro).",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       },
       "sheenWidth": {
         "$value": "360px",
         "$description": "Base da faixa clara diagonal que desce do canto superior direito até o triângulo (color.*.sheen), estática.",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       }
     },
     "footer": {
@@ -999,12 +999,12 @@
       "noteMax": {
         "$value": "572px",
         "$description": "Largura máxima da nota de transparência: a primeira linha medida nas capturas de 1440 e 768 (572px), onde a primeira frase ocupa a linha e a segunda vai para a seguinte; com a Hanken Grotesk a primeira frase em PT mede cerca de 540px e a quebra se mantém. Em EN o texto quebra naturalmente (sem captura de desktop em EN).",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       },
       "ruleStep": {
         "$value": "13px",
         "$description": "Degrau suave do filete (o trecho da direita fica 13px acima), em curva entre 72% e 78% do comprimento, nas capturas de 1440 e 768.",
-        "$status": "implementado-aguardando-homologacao"
+        "$status": "homologado"
       }
     }
   },
@@ -1101,19 +1101,19 @@
     "reducedMotion": "Sem animação nem transição, rolagem instantânea, conteúdo visível desde o primeiro quadro, sem revelação por rolagem (as regras não valem; data-js continua no html).",
     "hero": {
       "$status": "homologado-prototipo",
-      "$description": "Sequência de entrada (segundos após o carregamento) e pulsos do pipeline; beams e coreGlow (10.5H.2) e grid (10.5H.3) aguardam homologação.",
+      "$description": "Sequência de entrada (segundos após o carregamento) e pulsos do pipeline; beams e coreGlow (10.5H.2) e grid (10.5H.3) homologados na HV.H (2026-12-22).",
       "logo": "segmentos em 0,05; 0,13; 0,21; 0,29 (600ms cada)",
       "divider": "0,35",
       "name": "0,45 e 0,52",
       "text": "posicionamento 0,62; cargo 0,67; descrição 0,72; pilha 0,77; botões 0,82",
       "pipeline": "nós esquerdos 0,7; linhas 0,85; núcleo 0,95; nós direitos 1,1",
-      "beams": "contínuo desde a 10.5H.2 (a homologar): ciclo de 3,6s; percurso de 1,4s, linear; entradas em 1,7, 4,1 e 2,9s e saídas em 4,3, 3,1 e 5,5s (de cima para baixo); 2 ou 3 pulsos ao mesmo tempo a partir da segunda partida; traço de 3px (2,5px na compacta; HV.R1); controle no rodapé (motion.continuousControl) e suspensão fora da janela ou com a aba inativa",
-      "coreGlow": "10.5H.2 (a homologar): 1,2s, ease-in-out, a partir de 2,87s; até metade da opacidade do halo",
-      "grid": "10.5H.3 (a homologar): raio de 120px, afastamento de até 6px, pontos em brand.cyan com até 75% de opacidade; seguem o cursor com constante de 100ms e voltam com 180ms; só com mouse, sem processamento em repouso; repouso imediato ao desativar no rodapé (HV.R1)",
+      "beams": "contínuo desde a 10.5H.2: ciclo de 3,6s; percurso de 1,4s, linear; entradas em 1,7, 4,1 e 2,9s e saídas em 4,3, 3,1 e 5,5s (de cima para baixo); 2 ou 3 pulsos ao mesmo tempo a partir da segunda partida; traço de 3px (2,5px na compacta; HV.R1); controle no rodapé (motion.continuousControl) e suspensão fora da janela ou com a aba inativa",
+      "coreGlow": "10.5H.2: 1,2s, ease-in-out, a partir de 2,87s; até metade da opacidade do halo",
+      "grid": "10.5H.3: raio de 120px, afastamento de até 6px, pontos em brand.cyan com até 75% de opacidade; seguem o cursor com constante de 100ms e voltam com 180ms; só com mouse, sem processamento em repouso; repouso imediato ao desativar no rodapé (HV.R1)",
       "currentJobRing": "contínuo (HV.R1): halo de 1 a 2,5 vezes, 2,4s por ciclo, só no cargo atual"
     },
     "reveal": {
-      "$status": "implementado-aguardando-homologacao",
+      "$status": "homologado",
       "observer": "IntersectionObserver, threshold 0,05, margem inferior de -8%",
       "fallbackMs": 4000,
       "$description": "Só com data-js no html e sem movimento reduzido; reforço de 4s só se o script de revelação não rodar (10.5H.1, decisão do proprietário)."
@@ -1375,7 +1375,7 @@
       "color": "currentColor",
       "strokeWidth": "1.5px",
       "source": "@lucide/astro (ícones genéricos; mapeamento em src/data/tech.ts)",
-      "$status": "implementado-aguardando-homologacao",
+      "$status": "homologado",
       "$description": "10.5E.R1: toda etiqueta de tecnologia tem um ícone genérico do Lucide, nunca logotipo de marca (DESIGN.md 11); traço que não escala, aria-hidden, o nome continua em texto. Os SVGs de marca (Simple Icons) foram retirados; histórico em DESIGN.md 11.1. Tamanho e espaço vêm do protótipo (homologado-prototipo); os ícones genéricos aguardam a HV.07 e a 10.5I.H."
     },
     "skill": {
@@ -1395,7 +1395,7 @@
         "implementationRound": "10.5B",
         "humanApproval": "HV.04 e HV.08",
         "transfer": "10.5B.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
-        "status": "implementado-aguardando-homologacao",
+        "status": "homologado",
         "decision": "2026-12-20: token semântico próprio para os inativos do pipeline no tema claro, valor inicial #838E92, criado na 10.5B.3 e a confirmar na homologação; a rota ativa em ciano mantém a primazia.",
         "solution": "10.5B.3: color.light.pipelineInactive (#838E92) nas bordas dos nós inativos e nas conexões inativas; a rota ativa, o núcleo, o nó de saída ativo e os pulsos seguem em ciano."
       },
@@ -1408,7 +1408,7 @@
         "transfer": "10.5D.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
         "implementedIn": "10.5D",
         "implementation": "Dica com ícone move-horizontal e texto img.scroll.hint acima da moldura, só quando a moldura é mais estreita que o diagrama (consulta de contêiner; 720px, 1100px ampliado); moldura focável com role=region e nome da legenda (decisão do proprietário de 2026-12-20). Na 10.5D.R1, o mesmo padrão nas telas ampliadas que transbordam, com a chave img.scroll.hint.image.",
-        "status": "implementado-aguardando-homologacao"
+        "status": "homologado"
       },
       {
         "id": "A3",
@@ -1419,7 +1419,7 @@
         "transfer": "10.5D.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
         "implementedIn": "10.5D",
         "implementation": "Ampliada, o botão mostra o texto img.zoom.close (\"Reduzir imagem\") junto ao ícone minimize-2; aria-expanded e Esc reduzem e devolvem o foco ao botão (decisão do proprietário de 2026-12-20).",
-        "status": "implementado-aguardando-homologacao"
+        "status": "homologado"
       },
       {
         "id": "A4",
@@ -1430,7 +1430,7 @@
         "transfer": "10.5D.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
         "implementedIn": "10.5D",
         "implementation": "\"Recolher detalhes\" ao final dos quatro cases; fecha o case e devolve o foco ao summary correspondente; oculto sem JavaScript (decisão do proprietário de 2026-12-20).",
-        "status": "implementado-aguardando-homologacao"
+        "status": "homologado"
       },
       {
         "id": "A5",
@@ -1439,7 +1439,7 @@
         "implementationRound": "10.5I (verificação inicial em 10.5B)",
         "humanApproval": "HV.02 e HV.09 (visual); 10.5I.H (aceite técnico)",
         "transfer": "conferência inicial da 10.5B.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
-        "status": "implementado-aguardando-homologacao",
+        "status": "homologado",
         "implementedIn": "10.5I.4 (revalidação técnica)",
         "implementation": "10.5I.4 (2026-12-22): 12 larguras, dois temas e dois idiomas, cases abertos: todo texto num papel tipográfico (exceções registradas em DESIGN.md 3.2), só Hanken Grotesk e JetBrains Mono desenhadas, sem rolagem horizontal. Corrigido: listas dos cases em bodyCompact. Diferenças para as 27 capturas em docs/HOMOLOGACAO_VISUAL_FINAL.md.",
         "initialCheck": "10.5B.2 (2026-12-20): hero nas 7 larguras e nos dois idiomas comparado com as capturas; quebras iguais em 320, 1024, 1440 e 1920 (PT) e 1440 (EN), exceto o cargo a 390 (protótipo em duas linhas) e a descrição a 1024 e 1440 (uma a duas palavras de diferença no fim da primeira linha); ritmo vertical a até 9px do protótipo."
@@ -1453,7 +1453,7 @@
         "transfer": "10.5D.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
         "implementedIn": "10.5D (cases), 10.5E (Competências) e 10.5E.R1 (ícones genéricos em todas as etiquetas)",
         "implementation": "Etiquetas com a mesma altura, borda e preenchimento em cada seção (cases: chipPadding; Competências: layout.skillRow.chipPadding, 0,72rem); desde a 10.5E.R1 todas têm ícone genérico do Lucide de 14 px, o mesmo para a mesma tecnologia nas duas seções; Analytics Assistant com tecnologias em frase; revisão integrada na 10.5I.4, em Chrome, Firefox e WebKit, sem defeito.",
-        "status": "implementado-aguardando-homologacao"
+        "status": "homologado"
       },
       {
         "id": "A7",
@@ -1462,9 +1462,9 @@
         "implementationRound": "10.5H",
         "humanApproval": "HV.04, HV.08 e HV.13",
         "transfer": "10.5H.H encerrada por transferência em 2026-12-21 (decisão do proprietário); o item não está homologado",
-        "status": "implementado-aguardando-homologacao",
+        "status": "homologado",
         "implementedIn": "10.5H.1 a 10.5H.4 (validação técnica automatizada em Chrome, Firefox e WebKit; aparelhos reais na 10.6)",
-        "inferredValues": "10.5B.2 e 10.5B.3 (a homologar): segmentos do K entram do canto superior esquerdo, 36 unidades do viewBox; divisor em scaleY a partir do topo; nós do pipeline com opacidade e escala de 0,94, 500ms; linhas, anéis e brilho só com opacidade; pulsos com 18% do comprimento de cada conexão (percurso de 0,7s até a 10.5H.1). 10.5H.2 (a homologar): fluxo contínuo de motion.hero.beams, brilho de motion.hero.coreGlow e botão de pausa de 44px com ícone de 18px. 10.5H.3 (a homologar): grade que reage ao cursor (motion.hero.grid). 10.5C.2 (a homologar): pulso do nó do cargo atual como anel que cresce de 1 a 2,5 vezes e some (opacidade de 0,5 a 0), 1200ms, duas vezes, 600ms depois da revelação do item; halo de repouso de 4px em tintActive; blocos revelados na Experiência: o texto de abertura e cada item da linha do tempo, com 60ms entre os que entram juntos; o rótulo da seção não é revelado. 10.5D: ícone do case sobe 4px e ganha brilho (drop-shadow de 6px em accent a 45%, 200ms) em hover e foco; borda do cartão com transição de 200ms; altura do case animada em 400ms (duration.expand) só onde há ::details-content e interpolate-size; seta do summary gira 180° (300ms) e desce 2px em hover; a do recolher sobe 2px; tons dos ícones (muted a 60%, accent a 75%) e fundo do cartão (text a 4% sobre surface no canto superior esquerdo, até 45%) inferidos das capturas."
+        "inferredValues": "10.5B.2 e 10.5B.3: segmentos do K entram do canto superior esquerdo, 36 unidades do viewBox; divisor em scaleY a partir do topo; nós do pipeline com opacidade e escala de 0,94, 500ms; linhas, anéis e brilho só com opacidade; pulsos com 18% do comprimento de cada conexão (percurso de 0,7s até a 10.5H.1). 10.5H.2: fluxo contínuo de motion.hero.beams, brilho de motion.hero.coreGlow e botão de pausa de 44px com ícone de 18px. 10.5H.3: grade que reage ao cursor (motion.hero.grid). 10.5C.2: pulso do nó do cargo atual como anel que cresce de 1 a 2,5 vezes e some (opacidade de 0,5 a 0), 1200ms, duas vezes, 600ms depois da revelação do item; halo de repouso de 4px em tintActive; blocos revelados na Experiência: o texto de abertura e cada item da linha do tempo, com 60ms entre os que entram juntos; o rótulo da seção não é revelado. 10.5D: ícone do case sobe 4px e ganha brilho (drop-shadow de 6px em accent a 45%, 200ms) em hover e foco; borda do cartão com transição de 200ms; altura do case animada em 400ms (duration.expand) só onde há ::details-content e interpolate-size; seta do summary gira 180° (300ms) e desce 2px em hover; a do recolher sobe 2px; tons dos ícones (muted a 60%, accent a 75%) e fundo do cartão (text a 4% sobre surface no canto superior esquerdo, até 45%) inferidos das capturas."
       },
       {
         "id": "A8",
@@ -1481,7 +1481,7 @@
         "implementationRound": "10.5B",
         "humanApproval": "HV.03 e HV.13",
         "transfer": "10.5B.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado",
-        "status": "implementado-aguardando-homologacao",
+        "status": "homologado",
         "implementedIn": "10.5B.1",
         "solution": "Marcador data-js aplicado no head, separado do movimento reduzido; sem ele, até 860px o header fica no fluxo e a lista aparece em linha própria com quebra. Na 10.5B.1.R1: PT/EN e tema ocultos sem JavaScript; data-header-ready ao fim da inicialização do header; sem ele, no DOMContentLoaded, a página volta a esse layout."
       },
@@ -1492,7 +1492,7 @@
         "decision": "2026-12-21: controles comuns integralmente visíveis; moldura maior que a janela pode ficar em parte coberta, com indicador de foco perceptível e navegação funcional.",
         "implementationRound": "10.5I.2",
         "humanApproval": "10.5I.H",
-        "status": "implementado-aguardando-homologacao"
+        "status": "homologado"
       },
       {
         "id": "A11",
@@ -1517,7 +1517,7 @@
         "implementationRound": "primeira rodada de CSS (antes de 10.5B)",
         "humanApproval": "HV.02",
         "transfer": "10.5B.H encerrada por transferência em 2026-12-20 (decisão do proprietário); o item não está homologado; a decisão definitiva dos 40px também fica para a HV.02",
-        "status": "implementado-aguardando-homologacao",
+        "status": "homologado",
         "implementedIn": "10.5A",
         "audit": "10.5I.4 (2026-12-22): auditado sem alteração de valores; 40px e demais decisões seguem para a HV.02.",
         "mapping": {

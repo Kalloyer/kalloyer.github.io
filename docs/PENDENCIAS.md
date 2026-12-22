@@ -26,7 +26,7 @@ T-01 (salto na troca das fontes) e T-02 (salto do header na inicialização) for
 | L-01 | A fonte de reserva ajustada depende das fontes do aparelho | Sem Arial, Liberation Sans nem Roboto acessível pelo nome, o texto salta como antes. O WebKit do Linux não acha o negrito pelo nome: 62 px a 390 e 11 px a 1440, contra 575 e 310 | Baixa | Nenhuma | Medido no Windows real (10.6); os outros sistemas, dispensados | Nenhuma |
 | L-02 | Texto a 200% em tela de 320 px: "Competências" e outras palavras longas quebram no meio, sem hífen | Medido na 10.5G; o texto continua legível e nada transborda | Baixa | Encerrada | **Aceito como está (HV.H, 2026-12-22)** | Nenhuma |
 | L-03 | Diagramas com rolagem interna entre 761 e cerca de 1130 px | Largura mínima de 720 px mantida pela legibilidade, com dica de rolagem | Baixa | Encerrada | **Aceito como está (HV.H, 2026-12-22)** | Nenhuma |
-| L-04 | Colunas das galerias a 619 px, contra 520 (duas imagens) e 720 px (três) do `DESIGN.md` | Os 619 px ficam como valor definitivo; a ampliação a 200% das galerias usa o mesmo limite (a tela única do Analytics Assistant, 900 px) | Média | Próxima rodada de documentação | **Aceito como está (HV.H, 2026-12-22)**; falta só alinhar o `DESIGN.md` e o JSON ao valor | Nenhuma |
+| L-04 | Colunas das galerias a 619 px, contra 520 (duas imagens) e 720 px (três) previstos antes no `DESIGN.md` | Os 619 px são o limite atual, registrado no `DESIGN.md` e no JSON; a ampliação a 200% das galerias usa o mesmo limite (a tela única do Analytics Assistant, 900 px) | Média | Encerrada | **Aceito como está (HV.H, 2026-12-22)** | Nenhuma |
 | L-05 | Texto dentro dos diagramas SVG usa as fontes do sistema | São carregados como imagem; a aparência varia por sistema | Baixa | HV.06 | Aceite, ou nova versão dos arquivos | Novo arquivo exige novo SHA-256 e aprovação |
 | L-06 | Rolagem suave do logo e do link do hero pode parar no meio, no WebKit automatizado, ao trocar o idioma durante a viagem | Suspensão da ancoragem só na navegação pelo menu, por decisão da 10.5I.3.R1 | Baixa | HV.12 | Aceite: Safari real dispensado | Decisão do proprietário |
 | L-07 | Recarga completa de uma entrada antiga do histórico volta ao `?lang` que ela tinha | É um novo acesso, e o parâmetro da URL prevalece (A11) | Baixa | Nenhuma | Aceito na 10.5I.3.R1 | Nenhuma |
@@ -54,15 +54,18 @@ O proprietário dispensou em 2026-12-22 os aparelhos físicos, os testes extensi
 
 ## Editoriais
 
-Registradas em 2026-12-22, a pedido do proprietário; situação conferida e trabalho em [`PLANO_PUBLICACAO.md`](PLANO_PUBLICACAO.md). Showcase e LinkedIn só mudam com autorização explícita.
+ED-01 a ED-03 (autoria e contribuições dos cases 1 a 3 no showcase) resolvidas em 2026-12-22, no commit `323f039` do `data-engineering-showcase`, publicado e conferido. LinkedIn e currículos só mudam pela mão ou com autorização do proprietário. A **ED.H segue aberta**.
 
-| Id | Descrição | Prioridade | Critério de aceite |
-|---|---|---|---|
-| ED-01 | Healthcare Data Product: nomenclatura do showcase alinhada ao posicionamento aprovado no site | Alta | Mesmo posicionamento, com as contribuições coletivas preservadas |
-| ED-02 | Real Estate Data Platform: separação entre contribuições individuais, orientadas pelo time e compartilhadas | Alta | A mesma separação onde o case aparece |
-| ED-03 | Analytics Assistant: desenvolvimento individual dos componentes gráficos e integração coletiva | Alta | Explícito no showcase, como já está no site |
-| ED-04 | LinkedIn validado integralmente | Alta | Depende do PDF do perfil, a fornecer pelo proprietário |
-| ED-05 | Currículos preservados | Média | Nenhuma mudança sem autorização; a divergência no case de saúde fica registrada |
+| Id | Descrição | Prioridade | Etapa | Critério de aceite |
+|---|---|---|---|---|
+| ED-04 | LinkedIn: o proprietário revisou os PDFs em PT e EN e confirmou cargos, períodos, formação, idiomas e experiências principais | Média | ED | Os cinco itens abaixo |
+| ED-04a | Padronizar a redação do Healthcare Data Product | Média | ED | Mesmo posicionamento do site e do showcase |
+| ED-04b | Analytics Assistant: contribuição individual e coletiva | Média | ED | As duas explícitas |
+| ED-04c | Nomes dos cases padronizados | Média | ED | Iguais aos do site |
+| ED-04d | Conferir os quatro projetos não expandidos nos PDFs | Média | ED | Textos lidos por inteiro e comparados |
+| ED-04e | Site na seção Em destaque | Baixa | Depois do deploy (10.8) | Link para `https://kalloyer.github.io/` |
+| ED-05 | Currículos preservados | Média | A decidir | Nenhuma mudança sem autorização; a divergência no case de saúde fica registrada |
+| ED-06 | Modelagem em camadas no Real Estate: o showcase diz "I carried out"; o site e os currículos, que o autor contribuiu com ela | Média | ED.H | Aceitar a diferença, ou alinhar os textos: decisão do proprietário |
 
 ## Publicação
 

@@ -29,7 +29,7 @@ Sem `'unsafe-inline'`, `'unsafe-hashes'` nem `'unsafe-eval'`. Entra como `<meta 
 
 O texto dos scripts do header e dos cases é determinístico (`src/scripts/lib/inline-script.js`, com teste).
 
-**Decisão para a 10.7, gerador:** (a) integração própria pequena, no fim do build; (b) `security.csp` do Astro, que calcula os hashes dos scripts e estilos que ele processa. Os três scripts embutidos daqui são `is:inline`, que o Astro não processa: em (b), os hashes deles teriam de ser informados à parte. **Recomendação: (a)**, com um só cálculo sobre o arquivo final e sem dependência nova. A verificação do passo 3 vale para as duas.
+**Decidido em 2026-12-22: opção (a), sem dependência nova.** Opções avaliadas: (a) integração própria pequena, no fim do build; (b) `security.csp` do Astro, que calcula os hashes dos scripts e estilos que ele processa. Os três scripts embutidos daqui são `is:inline`, que o Astro não processa: em (b), os hashes deles teriam de ser informados à parte. **Recomendação: (a)**, com um só cálculo sobre o arquivo final e sem dependência nova. A verificação do passo 3 vale para as duas.
 
 ## 3. Limitações
 
@@ -76,9 +76,9 @@ Testes a acrescentar na 10.7:
 | Item | Hoje | A fazer | Decisão |
 |---|---|---|---|
 | `noindex` | Presente, **preservado** | Retirar só na publicação autorizada | Autorização |
-| Canonical | Ausente | Um só endereço, sem `?lang`, porque PT e EN são a mesma página | Endereço definitivo |
+| Canonical | Ausente | Um só endereço, sem `?lang`, porque PT e EN são a mesma página | `https://kalloyer.github.io/` (aprovado) |
 | `robots.txt` | Ausente | Permitir tudo e apontar o `sitemap` | Nenhuma |
 | `sitemap` | Ausente | Uma URL; arquivo estático basta, sem dependência | Nenhuma |
 | Página 404 | Ausente; vale a do GitHub | `404.html` própria, com caminho de volta, os dois idiomas e a mesma política | Textos PT e EN aprovados |
 
-CI, deploy, licença e as demais decisões de publicação continuam em aberto.
+Decidido em 2026-12-22 (`PLANO_PUBLICACAO.md`): endereço `https://kalloyer.github.io/`, gerador próprio sem dependência nova, deploy manual, bloqueio por vulnerabilidade alta ou crítica e licença. Falta aprovar os textos da 404.

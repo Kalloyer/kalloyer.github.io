@@ -26,7 +26,7 @@ Memória estável do projeto. Atualize só com informação durável e confirmad
 - Scroll-spy em 35% da janela, sujeito à validação do header (A10); `aria-current="location"` só no link ativo.
 - Etiquetas de tecnologia: todas com ícone genérico do Lucide, mapeado em `src/data/tech.ts` (10.5E.R1); nenhum logotipo de marca versionado.
 - Container fluido de até 1280 px; tema escuro padrão.
-- Homologação visual final HV.01 a HV.15 antes do deploy da 10.7 (`docs/HOMOLOGACAO_VISUAL_FINAL.md`); testes não substituem a homologação humana. A HV vem depois da 10.6. Breakpoints em `em` (10.5G): novos `@media` seguem a mesma unidade.
+- Homologação visual final HV.01 a HV.15 encerrada em 2026-12-22 (HV.H); testes não substituem a homologação humana. Etapas restantes em `docs/PLANO_PUBLICACAO.md`. Breakpoints em `em` (10.5G): novos `@media` seguem a mesma unidade.
 
 ## Regras críticas
 
@@ -35,5 +35,5 @@ Memória estável do projeto. Atualize só com informação durável e confirmad
 - Link direto para um case (10.5I.6): quem abre na carga é `src/scripts/case-arrival.ts`, embutido antes dos cases, que o reconhece na tag de abertura e o abre quando o `<details>` é lido; `cases.ts` cuida da posição e das mudanças de fragmento.
 - Pendências: `docs/PENDENCIAS.md` é a lista única; validação local e dispensas: `docs/ROTEIRO_10_6.md`; percurso da HV: `docs/ROTEIRO_HV.md`.
 - `src/styles/global.css` espelha `design-tokens.json`; `npm run check` falha se divergirem.
-- Pendências de design: A1, A9 e A13 implementados e aguardando homologação (HV); A2 a A4 e A6 (cases) implementados na 10.5D e aguardando homologação na HV (10.5D.H encerrada por transferência); A7 implementado na 10.5H e aguardando homologação na HV (10.5H.H encerrada por transferência); A10 implementado na 10.5I.2; A8 a validar na 10.6; A5 revalidado tecnicamente na 10.5I.4 e aguardando homologação na HV (`DESIGN.md` seção 12).
+- Ajustes de design A1 a A7, A9, A10 e A13 implementados e encerrados na HV.H (2026-12-22); A8 (aparelhos) dispensado, sem teste (`DESIGN.md` seção 12).
 - Componentes da 10.5B: `SiteHeader`, `Hero`, `Pipeline`, `FocusFrame` (indicador de foco de contêineres; obrigatório em seções com `tabindex="-1"`), `T` e `HeadPreferences`. Da 10.5C: `Section` (estrutura das seções de conteúdo, com rótulo, filete, contêiner de consulta e `FocusFrame`), `About` e `Experience`; revelação por rolagem com `data-reveal` (`src/scripts/reveal.ts`). Da 10.5D: `Work`, `Case`, `CaseFigure` (moldura, dica de rolagem e ampliação), `CaseIcon`; dados estruturais em `src/data/cases.ts` (textos só em `src/i18n/*/work.json`); comportamento em `src/scripts/cases.ts` (fragmentos, ampliação, Esc e recolhimento); slot `wide` do `Section` para conteúdo na largura do contêiner. Da 10.5E: `Skills` (cinco categorias com ícones Lucide aprovados) e `src/data/tech.ts` (ícones de marca autorizados e separação das listas de tecnologias, compartilhados com os cases). Da 10.5F: `Contact` e `SiteFooter` (fora do `main`; ano dos direitos gerado no build); `stickyLabel` em `Section`.

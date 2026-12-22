@@ -1,5 +1,7 @@
 # Homologação visual humana final (HV)
 
+> **Encerrada pelo proprietário em 2026-12-22 (HV.H):** HV.01 a HV.15, com a composição atual. Tudo o que está abaixo é registro histórico: "não homologado", "a homologar" e "a decidir" descrevem a situação anterior. As dispensas da 10.6 continuam **não testadas**.
+
 Etapa do roadmap do proprietário, incluída em 2026-12-20. Acontece depois da implementação completa do site e antes do deploy da 10.7. Vem depois da 10.6 (validação local; dispositivos físicos dispensados em 2026-12-22, `ROTEIRO_10_6.md`), por decisão do proprietário de 2026-12-21. Em 2026-12-21 o proprietário aprovou visualmente a identidade geral e a composição do portfólio completo, incluindo o currículo; essa aprovação não substitui as subetapas abaixo. Não substitui as homologações intermediárias (10.5I.H, 10.6.H, 10.7.H e 10.9.H; a 10.5B.H e a 10.5D.H foram encerradas por transferência em 2026-12-20, e a 10.5H.H, em 2026-12-21), que continuam valendo. A 10.5I.H é só o aceite técnico da validação integrada: seus critérios visuais foram transferidos para as subetapas abaixo em 2026-12-21. Só o proprietário homologa, e testes automatizados não substituem a avaliação visual. Percurso para o proprietário: [`ROTEIRO_HV.md`](ROTEIRO_HV.md). Onde as tabelas abaixo remetem aparelho, Safari ou bateria à 10.6, vale a dispensa.
 
 Lista única de pendências, com natureza, prioridade, etapa e critério de aceite: [`PENDENCIAS.md`](PENDENCIAS.md). As tabelas abaixo trazem o detalhe de cada item visual.
@@ -161,7 +163,7 @@ Limitação de navegação transferida para a HV.12 por decisão do proprietári
 
 **Trazido da 10.5I.3 (2026-12-21), para a HV.12 e a HV.13:** troca de idioma no meio da leitura sem salto do trecho lido, no toque e com o teclado; troca de idioma durante a rolagem suave do menu, a conferir no Safari real do iOS e do macOS (o WebKit automatizado tem ancoragem de rolagem, que o Safari estável até o 26.5 não indica ter), e durante a rolagem do logo e do link do hero, sem a suspensão da ancoragem. Verificado de forma automatizada, não homologado.
 
-**Correção obrigatória de acessibilidade, antes da homologação final (HV.15) e do deploy da 10.7** (decisão do proprietário, 2026-12-21). **Corrigido na 10.5G, aguardando homologação.** Defeito anterior à 10.5F: com o texto a 200% (simulado pelo tamanho da fonte raiz), as ferramentas do header e os títulos `h2` transbordam a 390 e 320 px.
+**Correção obrigatória de acessibilidade, antes da homologação final (HV.15) e do deploy da 10.7** (decisão do proprietário, 2026-12-21). **Corrigido na 10.5G; homologado na HV.H.** Defeito anterior à 10.5F: com o texto a 200% (simulado pelo tamanho da fonte raiz), as ferramentas do header e os títulos `h2` transbordam a 390 e 320 px.
 
 ## Pendências trazidas da 10.5H.H
 
@@ -251,7 +253,7 @@ A comparação da imagem ampliada a 390 px e do diagrama rolado usou outra image
 
 ## Rodada HV.R (2026-12-22)
 
-O proprietário aprovou a composição visual geral, ressalvados quatro ajustes. **Homologação visual definitiva da composição concedida em 2026-12-22**, com base nos PDFs revisados pelo proprietário e na validação dele das animações e do controle no rodapé. As decisões específicas das subetapas, que ele não citou, constam em `PENDENCIAS.md` (H-13).
+O proprietário aprovou a composição visual geral, ressalvados quatro ajustes. **Homologação visual definitiva da composição concedida em 2026-12-22**, com base nos PDFs revisados pelo proprietário e na validação dele das animações e do controle no rodapé. As subetapas HV.01 a HV.15 foram encerradas em seguida (HV.H).
 
 | Subrodada | O que mudou | O que olhar | HV |
 |---|---|---|---|

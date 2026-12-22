@@ -70,13 +70,13 @@ test('a verificação falha quando espaçamento, tipografia ou DESIGN.md diverge
 // 6, 10 e 22 entraram com os cases (10.5D), pelo mesmo método.
 const NUMBERS = [6, 10, 20, 22, 28, 30, 36, 40, 44, 52, 56, 80, 88];
 
-test('A13: cada valor fora da escala aponta para um token nomeado (o 40, com origem provável a homologar)', () => {
+test('A13: cada valor fora da escala aponta para um token nomeado (o 40, com origem provável)', () => {
   const a13 = tokens.implementationAdjustments.items.find((i) => i.id === 'A13');
-  assert.equal(a13.status, 'implementado-aguardando-homologacao');
-  assert.equal(a13.humanApproval, 'HV.02', 'a aprovação humana continua pendente (transferida da 10.5B.H)');
-  assert.equal(a13.status, 'implementado-aguardando-homologacao');
+  assert.equal(a13.status, 'homologado');
+  assert.equal(a13.humanApproval, 'HV.02', 'homologado na HV.H (2026-12-22), que encerrou a HV.02');
+  assert.equal(a13.status, 'homologado');
   assert.deepEqual(Object.keys(a13.mapping).map(Number), NUMBERS);
-  // 10.5B.3: o 40 ganhou origem provável (heroRowGap), ainda sujeita à HV.02.
+  // 10.5B.3: o 40 ganhou origem provável (heroRowGap), mantida na HV.H.
   assert.match(a13.unmapped, /40px: provável origem/);
   assert.match(a13.unmapped, /HV\.02/);
   for (const n of NUMBERS) {
