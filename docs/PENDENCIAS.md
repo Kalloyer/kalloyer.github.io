@@ -6,9 +6,10 @@ Lista única do que falta até a publicação, consolidada na 10.5I.5 e atualiza
 - **T, defeito técnico:** o site faz algo errado, com reprodução conhecida.
 - **L, limitação:** comportamento conhecido e aceito, ou que depende de terceiros.
 - **V, validação pendente:** funciona nos testes; falta conferir onde os testes não alcançam.
+- **ED, editorial:** alinhamento de conteúdo entre o site, o showcase, o LinkedIn e os currículos, em rodada própria antes da publicação.
 - **P, publicação:** necessário para publicar; depende de decisão do proprietário.
-- **H, homologação:** implementado e testado; falta a aprovação visual do proprietário.
-- **E, refinamento estético:** diferença sem regra violada; nada muda antes da HV correspondente.
+- **H, homologação:** falta a aprovação do proprietário.
+- **E, refinamento estético:** diferença sem regra violada; aceita como está desde a HV.H.
 
 **Prioridade:** alta (impede a publicação), média (afeta o uso de parte das pessoas ou uma etapa seguinte), baixa (pode ficar como está).
 
@@ -23,9 +24,9 @@ T-01 (salto na troca das fontes) e T-02 (salto do header na inicialização) for
 | Id | Descrição | Evidência e impacto | Prioridade | Etapa | Critério de aceite | Dependências e decisões |
 |---|---|---|---|---|---|---|
 | L-01 | A fonte de reserva ajustada depende das fontes do aparelho | Sem Arial, Liberation Sans nem Roboto acessível pelo nome, o texto salta como antes. O WebKit do Linux não acha o negrito pelo nome: 62 px a 390 e 11 px a 1440, contra 575 e 310 | Baixa | Nenhuma | Medido no Windows real (10.6); os outros sistemas, dispensados | Nenhuma |
-| L-02 | Texto a 200% em tela de 320 px: "Competências" e outras palavras longas quebram no meio, sem hífen | Medido na 10.5G; o texto continua legível e nada transborda | Baixa | HV.12 | Aceite ou nova regra de quebra | Decisão na HV.12 |
-| L-03 | Diagramas com rolagem interna entre 761 e cerca de 1130 px | Largura mínima de 720 px mantida pela legibilidade, com dica de rolagem | Baixa | HV.06 e HV.11 | Confirmação do proprietário | Decisão de 2026-12-22, a confirmar |
-| L-04 | Colunas das galerias a 619 px, contra 520 (duas imagens) e 720 px (três) do `DESIGN.md` | Mantido temporariamente; a ampliação a 200% das galerias usa o mesmo limite (a tela única do Analytics Assistant, 900 px desde a HV.R4) | Média | HV.10 e HV.11 | Um valor definitivo, igual no CSS, no JSON e no `DESIGN.md` | Decisão do proprietário |
+| L-02 | Texto a 200% em tela de 320 px: "Competências" e outras palavras longas quebram no meio, sem hífen | Medido na 10.5G; o texto continua legível e nada transborda | Baixa | Encerrada | **Aceito como está (HV.H, 2026-12-22)** | Nenhuma |
+| L-03 | Diagramas com rolagem interna entre 761 e cerca de 1130 px | Largura mínima de 720 px mantida pela legibilidade, com dica de rolagem | Baixa | Encerrada | **Aceito como está (HV.H, 2026-12-22)** | Nenhuma |
+| L-04 | Colunas das galerias a 619 px, contra 520 (duas imagens) e 720 px (três) do `DESIGN.md` | Os 619 px ficam como valor definitivo; a ampliação a 200% das galerias usa o mesmo limite (a tela única do Analytics Assistant, 900 px) | Média | Próxima rodada de documentação | **Aceito como está (HV.H, 2026-12-22)**; falta só alinhar o `DESIGN.md` e o JSON ao valor | Nenhuma |
 | L-05 | Texto dentro dos diagramas SVG usa as fontes do sistema | São carregados como imagem; a aparência varia por sistema | Baixa | HV.06 | Aceite, ou nova versão dos arquivos | Novo arquivo exige novo SHA-256 e aprovação |
 | L-06 | Rolagem suave do logo e do link do hero pode parar no meio, no WebKit automatizado, ao trocar o idioma durante a viagem | Suspensão da ancoragem só na navegação pelo menu, por decisão da 10.5I.3.R1 | Baixa | HV.12 | Aceite: Safari real dispensado | Decisão do proprietário |
 | L-07 | Recarga completa de uma entrada antiga do histórico volta ao `?lang` que ela tinha | É um novo acesso, e o parâmetro da URL prevalece (A11) | Baixa | Nenhuma | Aceito na 10.5I.3.R1 | Nenhuma |
@@ -51,43 +52,42 @@ O proprietário dispensou em 2026-12-22 os aparelhos físicos, os testes extensi
 | V-05, consumo | Fluidez no Chrome do Windows: 16,7 ms por quadro | Bateria e aquecimento |
 | V-06, troca de versão e impressão | Pipeline alinhado depois das duas, no Chrome | Firefox e Safari |
 
+## Editoriais
+
+Registradas em 2026-12-22, a pedido do proprietário; situação conferida e trabalho em [`PLANO_PUBLICACAO.md`](PLANO_PUBLICACAO.md). Showcase e LinkedIn só mudam com autorização explícita.
+
+| Id | Descrição | Prioridade | Critério de aceite |
+|---|---|---|---|
+| ED-01 | Healthcare Data Product: nomenclatura do showcase alinhada ao posicionamento aprovado no site | Alta | Mesmo posicionamento, com as contribuições coletivas preservadas |
+| ED-02 | Real Estate Data Platform: separação entre contribuições individuais, orientadas pelo time e compartilhadas | Alta | A mesma separação onde o case aparece |
+| ED-03 | Analytics Assistant: desenvolvimento individual dos componentes gráficos e integração coletiva | Alta | Explícito no showcase, como já está no site |
+| ED-04 | LinkedIn validado integralmente | Alta | Depende do PDF do perfil, a fornecer pelo proprietário |
+| ED-05 | Currículos preservados | Média | Nenhuma mudança sem autorização; a divergência no case de saúde fica registrada |
+
 ## Publicação
 
 | Id | Descrição | Evidência e impacto | Prioridade | Etapa | Critério de aceite | Dependências e decisões |
 |---|---|---|---|---|---|---|
-| P-01 | Política de segurança de conteúdo (P5) | Estratégia e testes em [`SEGURANCA_E_PUBLICACAO.md`](SEGURANCA_E_PUBLICACAO.md); nada aplicado | Alta | 10.7 | Os critérios daquele documento | **Decisão:** gerador próprio ou recurso do Astro |
+| P-01 | Política de segurança de conteúdo (P5) | Estratégia e testes em [`SEGURANCA_E_PUBLICACAO.md`](SEGURANCA_E_PUBLICACAO.md); nada aplicado | Alta | 10.7 | Os critérios daquele documento | Gerador: integração própria pequena, sem dependência (aprovado em 2026-12-22) |
 | P-02 | Cinco atributos `style` no hero | Violam `style-src 'self'`; sem eles a política fica sem exceção | Alta | 10.7, antes de P-01 | Entrada do hero idêntica, atrasos de 0,62 a 0,82 s | P-01 |
 | P-03 | Retirar o `noindex` | Preservado até a publicação | Alta | 10.7 | Página indexável só no site publicado | Autorização de publicação |
-| P-04 | Canonical, `robots.txt`, `sitemap` e página 404 | Ausentes. Sem 404 própria, vale a do GitHub Pages, sem idioma nem tema | Média | 10.7 | Ver `SEGURANCA_E_PUBLICACAO.md` | **Decisão:** endereço definitivo e textos PT e EN da 404 |
-| P-05 | CI e workflow de deploy | Sem workflow no repositório; os testes o proíbem hoje | Alta | 10.7 | Publicação reproduzível a partir da `main`, com a validação antes | **Decisão** do proprietário |
-| P-06 | Licença do código e do conteúdo | Todos os direitos reservados por enquanto | Média | Antes da 10.7 | Decisão registrada no README e em `THIRD_PARTY_NOTICES.md` | **Decisão** do proprietário |
-| P-07 | Escopo da 10.8 | Etapa sem conteúdo definido | Baixa | Antes da 10.8 | Escopo registrado | **Decisão** do proprietário |
+| P-04 | Canonical, `robots.txt`, `sitemap` e página 404 | Ausentes. Sem 404 própria, vale a do GitHub Pages, sem idioma nem tema | Média | 10.7 | Ver `SEGURANCA_E_PUBLICACAO.md` | Endereço definitivo aprovado: `https://kalloyer.github.io/`. **Falta aprovar** os textos PT e EN da 404 |
+| P-05 | CI e workflow de deploy | Sem workflow no repositório; os testes o proíbem hoje | Alta | 10.7 | Publicação reproduzível a partir da `main`, com a validação antes | Aprovado em 2026-12-22: deploy manual, depois da validação completa; vulnerabilidade alta ou crítica bloqueia |
+| P-06 | Licença do código e do conteúdo | Decidido em 2026-12-22: MIT só para o código próprio; textos, imagens, currículos e identidade visual com direitos reservados; licenças de terceiros preservadas. **Ainda não aplicado** | Média | 10.7.1 | Registrada no README, no `THIRD_PARTY_NOTICES.md` e em `LICENSE` | Nenhuma |
+| P-07 | Escopo da 10.8 | Proposta em `PLANO_PUBLICACAO.md`, aprovada em 2026-12-22 | Baixa | Antes da 10.8 | Escopo registrado | Nenhuma |
+| P-08 | Auditoria integral do histórico antes de qualquer push | O repositório é público: o push expõe todos os commits locais, mesmo sem deploy | Alta | Antes do primeiro push | Nenhum dado pessoal, termo restrito ou material privado em nenhum commit a enviar | Decisão de 2026-12-22 |
 
-## Homologações pendentes
+## Homologações
 
-Prioridade alta em todas, porque são etapas obrigatórias do roadmap. A composição visual foi homologada em 2026-12-22; as linhas H-02 a H-12 ficam até a confirmação pedida em H-13. Critério de aceite comum: aprovação explícita do proprietário, item a item, pelo ciclo de `HOMOLOGACAO_VISUAL_FINAL.md`; só ele decide. Nenhuma tem defeito conhecido.
+**HV.01 a HV.15 encerradas pelo proprietário em 2026-12-22 (HV.H)**, com a composição atual, inclusive A1, A5, A7, A9 e A13; com isso saem as linhas H-01 a H-14. O encerramento não declara testado o que foi dispensado: ver "Validações da 10.6". Critério de aceite da que resta: aprovação explícita do proprietário.
 
 | Id | O que homologar | Evidência e impacto | Etapa | Depende de |
 |---|---|---|---|---|
-| H-01 | Aceite técnico da validação integrada (A5, A6, A10 e A11) | **Dado em 2026-12-22** (`DECISIONS.md`): aceite técnico, sem homologação visual nem validação manual ou em aparelhos | 10.5I.H | Nenhuma |
-| H-02 | Identidade, logotipo e cores | Composição geral aprovada em 2026-12-21; falta o detalhe | HV.01 | 10.6 |
-| H-03 | Tipografia e espaçamento: A5, A13 com a decisão dos 40 px, medidas das seções, listas dos cases em `bodyCompact` | Revalidado na 10.5I.4; as capturas usam Inter, e as quebras mudam | HV.02 | 10.6 |
-| H-04 | Header: A9 (lista visível sem JavaScript), texto a 200%, menu com rolagem interna, header pronto na primeira pintura | Testado; muda a primeira impressão no celular | HV.03 | 10.6 |
-| H-05 | Animações (A7): entrada do hero, fluxo do pipeline, pausa, grade ao cursor, transições entre seções, linha do tempo e cases; A1 | Validado por medição na 10.5H; só se avalia em movimento | HV.04, HV.08 e HV.13 | 10.6.H |
-| H-06 | Sobre e Experiência, com o texto do destaque de saúde e os links dos cases | Textos aprovados; quebras não | HV.05 | 10.6 |
-| H-07 | Cases: A2, A3, A4, A6, composição, larguras das figuras, fundo do botão de ampliar, dica nas telas ampliadas | Testado; é a parte mais longa da página | HV.06, HV.12 e HV.13 | L-03 e L-04 |
-| H-08 | Competências, Contato e rodapé: ícones genéricos, triângulo, faixa, filete, nota | Medido nas capturas; ícones diferem delas por decisão | HV.07 | 10.6 |
-| H-09 | Tema claro e escuro, com A1 e `zoomBg` | Contraste medido; aparência não aprovada | HV.08 | 10.6 |
-| H-10 | PT e EN: quebras de linha com a Hanken Grotesk | EN sem captura de desktop em parte das seções | HV.09 | 10.6 |
-| H-11 | Desktop, tablet e celular, com o alinhamento das colunas de 901 a 1050 px (rótulo até 30 px mais largo na Experiência) | Sem transbordar em 22 larguras; composição não aprovada | HV.10, HV.11 e HV.12 | L-02, L-03, L-04 e V-04 |
-| H-12 | Interações e acessibilidade: foco, menu, troca de idioma na leitura, movimento reduzido, nitidez dos ícones a 14 px | Testado com axe, teclado e medição de contraste | HV.13 | V-02 e V-03 |
-| H-13 | Revisão integrada e homologação final | **Composição visual definitiva aprovada em 2026-12-22** (`DECISIONS.md`). Falta só confirmar se ela encerra H-02 a H-12 como estão, com L-02, L-03, L-04 e os refinamentos E | HV.14 e HV.15 | Confirmação do proprietário |
-| H-14 | Aceite da 10.6 simplificada | Parecer em `ROTEIRO_10_6.md`; aparelhos físicos dispensados | 10.6.H | **Dado em 2026-12-22**, com as limitações reportadas |
-| H-15 | Publicação e, depois dela, o site publicado | Confirmam no endereço real o que foi aprovado aqui | 10.7.H e 10.9.H | H-13 e P-01 a P-06 |
+| H-15 | Publicação e, depois dela, o site publicado | Confirmam no endereço real o que foi aprovado aqui | 10.7.H e 10.9.H | ED.H e P-01 a P-08 |
 
 ## Refinamentos estéticos
 
-Prioridade baixa em todos; dependem da 10.6 e da decisão do proprietário na etapa indicada. Critério de aceite: manter como está, ou mudar com token e documentação em dia. O impacto é só de aparência; a comparação completa está em `HOMOLOGACAO_VISUAL_FINAL.md`.
+**Aceitos como estão na HV.H (2026-12-22): nenhum será alterado.** A tabela fica como registro das diferenças conhecidas; a comparação completa está em `HOMOLOGACAO_VISUAL_FINAL.md`.
 
 | Id | Descrição | Evidência | Etapa |
 |---|---|---|---|

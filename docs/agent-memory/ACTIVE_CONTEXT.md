@@ -30,6 +30,7 @@ Estado atual de trabalho.
 
 ## Bloqueios e pendências
 
+- **Plano e checklist até a 10.9.H: `docs/PLANO_PUBLICACAO.md`** (aprovado em 2026-12-22, com as decisões de licença, endereço, deploy, vulnerabilidades e auditoria do histórico; a 10.7 não começou).
 - **Lista única, com natureza, prioridade, etapa e critério de aceite: `docs/PENDENCIAS.md`.** Os itens abaixo são contexto; em divergência, vale a lista.
 - Pages com fonte Actions e sem publicação; workflow de deploy só na 10.7. Licença do código: sem licença por enquanto.
 - Homologações transferidas da 10.5B.H (não homologadas): A1 (HV.04 e HV.08), A9 (HV.03 e HV.13), A13 com a decisão definitiva dos 40px (HV.02), conferência do A5 (HV.02 e HV.09); A7 na HV.04, na HV.08 e na HV.13 (transferido da 10.5H.H em 2026-12-21). Lista de refinamentos estéticos a avaliar em `docs/HOMOLOGACAO_VISUAL_FINAL.md` ("Pendências trazidas da 10.5B"); não iniciar refinamentos estéticos antes da HV.
@@ -42,4 +43,4 @@ Estado atual de trabalho.
 - Pendências da 10.5D (transferidas da 10.5D.H) para a HV, a 10.5I.H e o A7: `docs/HOMOLOGACAO_VISUAL_FINAL.md` ("Pendências trazidas da 10.5D").
 - Pendências da 10.5C para a HV e o A7: `docs/HOMOLOGACAO_VISUAL_FINAL.md` ("Pendências trazidas da 10.5C").
 - Contratos internos para as próximas seções: usar `Section.astro` (já inclui o `FocusFrame`) e `data-reveal` para a revelação; contratos da 10.5B: toda seção com `tabindex="-1"` inclui `<FocusFrame />` como último filho; textos só aprovados em `src/i18n/<idioma>/<seção>.json` com paridade; `--header-cover` para a área coberta pelo header.
-- Homologações humanas futuras: 10.5I.H, 10.6.H, HV.01 a HV.15 (antes do deploy da 10.7), 10.7.H, 10.9.H.
+- Homologações humanas futuras: ED.H, 10.7.H, 10.9.H. **HV.01 a HV.15 encerradas em 2026-12-22 (HV.H)**, com a composição atual: superam toda menção acima a item "não homologado" ou pendente na HV. As dispensas da 10.6 continuam não testadas.

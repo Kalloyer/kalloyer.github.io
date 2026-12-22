@@ -123,6 +123,7 @@ Limitações verificadas: TypeScript 7 ainda não é aceito pelo `@astrojs/check
 - Detalhes em [`docs/DESIGN.md`](docs/DESIGN.md).
 - Validação local da 10.6 e dispensas em [`docs/ROTEIRO_10_6.md`](docs/ROTEIRO_10_6.md); percurso da homologação visual em [`docs/ROTEIRO_HV.md`](docs/ROTEIRO_HV.md).
 - Pendências até a publicação em [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md); segurança de conteúdo e metadados da 10.7 em [`docs/SEGURANCA_E_PUBLICACAO.md`](docs/SEGURANCA_E_PUBLICACAO.md).
+- Plano e checklist das etapas restantes em [`docs/PLANO_PUBLICACAO.md`](docs/PLANO_PUBLICACAO.md).
 
 ## Conteúdo e privacidade
 
