@@ -59,6 +59,8 @@ const patch = (root, file, from, to) => {
 test('a verificação falha quando espaçamento, tipografia ou DESIGN.md divergem', () => {
   assert.ok(mutated((r) => patch(r, 'src/styles/global.css', '--space-case-gap: 28px;', '--space-case-gap: 24px;')).css.length > 0);
   assert.ok(mutated((r) => patch(r, 'src/styles/global.css', '--text-h2-ls: -0.03em;', '--text-h2-ls: -0.02em;')).css.length > 0);
+  assert.ok(mutated((r) => patch(r, 'src/styles/global.css', 'size-adjust: 94.65%;', 'size-adjust: 95%;')).css.length > 0);
+  assert.ok(mutated((r) => patch(r, 'src/styles/global.css', "'Hanken Grotesk Reserva', system-ui", 'system-ui')).css.length > 0);
   assert.ok(mutated((r) => patch(r, 'docs/DESIGN.md', '| 0,95 | -0,04em | 700 |', '| 1,00 | -0,04em | 700 |')).typo.length > 0);
 });
 

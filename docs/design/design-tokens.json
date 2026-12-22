@@ -286,6 +286,7 @@
         "$value": [
           "Hanken Grotesk Variable",
           "Hanken Grotesk",
+          "Hanken Grotesk Reserva",
           "system-ui",
           "sans-serif"
         ]
@@ -294,6 +295,7 @@
         "$type": "fontFamily",
         "$value": [
           "JetBrains Mono",
+          "JetBrains Mono Reserva",
           "ui-monospace",
           "monospace"
         ],
@@ -301,6 +303,59 @@
       },
       "$description": "Hanken Grotesk não estava instalada no protótipo; as capturas homologadas usam Inter como substituta. Revalidar com a fonte real (implementationAdjustments, A5).",
       "$status": "homologado"
+    },
+    "fallback": {
+      "$description": "Fontes de reserva (10.5I.5): @font-face só com local(), ativas enquanto as definitivas carregam. size-adjust = largura do texto do site na Hanken dividida pela da Arial (a Liberation Sans tem as mesmas larguras), nos pesos 400 e 700. Roboto entra como opção no Android, sem medição própria (10.6). Mono: fontes com avanço de 0,6em, como a JetBrains Mono, sem ajuste.",
+      "sans": {
+        "family": "Hanken Grotesk Reserva",
+        "faces": [
+          {
+            "weight": "100 550",
+            "sizeAdjust": "100.05%",
+            "local": [
+              "Arial",
+              "ArialMT",
+              "Liberation Sans",
+              "LiberationSans",
+              "Roboto",
+              "Roboto-Regular"
+            ]
+          },
+          {
+            "weight": "551 900",
+            "sizeAdjust": "94.65%",
+            "local": [
+              "Arial Bold",
+              "Arial-BoldMT",
+              "Liberation Sans Bold",
+              "LiberationSans-Bold",
+              "Roboto Bold",
+              "Roboto-Bold"
+            ]
+          }
+        ]
+      },
+      "mono": {
+        "family": "JetBrains Mono Reserva",
+        "faces": [
+          {
+            "weight": "100 900",
+            "sizeAdjust": "100%",
+            "local": [
+              "Menlo",
+              "Menlo-Regular",
+              "DejaVu Sans Mono",
+              "DejaVuSansMono",
+              "Liberation Mono",
+              "LiberationMono",
+              "Courier New",
+              "CourierNewPSMT",
+              "Droid Sans Mono"
+            ]
+          }
+        ]
+      },
+      "$status": "implementado-aguardando-homologacao"
     },
     "weight": {
       "regular": {

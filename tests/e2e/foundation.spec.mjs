@@ -105,7 +105,8 @@ test('as três faces auto-hospedadas carregam de /fonts/ e nenhuma requisição 
       '400 16px "JetBrains Mono"', '500 16px "JetBrains Mono"',
     ];
     for (const p of probes) await document.fonts.load(p, 'Ação');
-    return [...document.fonts].map((f) => `${f.family}|${f.weight}|${f.status}`);
+    // As faces de reserva (10.5I.5) só usam fontes do aparelho: ver loading.spec.mjs.
+    return [...document.fonts].filter((f) => !f.family.includes('Reserva')).map((f) => `${f.family}|${f.weight}|${f.status}`);
   });
   expect(status.filter((s) => !s.endsWith('|loaded'))).toEqual([]);
   expect(status.length).toBe(3);

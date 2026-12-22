@@ -2,6 +2,8 @@
 
 Etapa do roadmap do proprietário, incluída em 2026-12-20. Acontece depois da implementação completa do site e antes do deploy da 10.7. Vem depois da 10.6 (dispositivos físicos), por decisão do proprietário de 2026-12-21. Em 2026-12-21 o proprietário aprovou visualmente a identidade geral e a composição do portfólio completo, incluindo o currículo; essa aprovação não substitui as subetapas abaixo. Não substitui as homologações intermediárias (10.5I.H, 10.6.H, 10.7.H e 10.9.H; a 10.5B.H e a 10.5D.H foram encerradas por transferência em 2026-12-20, e a 10.5H.H, em 2026-12-21), que continuam valendo. A 10.5I.H é só o aceite técnico da validação integrada: seus critérios visuais foram transferidos para as subetapas abaixo em 2026-12-21. Só o proprietário homologa, e testes automatizados não substituem a avaliação visual.
 
+Lista única de pendências, com natureza, prioridade, etapa e critério de aceite: [`PENDENCIAS.md`](PENDENCIAS.md). As tabelas abaixo trazem o detalhe de cada item visual.
+
 ## Subetapas
 
 | Id | Escopo |
@@ -153,7 +155,7 @@ Contato e rodapé implementados em 2026-12-21, sem homologação visual. Valores
 | Quebras de linha da frase e da nota com a Hanken Grotesk; em EN não há captura de desktop | Implementado, não homologado | HV.02 e HV.09 (visual transferido da 10.5I.H) |
 | Revelação da frase e dos botões ao rolar | Implementado, não homologado | HV.13 (transferido da 10.5H.H) |
 
-Limitação de navegação transferida para a HV.12 por decisão do proprietário (2026-12-21): na carga direta de `#contact` a 390 px, a troca da fonte de reserva pela definitiva encolhe a página depois do alinhamento e, com a ancoragem de rolagem do Chrome, ela às vezes para 87 px antes do fim. `overflow-anchor: none` na página inteira eliminou o efeito nas medições, mas foi recusado; a HV.12 busca uma solução localizada e sem regressões. O título fica à vista e Contato fica ativo.
+Limitação de navegação transferida para a HV.12 por decisão do proprietário (2026-12-21): na carga direta de `#contact` a 390 px, a troca da fonte de reserva pela definitiva encolhe a página depois do alinhamento e, com a ancoragem de rolagem do Chrome, ela às vezes para 87 px antes do fim. `overflow-anchor: none` na página inteira eliminou o efeito nas medições, mas foi recusado; a HV.12 busca uma solução localizada e sem regressões. O título fica à vista e Contato fica ativo. **Resolvida na 10.5I.5:** com a fonte de reserva ajustada, a página não encolhe mais; no Chrome, a 390 px, parou antes do fim em 3 de 40 cargas antes e em nenhuma de 40 depois. Falta conferir em celular real (V-01 em `PENDENCIAS.md`).
 
 **Trazido da 10.5I.2 (2026-12-21), para a HV.06 e a HV.13:** anel de foco agora inteiro nos controles dos cases (antes cortado dos lados); quadro tracejado da seção aberta pelo menu com o teclado; pequena rolagem extra depois do Tab quando o controle ficaria cortado; o menu recolhido fecha quando o foco sai do header (teclado, leitor de tela ou clique em conteúdo que recebe foco; 10.5I.2.R1); molduras de diagrama nomeadas com o título do case; no resumo do case ("Ver detalhes"), o anel interno encosta na primeira letra (já era assim). Avaliação manual de leitor de tela, contraste forçado do sistema e zoom real do navegador: execução na 10.6, registro e homologação na HV.13. Verificado de forma automatizada, não homologado.
 

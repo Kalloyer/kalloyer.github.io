@@ -7,8 +7,8 @@
 //
 // Aprimoramento progressivo (decisão de 2026-12-20, 10.5B.1.R1): data-js só anuncia que
 // há script; os controles e o menu dependem de data-header-ready, que o header marca ao
-// concluir a inicialização. Módulos rodam antes do DOMContentLoaded: se nesse momento o
-// header não estiver pronto (falha ao carregar ou ao iniciar), data-js sai e a página
+// concluir a inicialização, logo depois do </header> (10.5I.5). Se no DOMContentLoaded o
+// header não estiver pronto (falha ao iniciar), data-js sai e a página
 // volta ao layout sem JavaScript (A9), com os rótulos e o título no idioma ativo (aplicados
 // já durante a análise do HTML; ver applyEn).
 ---
@@ -39,7 +39,7 @@
     root.setAttribute('lang', lang === 'en' ? 'en-US' : 'pt-BR');
     // Rótulos e título em EN (10.5B.4.R1): aplicados à medida que o header é analisado, sem
     // esperar o DOMContentLoaded, que não dispara se o HTML for interrompido. Com o header
-    // pronto, o módulo dele reaplica os mesmos valores; em PT o HTML já vem certo.
+    // pronto, o script dele reaplica os mesmos valores; em PT o HTML já vem certo.
     var applyEn = function () {
       // Se o idioma já foi trocado (header pronto antes do DOMContentLoaded), não reaplica EN.
       if (root.getAttribute('data-lang') !== 'en') return;

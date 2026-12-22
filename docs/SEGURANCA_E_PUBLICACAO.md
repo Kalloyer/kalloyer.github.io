@@ -1,0 +1,84 @@
+# Segurança de conteúdo e metadados de publicação
+
+Estratégia definida na 10.5I.5 (2026-12-22), a implementar na **10.7**. Nada deste documento está aplicado no site. Pendências correspondentes: P-01 a P-05 em [`PENDENCIAS.md`](PENDENCIAS.md).
+
+## 1. O que o build tem hoje
+
+| Item | Situação | Efeito na política |
+|---|---|---|
+| Scripts embutidos | 2: o do `<head>` (`HeadPreferences.astro`) e o do header (`src/scripts/header.ts`, logo depois do `</header>`) | Um hash para cada |
+| Scripts externos | 1 arquivo próprio em `/_astro/` | `'self'` |
+| Folhas de estilo | 1 arquivo próprio em `/_astro/`; nenhum `<style>` embutido | `'self'` |
+| Atributos `style` | 5, no hero (`--in: 4` a `8`) | Proibidos por `style-src 'self'` (seção 4) |
+| Atributos `on*`, `data:`, recursos externos | Nenhum | Nenhuma exceção |
+| Fontes, imagens | Todas em `/fonts/` e `/images/` | `'self'`; as fontes de reserva são do aparelho e não passam pela política |
+
+## 2. Política proposta
+
+```
+default-src 'none'; script-src 'self' 'sha256-<head>' 'sha256-<header>'; style-src 'self';
+img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'
+```
+
+Sem `'unsafe-inline'`, `'unsafe-hashes'` nem `'unsafe-eval'`. Entra como `<meta http-equiv="Content-Security-Policy">` logo depois do `<meta charset>` e antes de qualquer script: uma política por `<meta>` só vale para o que vem depois dela.
+
+**Hashes gerados e verificados pelo build:**
+1. Depois do build, ler cada HTML final de `dist/` e calcular o SHA-256 em base64 do conteúdo exato de cada `<script>` sem `src`. Não calcular a partir do código-fonte: o build pode mudar um espaço, e um byte diferente invalida o hash.
+2. Escrever o `<meta>` com esses hashes.
+3. Numa etapa separada, reler o `dist/` e falhar o build se: faltar o `<meta>`, ele não vier antes do primeiro script, houver script embutido sem hash, hash sem script, atributo `style` ou `on*`, `<style>` embutido, `data:` ou recurso de outra origem.
+
+O texto do script do header é determinístico (`src/scripts/lib/inline-script.js`, com teste).
+
+**Decisão para a 10.7, gerador:** (a) integração própria pequena, no fim do build; (b) `security.csp` do Astro, que calcula os hashes dos scripts e estilos que ele processa. Os dois scripts embutidos daqui são `is:inline`, que o Astro não processa: em (b), os hashes deles teriam de ser informados à parte. **Recomendação: (a)**, com um só cálculo sobre o arquivo final e sem dependência nova. A verificação do passo 3 vale para as duas.
+
+## 3. Limitações
+
+- **GitHub Pages não permite definir cabeçalhos HTTP.** A política só pode ir em `<meta>`.
+- **Por `<meta>` não funcionam** `frame-ancestors`, `report-uri`, `report-to`, `sandbox` nem o modo só de relatório. O site não consegue impedir por CSP que outra página o mostre num quadro. O risco é baixo: não há login, formulário nem ação sensível. Também não há aviso de violação em produção; por isso a verificação é toda antes de publicar.
+- Também dependem de cabeçalho e ficam de fora: `X-Content-Type-Options`, `Permissions-Policy` e o HSTS próprio. `Referrer-Policy` pode ir em `<meta name="referrer">`.
+- Cabeçalhos próprios exigiriam outra hospedagem ou um intermediário (CDN) na frente do Pages: decisão do proprietário, não necessária para publicar.
+- **Falha de hash:** se o do `<head>` estiver errado, `data-js` não é aplicado e o site fica no layout sem JavaScript, com os links e sem PT/EN, tema e menu. O site continua legível, mas perde funções sem nenhum aviso. Daí o passo 3 obrigatório.
+- Extensões do navegador podem gerar violações que não são do site.
+
+## 4. Os cinco atributos `style`
+
+Em `Hero.astro`, `style="--in: 4"` a `"--in: 8"` definem a ordem de entrada dos textos do hero, usada em `calc(420ms + var(--in) * 50ms)`. Com `style-src 'self'`, o navegador os ignora, e os cinco textos entram sem o atraso escalonado.
+
+**Substituição (10.7, junto da política):** cinco regras na folha de estilo do componente, por um atributo `data-in="4"` a `"8"` ou por classe, com o mesmo valor de `--in`. Nenhum tempo muda. A alternativa `'unsafe-hashes'` também funcionou, mas abre uma exceção sem necessidade.
+
+**Testes:** nenhum atributo `style` no HTML do build; atraso computado de 0,62, 0,67, 0,72, 0,77 e 0,82 s em cada texto; entrada do hero, movimento reduzido e página sem JavaScript iguais.
+
+Estilos definidos por script (`el.style`) não são bloqueados pela política e não mudam.
+
+## 5. Prova já feita e testes da aplicação
+
+Protótipo em memória sobre o build da 10.5I.5, em Chrome, Firefox e WebKit automatizados:
+
+| Variante | Violações | Resultado |
+|---|---|---|
+| Hashes e `style-src 'self'`, com os atributos | 1 (`style-src-attr`) | Funciona, sem o atraso dos textos do hero |
+| O mesmo, com `'unsafe-hashes'` | 0 | Tudo funciona |
+| **Hashes e atributos trocados por regras de CSS** | **0** | **Tudo funciona, sem exceção na política** |
+| Hash errado no `<head>` | 1 (`script-src-elem`) | Layout sem JavaScript, com os links |
+
+Conferido em cada variante funcional: idioma, tema, cases, ampliação, imagens e fontes.
+
+Testes a acrescentar na 10.7:
+1. Unitário: o verificador do passo 3 acusa cada violação listada, por mutação.
+2. Navegador: zero evento `securitypolicyviolation` na carga, na troca de idioma e tema, no menu, nos cases, na ampliação, na grade e no pipeline, nos dois idiomas e temas.
+3. Navegador: script embutido estranho e recurso externo inseridos na página são bloqueados.
+4. Falha: hash errado do `<head>` e, em separado, do header mantém os links acessíveis.
+5. Suítes completas com a política ligada, e conferência no Safari real.
+6. Depois da publicação: a página servida tem o mesmo `<meta>` do build.
+
+## 6. Metadados reservados para a 10.7
+
+| Item | Hoje | A fazer | Decisão |
+|---|---|---|---|
+| `noindex` | Presente, **preservado** | Retirar só na publicação autorizada | Autorização |
+| Canonical | Ausente | Um só endereço, sem `?lang`, porque PT e EN são a mesma página | Endereço definitivo |
+| `robots.txt` | Ausente | Permitir tudo e apontar o `sitemap` | Nenhuma |
+| `sitemap` | Ausente | Uma URL; arquivo estático basta, sem dependência | Nenhuma |
+| Página 404 | Ausente; vale a do GitHub | `404.html` própria, com caminho de volta, os dois idiomas e a mesma política | Textos PT e EN aprovados |
+
+CI, deploy, licença e as demais decisões de publicação continuam em aberto.

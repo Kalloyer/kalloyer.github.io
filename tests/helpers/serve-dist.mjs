@@ -31,7 +31,9 @@ createServer(async (req, res) => {
     const file = join(root, path);
     if (!file.startsWith(root + '/')) throw Object.assign(new Error('fora de dist'), { code: 'ENOENT' });
     const body = await readFile(file);
-    res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });
+    // Arquivos do site em cache, como no GitHub Pages; o HTML é sempre pedido de novo.
+    const cache = /^\/(_astro|fonts)\//.test(url.pathname) ? { 'cache-control': 'max-age=600' } : {};
+    res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream', ...cache });
     res.end(body);
   } catch {
     res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });

@@ -32,6 +32,33 @@
   font-display: swap;
 }
 
+/*
+ * Fontes de reserva com a mesma largura média das definitivas (10.5I.5): enquanto a Hanken e a
+ * JetBrains carregam, o texto já ocupa o espaço final e a página não salta. Só fontes instaladas
+ * no aparelho (local), nada é baixado; sem nenhuma delas, vale o resto da pilha. Fatores e
+ * medições em design-tokens.json (font.fallback).
+ */
+@font-face {
+  font-family: 'Hanken Grotesk Reserva';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'), local('Roboto'), local('Roboto-Regular');
+  font-weight: 100 550;
+  size-adjust: 100.05%;
+}
+
+@font-face {
+  font-family: 'Hanken Grotesk Reserva';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 551 900;
+  size-adjust: 94.65%;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Reserva';
+  src: local('Menlo'), local('Menlo-Regular'), local('DejaVu Sans Mono'), local('DejaVuSansMono'), local('Liberation Mono'), local('LiberationMono'), local('Courier New'), local('CourierNewPSMT'), local('Droid Sans Mono');
+  font-weight: 100 900;
+  size-adjust: 100%;
+}
+
 :root {
   --c-background: #0B0F14;
   --c-surface: #12181F;
@@ -254,8 +281,8 @@
 }
 
 @theme inline {
-  --font-sans: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Hanken Grotesk Variable', 'Hanken Grotesk', 'Hanken Grotesk Reserva', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Reserva', ui-monospace, monospace;
   --color-background: var(--c-background);
   --color-surface: var(--c-surface);
   --color-surface-alt: var(--c-surfaceAlt);
@@ -272,6 +299,30 @@
 }
 
 @layer base {
+  /*
+   * Só no Firefox: enquanto a primeira família da pilha carrega, ele não ativa outra @font-face
+   * ainda sem uso e pula a reserva. Três caracteres invisíveis, fora do fluxo e da árvore de
+   * acessibilidade, usam as reservas diretamente e as deixam prontas antes da primeira pintura.
+   */
+  @supports (-moz-appearance: none) {
+    html::before,
+    body::before,
+    body::after {
+      content: 'a';
+      position: absolute;
+      /* No topo: depois do rodapé, a caixa aumentaria a área de rolagem. */
+      top: 0;
+      left: 0;
+      visibility: hidden;
+      font: 400 1rem 'Hanken Grotesk Reserva';
+    }
+    body::after {
+      font-weight: 700;
+    }
+    html::before {
+      font-family: 'JetBrains Mono Reserva';
+    }
+  }
   html {
     background: var(--c-background);
     color: var(--c-text);

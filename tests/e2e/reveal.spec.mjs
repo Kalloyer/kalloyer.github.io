@@ -135,6 +135,8 @@ test('script que chega depois dos 4s: o conteúdo que o reforço mostrou não vo
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/', { waitUntil: 'commit' });
   const hidden = () => page.locator('[data-reveal=""]').evaluateAll((els) => els.filter((e) => getComputedStyle(e).opacity !== '1').length);
+  // Primeiro a página inteira (rodapé lido): sem blocos, a conta também daria zero.
+  await page.waitForSelector('footer', { state: 'attached' });
   await expect.poll(hidden, { timeout: 6000 }).toBe(0);
   expect(await page.evaluate(() => document.documentElement.hasAttribute('data-reveal-ready'))).toBe(false);
   release();

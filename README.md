@@ -84,6 +84,7 @@ Cobertura atual (fundação, 10.5B, 10.5C, 10.5D, 10.5E, 10.5F e 10.5G):
 - 10.5G: texto a 200% com a fonte do navegador em 32 px, em 12 larguras, nos dois idiomas e sem JavaScript (`text-resize` em `tests/e2e/`), e metadados do `head` (`technical-page`);
 - 10.5I.2: acessibilidade (`accessibility` em `tests/e2e/`): axe com as regras WCAG A e AA em dois temas, dois idiomas e três larguras, com menu, pausa, cases e imagens ampliadas; contraste medido nos pixels (`tests/helpers/contrast.mjs`: textos, ícones de controles, hover, pressionado, anel de foco, header sobre o conteúdo e hero com o cursor); Tab e Shift+Tab com o controle inteiro à vista (A10), também com texto a 200%;
 - 10.5I.3: idioma e estados (`language` em `tests/e2e/` e `reading` em `tests/unit/`): posição de leitura na troca de idioma em cinco larguras, com cases, telas ampliadas e texto a 200%; `?lang` e histórico; ancoragem suspensa só na navegação pelo menu; estados preservados na troca de idioma e tema;
+- 10.5I.5: carregamento (`loading` em `tests/e2e/` e `inline-script` em `tests/unit/`): fontes de reserva iguais ao JSON e só do aparelho, seções paradas na troca das fontes, header pronto e com a mesma altura desde a primeira pintura, também com texto a 200%, CLS abaixo de 0,1 no Chrome com rede e CPU limitadas; HTML interrompido antes e depois do script do header (`integration`);
 - 10.5I.4: regras tipográficas das listas e fundo do botão de ampliar, lidos dos tokens, nos dois temas (`work` em `tests/e2e/`).
 - navegador: carga 200, só requisições locais (hosts externos abortados e contados), sem falhas, 4xx ou erros de console, fontes locais, ícones Lucide, tokens e contraste nos dois temas, sete larguras do `DESIGN.md` sem rolagem horizontal, `prefers-reduced-motion` (a página técnica não tem animações; o teste confirma que nenhuma roda).
 
@@ -118,6 +119,7 @@ Limitações verificadas: TypeScript 7 ainda não é aceito pelo `@astrojs/check
 - Idioma: `?lang=pt` e `?lang=en`; o parâmetro válido prevalece sobre a preferência salva e não a altera; só os controles PT e EN gravam a preferência.
 - Ícones: Lucide (`@lucide/astro`, importação por ícone) para a interface, também para as etiquetas de tecnologia (ícones genéricos, desde a 10.5E.R1); nenhum logotipo de marca é versionado; SVGs locais e monocromáticos.
 - Detalhes em [`docs/DESIGN.md`](docs/DESIGN.md).
+- Pendências até a publicação em [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md); segurança de conteúdo e metadados da 10.7 em [`docs/SEGURANCA_E_PUBLICACAO.md`](docs/SEGURANCA_E_PUBLICACAO.md).
 
 ## Conteúdo e privacidade
 

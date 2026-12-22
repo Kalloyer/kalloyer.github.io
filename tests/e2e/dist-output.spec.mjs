@@ -16,7 +16,7 @@ test('só há JavaScript próprio: crítico e header embutidos, aplicação em u
   page.on('request', (r) => { if (r.resourceType() === 'script') requested.push(r.url()); });
   await page.goto('/');
   const scripts = await page.locator('script').evaluateAll((els) => els.map((s) => ({ src: s.getAttribute('src'), type: s.type, head: !!s.closest('head'), critical: s.textContent.includes('kr-theme') && s.textContent.includes('data-js') })));
-  // O script bloqueante do <head> (tema, idioma, marcador de JS), o módulo do header e, desde a
+  // O script bloqueante do <head> (tema, idioma, marcador de JS), o script do header (10.5I.5, também embutido) e, desde a
   // 10.5H.2 (decisão do proprietário), o da aplicação em arquivo próprio gerado pelo Astro.
   expect(scripts.length).toBe(3);
   const inline = scripts.filter((s) => s.src === null);

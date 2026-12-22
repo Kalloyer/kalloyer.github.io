@@ -136,11 +136,12 @@ Ambas são **OFL-1.1**: a API do GitHub confirma `OFL-1.1` nos repositórios `ma
 
 No protótipo homologado, Hanken Grotesk não estava instalada e as capturas usam Inter como substituta; JetBrains Mono estava instalada. As quebras de linha e as larguras podem mudar com a fonte real, por isso todas as resoluções devem ser revalidadas na implementação (A5).
 
-Auto-hospedagem (adotada na 10.4B, sem CDN): `public/fonts/hanken-grotesk/HankenGrotesk-Variable.woff2` (WOFF2 variável, eixo `wght`) e `public/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2` e `JetBrainsMono-Medium.woff2`, copiados sem alteração dos repositórios oficiais (origem, versões e SHA-256 em `THIRD_PARTY_NOTICES.md`). O JetBrains Mono oficial não distribui WOFF2 variável, por isso usa os pesos estáticos 400 e 500 (os únicos que os tokens usam em mono). As fontes não foram subconjuntadas. Nos arquivos de `public/fonts/` ficam o texto da OFL e o aviso de copyright. Carregamento medido na 10.5I.4 (`DECISIONS.md`): `size-adjust` da fonte de reserva e preload seguem como proposta, sem implementação, para a 10.5I.5; a homologação visual fica para a HV.
+Auto-hospedagem (adotada na 10.4B, sem CDN): `public/fonts/hanken-grotesk/HankenGrotesk-Variable.woff2` (WOFF2 variável, eixo `wght`) e `public/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2` e `JetBrainsMono-Medium.woff2`, copiados sem alteração dos repositórios oficiais (origem, versões e SHA-256 em `THIRD_PARTY_NOTICES.md`). O JetBrains Mono oficial não distribui WOFF2 variável, por isso usa os pesos estáticos 400 e 500 (os únicos que os tokens usam em mono). As fontes não foram subconjuntadas. Nos arquivos de `public/fonts/` ficam o texto da OFL e o aviso de copyright. A homologação visual fica para a HV.
 
-- `font-display: swap` (configurado). Subconjunto latino e preload só da fonte de texto regular e do peso do título: a avaliar na 10.5.
+- `font-display: swap` (configurado). Sem preload: medido na 10.5I.4, sozinho não reduz o deslocamento. Fontes não subconjuntadas.
 - O JetBrains Mono é o estático Regular e Medium (o JSON lista `JetBrains Mono` sem o sufixo Variable).
-- Fallbacks: `system-ui, sans-serif` e `ui-monospace, monospace`, com `size-adjust` para reduzir o salto de layout (a prototipar).
+- **Fontes de reserva ajustadas (10.5I.5; valores em `font.fallback`):** enquanto as definitivas carregam, `Hanken Grotesk Reserva` usa uma fonte do aparelho (Arial, Liberation Sans ou Roboto, só por `local()`) com `size-adjust` de 100,05% no texto e 94,65% do peso 551 em diante, a largura média da Hanken. `JetBrains Mono Reserva` usa uma mono de 0,6em (Menlo, DejaVu Sans Mono, Liberation Mono ou Courier New), sem ajuste. Nada é baixado, e a aparência com as fontes definitivas não muda. Depois delas, `system-ui, sans-serif` e `ui-monospace, monospace`.
+- No Firefox, três caracteres invisíveis (`::before` do `html` e do `body`, `::after` do `body`) ativam as reservas: ele não usa uma `@font-face` ainda sem uso enquanto a primeira da pilha carrega.
 
 ### 3.2 Hierarquia responsiva (definitivo, usada no protótipo; valores em `font.size`)
 
@@ -225,7 +226,7 @@ Os pontos de quebra seguem o conteúdo, não aparelhos. Valores em `max-width`; 
 
 **Resoluções de homologação (as sete)**: 320x720, 390x844, 430x932, 768x1024, 1024x768, 1440x900 e 1920x1080, nos dois temas e nos dois idiomas. Em todas: sem rolagem horizontal da página, inclusive com os quatro cases abertos.
 
-**Header e menu**: logo, âncoras, PT/EN e tema; abaixo de 860 px as âncoras vão para o painel e o botão de menu entra na faixa de ferramentas. O painel recolhido só existe com o header pronto: enquanto a inicialização está pendente ou se o HTML for interrompido, vale o layout sem JavaScript, com os links visíveis (10.5B.4). O painel abre com o foco no primeiro link, fecha ao navegar (o foco vai à seção de destino ou, sem ela, ao botão), com Esc (o foco volta ao botão), ao passar de 860 px e quando o foco vai para fora do header (teclado, leitor de tela ou clique em conteúdo que recebe foco), sem movê-lo (10.5I.2.R1); `aria-expanded` e `aria-controls`; sem modal e sem bloqueio de rolagem. A 320 px logo, idioma, tema e menu cabem em 44 px cada.
+**Header e menu**: logo, âncoras, PT/EN e tema; abaixo de 860 px as âncoras vão para o painel e o botão de menu entra na faixa de ferramentas. O script do header roda embutido logo depois do `</header>` (10.5I.5): o header já está pronto na primeira pintura e não muda de altura, e o menu funciona mesmo que o HTML pare adiante. O painel recolhido só existe com o header pronto: se o HTML parar antes desse script, ou se ele falhar, vale o layout sem JavaScript, com os links visíveis (10.5B.4). O painel abre com o foco no primeiro link, fecha ao navegar (o foco vai à seção de destino ou, sem ela, ao botão), com Esc (o foco volta ao botão), ao passar de 860 px e quando o foco vai para fora do header (teclado, leitor de tela ou clique em conteúdo que recebe foco), sem movê-lo (10.5I.2.R1); `aria-expanded` e `aria-controls`; sem modal e sem bloqueio de rolagem. A 320 px logo, idioma, tema e menu cabem em 44 px cada.
 
 **Hero**: logo, nome, posicionamento, cargo, descrição, tecnologias, botões e pipeline sempre presentes; o pipeline mobile é a versão compacta, e a decoração não ocupa mais espaço que o conteúdo.
 
@@ -233,7 +234,7 @@ Os pontos de quebra seguem o conteúdo, não aparelhos. Valores em `max-width`; 
 
 **Competências**: cinco categorias com ícone de 28 px (24 px no contêiner estreito), nome, texto e etiquetas; no contêiner estreito texto e etiquetas ocupam a largura toda. Implementado na 10.5E (`Skills.astro`): ícones Lucide aprovados pelo proprietário em 2026-12-20, equivalentes aos dos mockups (`layers-2`, `network`, `code-xml`, `box`, `sun`), traço de 1,5 px em `accent`; grade de 36, 210 px e o restante com 24 px entre as colunas; no contêiner estreito, ícone e nome numa linha (36 px e o restante, 16 px entre eles); nome da categoria a 1,125rem, peso 600 (medido, a homologar na HV.02).
 
-**Diagramas e telas no mobile**: o diagrama mantém largura mínima de 720 px dentro da moldura, com rolagem horizontal só na moldura (focável, `role="region"`); ampliado, 1100 px. Telas demonstrativas ampliadas chegam a 200% da moldura, com rolagem na moldura; cores e proporção originais. Pendente: indicar a rolagem ao usuário (A2).
+**Diagramas e telas no mobile**: o diagrama mantém largura mínima de 720 px dentro da moldura, com rolagem horizontal só na moldura (focável, `role="region"`); ampliado, 1100 px. Telas demonstrativas ampliadas chegam a 200% da moldura, com rolagem na moldura; cores e proporção originais. A rolagem é indicada por ícone e texto, só quando existe (A2).
 
 ## 6. Movimento
 

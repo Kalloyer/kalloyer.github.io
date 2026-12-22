@@ -37,14 +37,16 @@ async function open(page, { lang = 'pt', theme = 'dark' } = {}) {
 }
 
 /**
- * Servidor local que entrega o HTML do build até o começo do <main> e então para: o header
- * já foi analisado, mas os módulos do fim do documento não chegam. Com `resumeAfter`, o resto
+ * Servidor local que entrega só o começo do HTML do build e então para. Por padrão, para antes do
+ * script do header (10.5I.5): o header já foi analisado, mas não inicia. Com `after: true`, para
+ * no começo do <main>: o header já iniciou e o resto da página não chega. Com `resumeAfter`, o resto
  * chega depois desse atraso (inicialização atrasada); sem ele, a conexão fica pendurada
  * (inicialização interrompida). CSS e fontes vêm do preview de testes.
  */
-async function stallingServer({ resumeAfter } = {}) {
+async function stallingServer({ resumeAfter, after = false } = {}) {
   const html = await (await fetch(`${ORIGIN}/`)).text();
-  const cut = html.indexOf('<main');
+  const cut = html.indexOf(after ? '<main' : '</header>');
+  if (cut < 0) throw new Error('ponto de corte ausente no HTML');
   const pending = new Set();
   const timers = new Set();
   const server = http.createServer((req, res) => {
@@ -90,7 +92,7 @@ const state = (page) => page.evaluate(() => {
 });
 
 test.describe('pendência 1: navegação durante a inicialização do header', () => {
-  test('HTML interrompido depois do header (390px): links visíveis e pelo teclado, nenhum controle inoperante', async ({ page }) => {
+  test('HTML interrompido antes do script do header (390px): links visíveis e pelo teclado, nenhum controle inoperante', async ({ page }) => {
     const server = await stallingServer();
     try {
       await page.setViewportSize({ width: 390, height: 844 });
@@ -166,6 +168,96 @@ test.describe('pendência 1: navegação durante a inicialização do header', (
     await open(page);
     await page.evaluate(() => document.documentElement.removeAttribute('data-header-ready'));
     expect(await state(page)).toEqual({ js: true, ready: false, headerPosition: 'relative', links: 5, buttons: 0 });
+  });
+});
+
+/**
+ * Clique com o mouse sem esperar quadros: com o HTML parado, o WebKit não pinta nada, e o clique
+ * comum do Playwright esperaria a página voltar. O resultado é conferido em cada teste.
+ */
+const press = async (locator) => {
+  await expect(locator).toBeVisible();
+  await locator.click({ force: true });
+};
+
+test.describe('HTML interrompido depois do script do header (10.5I.5): header pronto e funcional', () => {
+  for (const lang of ['pt', 'en']) {
+    test(`390px (${lang}): menu, idioma e tema funcionam sem o resto da página`, async ({ page }) => {
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(String(e)));
+      const server = await stallingServer({ after: true });
+      try {
+        await page.setViewportSize({ width: 390, height: 844 });
+        page.goto(`${server.url}?lang=${lang}`).catch(() => {});
+        await expect(page.locator('html')).toHaveAttribute('data-header-ready', '');
+        expect(await page.locator('main').count()).toBe(0);
+        expect(await state(page)).toEqual({ js: true, ready: true, headerPosition: 'fixed', links: 0, buttons: 4 });
+        await expect(page.getByRole('navigation', { name: lang === 'en' ? 'Main navigation' : 'Navegação principal', includeHidden: true })).toHaveCount(1);
+        const toggle = page.locator('[data-menu-toggle]');
+        await toggle.focus();
+        await page.keyboard.press('Enter');
+        await expect(page.locator('.site-nav__link').first()).toBeFocused();
+        expect((await state(page)).links).toBe(5);
+        await page.keyboard.press('Escape');
+        await expect(toggle).toBeFocused();
+        expect((await state(page)).links).toBe(0);
+        // Destino que ainda não chegou: o menu fecha e o foco não se perde.
+        await press(toggle);
+        await press(page.locator('.site-nav__link').nth(2));
+        await expect(toggle).toBeFocused();
+        expect(new URL(page.url()).hash).toBe('#work');
+        const other = lang === 'en' ? 'pt' : 'en';
+        await press(page.locator(`[data-lang-option="${other}"]`));
+        await expect(page.locator('html')).toHaveAttribute('data-lang', other);
+        await press(page.locator('[data-theme-toggle]'));
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+        expect(errors).toEqual([]);
+      } finally {
+        await server.close();
+      }
+    });
+  }
+
+  test('1440px: links e controles visíveis e operáveis', async ({ page }) => {
+    const server = await stallingServer({ after: true });
+    try {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      page.goto(server.url).catch(() => {});
+      await expect(page.locator('html')).toHaveAttribute('data-header-ready', '');
+      expect(await state(page)).toEqual({ js: true, ready: true, headerPosition: 'fixed', links: 5, buttons: 3 });
+      await press(page.locator('[data-theme-toggle]'));
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    } finally {
+      await server.close();
+    }
+  });
+
+  test('idioma trocado com a página ainda chegando: ao fim do HTML, rótulos, título e seção ativa seguem a escolha', async ({ page }) => {
+    const server = await stallingServer({ after: true, resumeAfter: 1500 });
+    try {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      const done = page.goto(`${server.url}?lang=pt#experience`).catch((e) => e);
+      await expect(page.locator('html')).toHaveAttribute('data-header-ready', '');
+      await press(page.locator('[data-lang-option="en"]'));
+      expect(await page.locator('main').count()).toBe(0);
+      // Um rótulo que chega depois da troca (hoje todos ficam no header): nasce em PT.
+      await page.evaluate(() => {
+        const el = document.body.appendChild(document.createElement('i'));
+        Object.assign(el.dataset, { labelPt: 'tardio', labelEn: 'late' });
+        el.setAttribute('aria-label', 'tardio');
+      });
+      expect(await done).not.toBeInstanceOf(Error);
+      const wrong = await page.evaluate(() => [...document.querySelectorAll('[data-label-en]')]
+        .filter((el) => el.getAttribute('aria-label') !== el.dataset.labelEn).length);
+      expect(wrong).toBe(0);
+      // A escolha vale mais que o ?lang com que a página abriu, também ao recarregar (A11).
+      await expect.poll(() => new URL(page.url()).search).toBe('?lang=en');
+      await expect(page.locator('i[data-label-en]')).toHaveAttribute('aria-label', 'late');
+      await expect(page).toHaveTitle(/Data Engineering and Solutions Engineering/);
+      await expect(page.locator('.site-nav__link[aria-current="location"]')).toHaveAttribute('href', '#experience');
+    } finally {
+      await server.close();
+    }
   });
 });
 

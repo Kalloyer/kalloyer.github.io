@@ -94,6 +94,28 @@ export function checkCssAgainstTokens(root = '.') {
   for (const [name, value] of expectedVars(tokens)) {
     if (!blocks.dark.includes(`${name}: ${value};`)) errors.push(`${name}: esperado ${value}`);
   }
+  errors.push(...checkFonts(tokens, css));
+  return errors;
+}
+
+/** Pilhas de fontes e @font-face de reserva (10.5I.5) iguais ao JSON. */
+function checkFonts(tokens, css) {
+  const errors = [];
+  const faces = [...css.matchAll(/@font-face \{([^}]*)\}/g)].map((m) => m[1].replace(/\s+/g, ' ').trim());
+  const generic = /^(system-ui|sans-serif|ui-monospace|monospace)$/;
+  let expected = 0;
+  for (const key of ['sans', 'mono']) {
+    const stack = tokens.font.family[key].$value.map((f) => (generic.test(f) ? f : `'${f}'`)).join(', ');
+    if (!css.includes(`--font-${key}: ${stack};`)) errors.push(`--font-${key}: esperado ${stack}`);
+    const { family, faces: wanted } = tokens.font.fallback[key];
+    for (const { weight, sizeAdjust, local } of wanted) {
+      expected += 1;
+      const face = `font-family: '${family}'; src: ${local.map((n) => `local('${n}')`).join(', ')}; font-weight: ${weight}; size-adjust: ${sizeAdjust};`;
+      if (!faces.includes(face)) errors.push(`@font-face de reserva ausente ou diferente: ${family} ${weight}`);
+    }
+  }
+  const reserve = faces.filter((f) => f.includes('local(')).length;
+  if (reserve !== expected) errors.push(`@font-face de reserva: ${reserve} no CSS, ${expected} no JSON`);
   return errors;
 }
 

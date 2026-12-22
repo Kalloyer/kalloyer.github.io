@@ -83,6 +83,14 @@ document.addEventListener('click', (event) => {
   syncLangParam();
 });
 
+// O header funciona antes deste arquivo chegar (10.5I.5): se o idioma já foi trocado, o ?lang
+// válido difere da tela, porque ao abrir a página os dois são iguais (A11).
+const initial = new URLSearchParams(window.location.search).get('lang');
+if ((initial === 'pt' || initial === 'en') && initial !== root.dataset.lang) {
+  chosen = true;
+  syncLangParam();
+}
+
 // Voltar ou avançar para uma entrada da mesma página não recarrega: o idioma na tela continua o
 // escolhido, e o ?lang dessa entrada passa a dizer o mesmo. Depois de recarregar, um ?lang válido
 // e diferente da tela também só pode vir de uma escolha anterior (digitar outra URL abre a página

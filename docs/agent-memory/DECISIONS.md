@@ -122,7 +122,7 @@ Impacto: 10.5B.3. Os valores inferidos e as divergências seguem para a 10.5B.H 
 
 Decisão (correções funcionais autorizadas pelo proprietário na abertura da rodada):
 1. **Navegação durante a inicialização pendente ou interrompida:** até 860px, o menu recolhido passa a depender de `data-header-ready`, e não de `data-js`. Enquanto o header não está pronto (inicialização pendente, HTML interrompido ou falha), vale o layout sem JavaScript (A9), com os cinco links visíveis e pelo teclado e nenhum controle inoperante. Acima de 860px nada muda: a navegação já era visível e os controles continuam reservando espaço, invisíveis, até o header ficar pronto.
-   - Evidência: os scripts são inline e sem importações, então a janela pendente dura só a análise do HTML. Em carregamentos rápido, 4G e 3G lento nenhum quadro é pintado com o header pendente, porque ele fica pronto antes da primeira pintura. A troca de layout não aparece em uso normal. Com o HTML interrompido depois do header, antes desta rodada só o logo ficava visível.
+   - Evidência: os scripts são inline e sem importações, então a janela pendente dura só a análise do HTML. Em carregamentos rápido, 4G e 3G lento nenhum quadro é pintado com o header pendente, porque ele fica pronto antes da primeira pintura. A troca de layout não aparece em uso normal (**corrigido na 10.5I.5:** aparecia em aparelhos lentos; ver a seção da 10.5I.5). Com o HTML interrompido depois do header, antes desta rodada só o logo ficava visível.
 2. **Indicador de foco do `#home`:** o contorno de 1px tracejado (D4) é desenhado por um elemento decorativo do hero que começa na borda de baixo do header fixo (`--hero-overlap`), e não mais pela seção, cuja borda de cima ficava sob o header. A aparência é a mesma, e o anel de 2px dos controles não muda.
 3. **Espaço duplicado:** até 860px, sem o header pronto, o header fica no fluxo; o hero deixa de somar a altura do header (`--hero-overlap: 0`) e mantém os 80px (36px até 760px) abaixo dele. Pela mesma causa, `scroll-padding-top` fica só com a folga de 16px nesse estado.
 Motivo: pendências registradas nas rodadas 10.5B.1.R1, 10.5B.2 e 10.5B.3.
@@ -483,7 +483,7 @@ Decisões do proprietário: corrigir só violações de tokens, contratos ou reg
 
 **Limites de largura:** sem rolagem horizontal da página, com cases abertos, em 22 larguras nos dois lados de cada ponto de quebra (320 a 1440 px), PT e EN. Os limites das galerias e a largura mínima do diagrama divergem ou têm fontes em conflito (`docs/HOMOLOGACAO_VISUAL_FINAL.md`); ver o encerramento, abaixo.
 
-**Carregamento das fontes (Chrome; proposta, nada implementado).** Em carga normal, deslocamento acumulado (CLS) de até 0,040, abaixo de 0,1. Com rede lenta simulada (150 ms e cerca de 200 KB/s), a carga direta de `#contact` chega a 0,67 a 390 px e 0,22 a 1440 px, com a posição final correta. O preload sozinho não reduz o deslocamento. Uma fonte de reserva com `size-adjust` o leva a 0,001 e 0,002 em `#contact`, e a 0,019 e 0,002 na abertura da página. O ajuste foi calculado para a DejaVu Sans, a reserva deste computador: Windows, macOS, Android e iOS pedem fatores próprios, ainda não medidos. Transferido para a 10.5I.5 (abaixo).
+**Carregamento das fontes (Chrome; proposta, nada implementado).** Em carga normal **com a página aberta no topo**, deslocamento acumulado (CLS) de até 0,040, abaixo de 0,1; os links diretos saltavam também em rede normal (medido na 10.5I.5). Com rede lenta simulada (150 ms e cerca de 200 KB/s), a carga direta de `#contact` chega a 0,67 a 390 px e 0,22 a 1440 px, com a posição final correta. O preload sozinho não reduz o deslocamento. Uma fonte de reserva com `size-adjust` o leva a 0,001 e 0,002 em `#contact`, e a 0,019 e 0,002 na abertura da página. O ajuste foi calculado para a DejaVu Sans, a reserva deste computador: Windows, macOS, Android e iOS pedem fatores próprios, ainda não medidos. Transferido para a 10.5I.5 (abaixo).
 
 **Validação (2026-12-22):** `make validate` com 444 testes de navegador aprovados e nenhuma vulnerabilidade; `make validate-browsers` sem falha nova em Firefox e WebKit (REAL-2b não aplicável no Firefox, já dispensada). Revisão independente sem bloqueio; os pontos de documentação foram corrigidos e os que dependem de decisão estão em `docs/HOMOLOGACAO_VISUAL_FINAL.md`.
 
@@ -492,3 +492,62 @@ Decisões do proprietário: corrigir só violações de tokens, contratos ou reg
 2. Manter a largura mínima e a rolagem dos diagramas no tablet, pela legibilidade; confirmar na HV.06 e na HV.11.
 3. Levar o diagnóstico e a proposta da fonte de reserva para a 10.5I.5: o CLS de 0,67 em rede lenta é pendência técnica, não só estética.
 4. As demais divergências seguem para as respectivas HV. Nada foi homologado visualmente.
+
+## 2026-12-22: rodada 10.5I.5 (carregamento, header, segurança, metadados e inventário)
+
+Decisões do proprietário: aprovar a fonte de reserva ajustada e o tratamento próprio do Firefox, se justificado; executar o script do header logo depois dele e atualizar o contrato da 10.5B.4; documentar a CSP sem aplicá-la; reservar canonical, `robots.txt`, `sitemap` e 404 para a 10.7, preservando o `noindex`; reunir as pendências num só documento.
+
+**Fontes de reserva (I.5.1).** Três `@font-face` só com `local()`, em `global.css`, iguais a `font.fallback` nos tokens (o `npm run check` agora confere pilhas e faces). Nenhum arquivo nem dependência nova; a aparência com as fontes definitivas não muda.
+- Fatores: largura dos textos do site na Hanken dividida pela da Arial, 100,05% até o peso 550 e 94,65% acima. Quatro faixas não melhoraram o resultado, nem o ajuste da altura (`ascent-override`), que o Safari não aceita.
+- Mono: a JetBrains tem 0,6em por caractere, como Menlo, DejaVu Sans Mono, Liberation Mono e Courier New. Sem ajuste; evita a Consolas, mais estreita (0,55em).
+- Roboto (Android) e Menlo (macOS) entraram sem medição: V-01 em `docs/PENDENCIAS.md`.
+- **Firefox:** enquanto a primeira família da pilha carrega, ele não ativa outra `@font-face` ainda sem uso e pula a reserva: sem o tratamento, 575 px de diferença, como antes. Três caracteres invisíveis em pseudo-elementos, só no Firefox (`@supports (-moz-appearance: none)`), a ativam antes da primeira pintura.
+
+**Header (I.5.2), substitui em parte a 10.5B.4.** O script saiu do módulo do fim do HTML e roda embutido e bloqueante logo depois do `</header>` (`src/scripts/header.ts`, com a checagem de tipos de sempre; `src/scripts/lib/inline-script.js` o monta no build com o TypeScript do projeto e mantém `lib/nav.js` como fonte única da seção ativa). O registro anterior dizia que a troca de layout não aparecia em uso normal; com CPU 4x mais lenta ela aparecia em todas as cargas a 390 px, até com cache quente (141 para 64 px, CLS de 0,18). Contrato novo:
+1. HTML parado **antes** do script, falha dele ou ausência de JavaScript: lista de links visível, nenhum controle inoperante (10.5B.4, igual).
+2. HTML parado **depois** do script: header pronto, com menu, idioma e tema funcionando. Se o destino do link ainda não chegou, o menu fecha e o foco vai ao botão.
+3. Ao fim do HTML, rótulos, título e seção ativa são reaplicados conforme o idioma em vigor. Se o idioma foi trocado antes de o arquivo da aplicação chegar, o `?lang` da URL é acertado quando ele chega (A11).
+No WebKit automatizado, com o HTML parado nada é pintado; os controles respondem ao mouse e ao teclado. No Firefox, às vezes um quadro é calculado entre o CSS e o script, com o header pendente, e não se observou pintura dele: com 800 ms de trabalho acrescentados ao script só para medir, isso ocorreu em 27 de 90 cargas e nenhuma pintou antes de o header ficar pronto; no controle, com o HTML parado antes do script, a pintura apareceu em 12 de 12.
+
+**Medições (Chrome; versão final; maior CLS em 8 cargas por condição: topo, `#experience`, `#work` e `#contact`; fontes e header somados).** Rede lenta: 150 ms e cerca de 200 KB/s. Windows simulado: fontes reais do Windows no navegador do Linux.
+
+| Largura, rede, CPU, cache | Linux antes | Linux depois | Windows simulado antes | Windows simulado depois |
+|---|---|---|---|---|
+| 390, normal, 1x, frio | 0,311 | 0,000 | 0,167 | 0,001 |
+| 390, normal, 4x, frio | 0,340 | 0,000 | 0,179 | 0,001 |
+| 390, normal, 4x, quente | 0,340 | 0,000 | 0,179 | 0,000 |
+| 390, lenta, 1x, frio | 0,674 | 0,008 | 0,170 | 0,009 |
+| 390, lenta, 4x, frio | 0,698 | 0,008 | 0,185 | 0,009 |
+| 390, lenta, 4x, quente | 0,340 | 0,000 | 0,179 | 0,000 |
+| 1440, normal, 1x, frio | 0,199 | 0,001 | 0,031 | 0,019 |
+| 1440, normal, 4x, frio | 0,199 | 0,000 | 0,000 | 0,000 |
+| 1440, lenta, 1x, frio | 0,220 | 0,008 | 0,018 | 0,020 |
+| 1440, lenta, 4x, frio | 0,220 | 0,008 | 0,018 | 0,020 |
+
+Com cache quente e CPU normal, 0 antes e depois; a 1440 px, com CPU lenta e cache quente, 0,014 antes e 0 depois no Linux. Nas cargas em rede normal, o valor de antes varia de uma medição para outra (até 0,842 nas intermediárias), porque depende da ordem de chegada dos arquivos. A primeira pintura não ficou mais lenta (a 390 px em rede lenta, mediana de 488 para 436 ms). Firefox e WebKit não medem CLS; diferença de altura da página na troca das fontes, a 390 e 1440 px: Firefox no Linux de 575 e 309 para 0; Firefox no Windows simulado de 154 e 71 para 46 e 68; WebKit no Linux de 575 e 310 para 62 e 11 (não acha o negrito pelo nome; não representa o Safari).
+
+**Firefox com Windows simulado, antes inconclusivo:** o isolamento do processo do Firefox impedia a leitura das fontes simuladas, e a página era desenhada sem glifos (1em por caractere). Com a leitura liberada só para essa pasta, no navegador do teste, as medidas acima passaram a valer. As anteriores foram descartadas.
+
+**Achado fora do escopo:** os links diretos para cases (`#work-<slug>`) deslocam a página de 0,16 a 0,91, igual antes e depois. O case abre depois da pintura. Não corrigido: T-03, com proposta para a 10.5I.6.
+
+**Limitação do `#contact` (10.5F, HV.12):** a causa era a troca das fontes. A 390 px, parou antes do fim em 3 de 40 cargas antes e em nenhuma de 40 depois.
+
+**Segurança e metadados (I.5.3):** estratégia, limites do GitHub Pages, troca dos cinco atributos `style` e testes em `docs/SEGURANCA_E_PUBLICACAO.md`. Nada aplicado. **Inventário (I.5.4):** `docs/PENDENCIAS.md`.
+
+**Validação:** `make validate` com 461 testes de navegador e 57 unitários aprovados, nenhuma vulnerabilidade e nenhum termo restrito; `make validate-browsers` sem falha nova: Firefox com 456 aprovados e 5 não aplicáveis (REAL-2b e os quatro de CLS, que só o Chrome mede), WebKit com 457 e 4. Revisão independente em três passadas, sem bloqueio; achados corrigidos, entre eles o `?lang` depois de uma troca de idioma antecipada e os pseudo-elementos do Firefox fixados no topo. Um teste da 10.5H (`reveal.spec.mjs`) passou a esperar a página inteira antes de contar os blocos: a contagem dava zero sem nenhum bloco lido. Medido só em Linux e em Windows simulado: aparelhos reais na 10.6 (V-01). Nada homologado visualmente.
+
+**Testes não aplicáveis, classificados um a um (encerramento, 2026-12-22).** Nenhum conta como aprovado.
+
+| Teste | Navegadores | Classe | O que cobre o risco | O que fica sem cobertura |
+|---|---|---|---|---|
+| CLS, 390 px, rede normal | Firefox e WebKit | Limitação de medição: `layout-shift` e CPU limitada só existem no Chrome | Posição das seções no topo e do destino de `#experience` durante a troca das fontes; header pronto antes do resto da página | CPU lenta e cache quente |
+| CLS, 390 px, rede lenta | Firefox e WebKit | A mesma | As fontes seguradas pelo teste reproduzem a chegada tardia | Rede e CPU lentas somadas |
+| CLS, 1440 px, rede normal | Firefox e WebKit | A mesma | Como a 390 px | CPU lenta e cache quente |
+| CLS, 1440 px, rede lenta | Firefox e WebKit | A mesma | Como a 390 px | Rede e CPU lentas somadas |
+| REAL-2b, destino oculto com o fragmento já na URL | Só Firefox | **Falha real**, dispensada em 2026-12-21: o cenário não existe no site | Passa no Chrome e no WebKit; nenhuma seção fica oculta | O próprio cenário no Firefox (L-08) |
+
+No WebKit, a tolerância é de 80 px, porque ele não acha o negrito da reserva no Linux (62 px medidos). O que falta fica em V-01 e V-02.
+
+**Prova de detecção:** com o script do header devolvido ao fim do HTML, numa cópia, os testes falham em Firefox e WebKit. No Firefox, quem acusa é o teste da ordem de execução.
+
+**Encerramento (2026-12-22):** o proprietário aprovou os resultados técnicos. Depois da validação completa mudaram só testes e documentos, sem alterar o build; repetidos os testes unitários e os de carregamento nos três navegadores. As validações em aparelhos físicos (V-01 a V-06) seguem pendentes. Nada foi homologado visualmente.
