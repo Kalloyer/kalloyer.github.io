@@ -157,6 +157,8 @@ Limitação de navegação transferida para a HV.12 por decisão do proprietári
 
 **Trazido da 10.5I.2 (2026-12-21), para a HV.06 e a HV.13:** anel de foco agora inteiro nos controles dos cases (antes cortado dos lados); quadro tracejado da seção aberta pelo menu com o teclado; pequena rolagem extra depois do Tab quando o controle ficaria cortado; o menu recolhido fecha quando o foco sai do header (teclado, leitor de tela ou clique em conteúdo que recebe foco; 10.5I.2.R1); molduras de diagrama nomeadas com o título do case; no resumo do case ("Ver detalhes"), o anel interno encosta na primeira letra (já era assim). Avaliação manual de leitor de tela, contraste forçado do sistema e zoom real do navegador: execução na 10.6, registro e homologação na HV.13. Verificado de forma automatizada, não homologado.
 
+**Trazido da 10.5I.3 (2026-12-21), para a HV.12 e a HV.13:** troca de idioma no meio da leitura sem salto do trecho lido, no toque e com o teclado; troca de idioma durante a rolagem suave do menu, a conferir no Safari real do iOS e do macOS (o WebKit automatizado tem ancoragem de rolagem, que o Safari estável até o 26.5 não indica ter), e durante a rolagem do logo e do link do hero, sem a suspensão da ancoragem. Verificado de forma automatizada, não homologado.
+
 **Correção obrigatória de acessibilidade, antes da homologação final (HV.15) e do deploy da 10.7** (decisão do proprietário, 2026-12-21). **Corrigido na 10.5G, aguardando homologação.** Defeito anterior à 10.5F: com o texto a 200% (simulado pelo tamanho da fonte raiz), as ferramentas do header e os títulos `h2` transbordam a 390 e 320 px.
 
 ## Pendências trazidas da 10.5H.H

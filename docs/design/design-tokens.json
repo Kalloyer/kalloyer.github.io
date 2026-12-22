@@ -1443,7 +1443,7 @@
       {
         "id": "A11",
         "origin": "identificado na consolidação 10.3C",
-        "adjustment": "Precedência do idioma, decidida na 10.3.Z.2: parâmetro ?lang válido (en ou pt) na URL, depois a preferência salva, depois PT-BR. Parâmetro ausente ou inválido é ignorado. Parâmetro não grava preferência; só a seleção explícita nos controles grava. Resta implementar e verificar (critério AC-I8, descrito em DESIGN.md, seção 9).",
+        "adjustment": "Precedência do idioma, decidida na 10.3.Z.2: parâmetro ?lang válido (en ou pt) na URL, depois a preferência salva, depois PT-BR. Parâmetro ausente ou inválido é ignorado. Parâmetro não grava preferência; só a seleção explícita nos controles grava. Implementada e verificada (critério AC-I8, descrito em DESIGN.md, seção 9); desde a 10.5I.3, a escolha atualiza o ?lang que já existir na URL.",
         "implementationRound": "10.5 (i18n), verificação AC-I8",
         "humanApproval": "10.5I.H",
         "status": "encerrada-decisao-documental"

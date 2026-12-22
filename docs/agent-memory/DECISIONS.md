@@ -414,3 +414,59 @@ O proprietário aprovou o resultado técnico da I.2 e as três recomendações.
 **Avaliação manual (leitor de tela, contraste forçado, zoom real do navegador):** execução na 10.6, com os dispositivos e sistemas reais (NVDA ou Narrador no Windows, TalkBack no Android, VoiceOver no iOS, temas de contraste do Windows, zoom de 200% e 400% no navegador); registro e homologação na HV.13. Não substituída pelos testes automatizados.
 
 **Prova de detecção:** menu que não fecha (8 acusações por navegador) e moldura sem o título do case (12), em cópias do `dist/`, Firefox e WebKit. Testes diretos dos 9 nomes em PT e EN, com telas ampliadas e reduzidas; o teste antigo da árvore em EN passou a esperar o novo nome.
+
+## 2026-12-21: 10.5I.3 (idioma, navegação e estados)
+
+I.2 encerrada (`4c174a2`). I.3 autorizada em cinco subrodadas, com três decisões: 1-B (fração do bloco em leitura), 2-B (`?lang` atualizado só quando já existe) e contrato do menu sem ampliação.
+
+**P4, causa:** os textos em PT e EN têm alturas diferentes, e tudo o que está acima da leitura muda de tamanho na troca. A ancoragem de rolagem do navegador compensa só em parte no Chrome e no WebKit, e nada no Firefox neste caso.
+
+**P4, implementação:** `src/scripts/lib/reading.js` (regra pura, com testes unitários) e `src/scripts/reading-position.ts`. Fica no arquivo da aplicação, e não no script do header, que passaria do limite de 4 KB do Astro e deixaria de ser embutido (a suíte acusou): mede na captura do clique, antes de o header trocar o idioma, e corrige na subida do mesmo evento. Se o arquivo falhar, o idioma troca sem a correção. Mede o bloco, troca e corrige na mesma tarefa, com rolagem explícita e sem espera; não mexe em `overflow-anchor` (decisão da 10.5F; a exceção da R1, abaixo, vale só para a navegação pelo menu). As animações de entrada não entram na conta. Custo: até 3 ms na mediana da troca (20 a 22 ms no Chrome e no Firefox, 47 ms no WebKit, com todos os cases abertos). Sem `checkVisibility` (Safari anterior ao 17.4), usa a existência de caixa.
+
+Maior deslocamento do bloco em leitura, em px, antes (`4c174a2`) → depois; 14 trocas por caso, movimento reduzido, imagens carregadas, 200% simulado no WebKit:
+
+| Caso | Chrome | Firefox | WebKit |
+|---|---|---|---|
+| 320 px, página | 169 → 0 | 145 → 0 | 121 → 0 |
+| 320 px, cases abertos e telas ampliadas | 1279 → 0 | 1228 → 0 | 473 → 0 |
+| 320 px, texto a 200%, cases abertos | 2388 → 0 | 2388 → 0 | 2172 → 0 |
+| 390 px, página | 125 → 1 | 125 → 0 | 101 → 0 |
+| 390 px, cases abertos e telas ampliadas | 805 → 0 | 805 → 0 | 528 → 0 |
+| 390 px, texto a 200%, cases abertos | 3123 → 0 | 3444 → 0 | 2766 → 0 |
+| 768 px, página | 24 → 0 | 24 → 0 | 24 → 0 |
+| 768 px, cases abertos e telas ampliadas | 80 → 0 | 419 → 0 | 79 → 0 |
+| 768 px, texto a 200%, cases abertos | 1308 → 0 | 1308 → 0 | 1143 → 0 |
+| 1024 px, página | 36 → 0 | 36 → 0 | 36 → 0 |
+| 1024 px, cases abertos e telas ampliadas | 34 → 0 | 275 → 1 | 33 → 0 |
+| 1024 px, texto a 200%, cases abertos | 568 → 0 | 587 → 0 | 385 → 0 |
+| 1440 px, página | 48 → 0 | 36 → 0 | 48 → 0 |
+| 1440 px, cases abertos e telas ampliadas | 17 → 0 | 44 → 0 | 17 → 0 |
+| 1440 px, texto a 200%, cases abertos | 283 → 0 | 313 → 0 | 244 → 0 |
+
+**Troca durante a rolagem suave do menu:** a primeira versão da correção parava a viagem no Firefox e no WebKit; agora, com uma âncora a caminho, o site não rola. Só conta como viagem se houve evento de rolagem nos últimos 150 ms: numa âncora já no destino, ou logo depois da chegada num Safari sem `scrollend`, a leitura é preservada. Limite, igual ao de antes: a rolagem nativa vai ao ponto calculado no clique, que pode diferir do início da seção pela mudança de altura dos textos. A interrupção pelo WebKit foi resolvida na R1 (abaixo).
+
+**A11:** `?lang` atualizado com `history.replaceState`, inclusive com o armazenamento bloqueado; parâmetro inválido só é tocado depois de uma escolha. Voltar e avançar: ver a R1 (abaixo).
+
+**Estados:** cases, telas ampliadas, pausa do pipeline, seção ativa, menu aberto, tema, foco, fragmento e histórico ficam na troca de idioma; a troca de tema não desloca a página.
+
+**Revisão independente (sem achado crítico), aplicado:** o uso de `overflow-anchor` no `<html>` saiu; troca segura sem `checkVisibility` e com `replaceState` recusado; âncora parada; testes do limite da página com valor exato, da seção como referência, de um parágrafo conhecido e do menu aberto com a página rolada.
+
+### 10.5I.3.R1 (ajustes finais, 2026-12-21)
+
+O proprietário aprovou os resultados técnicos e as duas recomendações.
+
+**Ancoragem durante a navegação pelo menu** (exceção aprovada à decisão da 10.5F, que segue valendo: nada de `overflow-anchor: none` permanente na página). `src/scripts/menu-travel.ts` suspende a ancoragem no `<html>` do clique num link do menu até a página ficar parada por 10 quadros, ou até a pessoa interromper (roda, toque ou tecla de rolagem), com limite de 1,5 s. Não vale para o logo nem para o link do hero, nem com movimento reduzido, e não rola a página. Arrastar a barra de rolagem não tem evento próprio: aí valem a parada ou o limite. A carga direta de `#contact` (HV.12) não muda. O `scrollend` não serve de sinal: o WebKit emite um logo depois da troca, com a rolagem em curso. No WebKit, a viagem com troca de idioma parava no meio em 28 de 40 medições; agora, em nenhuma. No logo e no link do hero, a interrupção do WebKit continua possível.
+
+**WebKit automatizado não é o Safari.** Os testes usam o WebKit 27.2 do Playwright, que tem ancoragem de rolagem. As tabelas públicas de compatibilidade não indicam `overflow-anchor` no Safari estável até o 26.5: nele, a suspensão não teria efeito, e a causa da interrupção também não existiria. Falta conferir no Safari real (10.6, HV.12).
+
+**Idioma no histórico (comportamento aprovado).** Ao voltar ou avançar dentro da página, o idioma na tela continua o escolhido, e o `?lang` que a entrada já tiver passa a dizer o mesmo, com `replaceState`: nenhuma entrada nova, demais parâmetros e fragmento iguais. Vale também depois de recarregar no meio do histórico e com o armazenamento bloqueado. Entrada sem `?lang` não ganha o parâmetro; `?lang` inválido só é tocado depois de uma escolha feita desde o último carregamento. Num novo acesso, o `?lang` explícito da URL prevalece (A11). Limite: se o navegador recarregar por completo uma entrada antiga (voltar de outro site sem a página em memória, por exemplo), é um novo acesso, e vale o `?lang` que ela tinha.
+
+**O defeito que o WebKit não acusava** (modo suave tomado como viagem): naquela posição, a ancoragem do WebKit devolvia a página ao lugar durante a própria troca (36 px) e escondia a falta da correção do site. Medido com e sem ancoragem. Os dois testes passaram a desligá-la, para medir só o site, e o defeito é acusado nos dois navegadores.
+
+**Ajuste nativo do WebKit na entrada dos blocos:** sem nenhuma troca de idioma, a ancoragem dele move a rolagem de 1 a 6 px enquanto um bloco entra na tela com animação (12 de 45 páginas); fez um teste falhar uma vez por 1 px. Com a troca, o erro final do bloco lido ficou em até 0,2 px (90 páginas). O teste espera a entrada terminar e segue exigindo posição exata.
+
+**Preparo dos testes com cases abertos:** uma falha intermitente no WebKit (5 em 200) vinha da preparação, antes de qualquer troca de idioma. Ela fixava a altura da página 250 ms depois de abrir os cases, no meio da animação de abertura (350 a 510 ms no WebKit). Agora espera a altura ficar parada por 300 ms e exige que haja imagens carregadas; nenhuma verificação do comportamento mudou. Depois do ajuste, 150 repetições sem falha.
+
+**Encerramento (2026-12-22):** medições repetidas na versão final, 184 trocas por navegador (as cinco larguras, os três estados, interrupção e fim da página): erro máximo de 0,5 px em Chrome, Firefox e WebKit, sem salto posterior. `make validate` com 443 testes de navegador aprovados; `make validate-browsers` sem falha nova, com um cenário não aplicável no Firefox (REAL-2b, já dispensada). Segunda revisão independente sem bloqueio; os três pontos baixos, todos em testes, foram corrigidos.
+
+**Prova de detecção:** 15 defeitos em cópias do `dist/`, todos acusados no Firefox e no WebKit: os nove anteriores (sem correção, bloco errado, correção durante a viagem, modo suave tomado como viagem, `checkVisibility` obrigatório, `?lang` não atualizado, nova entrada no histórico, voltar sem ajuste e ajuste sem escolha) e seis da R1 (ancoragem não suspensa, devolvida só no limite, nunca devolvida, interrupção ignorada, suspensa fora do menu e voltar depois de recarregar). Os dois cenários antes não aplicáveis no WebKit agora são testes normais.

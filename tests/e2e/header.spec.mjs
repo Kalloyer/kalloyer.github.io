@@ -718,10 +718,10 @@ test.describe('seção ativa (35%, Contato no fim, nenhuma sobre o hero)', () =>
     await expect(page.locator('[aria-current]')).toHaveAttribute('aria-current', 'location');
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect.poll(current).toEqual(['#contact']);
-    // Reavaliada após trocar o idioma e ao redimensionar. A altura das seções acima muda com o
-    // idioma, e a rolagem não a compensa (P4): 300px a mais em inglês levam o topo de work para
-    // baixo da linha, sem depender do comprimento dos textos.
-    await page.addStyleTag({ content: 'html[lang="en-US"] #about { padding-bottom: 300px; } html { overflow-anchor: none; }' });
+    // Reavaliada após trocar o idioma e ao redimensionar. A troca preserva o bloco em leitura, no
+    // fim do header (P4, 10.5I.3); 300px a mais em inglês entre ele e o topo de work, no fim de
+    // experience, levam esse topo para baixo da linha, sem depender do comprimento dos textos.
+    await page.addStyleTag({ content: 'html[lang="en-US"] #experience { padding-bottom: 300px; } html { overflow-anchor: none; }' });
     await page.evaluate((y) => window.scrollTo(0, y - 900 * 0.35 + 100), await top('work'));
     await expect.poll(current).toEqual(['#work']);
     await page.locator('[data-lang-option="en"]').click();
