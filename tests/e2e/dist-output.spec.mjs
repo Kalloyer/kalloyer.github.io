@@ -11,17 +11,18 @@ test('o dist expõe só a página técnica (sem rotas extras) e os assets públi
   }
 });
 
-test('só há JavaScript próprio: crítico e header embutidos, aplicação em um arquivo local (sem CDN ou terceiro)', async ({ page, request }) => {
+test('só há JavaScript próprio: crítico, header e chegada aos cases embutidos, aplicação em um arquivo local (sem CDN ou terceiro)', async ({ page, request }) => {
   const requested = [];
   page.on('request', (r) => { if (r.resourceType() === 'script') requested.push(r.url()); });
   await page.goto('/');
   const scripts = await page.locator('script').evaluateAll((els) => els.map((s) => ({ src: s.getAttribute('src'), type: s.type, head: !!s.closest('head'), critical: s.textContent.includes('kr-theme') && s.textContent.includes('data-js') })));
-  // O script bloqueante do <head> (tema, idioma, marcador de JS), o script do header (10.5I.5, também embutido) e, desde a
+  // O script bloqueante do <head> (tema, idioma, marcador de JS), o script do header (10.5I.5), o da chegada por link
+  // direto a um case (10.5I.6), os dois também embutidos, e, desde a
   // 10.5H.2 (decisão do proprietário), o da aplicação em arquivo próprio gerado pelo Astro.
-  expect(scripts.length).toBe(3);
+  expect(scripts.length).toBe(4);
   const inline = scripts.filter((s) => s.src === null);
   const external = scripts.filter((s) => s.src !== null);
-  expect(inline.length).toBe(2);
+  expect(inline.length).toBe(3);
   expect(scripts[0]).toEqual({ src: null, type: '', head: true, critical: true });
   expect(external.length).toBe(1);
   expect(external[0].type).toBe('module');

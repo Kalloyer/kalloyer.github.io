@@ -6,7 +6,7 @@ Estratégia definida na 10.5I.5 (2026-12-22), a implementar na **10.7**. Nada de
 
 | Item | Situação | Efeito na política |
 |---|---|---|
-| Scripts embutidos | 2: o do `<head>` (`HeadPreferences.astro`) e o do header (`src/scripts/header.ts`, logo depois do `</header>`) | Um hash para cada |
+| Scripts embutidos | 3 (o terceiro desde a 10.5I.6): o do `<head>` (`HeadPreferences.astro`), o do header (`src/scripts/header.ts`, logo depois do `</header>`) e o da chegada por link direto a um case (`src/scripts/case-arrival.ts`, antes dos cases) | Um hash para cada |
 | Scripts externos | 1 arquivo próprio em `/_astro/` | `'self'` |
 | Folhas de estilo | 1 arquivo próprio em `/_astro/`; nenhum `<style>` embutido | `'self'` |
 | Atributos `style` | 5, no hero (`--in: 4` a `8`) | Proibidos por `style-src 'self'` (seção 4) |
@@ -16,7 +16,7 @@ Estratégia definida na 10.5I.5 (2026-12-22), a implementar na **10.7**. Nada de
 ## 2. Política proposta
 
 ```
-default-src 'none'; script-src 'self' 'sha256-<head>' 'sha256-<header>'; style-src 'self';
+default-src 'none'; script-src 'self' 'sha256-<head>' 'sha256-<header>' 'sha256-<cases>'; style-src 'self';
 img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'
 ```
 
@@ -27,9 +27,9 @@ Sem `'unsafe-inline'`, `'unsafe-hashes'` nem `'unsafe-eval'`. Entra como `<meta 
 2. Escrever o `<meta>` com esses hashes.
 3. Numa etapa separada, reler o `dist/` e falhar o build se: faltar o `<meta>`, ele não vier antes do primeiro script, houver script embutido sem hash, hash sem script, atributo `style` ou `on*`, `<style>` embutido, `data:` ou recurso de outra origem.
 
-O texto do script do header é determinístico (`src/scripts/lib/inline-script.js`, com teste).
+O texto dos scripts do header e dos cases é determinístico (`src/scripts/lib/inline-script.js`, com teste).
 
-**Decisão para a 10.7, gerador:** (a) integração própria pequena, no fim do build; (b) `security.csp` do Astro, que calcula os hashes dos scripts e estilos que ele processa. Os dois scripts embutidos daqui são `is:inline`, que o Astro não processa: em (b), os hashes deles teriam de ser informados à parte. **Recomendação: (a)**, com um só cálculo sobre o arquivo final e sem dependência nova. A verificação do passo 3 vale para as duas.
+**Decisão para a 10.7, gerador:** (a) integração própria pequena, no fim do build; (b) `security.csp` do Astro, que calcula os hashes dos scripts e estilos que ele processa. Os três scripts embutidos daqui são `is:inline`, que o Astro não processa: em (b), os hashes deles teriam de ser informados à parte. **Recomendação: (a)**, com um só cálculo sobre o arquivo final e sem dependência nova. A verificação do passo 3 vale para as duas.
 
 ## 3. Limitações
 
@@ -37,7 +37,7 @@ O texto do script do header é determinístico (`src/scripts/lib/inline-script.j
 - **Por `<meta>` não funcionam** `frame-ancestors`, `report-uri`, `report-to`, `sandbox` nem o modo só de relatório. O site não consegue impedir por CSP que outra página o mostre num quadro. O risco é baixo: não há login, formulário nem ação sensível. Também não há aviso de violação em produção; por isso a verificação é toda antes de publicar.
 - Também dependem de cabeçalho e ficam de fora: `X-Content-Type-Options`, `Permissions-Policy` e o HSTS próprio. `Referrer-Policy` pode ir em `<meta name="referrer">`.
 - Cabeçalhos próprios exigiriam outra hospedagem ou um intermediário (CDN) na frente do Pages: decisão do proprietário, não necessária para publicar.
-- **Falha de hash:** se o do `<head>` estiver errado, `data-js` não é aplicado e o site fica no layout sem JavaScript, com os links e sem PT/EN, tema e menu. O site continua legível, mas perde funções sem nenhum aviso. Daí o passo 3 obrigatório.
+- **Falha de hash:** se o do `<head>` estiver errado, `data-js` não é aplicado e o site fica no layout sem JavaScript, com os links e sem PT/EN, tema e menu. O site continua legível, mas perde funções sem nenhum aviso. Se o do header estiver errado, o efeito é o mesmo; se for o dos cases, o link direto ainda abre o case, mas depois da pintura. Daí o passo 3 obrigatório.
 - Extensões do navegador podem gerar violações que não são do site.
 
 ## 4. Os cinco atributos `style`
@@ -67,7 +67,7 @@ Testes a acrescentar na 10.7:
 1. Unitário: o verificador do passo 3 acusa cada violação listada, por mutação.
 2. Navegador: zero evento `securitypolicyviolation` na carga, na troca de idioma e tema, no menu, nos cases, na ampliação, na grade e no pipeline, nos dois idiomas e temas.
 3. Navegador: script embutido estranho e recurso externo inseridos na página são bloqueados.
-4. Falha: hash errado do `<head>` e, em separado, do header mantém os links acessíveis.
+4. Falha: hash errado do `<head>` e, em separado, do header mantém os links acessíveis; o dos cases, o case aberto pelo arquivo da aplicação.
 5. Suítes completas com a política ligada, e conferência no Safari real.
 6. Depois da publicação: a página servida tem o mesmo `<meta>` do build.
 

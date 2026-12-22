@@ -17,6 +17,13 @@ test('o script do header é clássico, válido, isolado e igual a cada geração
   assert.doesNotMatch(code, /^\s*(\/\/|\/\*|\*)/m, 'comentário no HTML');
 });
 
+test('o script da chegada aos cases também é clássico, válido e igual a cada geração', () => {
+  const build = () => inlineScript(read('src/scripts/case-arrival.ts'));
+  assert.equal(build(), build());
+  assert.doesNotThrow(() => new Function(build()));
+  assert.match(build(), /MutationObserver/);
+});
+
 test('mantém textos com barras e recusa import, export e fim de script', () => {
   const code = inlineScript("const u: string = 'https://x/y'; // fim\n/** @type {X} */ (u).trim();\nconst keep = `a\n  // b`;\n/** outro */\nexport const a = 1;");
   assert.match(code, /'https:\/\/x\/y'/);

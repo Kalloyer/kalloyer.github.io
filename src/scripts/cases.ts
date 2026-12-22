@@ -1,6 +1,7 @@
 // Cases (CONTENT_ARCHITECTURE 4.1 e 4.6; PROTOTYPE_NOTES 4.2 e 4.6; decisões da 10.5D).
 // Os cases abrem e fecham sem JavaScript (details nativo). Este módulo só acrescenta:
-// - abertura por fragmento #work-<slug> (ou de algo dentro do case): ao carregar, ao mudar o
+// - abertura por fragmento #work-<slug> (ou de algo dentro do case): ao carregar (antes da pintura,
+//   em case-arrival.ts; aqui, a posição), ao mudar o
 //   fragmento e ao clicar num link para o case (inclusive o mesmo fragmento já ativo); o case
 //   fica sob o header (scroll-padding) e o foco não é movido. A URL não muda ao abrir ou fechar
 //   um case à mão (P3, opção A).
@@ -111,7 +112,9 @@ document.addEventListener('click', (event) => {
   revealTarget(target);
 });
 window.addEventListener('hashchange', fromLocation);
-fromLocation();
+// Na carga, case-arrival.ts já abriu o case do link direto; aqui se confere a posição, a não ser
+// que a pessoa já tenha começado a usar a página.
+if (caseOf(targetFromHash(location.hash))?.dataset.arrivalUsed === undefined) fromLocation();
 
 // Ampliação das imagens.
 function setZoom(figure: HTMLElement, zoomed: boolean) {

@@ -48,7 +48,7 @@ const titleId = `${id}-title`;
 const groupLabel = { individual: 'case.contrib.individual', guided: 'case.contrib.guided', shared: 'case.contrib.shared', collective: 'case.contrib.collective' };
 ---
 
-<article id={id} class="case" aria-labelledby={`${id}-title`} data-case data-reveal>
+<article id={id} class="case" aria-labelledby={`${id}-title`} data-case data-case-figures={data.images.map((img) => `fig-${k}-${img.id}`).join(' ')} data-reveal>
   <div class="case__surface">
     <span class="case__bar" aria-hidden="true"></span>
     <div class="case__head">
@@ -315,6 +315,21 @@ const groupLabel = { individual: 'case.contrib.individual', guided: 'case.contri
   @media (prefers-reduced-motion: reduce) {
     .case__details::details-content {
       transition: none;
+    }
+  }
+  /* Chegada por link direto (case-arrival.ts): aberto desde a primeira pintura, sem animação. */
+  /* Com o HTML ainda no cabeçalho, tipo e ícone chegam depois do título e o empurram. */
+  .case[data-arrival='instant']:not(:global(.is-revealed)) {
+    visibility: hidden;
+  }
+  .case[data-arrival='instant'],
+  .case[data-arrival='instant'] :global(*) {
+    transition: none !important;
+  }
+  /* Regra à parte: navegador sem ::details-content descartaria a lista inteira. */
+  @supports selector(::details-content) {
+    .case[data-arrival='instant'] .case__details::details-content {
+      transition: none !important;
     }
   }
   .case__summary {

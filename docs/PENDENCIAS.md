@@ -1,6 +1,6 @@
 # Inventário de pendências
 
-Lista única do que falta até a publicação, consolidada na 10.5I.5 (2026-12-22). Os detalhes de medida e de comparação com as capturas continuam em [`HOMOLOGACAO_VISUAL_FINAL.md`](HOMOLOGACAO_VISUAL_FINAL.md); as decisões, em [`agent-memory/DECISIONS.md`](agent-memory/DECISIONS.md). Aqui ficam só as situações em aberto: ao resolver uma, registre a decisão, retire a linha e cite o identificador.
+Lista única do que falta até a publicação, consolidada na 10.5I.5 e atualizada na 10.5I.6 (2026-12-22). Os passos das validações em aparelho estão em [`ROTEIRO_10_6.md`](ROTEIRO_10_6.md). Os detalhes de medida e de comparação com as capturas continuam em [`HOMOLOGACAO_VISUAL_FINAL.md`](HOMOLOGACAO_VISUAL_FINAL.md); as decisões, em [`agent-memory/DECISIONS.md`](agent-memory/DECISIONS.md). Aqui ficam só as situações em aberto: ao resolver uma, registre a decisão, retire a linha e cite o identificador.
 
 **Naturezas**, que não se misturam:
 - **T, defeito técnico:** o site faz algo errado, com reprodução conhecida.
@@ -14,11 +14,9 @@ Lista única do que falta até a publicação, consolidada na 10.5I.5 (2026-12-2
 
 ## Defeitos técnicos
 
-| Id | Descrição | Evidência e impacto | Prioridade | Etapa | Critério de aceite | Dependências e decisões |
-|---|---|---|---|---|---|---|
-| T-03 | Link direto para um case (`#work-<slug>`) muda a página depois da primeira pintura | O case é aberto pelo arquivo da aplicação, que roda no fim do HTML. Chrome, CLS de 0,16 a 0,91, conforme largura e case; igual antes da 10.5I.5. A posição final está certa (80 px do topo). Afeta quem chega por um link compartilhado | Média | 10.5I.6 (proposta) | CLS abaixo de 0,1 nos quatro cases, a 390 e 1440 px, com e sem movimento reduzido e CPU 4x mais lenta; posição final e abertura sem JavaScript iguais | **Decisão:** abrir o case antes da pintura e, só na chegada pelo link, sem a animação de abertura. Protótipo: CLS 0 com movimento reduzido; com a animação, ainda até 0,53 em CPU lenta |
+Nenhum em aberto.
 
-T-01 (salto na troca das fontes) e T-02 (salto do header na inicialização) foram corrigidos na 10.5I.5; o que resta deles é V-01. O deslocamento de cerca de 50 px do header, que seria reavaliado antes do deploy, era o T-02.
+T-01 (salto na troca das fontes) e T-02 (salto do header na inicialização) foram corrigidos na 10.5I.5; o que resta deles é V-01. O deslocamento de cerca de 50 px do header, que seria reavaliado antes do deploy, era o T-02. T-03 (link direto para um case mudava a página depois da pintura) foi corrigido na 10.5I.6.
 
 ## Limitações
 
@@ -48,6 +46,8 @@ T-01 (salto na troca das fontes) e T-02 (salto do header na inicialização) for
 | V-05 | Consumo das animações: bateria, aquecimento e fluidez | Baseline só no computador de desenvolvimento | Média | 10.6 | Fluidez sem engasgo perceptível e sem aquecimento em uso contínuo | V-04 |
 | V-06 | Pipeline ao trocar entre a versão completa e a compacta, e ao voltar da impressão | Registrado na 10.5H.2 para Firefox e Safari; sem conferência em navegador real | Baixa | 10.6 | Pulsos alinhados depois da troca de largura e da impressão | V-02 |
 
+Para executar V-01 a V-06 faltam duas decisões do proprietário: quais aparelhos estão disponíveis e como o site chega a eles antes da publicação (`ROTEIRO_10_6.md`, seção 1).
+
 ## Publicação
 
 | Id | Descrição | Evidência e impacto | Prioridade | Etapa | Critério de aceite | Dependências e decisões |
@@ -66,7 +66,7 @@ Prioridade alta em todas, porque são etapas obrigatórias do roadmap. Critério
 
 | Id | O que homologar | Evidência e impacto | Etapa | Depende de |
 |---|---|---|---|---|
-| H-01 | Aceite técnico da validação integrada (A5, A6, A10 e A11) | Suítes nos três navegadores e relatórios da 10.5I; sem ele a 10.6 não começa | 10.5I.H | 10.5I.6 |
+| H-01 | Aceite técnico da validação integrada (A5, A6, A10 e A11) | **Dado em 2026-12-22** (`DECISIONS.md`): aceite técnico, sem homologação visual nem validação manual ou em aparelhos | 10.5I.H | Nenhuma |
 | H-02 | Identidade, logotipo e cores | Composição geral aprovada em 2026-12-21; falta o detalhe | HV.01 | 10.6 |
 | H-03 | Tipografia e espaçamento: A5, A13 com a decisão dos 40 px, medidas das seções, listas dos cases em `bodyCompact` | Revalidado na 10.5I.4; as capturas usam Inter, e as quebras mudam | HV.02 | 10.6 |
 | H-04 | Header: A9 (lista visível sem JavaScript), texto a 200%, menu com rolagem interna, header pronto na primeira pintura | Testado; muda a primeira impressão no celular | HV.03 | 10.6 |

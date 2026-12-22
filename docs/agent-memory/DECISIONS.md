@@ -528,7 +528,7 @@ Com cache quente e CPU normal, 0 antes e depois; a 1440 px, com CPU lenta e cach
 
 **Firefox com Windows simulado, antes inconclusivo:** o isolamento do processo do Firefox impedia a leitura das fontes simuladas, e a página era desenhada sem glifos (1em por caractere). Com a leitura liberada só para essa pasta, no navegador do teste, as medidas acima passaram a valer. As anteriores foram descartadas.
 
-**Achado fora do escopo:** os links diretos para cases (`#work-<slug>`) deslocam a página de 0,16 a 0,91, igual antes e depois. O case abre depois da pintura. Não corrigido: T-03, com proposta para a 10.5I.6.
+**Achado fora do escopo:** os links diretos para cases (`#work-<slug>`) deslocam a página de 0,16 a 0,91, igual antes e depois. O case abre depois da pintura. T-03, corrigido na 10.5I.6 (abaixo).
 
 **Limitação do `#contact` (10.5F, HV.12):** a causa era a troca das fontes. A 390 px, parou antes do fim em 3 de 40 cargas antes e em nenhuma de 40 depois.
 
@@ -551,3 +551,48 @@ No WebKit, a tolerância é de 80 px, porque ele não acha o negrito da reserva 
 **Prova de detecção:** com o script do header devolvido ao fim do HTML, numa cópia, os testes falham em Firefox e WebKit. No Firefox, quem acusa é o teste da ordem de execução.
 
 **Encerramento (2026-12-22):** o proprietário aprovou os resultados técnicos. Depois da validação completa mudaram só testes e documentos, sem alterar o build; repetidos os testes unitários e os de carregamento nos três navegadores. As validações em aparelhos físicos (V-01 a V-06) seguem pendentes. Nada foi homologado visualmente.
+
+## 2026-12-22: rodada 10.5I.6 (links diretos para cases, roteiro da 10.6 e integração final)
+
+Decisão do proprietário: abrir o case do fragmento antes da primeira pintura, sem animação só nessa abertura, preservando as animações normais e os contratos de fragmentos, histórico e foco; preparar o roteiro da 10.6; nenhuma funcionalidade nem refinamento estético.
+
+**T-03 (I.6.1).** `src/scripts/case-arrival.ts`, embutido antes dos cases (`Work.astro`), observa a leitura do HTML e abre o case do link antes de pintá-lo. Vale para `#work-<slug>` e as nove figuras; outro id de dentro do case, que o site não usa em links, só é reconhecido quando lido.
+- O navegador pode pintar no meio da leitura de um case. Por isso ele é reconhecido já na tag de abertura, também pelas figuras que contém (`data-case-figures`), e a linha da grade recebe `data-arrival` na mesma hora: tudo que chega a ser pintado já está na largura final. Ele fica oculto, com ou sem movimento reduzido, até o cabeçalho estar completo, porque tipo e ícone, posteriores no HTML, aparecem acima do título; se o HTML terminar antes disso, aparece assim mesmo.
+- `data-arrival` no case: `instant` desliga as transições dele; dois quadros depois da abertura, `done` as devolve. `data-arrival-used`: a pessoa rolou, tocou ou teclou antes de `cases.ts` chegar, que então não reabre o case nem reposiciona a página.
+- A posição final continua com `cases.ts`, e a rolagem até o fragmento, com o navegador, que só a faz no fim da leitura do HTML, para qualquer seção. Foco e histórico não são tocados.
+- Sem JavaScript, o case fica fechado e abre pelo resumo, como antes. Sem o arquivo da aplicação, o case agora abre, e ampliar e recolher continuam ocultos.
+- Limites: antes de a aplicação chegar, arrastar a barra de rolagem não conta como uso (não tem evento próprio), e um case fechado não reabre pelo link da Experiência. Imprimir no instante em que o cabeçalho do case ainda está chegando deixa esse case em branco.
+- Descartado: um script depois dos cases. Em CPU lenta, o case chegava a ser pintado fechado, e a abertura animava (0,53).
+- São agora três scripts embutidos: a CSP da 10.7 precisa de três hashes (`docs/SEGURANCA_E_PUBLICACAO.md`).
+
+**Defeito achado na medição final e corrigido.** A primeira versão esperava o `<details>`, ou a figura, para abrir o case, e deixava a largura da linha só com o `:has()`, que o Chrome pode aplicar um quadro depois. Em cerca de 1 carga em 100 (1440 px, CPU 4x mais lenta, cache quente), o CLS ia de 0,31 a 0,68; as medições com poucas cargas não o viram, e o link para figura chegou a ser registrado como limite aceitável. Os testes com o HTML interrompido reproduzem isso sempre: na primeira leva, 12 de 14 reprovaram aquela versão.
+
+**Defeito achado na revisão do encerramento e corrigido.** Com movimento reduzido, o case ficava à vista desde a tag de abertura, e o título podia descer quando tipo e ícone chegassem. Também, rolar ou teclar nesse intervalo devolvia a animação à abertura. Os cortes passaram a 48 (8 pontos, 3 larguras, 2 preferências de movimento); 18 reprovaram a versão anterior.
+
+Maior CLS no Chrome, a 390 e 1440 px, com e sem movimento reduzido, rede normal e lenta, CPU normal e 4x mais lenta, cache frio e quente:
+
+| Case | Antes (10.5I.5) | Depois |
+|---|---|---|
+| Real Estate | 0,708 | 0,003 |
+| Healthcare | 0,910 | 0,020 |
+| Analytics Assistant | 0,755 | 0,010 |
+| Data Automation | 0,945 | 0,020 |
+| As nove figuras | não medido | 0,075 (`#fig-hc-lookup`, 390 px) |
+
+Repetições no cenário do defeito, na versão final: 1.330 cargas (520 com os 13 links, 250 só de `#fig-re-app` e 560 com sete links e mais carga simultânea), nenhuma acima de 0,1. Todas ficaram em até 0,020, menos uma de `#fig-re-app`, com 0,090: não se repetiu nas 330 cargas seguintes desse link, e a causa não foi identificada. Ao recarregar, com a rolagem restaurada, eram 78 de 120 cargas acima de 0,1 (até 1,065); agora nenhuma, até 0,020. O que resta nas figuras a 390 px vem dos botões de ampliar, que só aparecem quando funcionam. Topo e seções sem regressão, em Linux e em Windows simulado: até 0,008.
+
+**Desempenho** (390 px, rede lenta, CPU 4x, mediana de 7 cargas): LCP do topo de 1.604 para 1.596 ms; do link direto, de 752 para 700 ms, com tarefas longas de 15 para 39 ms, porque o case agora abre durante a leitura do HTML. Transferência de 292 para 293 KB.
+
+**Roteiro da 10.6 (I.6.2):** `docs/ROTEIRO_10_6.md`. Nada executado. Dependem do proprietário: os aparelhos disponíveis e o acesso deles ao site antes da publicação.
+
+**Validação (I.6.3):** sobre o código final do site, `make validate` com 532 testes de navegador e 58 unitários aprovados, nenhuma vulnerabilidade e nenhum termo restrito; `make validate-browsers` sem falha nova: Firefox com 523 aprovados e 9 não aplicáveis, WebKit com 524 e 8. Depois disso só entrou o teste do HTML que termina antes do `<details>`, executado nos três navegadores com o resto do arquivo. Acessibilidade automatizada: axe A/AA em 12 combinações de tema, idioma e largura, em todos os estados, contraste por pixels, foco inteiro e nomes das molduras. CSP de três hashes conferida nos três navegadores. Revisão independente em quatro passadas, a última sem defeito que impeça o commit. Nenhuma dependência nova.
+
+**Os 17 não aplicáveis, classificados (encerramento, 2026-12-22).** Nenhum conta como aprovado.
+
+| Testes | Navegadores | Execuções | Classe | Sem cobertura |
+|---|---|---|---|---|
+| CLS do carregamento (`loading`): 390 e 1440 px, rede normal e lenta | Firefox e WebKit | 8 | Limitação instrumental: `layout-shift` e CPU limitada só existem no Chrome | CPU lenta e cache quente (V-01, V-02) |
+| CLS da chegada aos cases (`case-arrival`): 390 e 1440 px, com e sem movimento reduzido | Firefox e WebKit | 8 | A mesma. A causa do salto é coberta nos dois pelos 48 cortes do HTML, que comparam a geometria | O valor do CLS e a CPU lenta (V-01, V-02) |
+| REAL-2b, destino oculto com o fragmento já na URL | Só Firefox | 1 | **Falha real** do cenário sintético, dispensada em 2026-12-21: o site não tem destino oculto | O próprio cenário (L-08) |
+
+**Encerramento e aceite técnico (10.5I.H, 2026-12-22).** O proprietário aprovou os resultados da 10.5I.6, autorizou o commit local único, sem push, e deu o aceite técnico da implementação completa, conforme as evidências disponíveis. Encerra a 10.5I e o aceite técnico de A5, A6, A10 e A11. O aceite **não** é homologação visual (HV.01 a HV.15 seguem todas pendentes), nem conformidade manual integral de acessibilidade, nem compatibilidade com aparelhos físicos e Safari real, ainda não testados (V-01 a V-06, na 10.6).

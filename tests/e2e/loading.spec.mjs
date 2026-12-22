@@ -140,7 +140,6 @@ test.describe('deslocamento acumulado no Chrome', () => {
     for (const net of ['normal', 'lenta']) {
       test(`${width}px, rede ${net}, CPU 4x mais lenta, cache frio e quente: abaixo de ${LIMIT} no topo e nos links diretos`, async ({ browser }) => {
         test.slow();
-        // Fora daqui: #work-<slug>, que abre o case depois da pintura (T-03 em docs/PENDENCIAS.md).
         for (const hash of ['', ...SECTIONS.map((s) => `#${s}`)]) {
           const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
           for (const cache of ['frio', 'quente']) {

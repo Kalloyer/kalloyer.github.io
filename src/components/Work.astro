@@ -10,12 +10,16 @@ import Section from './Section.astro';
 import T from './T.astro';
 import Case from './Case.astro';
 import { PAIRS } from '../data/cases';
+import { inlineScript } from '../scripts/lib/inline-script.js';
+import arrivalSource from '../scripts/case-arrival.ts?raw';
 ---
 
 <Section id="work" number="03" titleKey="work.title">
   <p class="work__intro type-body" data-reveal><T k="work.intro" /></p>
   <p class="work__note type-body-compact" data-reveal><T k="work.note" /></p>
   <div slot="wide" class="cases">
+    {/* Antes dos cases: o do link direto já nasce aberto (10.5I.6). */}
+    <script is:inline set:html={inlineScript(arrivalSource)} />
     {
       PAIRS.map((pair) => (
         <div class="cases__pair">
@@ -46,6 +50,9 @@ import { PAIRS } from '../data/cases';
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-case-gap);
   }
+  /* data-arrival: chegada por link direto. O Chrome pode aplicar o :has um quadro depois.
+     Na mesma regra de propósito: sem suporte a :has ela cai inteira, e a linha não muda. */
+  .cases__pair[data-arrival],
   .cases__pair:has(:global(.case__details[open])) {
     grid-template-columns: minmax(0, 1fr);
   }
