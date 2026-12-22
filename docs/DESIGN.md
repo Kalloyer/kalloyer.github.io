@@ -256,7 +256,7 @@ Grade do hero (10.5H.3, a homologar): os pontos seguem o cursor com suavização
 
 Com `prefers-reduced-motion: reduce`: sem animação nem transição, rolagem instantânea, sem revelação por rolagem, sem pulsos; o estado final aparece desde o primeiro quadro (as regras da revelação não valem, embora `data-js` continue no `html`); trocas de tema e idioma são instantâneas. Nenhuma informação pode depender de movimento. O mesmo vale quando o JavaScript falha: o conteúdo deve estar visível no HTML e a animação é aprimoramento progressivo. Verificado no protótipo (nome de animação `none` e conteúdo visível).
 
-Animações validadas tecnicamente em execução na 10.5H.4 (Chrome, Firefox e WebKit automatizados; `DECISIONS.md`, itens 17 a 23). Pendente: aparelhos reais (10.6) e homologação pelo proprietário (A7, na HV.04, na HV.08 e na HV.13; 10.5H.H encerrada por transferência).
+Animações validadas tecnicamente em execução na 10.5H.4 (Chrome, Firefox e WebKit automatizados; `DECISIONS.md`, itens 17 a 23). Aparelhos reais dispensados na 10.6. Pendente: homologação pelo proprietário (A7, na HV.04, na HV.08 e na HV.13; 10.5H.H encerrada por transferência).
 
 ## 7. Componentes e animações (especificação própria)
 
@@ -403,7 +403,7 @@ Não executados na 10.3C. As rodadas 10.5x e 10.6 a 10.9 são as do roadmap do a
 | A5 | Revalidar todas as resoluções com Hanken Grotesk (**revalidado tecnicamente na 10.5I.4**; aguarda a homologação humana) | 10.5I (conferência inicial em 10.5B) | HV.02 e HV.09 (visual, transferida da 10.5I.H); 10.5I.H só no aceite técnico |
 | A6 | Consistência visual das etiquetas de tecnologia (**implementado nos cases na 10.5D e em Competências na 10.5E; desde a 10.5E.R1 todas têm ícone genérico**; revisão integrada feita na 10.5I.4, sem defeito; aguarda a homologação humana) | 10.5D e 10.5I | HV.06 e HV.07 (visual, transferida da 10.5D.H e da 10.5I.H); 10.5I.H só no aceite técnico |
 | A7 | Validar as animações em execução real (**implementado e validado tecnicamente na 10.5H; aguarda a homologação humana**) | 10.5H | HV.04, HV.08 e HV.13 (transferida da 10.5H.H) |
-| A8 | Validar em dispositivos físicos, quando disponíveis | 10.6 | 10.6.H e 10.9.H |
+| A8 | Validar em dispositivos físicos, quando disponíveis (**dispensado pelo proprietário em 2026-12-22**; validado por emulação no Chrome do Windows, `ROTEIRO_10_6.md`) | 10.6 | 10.6.H |
 | A9 | Navegação mobile sem JavaScript (lista visível) (**implementado na 10.5B.1; aguarda a homologação humana**) | 10.5B | HV.03 e HV.13 (transferida da 10.5B.H) |
 | A10 | Provar que o header fixo não cobre elemento focado (critério de 2026-12-21: controles inteiros à vista; moldura maior que a janela pode ficar em parte coberta, com indicador perceptível e navegação funcional). **Implementado na 10.5I.2, nos três navegadores** | 10.5I | 10.5I.H |
 | A11 | Precedência entre idioma salvo e `?lang` (**encerrada na 10.3.Z.2**: parâmetro válido, preferência salva, PT-BR; verificar com AC-I8) | 10.5 (i18n) | 10.5I.H |

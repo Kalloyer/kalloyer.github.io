@@ -1,6 +1,6 @@
 # Inventário de pendências
 
-Lista única do que falta até a publicação, consolidada na 10.5I.5 e atualizada na 10.5I.6 (2026-12-22). Os passos das validações em aparelho estão em [`ROTEIRO_10_6.md`](ROTEIRO_10_6.md). Os detalhes de medida e de comparação com as capturas continuam em [`HOMOLOGACAO_VISUAL_FINAL.md`](HOMOLOGACAO_VISUAL_FINAL.md); as decisões, em [`agent-memory/DECISIONS.md`](agent-memory/DECISIONS.md). Aqui ficam só as situações em aberto: ao resolver uma, registre a decisão, retire a linha e cite o identificador.
+Lista única do que falta até a publicação, consolidada na 10.5I.5 e atualizada na 10.6 (2026-12-22). A validação local e as dispensas estão em [`ROTEIRO_10_6.md`](ROTEIRO_10_6.md); o percurso da homologação visual, em [`ROTEIRO_HV.md`](ROTEIRO_HV.md). Os detalhes de medida e de comparação com as capturas continuam em [`HOMOLOGACAO_VISUAL_FINAL.md`](HOMOLOGACAO_VISUAL_FINAL.md); as decisões, em [`agent-memory/DECISIONS.md`](agent-memory/DECISIONS.md). Aqui ficam só as situações em aberto: ao resolver uma, registre a decisão, retire a linha e cite o identificador.
 
 **Naturezas**, que não se misturam:
 - **T, defeito técnico:** o site faz algo errado, com reprodução conhecida.
@@ -14,7 +14,13 @@ Lista única do que falta até a publicação, consolidada na 10.5I.5 e atualiza
 
 ## Defeitos técnicos
 
-Nenhum em aberto.
+Achados na 10.6, sem correção: as três propostas esperam decisão do proprietário e cabem nas subrodadas da HV.
+
+| Id | Descrição | Evidência e impacto | Prioridade | Etapa | Critério de aceite | Proposta |
+|---|---|---|---|---|---|---|
+| T-04 | "Ampliar imagem" sem efeito no Analytics Assistant | Entre cerca de 1012 e 1240 px de janela, a figura já ocupa toda a largura: o botão muda para "Reduzir imagem" e a imagem não cresce. As outras oito ampliam | Média | HV.06 e HV.10, com o L-04 | Todo botão visível aumenta a imagem | Ampliar além da moldura, com rolagem interna, como nas larguras menores; ou esconder o botão quando não há ganho |
+| T-05 | Impressão com texto coberto | O header e "Ir para o conteúdo principal", fixos, se repetem em cada página sobre o texto; o pipeline não aparece. O currículo em PDF atende quem quer imprimir | Baixa | Antes da 10.7, ou aceite | Nenhum texto coberto | Na impressão, header no fluxo da página e atalho oculto; conferir o pipeline |
+| T-06 | Contraste forçado: logo e idioma ativo | Emulado: no esquema claro, com o site no tema escuro, só a parte ciano do logo aparece; nos dois, PT e EN ficam iguais (o leitor de tela recebe o estado) | Baixa | HV.13 | Logo inteiro e idioma ativo distinguível | Logo na cor do texto do sistema e sublinhado no idioma ativo, só nesse modo |
 
 T-01 (salto na troca das fontes) e T-02 (salto do header na inicialização) foram corrigidos na 10.5I.5; o que resta deles é V-01. O deslocamento de cerca de 50 px do header, que seria reavaliado antes do deploy, era o T-02. T-03 (link direto para um case mudava a página depois da pintura) foi corrigido na 10.5I.6.
 
@@ -22,31 +28,32 @@ T-01 (salto na troca das fontes) e T-02 (salto do header na inicialização) for
 
 | Id | Descrição | Evidência e impacto | Prioridade | Etapa | Critério de aceite | Dependências e decisões |
 |---|---|---|---|---|---|---|
-| L-01 | A fonte de reserva ajustada depende das fontes do aparelho | Sem Arial, Liberation Sans nem Roboto acessível pelo nome, o texto salta como antes. O WebKit do Linux não acha o negrito pelo nome: 62 px a 390 e 11 px a 1440, contra 575 e 310 | Baixa | 10.6 | Medida registrada em cada sistema (V-01) | V-01 |
+| L-01 | A fonte de reserva ajustada depende das fontes do aparelho | Sem Arial, Liberation Sans nem Roboto acessível pelo nome, o texto salta como antes. O WebKit do Linux não acha o negrito pelo nome: 62 px a 390 e 11 px a 1440, contra 575 e 310 | Baixa | Nenhuma | Medido no Windows real (10.6); os outros sistemas, dispensados | Nenhuma |
 | L-02 | Texto a 200% em tela de 320 px: "Competências" e outras palavras longas quebram no meio, sem hífen | Medido na 10.5G; o texto continua legível e nada transborda | Baixa | HV.12 | Aceite ou nova regra de quebra | Decisão na HV.12 |
 | L-03 | Diagramas com rolagem interna entre 761 e cerca de 1130 px | Largura mínima de 720 px mantida pela legibilidade, com dica de rolagem | Baixa | HV.06 e HV.11 | Confirmação do proprietário | Decisão de 2026-12-22, a confirmar |
 | L-04 | Colunas das galerias a 619 px, contra 520 (duas imagens) e 720 px (três) do `DESIGN.md` | Mantido temporariamente; a ampliação a 200% usa o mesmo limite | Média | HV.10 e HV.11 | Um valor definitivo, igual no CSS, no JSON e no `DESIGN.md` | Decisão do proprietário |
 | L-05 | Texto dentro dos diagramas SVG usa as fontes do sistema | São carregados como imagem; a aparência varia por sistema | Baixa | HV.06 | Aceite, ou nova versão dos arquivos | Novo arquivo exige novo SHA-256 e aprovação |
-| L-06 | Rolagem suave do logo e do link do hero pode parar no meio, no WebKit automatizado, ao trocar o idioma durante a viagem | Suspensão da ancoragem só na navegação pelo menu, por decisão da 10.5I.3.R1 | Baixa | 10.6 e HV.12 | Sem interrupção no Safari real, ou aceite | V-02 |
+| L-06 | Rolagem suave do logo e do link do hero pode parar no meio, no WebKit automatizado, ao trocar o idioma durante a viagem | Suspensão da ancoragem só na navegação pelo menu, por decisão da 10.5I.3.R1 | Baixa | HV.12 | Aceite: Safari real dispensado | Decisão do proprietário |
 | L-07 | Recarga completa de uma entrada antiga do histórico volta ao `?lang` que ela tinha | É um novo acesso, e o parâmetro da URL prevalece (A11) | Baixa | Nenhuma | Aceito na 10.5I.3.R1 | Nenhuma |
 | L-08 | No Firefox, foco no destino oculto cujo fragmento já está na URL (REAL-2b) | Cenário inexistente no site; dispensado só no Firefox | Baixa | Nenhuma | Aceito em 2026-12-21; rever se surgir destino oculto | Nenhuma |
-| L-09 | Contornos dos nós do pipeline com falhas na placa de vídeo do WSL2 | Causa no driver virtual, não no site | Baixa | 10.6 | Contornos íntegros em tela real | V-04 |
+| L-09 | Contornos dos nós do pipeline com falhas na placa de vídeo do WSL2 | Causa no driver virtual, não no site | Baixa | HV.04 | Contornos íntegros na tela do proprietário | Nenhuma |
 | L-10 | Com o header em falha e o arquivo da aplicação lento, a volta ao layout sem JavaScript espera esse arquivo | Só em falha dupla; a lista de links fica visível o tempo todo | Baixa | Nenhuma | Links acessíveis durante a espera (testado) | Nenhuma |
-| L-12 | Caneta não aciona a grade do hero | A grade responde só a mouse; é decoração, sem perda de conteúdo | Baixa | 10.6 | Aceite, ou suporte pedido pelo proprietário | V-04 |
+| L-12 | Caneta não aciona a grade do hero | A grade responde só a mouse; é decoração, sem perda de conteúdo | Baixa | HV.04 | Aceite, ou suporte pedido pelo proprietário | Nenhuma |
+| L-13 | CLS sem folga em `#fig-hc-lookup` a 390 px, no Windows | 0,098 em 16 de 16 cargas (0,075 no Linux): os botões de ampliar surgem com a aplicação e empurram a legenda. Abaixo da meta de 0,1 | Baixa | HV.12 | Aceite, ou espaço reservado para o botão | Decisão do proprietário |
 | L-11 | Override `css-what` 8.1.0 | Corrige advisories da cadeia do svgo | Baixa | A cada atualização do Astro | Remover quando a versão nativa for segura | Critério em `DECISIONS.md` |
 
-## Validações pendentes
+## Validações da 10.6
 
-| Id | Descrição | Evidência e impacto | Prioridade | Etapa | Critério de aceite | Dependências e decisões |
-|---|---|---|---|---|---|---|
-| V-01 | Troca das fontes e header em Windows, macOS, Android e iOS reais | Medido só em Linux e em Windows simulado (fontes reais do Windows, navegador do Linux). Roboto e Menlo entraram na lista sem medição. Em Firefox e WebKit, CPU lenta e cache quente não são testados | Alta | 10.6 | CLS abaixo de 0,1 no Chrome e no Edge; sem salto visível em Safari e Firefox, no topo e nos links diretos, com cache frio | Aparelhos do proprietário; fator novo exige medição |
-| V-02 | Safari real (macOS e iOS) | O WebKit automatizado não é o Safari: ancoragem de rolagem, texto a 200%, troca de idioma na rolagem e menu ainda não conferidos | Alta | 10.6 | Roteiro da 10.6 sem defeito novo | Aparelhos |
-| V-03 | Leitor de tela, contraste forçado e zoom de 200% e 400% | Não coberto pelo axe nem pela medição de pixels | Alta | 10.6; registro na HV.13 | NVDA ou Narrador, TalkBack e VoiceOver percorrem a página; controles visíveis no contraste forçado; sem perda a 400% | Execução manual |
-| V-04 | Celular, tablet e computador reais (A8) | Toque, celular deitado com o menu aberto, contornos do pipeline e telas de alta densidade | Alta | 10.6.H e 10.9.H | Roteiro da 10.6 aprovado | Aparelhos |
-| V-05 | Consumo das animações: bateria, aquecimento e fluidez | Baseline só no computador de desenvolvimento | Média | 10.6 | Fluidez sem engasgo perceptível e sem aquecimento em uso contínuo | V-04 |
-| V-06 | Pipeline ao trocar entre a versão completa e a compacta, e ao voltar da impressão | Registrado na 10.5H.2 para Firefox e Safari; sem conferência em navegador real | Baixa | 10.6 | Pulsos alinhados depois da troca de largura e da impressão | V-02 |
+O proprietário dispensou em 2026-12-22 os aparelhos físicos, os testes extensivos de bateria, a instalação de navegadores e o acesso pela rede. **Dispensada não quer dizer testada**: o que falta segue como limitação conhecida.
 
-Para executar V-01 a V-06 faltam duas decisões do proprietário: quais aparelhos estão disponíveis e como o site chega a eles antes da publicação (`ROTEIRO_10_6.md`, seção 1).
+| Id | Conferido na 10.6 | Dispensado, sem conferência |
+|---|---|---|
+| V-01, fontes e header | Chrome do Windows com as fontes reais: CLS até 0,028 no topo e nas seções e 0,098 nos cases | macOS, iOS, Android e Edge |
+| V-02, Safari real | Nada: só o WebKit automatizado | Todo o Safari, inclusive o L-06 |
+| V-03, acessibilidade manual | Teclado, zoom equivalente a 200% e 400%, contraste forçado emulado, movimento reduzido | Leitor de tela real e temas de contraste do Windows |
+| V-04, aparelhos (A8) | Sete resoluções com toque emulado | Celular e tablet reais |
+| V-05, consumo | Fluidez no Chrome do Windows: 16,7 ms por quadro | Bateria e aquecimento |
+| V-06, troca de versão e impressão | Pipeline alinhado depois das duas, no Chrome | Firefox e Safari |
 
 ## Publicação
 
@@ -70,7 +77,7 @@ Prioridade alta em todas, porque são etapas obrigatórias do roadmap. Critério
 | H-02 | Identidade, logotipo e cores | Composição geral aprovada em 2026-12-21; falta o detalhe | HV.01 | 10.6 |
 | H-03 | Tipografia e espaçamento: A5, A13 com a decisão dos 40 px, medidas das seções, listas dos cases em `bodyCompact` | Revalidado na 10.5I.4; as capturas usam Inter, e as quebras mudam | HV.02 | 10.6 |
 | H-04 | Header: A9 (lista visível sem JavaScript), texto a 200%, menu com rolagem interna, header pronto na primeira pintura | Testado; muda a primeira impressão no celular | HV.03 | 10.6 |
-| H-05 | Animações (A7): entrada do hero, fluxo do pipeline, pausa, grade ao cursor, transições entre seções, linha do tempo e cases; A1 | Validado por medição na 10.5H; só se avalia em movimento | HV.04, HV.08 e HV.13 | V-04 e V-05 |
+| H-05 | Animações (A7): entrada do hero, fluxo do pipeline, pausa, grade ao cursor, transições entre seções, linha do tempo e cases; A1 | Validado por medição na 10.5H; só se avalia em movimento | HV.04, HV.08 e HV.13 | 10.6.H |
 | H-06 | Sobre e Experiência, com o texto do destaque de saúde e os links dos cases | Textos aprovados; quebras não | HV.05 | 10.6 |
 | H-07 | Cases: A2, A3, A4, A6, composição, larguras das figuras, fundo do botão de ampliar, dica nas telas ampliadas | Testado; é a parte mais longa da página | HV.06, HV.12 e HV.13 | L-03 e L-04 |
 | H-08 | Competências, Contato e rodapé: ícones genéricos, triângulo, faixa, filete, nota | Medido nas capturas; ícones diferem delas por decisão | HV.07 | 10.6 |
@@ -79,7 +86,7 @@ Prioridade alta em todas, porque são etapas obrigatórias do roadmap. Critério
 | H-11 | Desktop, tablet e celular, com o alinhamento das colunas de 901 a 1050 px (rótulo até 30 px mais largo na Experiência) | Sem transbordar em 22 larguras; composição não aprovada | HV.10, HV.11 e HV.12 | L-02, L-03, L-04 e V-04 |
 | H-12 | Interações e acessibilidade: foco, menu, troca de idioma na leitura, movimento reduzido, nitidez dos ícones a 14 px | Testado com axe, teclado e medição de contraste | HV.13 | V-02 e V-03 |
 | H-13 | Revisão integrada e homologação final | Última conferência antes de publicar | HV.14 e HV.15 | H-02 a H-12 |
-| H-14 | Dispositivos físicos | Primeira conferência fora do computador de desenvolvimento | 10.6.H | H-01 |
+| H-14 | Aceite da 10.6 simplificada | Parecer em `ROTEIRO_10_6.md`; aparelhos físicos dispensados | 10.6.H | **Dado em 2026-12-22**, com as limitações reportadas |
 | H-15 | Publicação e, depois dela, o site publicado | Confirmam no endereço real o que foi aprovado aqui | 10.7.H e 10.9.H | H-13 e P-01 a P-06 |
 
 ## Refinamentos estéticos

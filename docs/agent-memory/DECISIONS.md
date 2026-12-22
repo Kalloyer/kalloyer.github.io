@@ -596,3 +596,12 @@ Repetições no cenário do defeito, na versão final: 1.330 cargas (520 com os 
 | REAL-2b, destino oculto com o fragmento já na URL | Só Firefox | 1 | **Falha real** do cenário sintético, dispensada em 2026-12-21: o site não tem destino oculto | O próprio cenário (L-08) |
 
 **Encerramento e aceite técnico (10.5I.H, 2026-12-22).** O proprietário aprovou os resultados da 10.5I.6, autorizou o commit local único, sem push, e deu o aceite técnico da implementação completa, conforme as evidências disponíveis. Encerra a 10.5I e o aceite técnico de A5, A6, A10 e A11. O aceite **não** é homologação visual (HV.01 a HV.15 seguem todas pendentes), nem conformidade manual integral de acessibilidade, nem compatibilidade com aparelhos físicos e Safari real, ainda não testados (V-01 a V-06, na 10.6).
+
+## 2026-12-22: 10.6 simplificada
+
+- O proprietário aprovou o encerramento da 10.5I no commit `6937aef` e reduziu a 10.6: site estático pessoal, já muito validado. Escopo: Chrome do Windows, celular por emulação nas sete resoluções, e reuso das evidências automatizadas sem repetir suítes quando o código não muda.
+- **Dispensas:** testes físicos em iPhone, Android, Mac e iPad; testes extensivos de bateria; instalação de navegadores; preview na rede, hotspot ou firewall; roteiro manual de 35 passos. Superam o roteiro anterior. Dispensa não é homologação: plataforma não testada não se declara homologada, nem há conformidade manual integral de acessibilidade.
+- **Execução:** `docs/ROTEIRO_10_6.md`, sem alteração de código. Chrome real do Windows com perfil temporário, já removido, por ponte local; nada foi exposto na rede.
+- **Achados, sem correção:** T-04 (ampliar sem efeito), T-05 (impressão), T-06 (contraste forçado) e L-13 (CLS sem folga). Os três primeiros escaparam das suítes: elas não comparavam o tamanho da imagem antes e depois em 1024 px, não olhavam páginas impressas nem o contraste forçado.
+- **HV:** o proprietário navega no computador por `docs/ROTEIRO_HV.md`, envia capturas e pedidos; depois, subrodadas de ajuste. Nenhum refinamento estético foi antecipado.
+- **10.6.H, 2026-12-22:** aceita com as limitações reportadas. O proprietário aprovou a composição visual geral, ressalvados os ajustes HV.R1 (animações), HV.R2 (conteúdo), HV.R3 (diagramas) e HV.R4 (T-04 a T-06). Não é a aprovação visual definitiva, que antecede a publicação.

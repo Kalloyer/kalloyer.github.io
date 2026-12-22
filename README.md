@@ -97,7 +97,7 @@ Cobertura atual (fundação, 10.5B, 10.5C, 10.5D, 10.5E, 10.5F e 10.5G):
 - **Resultado:** o resumo separa aprovados, falhas novas, falhas reais conhecidas (`knownFailure`: só o sintoma registrado é aceito, e o teste acusa se ele sumir), não aplicáveis e resultados por simulação. O comando só falha com falha nova; falha conhecida não é aprovação.
 - **Diferenças de medição** ficam em `tests/helpers/engines.mjs`, sempre com valor exato por navegador, sem tolerância maior.
 - **Texto a 200%** (`tests/helpers/font-size.mjs`): no Chrome, o tamanho de fonte padrão do navegador, mudado pelo protocolo de depuração; no Firefox, a preferência real; no WebKit, simulação.
-- WebKit automatizado não é Safari: o aparelho real fica para a 10.6.
+- WebKit automatizado não é Safari: o aparelho real foi dispensado na 10.6 e segue sem conferência.
 
 Limitações: no `make validate`, o Playwright usa o Google Chrome do sistema (`channel: 'chrome'`; `CHROME_PATH` aponta outro executável), pois nenhum navegador é baixado; a varredura de termos restritos só roda com a variável `RESTRICTED_TERMS_FILE` apontando para a lista privada (nunca versionada; só a contagem é impressa); a prova de identidade do `devctl.sh` tem uma janela residual (TOCTOU) entre a verificação e o sinal, minimizada por refazer a prova antes de cada sinal; o stop nativo do Astro não é usado, só sinais próprios (TERM, depois KILL) com a prova refeita antes de cada um. O modo de teste do `devctl.sh` exige `DEVCTL_STATE_DIR` e a porta do tipo juntos e recusa as portas 5177 e 4177 e o diretório `.astro`.
 
@@ -120,7 +120,7 @@ Limitações verificadas: TypeScript 7 ainda não é aceito pelo `@astrojs/check
 - Idioma: `?lang=pt` e `?lang=en`; o parâmetro válido prevalece sobre a preferência salva e não a altera; só os controles PT e EN gravam a preferência.
 - Ícones: Lucide (`@lucide/astro`, importação por ícone) para a interface, também para as etiquetas de tecnologia (ícones genéricos, desde a 10.5E.R1); nenhum logotipo de marca é versionado; SVGs locais e monocromáticos.
 - Detalhes em [`docs/DESIGN.md`](docs/DESIGN.md).
-- Roteiro da validação em aparelhos reais (10.6) em [`docs/ROTEIRO_10_6.md`](docs/ROTEIRO_10_6.md).
+- Validação local da 10.6 e dispensas em [`docs/ROTEIRO_10_6.md`](docs/ROTEIRO_10_6.md); percurso da homologação visual em [`docs/ROTEIRO_HV.md`](docs/ROTEIRO_HV.md).
 - Pendências até a publicação em [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md); segurança de conteúdo e metadados da 10.7 em [`docs/SEGURANCA_E_PUBLICACAO.md`](docs/SEGURANCA_E_PUBLICACAO.md).
 
 ## Conteúdo e privacidade
