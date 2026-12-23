@@ -104,9 +104,11 @@ Seis telas, cada uma em PT-BR e EN-US (12 WebP), com dados, nomes e marcas fict�
 
 | Tela | Origem | Situação |
 |---|---|---|
-| Real Estate, painel da unidade | Reconstrução própria | Falta confirmar o direito de publicar (P-10) |
-| Real Estate, Data App executivo | Reconstrução própria | Falta confirmar o direito de publicar (P-10) |
-| Healthcare, explorador de estabelecimentos | Reconstrução própria | Falta confirmar o direito de publicar (P-10) |
-| Healthcare, explorador de profissionais | Reconstrução própria | Falta confirmar o direito de publicar (P-10) |
-| Healthcare, consulta de profissional | Reconstrução própria | Falta confirmar o direito de publicar (P-10) |
-| Analytics Assistant, mockup conceitual | Imagem-base criada pelo proprietário, confirmado por ele em 2026-12-22 | Resolvida |
+| Real Estate, painel da unidade | Reconstrução própria | Publicação autorizada (2026-12-23) |
+| Real Estate, Data App executivo | Reconstrução própria | Publicação autorizada (2026-12-23) |
+| Healthcare, explorador de estabelecimentos | Reconstrução própria | Publicação autorizada (2026-12-23) |
+| Healthcare, explorador de profissionais | Reconstrução própria | Publicação autorizada (2026-12-23) |
+| Healthcare, consulta de profissional | Reconstrução própria | Publicação autorizada (2026-12-23) |
+| Analytics Assistant, mockup conceitual | Imagem-base criada pelo proprietário, confirmado por ele em 2026-12-22 | Publicação autorizada (2026-12-23) |
+
+P-10 encerrada: em 2026-12-23, o proprietário confirmou expressamente que as seis telas estão autorizadas para publicação no GitHub, no showcase e no portfólio. A autorização cobre os 12 arquivos da seção 2, com os hashes registrados ali, já públicos em parte desde 2026-12-07.

@@ -49,6 +49,7 @@ O proprietário aprova cada item antes de a próxima fase depender dele. **Em ab
 ## Git
 
 - Somente `main`. Sem branches auxiliares, WIPs, stashes, worktrees, `.bak`, logs ou `tmp` no projeto.
+- Publicação das seis telas ilustrativas autorizada pelo proprietário em 2026-12-23 (P-10 encerrada). Todo push da `main` continua a exigir a auditoria do histórico (P-08) e autorização própria.
 - Commit, push, PR e merge somente com pedido ou autorização explícita da rodada. Sem force push e sem contornar hooks.
 - Mensagem: `PREFIXO: Descrição objetiva em português` (FEAT, FIX, PERF, REFACTOR, DOCS, TEST, CHORE, CI, BUILD, STYLE, REVERT). Quando autorizado por agente, terminar com a linha `Co-Authored-By` do modelo usado.
 - Identidade local: e-mail noreply do GitHub da conta, sem alterar configuração global.

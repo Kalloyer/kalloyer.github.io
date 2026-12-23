@@ -2,6 +2,7 @@
 // pessoa, que também move os breakpoints em em. Nada pode transbordar nem sair do alcance.
 import { test, expect } from '../helpers/font-size.mjs';
 import { fontsLoaded } from '../helpers/engines.mjs';
+import { addStyle } from '../helpers/page-tools.mjs';
 
 const WIDTHS = [320, 360, 390, 430, 600, 760, 768, 860, 1024, 1280, 1440, 1920];
 
@@ -55,7 +56,7 @@ test('fonte padrão: a 1280px com barra de rolagem clássica, o hero segue em qu
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   // Barra de 17px simulada: a consulta de mídia conta a barra; o contêiner, não.
-  await page.addStyleTag({ content: 'body { width: calc(100vw - 17px); }' });
+  await addStyle(page, 'body { width: calc(100vw - 17px); }');
   const columns = () => page.locator('.hero__grid').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
   expect(await columns()).toBe(4);
   await page.setViewportSize({ width: 1279, height: 900 });

@@ -1,6 +1,7 @@
 // 10.5B.2: hero (DESIGN.md 4, 5 e 6; CONTENT_ARCHITECTURE 2.3, 5.7 e 7.2) e as decisões
 // D1 (rolagem suave), D2 (entrada em CSS) e D4 (foco em contêineres) de 2026-12-20.
 import { test, expect } from '@playwright/test';
+import { addStyle } from '../helpers/page-tools.mjs';
 
 const ORIGIN = 'http://127.0.0.1:4178';
 const VIEWPORTS = [
@@ -230,7 +231,7 @@ test.describe('entrada do hero (D2)', () => {
   test('se a animação falhar (desligada), o conteúdo continua completo e visível', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await open(page);
-    await page.addStyleTag({ content: '*, *::before, *::after { animation: none !important; }' });
+    await addStyle(page, '*, *::before, *::after { animation: none !important; }');
     const opacities = await page.locator('.hero h1, .hero p, .hero .btn:visible, .hero .k-seg').evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity));
     expect(new Set(opacities)).toEqual(new Set(['1']));
   });

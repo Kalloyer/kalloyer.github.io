@@ -35,10 +35,10 @@ T-01 (salto na troca das fontes) e T-02 (salto do header na inicialização) for
 | L-10 | Com o header em falha e o arquivo da aplicação lento, a volta ao layout sem JavaScript espera esse arquivo | Só em falha dupla; a lista de links fica visível o tempo todo | Baixa | Nenhuma | Links acessíveis durante a espera (testado) | Nenhuma |
 | L-12 | Caneta não aciona a grade do hero | A grade responde só a mouse; é decoração, sem perda de conteúdo | Baixa | HV.04 | Aceite, ou suporte pedido pelo proprietário | Nenhuma |
 | L-13 | CLS sem folga em `#fig-hc-lookup` a 390 px, no Windows | 0,098 em 16 de 16 cargas (0,075 no Linux): os botões de ampliar surgem com a aplicação e empurram a legenda. Abaixo da meta de 0,1 | Baixa | HV.12 | Mantido em monitoramento por decisão do proprietário (HV.R4, 2026-12-22): voltar a ele se passar de 0,1 | Nenhuma |
-| L-16 | Foco no menu recolhido, falha intermitente no teste (`sections.spec.mjs:572`, Chrome) | 1 falha em uma execução completa de 546 testes: `#experience` não recebeu o foco em 5 s. Não se repetiu em 10 execuções isoladas nem em 25 sob carga de CPU; causa não identificada | Baixa | 10.7 | Mantido em monitoramento: investigar `header.ts` se voltar a falhar | Nenhuma |
 | L-14 | WebKit: 1 px depois da troca de idioma | A 320 px com texto a 200%, na posição 3/6 do teste, ao trocar para EN, o WebKit automatizado reposiciona a página 1 px, uma vez, sem mudança de layout; igual na versão `a905afb` (9992 para 9991). O acúmulo de 1 px por ida e volta, no empate de meio pixel, era do site e foi corrigido | Baixa | Se o navegador mudar | Resíduo de até 1 px, sem repetição | **Aceito pelo proprietário (2026-12-22)**, só nesse cenário |
 | L-15 | Override `domutils` 4.1.2 | Corrige cinco advisories da cadeia do svgo. O `css-select` 6 sozinho, sem o adaptador do svgo, não funciona com ele; o projeto não o usa assim | Baixa | A cada atualização do Astro | Remover quando a versão nativa for segura | Critério em `DECISIONS.md` |
 | L-11 | Override `css-what` 8.1.0 | Corrige advisories da cadeia do svgo | Baixa | A cada atualização do Astro | Remover quando a versão nativa for segura | Critério em `DECISIONS.md` |
+| L-19 | Menu reaberto e janela alargada além de 860 px antes do fim da navegação anterior | O foco do link vai para a seção. Exige navegar pelo menu recolhido, reabri-lo e alargar a janela antes de o navegador entregar o `hashchange`, um intervalo de milissegundos. Anterior à 10.7.2; identificado na leitura do código, na revisão independente, sem reprodução em navegador. O menu não se fecha sobre a pessoa, porque nessa largura não há painel | Baixa | Nenhuma | Rever se o header mudar ou se houver relato | **Limitação conhecida, registrada a pedido do proprietário (2026-12-23)** |
 
 ## Validações da 10.6
 
@@ -47,8 +47,8 @@ O proprietário dispensou em 2026-12-22 os aparelhos físicos, os testes extensi
 | Id | Conferido na 10.6 | Dispensado, sem conferência |
 |---|---|---|
 | V-01, fontes e header | Chrome do Windows com as fontes reais: CLS até 0,028 no topo e nas seções e 0,098 nos cases | macOS, iOS, Android e Edge |
-| V-02, Safari real | Nada: só o WebKit automatizado | Todo o Safari, inclusive o L-06 |
-| V-03, acessibilidade manual | Teclado, zoom equivalente a 200% e 400%, contraste forçado emulado, movimento reduzido | Leitor de tela real e temas de contraste do Windows |
+| V-02, Safari real | Nada: só o WebKit automatizado | Todo o Safari, inclusive o L-06 e a política de segurança (10.7.2) |
+| V-03, acessibilidade manual | Teclado, zoom equivalente a 200% e 400%, contraste forçado emulado, movimento reduzido | Leitor de tela real, inclusive na correção do foco do menu (L-16), e temas de contraste do Windows |
 | V-04, aparelhos (A8) | Sete resoluções com toque emulado | Celular e tablet reais |
 | V-05, consumo | Fluidez no Chrome do Windows: 16,7 ms por quadro | Bateria e aquecimento |
 | V-06, troca de versão e impressão | Pipeline alinhado depois das duas, no Chrome | Firefox e Safari |
@@ -66,15 +66,20 @@ ED-01 a ED-03 (autoria e contribuições dos cases 1 a 3 no showcase) resolvidas
 
 | Id | Descrição | Evidência e impacto | Prioridade | Etapa | Critério de aceite | Dependências e decisões |
 |---|---|---|---|---|---|---|
-| P-01 | Política de segurança de conteúdo (P5) | Estratégia e testes em [`SEGURANCA_E_PUBLICACAO.md`](SEGURANCA_E_PUBLICACAO.md); nada aplicado | Alta | 10.7 | Os critérios daquele documento | Gerador: integração própria pequena, sem dependência (aprovado em 2026-12-22) |
-| P-02 | Cinco atributos `style` no hero | Violam `style-src 'self'`; sem eles a política fica sem exceção | Alta | 10.7, antes de P-01 | Entrada do hero idêntica, atrasos de 0,62 a 0,82 s | P-01 |
 | P-03 | Retirar o `noindex` | Preservado até a publicação | Alta | 10.7 | Página indexável só no site publicado | Autorização de publicação |
 | P-04 | Canonical, `robots.txt`, `sitemap` e página 404 | Ausentes. Sem 404 própria, vale a do GitHub Pages, sem idioma nem tema | Média | 10.7 | Ver `SEGURANCA_E_PUBLICACAO.md` | Endereço definitivo aprovado: `https://kalloyer.github.io/`. Textos PT e EN da 404 aprovados em 2026-12-22 (`PLANO_PUBLICACAO.md`), ainda não implementados |
 | P-05 | CI e workflow de deploy | Sem workflow no repositório; os testes o proíbem hoje | Alta | 10.7 | Publicação reproduzível a partir da `main`, com a validação antes | Aprovado em 2026-12-22: deploy manual, depois da validação completa; vulnerabilidade alta ou crítica bloqueia |
 | P-07 | Escopo da 10.8 | Proposta em `PLANO_PUBLICACAO.md`, aprovada em 2026-12-22 | Baixa | Antes da 10.8 | Escopo registrado | Nenhuma |
 | P-08 | Auditoria integral do histórico antes de qualquer push | O repositório é público: o push expõe todos os commits locais, mesmo sem deploy | Alta | Antes do primeiro push | Nenhum dado pessoal, termo restrito ou material privado em nenhum commit a enviar | Decisão de 2026-12-22 |
 | P-09 | Avisos de licença de terceiros no site publicado | O `dist/` distribui ícones do Lucide (ISC, parte derivada do Feather, MIT) e o CSS de base do Tailwind (MIT) sem os avisos que essas licenças pedem; as fontes levam o `OFL.txt`. Achado da 10.7.1; o site ainda não foi publicado | Alta | 10.7.3 | Avisos acessíveis no site publicado, conferidos no build | Aprovado pelo proprietário em 2026-12-22: arquivo de texto próprio no site, sem mudança visual. **Ainda não implementado** |
-| P-10 | Direito de publicar cinco das seis telas ilustrativas | Origem das seis esclarecida (`design/IMAGE_INVENTORY.md`, seção 7): cinco são reconstruções próprias com dados fictícios, e o proprietário confirmou em 2026-12-22 que criou a imagem-base do mockup do Analytics Assistant. Falta a confirmação explícita do direito de publicar as cinco reconstruções, em especial o Data App executivo | Média | Antes da 10.7.7 | Confirmação explícita do proprietário para as cinco | **Decisão do proprietário** |
+
+P-01 (política de segurança de conteúdo) e P-02 (atributos `style` do hero) resolvidas na 10.7.2, aceita pelo proprietário em 2026-12-23. Seguem não testados com a política o Safari real (V-02, a conferir na H-15) e o leitor de tela real (V-03).
+
+P-10 (direito de publicar as telas ilustrativas) encerrada em 2026-12-23: o proprietário confirmou expressamente que as seis imagens demonstrativas dos projetos estão autorizadas para publicação no GitHub, no showcase e no portfólio. O bloqueio de push por esse motivo deixa de existir; a auditoria do histórico (P-08) e a autorização própria de cada push continuam obrigatórias.
+
+L-16 e L-18 resolvidas na rodada 10.7.2.R2 (2026-12-23), com causa demonstrada (`agent-memory/DECISIONS.md`). A L-16 era um defeito do site, anterior à política: o menu reaberto logo depois de navegar podia fechar sozinho. A L-18 era do teste: contava como animação a transição de cor dos links na carga.
+
+L-17 (falha intermitente no teste da grade do hero, WebKit sob carga) resolvida em 2026-12-22, na rodada complementar da 10.7.2: causa demonstrada e espera do teste corrigida, sem mudar o site (`agent-memory/DECISIONS.md`).
 
 P-06 (licença) resolvida em 2026-12-22: MIT só para o código próprio, com o escopo do `LICENSE`, aceita pelo proprietário (`agent-memory/DECISIONS.md`).
 
@@ -84,7 +89,7 @@ P-06 (licença) resolvida em 2026-12-22: MIT só para o código próprio, com o 
 
 | Id | O que homologar | Evidência e impacto | Etapa | Depende de |
 |---|---|---|---|---|
-| H-15 | Publicação e, depois dela, o site publicado | Confirmam no endereço real o que foi aprovado aqui | 10.7.H e 10.9.H | P-01 a P-10 |
+| H-15 | Publicação e, depois dela, o site publicado | Confirmam no endereço real o que foi aprovado aqui | 10.7.H e 10.9.H | P-03 a P-05, P-08 e P-09 |
 
 ## Refinamentos estéticos
 

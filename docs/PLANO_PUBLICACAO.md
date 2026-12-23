@@ -16,7 +16,8 @@ Escrito em 2026-12-22, depois do encerramento da HV.R (`9d393b4`). **O roteiro e
 - [x] ED-09 no showcase: publicado e conferido (`5348dd3`)
 - [x] ED.H: rodada editorial aceita pelo proprietário em 2026-12-22
 - [x] 10.7.1: licença, implementada e aceita pelo proprietário em 2026-12-22
-- [ ] 10.7.2: segurança de conteúdo
+- [x] 10.7.2: segurança de conteúdo, com as rodadas complementares da L-17 e da L-16 (10.7.2.R2), aceita pelo proprietário em 2026-12-23
+- [x] P-10: publicação das seis telas ilustrativas autorizada pelo proprietário em 2026-12-23
 - [ ] 10.7.3: metadados, página 404 e arquivo de avisos de terceiros (P-09)
 - [ ] 10.7.4: integração contínua
 - [ ] 10.7.5: workflow de deploy, sem publicar
@@ -66,10 +67,10 @@ Ordem: diff proposto, aprovação, edição autorizada, conferência cruzada, ED
 | 10.7.4 Integração contínua | Workflow de validação, sem deploy: permissões só de leitura, actions fixadas por SHA; ajustar o teste que hoje proíbe workflows | `make validate` e os três navegadores verdes no GitHub; falha proposital barrada | P-05 |
 | 10.7.5 Deploy | Workflow manual, só da `main`, com o ambiente `github-pages`, usando o mesmo build validado; plano de retorno | Ensaio sem publicar; retorno documentado | P-05 |
 | 10.7.6 Auditoria final | Privacidade do diff **e do histórico inteiro a enviar**, assets, dependências, suítes, revisão independente | Nenhum achado aberto | Todas |
-| 10.7.7 Publicação | Retirar o `noindex`, enviar a `main`, publicar | Página servida igual ao build aprovado | P-03, P-09 e P-10 |
+| 10.7.7 Publicação | Retirar o `noindex`, enviar a `main`, publicar | Página servida igual ao build aprovado | P-03 e P-09 |
 | 10.7.H | O proprietário confere o site no endereço real | Aprovação explícita | H-15 |
 
-**Ordem proposta (só a 10.7.1 foi autorizada e implementada, em 2026-12-22; o resto aguarda autorização):**
+**Ordem proposta (10.7.1 e 10.7.2 aceitas; o resto aguarda autorização):**
 1. 10.7.1, 10.7.2 e 10.7.3 em commits locais, sem push. Na 10.7.2, primeiro os cinco `style` do hero, depois a política.
 2. 10.7.4 e 10.7.5 escritas e conferidas localmente.
 3. Auditoria integral do histórico (parte da 10.7.6), antecipada, porque a CI só roda no GitHub depois de um push.
@@ -89,6 +90,43 @@ Três cuidados:
 - **A lista de termos restritos é privada** e não vai para o GitHub. A varredura continua local, obrigatória antes de cada push.
 - **Alertas novos do `npm audit` surgem sem mudança no projeto**, como os do `domutils`. Os de gravidade alta ou crítica bloqueiam o deploy.
 
+### Plano detalhado da 10.7.3 (proposta de 2026-12-23, não iniciada)
+
+**Fora do escopo:** retirar o `noindex` (10.7.7), workflows (10.7.4 e 10.7.5), dependências, currículos, imagens e a aparência da página principal.
+
+| Parte | O que fazer | Arquivos |
+|---|---|---|
+| A. Canonical | `<link rel="canonical">` para `https://kalloyer.github.io/`, sem `?lang`, só na página principal; igual ao `og:url` | `src/pages/index.astro` |
+| B. `robots.txt` e `sitemap.xml` | Estáticos, sem dependência. O primeiro permite tudo, para que o `noindex` possa ser lido, e aponta o segundo, que tem uma só URL, sem data | `public/` |
+| C. Página 404 | Textos aprovados, nos dois idiomas e temas, com logo, título, texto e link para `/`. Caminhos absolutos, porque o GitHub Pages a serve em qualquer endereço. Mantém o `noindex` depois da publicação; sem canonical e fora do `sitemap`. A política entra sozinha no build | `src/pages/404.astro`, `src/i18n/*/404.json` |
+| D. Avisos de terceiros (P-09) | Texto puro, em `/third-party-notices.txt`: Lucide (ISC), Feather (MIT) e Tailwind (MIT), com copyright e licença completos, e a indicação dos `OFL.txt` das fontes | `public/`, `THIRD_PARTY_NOTICES.md` |
+| E. Servidor de teste | Responder com a `404.html` e o status 404, como o GitHub Pages, e servir `.xml` | `tests/helpers/serve-dist.mjs` |
+
+**Cuidados já identificados:**
+- O script do `<head>` só troca o título para o inglês quando há um `#site-header` com `data-title-en`. A 404 precisa de um header mínimo com esse atributo; sem isso, o título ficaria em português. Assim o script, e o hash dele, não mudam.
+- Com uma segunda página, o Astro pode dividir o CSS em outros arquivos. A página principal precisa continuar igual, conferida por comparação de geometria e pixels.
+- O texto dos avisos é comparado, em teste, com o `LICENSE` dos pacotes instalados, para acusar a atualização de um deles.
+
+**Testes e critérios de aceite:**
+1. Uma só URL canônica, igual ao `og:url` e à do `sitemap`; `robots.txt` aponta para um arquivo existente; `noindex` presente nas duas páginas.
+2. Endereço inexistente, também com subpastas, devolve a 404 com status 404, estilos, fontes e logo carregados.
+3. 404 em PT e EN, temas escuro e claro, sem JavaScript, de 320 a 1440 px, com texto a 200%, contraste forçado e teclado; auditoria do axe sem achados; zero violação da política nos três navegadores.
+4. Avisos acessíveis no build e iguais às licenças dos pacotes; todo ícone do Feather usado no site está coberto.
+5. Página principal idêntica à da 10.7.2, em geometria e pixels, nos três navegadores, fora o canonical.
+6. Cada teste novo provado contra o defeito que deve acusar; `make validate` e `make validate-browsers` completos; revisão independente.
+7. Aparência da 404 aprovada pelo proprietário por capturas, nos dois idiomas e temas, antes do commit.
+
+**Ordem:** E, A e B; depois D; depois C, com as capturas para aprovação; por fim, validação, documentos e pedido de homologação.
+
+**Decisões do proprietário antes de começar:**
+
+| # | Decisão | Recomendação | Alternativa |
+|---|---|---|---|
+| 1 | Idioma da 404 para quem não tem preferência salva | A regra do site: português, com `?lang` e preferência respeitados | Mostrar os dois idiomas juntos |
+| 2 | Título na aba, texto ainda não aprovado | "Página não encontrada \| Kalleu Ribeiro" e "Page not found \| Kalleu Ribeiro" | Só o texto aprovado, sem o nome |
+| 3 | Controles de idioma e tema na 404 | Sem controles: usa a preferência salva | Header completo, com mais código e mais testes |
+| 4 | Como chegar ao arquivo de avisos | Comentário no HTML das duas páginas, invisível | Link no rodapé, que muda o visual congelado |
+
 ## 10.8: validação depois do deploy
 
 - Página, 404, `robots.txt`, `sitemap`, currículos, fontes e imagens respondem no endereço real; HTTPS forçado.
@@ -104,7 +142,7 @@ Leitura final do proprietário no endereço real, no computador e, se quiser, no
 
 ## Decisões do proprietário
 
-Aprovadas em 2026-12-22. HV.H e a rodada editorial já foram aplicadas; da 10.7, só a licença (10.7.1, aceita).
+Aprovadas em 2026-12-22. HV.H e a rodada editorial já foram aplicadas; da 10.7, a licença (10.7.1) e a política de segurança (10.7.2), ambas aceitas.
 
 | # | Decisão | Aplicação |
 |---|---|---|
@@ -121,4 +159,4 @@ Aprovadas em 2026-12-22. HV.H e a rodada editorial já foram aplicadas; da 10.7,
 | 11 | Auditoria integral do histórico antes de qualquer push do portfólio | 10.7.6, ou antes, se a CI exigir push |
 | 12 | Escopo da 10.8 como descrito acima | 10.8 |
 
-Os textos PT e EN da página 404 foram aprovados em 2026-12-22 (seção 10.7), ainda não implementados. A P-09 (arquivo de avisos de terceiros no site) foi aprovada na mesma data, para a 10.7.3. Em aberto: P-10 (direito de publicar cinco das seis telas ilustrativas), em `PENDENCIAS.md`.
+Os textos PT e EN da página 404 (seção 10.7) e a P-09 (arquivo de avisos de terceiros no site) foram aprovados em 2026-12-22, para a 10.7.3, ainda não implementados. P-10 encerrada em 2026-12-23, com a autorização das seis telas ilustrativas.

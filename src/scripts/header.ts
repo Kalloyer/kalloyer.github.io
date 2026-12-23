@@ -95,12 +95,13 @@ function closeMenu(returnFocus = false) {
  * também por aqui desfazia um Tab imediato e, no Firefox, que navega depois do clique, devolvia
  * o Tab ao começo da página (10.5I.2). Esta função só age, terminada a navegação, se o foco
  * ficou sem lugar: destino que o navegador não focou ou, se ele não existe ou está oculto, o
- * botão de menu.
+ * botão de menu. Num link do painel aberto o foco tem lugar: o hashchange pode chegar depois
+ * de a pessoa reabrir o menu, e tirar o foco dali fecharia o painel dela (L-16).
  */
 let pendingHash: string | null = null;
 const focusIsLost = () => {
   const active = document.activeElement;
-  return !active || active === document.body || nav?.contains(active) === true;
+  return !active || active === document.body || (!isOpen() && nav?.contains(active) === true);
 };
 function recoverFocus(hash: string) {
   if (!focusIsLost()) return;

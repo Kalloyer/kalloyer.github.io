@@ -1,8 +1,11 @@
 // 10.5H.3 e 10.5H.4: grade do hero que reage ao cursor (DESIGN.md 6, 7 e 9; A7).
 import { test, expect } from '@playwright/test';
+import { addStyle } from '../helpers/page-tools.mjs';
 
 const ORIGIN = 'http://127.0.0.1:4178';
 const VIEWPORTS = [[320, 720], [360, 800], [390, 844], [430, 932], [760, 1024], [761, 1024], [768, 1024], [1024, 768], [1279, 900], [1280, 900], [1440, 900], [1920, 1080]];
+
+const pointers = new WeakMap();
 
 async function open(page, { lang = 'pt', theme = 'dark' } = {}) {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -13,8 +16,23 @@ async function open(page, { lang = 'pt', theme = 'dark' } = {}) {
     // Quadros pedidos pela página (as animações do CSS não passam por aqui).
     window.frames_ = 0;
     const native = window.requestAnimationFrame.bind(window);
-    window.requestAnimationFrame = (f) => { window.frames_ += 1; return native(f); };
+    // Os pedidos ainda não atendidos: a grade pede o próximo quadro dentro do atual e só deixa de
+    // pedir quando todos os pontos chegam. Sem pedido pendente, a animação acabou.
+    window.pending_ = new Set();
+    window.requestAnimationFrame = (f) => {
+      window.frames_ += 1;
+      const id = native((now) => { window.pending_.delete(id); f(now); });
+      window.pending_.add(id);
+      return id;
+    };
+    const cancel = window.cancelAnimationFrame.bind(window);
+    window.cancelAnimationFrame = (id) => { window.pending_.delete(id); cancel(id); };
+    window.nativeFrame_ = () => new Promise((done) => { native(done); });
+    window.addEventListener('pointermove', (e) => { window.pointer_ = [e.clientX, e.clientY]; }, true);
   }, [lang, theme]);
+  // A última posição pedida ao mouse, para settle saber se a página já a recebeu.
+  const move = page.mouse.move.bind(page.mouse);
+  page.mouse.move = (x, y, options) => { pointers.set(page, [x, y]); return move(x, y, options); };
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
 }
@@ -37,13 +55,19 @@ async function hover(page) {
   return at;
 }
 
-/** Espera a página parar de pedir quadros. */
+/** Espera o fim da animação: a página recebeu a última posição do cursor, nenhum quadro está pendente e dois quadros
+ *  do navegador passam sem novo pedido. Não mede tempo: com o computador ocupado, um quadro atrasado
+ *  continua pendente e não passa por animação parada (L-17). Um laço que nunca para falha no limite. */
 async function settle(page) {
-  await expect.poll(async () => {
-    const before = await page.evaluate(() => window.frames_);
-    await page.waitForTimeout(150);
-    return (await page.evaluate(() => window.frames_)) - before;
-  }).toBe(0);
+  await expect.poll(() => page.evaluate(async (target) => {
+    const received = !target || (window.pointer_?.[0] === target[0] && window.pointer_[1] === target[1]);
+    if (!received) return 'cursor ainda não recebido';
+    if (window.pending_.size) return 'animação em curso';
+    const before = window.frames_;
+    await window.nativeFrame_();
+    await window.nativeFrame_();
+    return window.pending_.size || window.frames_ !== before ? 'novo quadro pedido' : 'parada';
+  }, pointers.get(page)), { timeout: 15_000 }).toBe('parada');
 }
 
 /** Centro e cor de cada ponto desenhado no canvas, por célula de 28px, em posições do hero. */
@@ -72,9 +96,8 @@ const dots = (page) => page.evaluate(() => {
 /** Valores de cor que diferem mais que o limite entre duas capturas. */
 const changedValues = (page, before, after, limit) => page.evaluate(async ([images, max]) => {
   const [a, b] = await Promise.all(images.map(async (src) => {
-    const i = new Image();
-    i.src = `data:image/png;base64,${src}`;
-    await i.decode();
+    // Sem endereço data:, que a CSP bloqueia.
+    const i = await createImageBitmap(new Blob([Uint8Array.from(atob(src), (x) => x.charCodeAt(0))], { type: 'image/png' }));
     const c = new OffscreenCanvas(i.width, i.height).getContext('2d');
     c.drawImage(i, 0, 0);
     return c.getImageData(0, 0, i.width, i.height).data;
@@ -176,7 +199,7 @@ test('sem a máscara no CSS, a grade do CSS continua valendo', async ({ page }) 
   await expectActive(page, true);
   await page.setViewportSize({ width: 1400, height: 900 }); // descarta as medidas
   await expectActive(page, false);
-  await page.addStyleTag({ content: '.hero { --dots-mask-size: initial !important; }' });
+  await addStyle(page, '.hero { --dots-mask-size: initial !important; }');
   await hover(page);
   await settle(page);
   expect(await isActive(page)).toBe(false);
@@ -193,7 +216,7 @@ test('sair do hero: os pontos voltam aos poucos, a grade do CSS reassume e o pro
   await hover(page);
   await settle(page);
   const box = await page.locator('#about').boundingBox();
-  await page.mouse.move(700, Math.min(box.y + 30, 695));
+  await page.mouse.move(700, Math.round(Math.min(box.y + 30, 695)));
   expect(await isActive(page)).toBe(true); // ainda voltando
   await expectActive(page, false);
   await settle(page);
@@ -264,7 +287,7 @@ test('aba inativa, fora da janela, tema, tamanho e pausa devolvem a grade do CSS
   await toggle();
   await expectActive(page, false);
   await hover(page);
-  await page.waitForTimeout(200);
+  await settle(page);
   expect(await isActive(page)).toBe(false);
   await toggle();
   await activate();
@@ -355,9 +378,8 @@ test('movimento reduzido: não reage, nem quando a preferência muda com a grade
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expectActive(page, false);
   await hover(page);
-  await page.waitForTimeout(200);
-  expect(await isActive(page)).toBe(false);
   await settle(page);
+  expect(await isActive(page)).toBe(false);
 });
 
 test('toque: não reage', async ({ browser }) => {
@@ -365,8 +387,10 @@ test('toque: não reage', async ({ browser }) => {
   const page = await context.newPage();
   await open(page);
   const box = await page.locator('.pipeline-box').boundingBox();
+  await page.evaluate(() => window.addEventListener('pointerup', (e) => { window.touched_ = e.pointerType; }, true));
   await page.touchscreen.tap(box.x + box.width / 2, Math.min(box.y + 40, 800));
-  await page.waitForTimeout(200);
+  await expect.poll(() => page.evaluate(() => window.touched_)).toBe('touch');
+  await settle(page);
   expect(await isActive(page)).toBe(false);
   await context.close();
 });

@@ -1,19 +1,21 @@
 # Segurança de conteúdo e metadados de publicação
 
-Estratégia definida na 10.5I.5 (2026-12-22), a implementar na **10.7**. Nada deste documento está aplicado no site. Pendências correspondentes: P-01 a P-05 em [`PENDENCIAS.md`](PENDENCIAS.md).
+Estratégia definida na 10.5I.5 (2026-12-22), a aplicar na **10.7**. **As seções 1 a 5 (política) foram implementadas na 10.7.2 e aceitas pelo proprietário em 2026-12-23**; o Safari real segue não testado; a seção 6 fica para a 10.7.3. Pendências correspondentes: P-03 a P-05 em [`PENDENCIAS.md`](PENDENCIAS.md).
 
-## 1. O que o build tem hoje
+## 1. O que o build tem
 
 | Item | Situação | Efeito na política |
 |---|---|---|
 | Scripts embutidos | 3 (o terceiro desde a 10.5I.6): o do `<head>` (`HeadPreferences.astro`), o do header (`src/scripts/header.ts`, logo depois do `</header>`) e o da chegada por link direto a um case (`src/scripts/case-arrival.ts`, antes dos cases) | Um hash para cada |
 | Scripts externos | 1 arquivo próprio em `/_astro/` | `'self'` |
 | Folhas de estilo | 1 arquivo próprio em `/_astro/`; nenhum `<style>` embutido | `'self'` |
-| Atributos `style` | 5, no hero (`--in: 4` a `8`) | Proibidos por `style-src 'self'` (seção 4) |
+| Atributos `style` | Nenhum desde a 10.7.2; eram 5, no hero (`--in: 4` a `8`) | Proibidos por `style-src 'self'` (seção 4) |
 | Atributos `on*`, `data:`, recursos externos | Nenhum | Nenhuma exceção |
-| Fontes, imagens | Todas em `/fonts/` e `/images/` | `'self'`; as fontes de reserva são do aparelho e não passam pela política |
+| Fontes, imagens | 3 WOFF2 em `/fonts/`; 12 SVG e 12 WebP em `/images/`; ícones em `/brand/` e `/favicon.ico` | `'self'`; as fontes de reserva são do aparelho e não passam pela política |
+| Conexões de script (`fetch`, WebSocket), workers, quadros, mídia, formulários | Nenhum | Sem diretiva própria: caem em `default-src 'none'`, `base-uri` ou `form-action` |
+| Currículos (2 PDFs) e links externos | Só navegação e download em `<a>` | Não passam pela política |
 
-## 2. Política proposta
+## 2. Política
 
 ```
 default-src 'none'; script-src 'self' 'sha256-<head>' 'sha256-<header>' 'sha256-<cases>'; style-src 'self';
@@ -31,6 +33,13 @@ O texto dos scripts do header e dos cases é determinístico (`src/scripts/lib/i
 
 **Decidido em 2026-12-22: opção (a), sem dependência nova.** Opções avaliadas: (a) integração própria pequena, no fim do build; (b) `security.csp` do Astro, que calcula os hashes dos scripts e estilos que ele processa. Os três scripts embutidos daqui são `is:inline`, que o Astro não processa: em (b), os hashes deles teriam de ser informados à parte. **Recomendação: (a)**, com um só cálculo sobre o arquivo final e sem dependência nova. A verificação do passo 3 vale para as duas.
 
+**Implementação (10.7.2):**
+- `scripts/lib/csp.mjs`: funções puras que calculam os hashes, montam a política, inserem o `<meta>` e conferem o HTML e o CSS.
+- `scripts/csp-integration.mjs`: integração do Astro no fim do build (`astro:build:done`), aplicada a todo HTML de `dist/`, inclusive a futura `404.html`. Relê os arquivos do disco e falha o build com a lista dos problemas. Precisa continuar a última em `integrations`.
+- Os hashes não ficam escritos em lugar nenhum do código: mudar um script embutido basta para o próximo build gerar o hash novo.
+- Recurso de um tipo novo (vídeo, `fetch`, manifesto, página em quadro) faz o verificador ou os testes falharem. Ampliar a política é decisão do proprietário.
+- A política existe só no build: `make up` não a aplica; `make preview` e os testes, sim.
+
 ## 3. Limitações
 
 - **GitHub Pages não permite definir cabeçalhos HTTP.** A política só pode ir em `<meta>`.
@@ -38,13 +47,14 @@ O texto dos scripts do header e dos cases é determinístico (`src/scripts/lib/i
 - Também dependem de cabeçalho e ficam de fora: `X-Content-Type-Options`, `Permissions-Policy` e o HSTS próprio. `Referrer-Policy` pode ir em `<meta name="referrer">`.
 - Cabeçalhos próprios exigiriam outra hospedagem ou um intermediário (CDN) na frente do Pages: decisão do proprietário, não necessária para publicar.
 - **Falha de hash:** se o do `<head>` estiver errado, `data-js` não é aplicado e o site fica no layout sem JavaScript, com os links e sem PT/EN, tema e menu. O site continua legível, mas perde funções sem nenhum aviso. Se o do header estiver errado, o efeito é o mesmo; se for o dos cases, o link direto ainda abre o case, mas depois da pintura. Daí o passo 3 obrigatório.
+- O verificador é uma rede de segurança para o conteúdo do próprio projeto, não um filtro de HTML hostil.
 - Extensões do navegador podem gerar violações que não são do site.
 
 ## 4. Os cinco atributos `style`
 
-Em `Hero.astro`, `style="--in: 4"` a `"--in: 8"` definem a ordem de entrada dos textos do hero, usada em `calc(420ms + var(--in) * 50ms)`. Com `style-src 'self'`, o navegador os ignora, e os cinco textos entram sem o atraso escalonado.
+Até a 10.7.2, em `Hero.astro`, `style="--in: 4"` a `"--in: 8"` definiam a ordem de entrada dos textos do hero, usada em `calc(420ms + var(--in) * 50ms)`. Com `style-src 'self'`, o navegador os ignoraria, e os cinco textos entrariam sem o atraso escalonado.
 
-**Substituição (10.7, junto da política):** cinco regras na folha de estilo do componente, por um atributo `data-in="4"` a `"8"` ou por classe, com o mesmo valor de `--in`. Nenhum tempo muda. A alternativa `'unsafe-hashes'` também funcionou, mas abre uma exceção sem necessidade.
+**Substituição (10.7.2):** cinco regras na folha de estilo do componente, por um atributo `data-in="4"` a `"8"`, com o mesmo valor de `--in`. Nenhum tempo muda. A alternativa `'unsafe-hashes'` também funcionou, mas abre uma exceção sem necessidade.
 
 **Testes:** nenhum atributo `style` no HTML do build; atraso computado de 0,62, 0,67, 0,72, 0,77 e 0,82 s em cada texto; entrada do hero, movimento reduzido e página sem JavaScript iguais.
 
@@ -63,7 +73,7 @@ Protótipo em memória sobre o build da 10.5I.5, em Chrome, Firefox e WebKit aut
 
 Conferido em cada variante funcional: idioma, tema, cases, ampliação, imagens e fontes.
 
-Testes a acrescentar na 10.7:
+Testes (os itens 1 a 4 em `tests/unit/csp.test.mjs` e `tests/e2e/csp.spec.mjs`; pendentes o Safari real, na H-15, e o item 6):
 1. Unitário: o verificador do passo 3 acusa cada violação listada, por mutação.
 2. Navegador: zero evento `securitypolicyviolation` na carga, na troca de idioma e tema, no menu, nos cases, na ampliação, na grade e no pipeline, nos dois idiomas e temas.
 3. Navegador: script embutido estranho e recurso externo inseridos na página são bloqueados.

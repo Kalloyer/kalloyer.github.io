@@ -460,11 +460,15 @@ test.describe('Experiência (10.5C.2)', () => {
       const ctx = await browser.newContext({ ...opts, viewport: { width: 1440, height: 900 } });
       const page = await ctx.newPage();
       await open(page, { js: opts.javaScriptEnabled !== false });
+      // O Chrome pode iniciar os links com a cor padrão e levá-los à do site em 120 ms, na carga (L-18):
+      // só essa transição de cor pode estar em curso, e ela precisa acabar. Com movimento reduzido, nenhuma.
+      const running = () => page.locator('#experience').evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === 'running')
+        .map((a) => `${a.animationName ?? a.transitionProperty} ${a.effect.target.matches('a.text-link') ? 'link' : a.effect.target.className}`));
       const m = await page.locator('#experience').evaluate((el) => ({
         opacity: [...el.querySelectorAll('[data-reveal]')].every((e) => getComputedStyle(e).opacity === '1' && getComputedStyle(e).transform === 'none'),
-        running: el.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length,
       }));
-      expect(m, JSON.stringify(opts)).toEqual({ opacity: true, running: 0 });
+      expect({ ...m, running: (await running()).filter((a) => opts.reducedMotion || a !== 'color link') }, JSON.stringify(opts)).toEqual({ opacity: true, running: [] });
+      await expect.poll(running).toEqual([]);
       await ctx.close();
     }
   });

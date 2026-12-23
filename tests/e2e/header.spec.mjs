@@ -2,6 +2,7 @@
 // CONTENT_ARCHITECTURE 3 e 5; decisões de 2026-12-20).
 import { test, expect } from '@playwright/test';
 import { knownFailure } from '../helpers/engines.mjs';
+import { addStyle } from '../helpers/page-tools.mjs';
 
 const ORIGIN = 'http://127.0.0.1:4178';
 const VIEWPORTS = [
@@ -357,6 +358,31 @@ test.describe('foco ao navegar pelo menu', () => {
     expect(await page.evaluate(() => location.hash)).toBe('#skills');
     // O topo da seção fica abaixo do header (scroll-padding-top de 80px), ao fim da rolagem suave (D1).
     await expect.poll(() => page.evaluate(() => Math.round(document.getElementById('skills').getBoundingClientRect().top))).toBe(80);
+  });
+
+  test('menu reaberto antes do hashchange da navegação anterior: continua aberto e com o foco (L-16)', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page);
+    await page.evaluate(() => {
+      window.order_ = [];
+      const state = () => [document.getElementById('site-nav').classList.contains('is-open'), document.activeElement.getAttribute('href')];
+      // Reabre assim que a seção recebe o foco: a ordem que um aparelho ocupado produz por acaso.
+      document.getElementById('about').addEventListener('focus', () => queueMicrotask(() => {
+        const button = document.querySelector('[data-menu-toggle]');
+        button.focus();
+        button.click();
+        window.order_.push(['reaberto', ...state()]);
+      }), { once: true });
+      // Registrado depois do ouvinte do header: vê o que ele deixou.
+      window.addEventListener('hashchange', () => window.order_.push([location.hash, ...state()]));
+    });
+    await page.locator('[data-menu-toggle]').press('Enter');
+    await page.locator('.site-nav__link[href="#about"]').press('Enter');
+    await expect.poll(() => page.evaluate(() => window.order_)).toEqual([['reaberto', true, '#about'], ['#about', true, '#about']]);
+    // O painel reaberto funciona: outra seção, também pelo teclado.
+    await page.locator('.site-nav__link[href="#experience"]').press('Enter');
+    await expect(page.locator('#experience')).toBeFocused();
+    await expect(page.locator('[data-menu-toggle]')).toHaveAttribute('aria-expanded', 'false');
   });
 
   test('sem a seção de destino, a navegação segue a do navegador e o foco volta ao botão de menu', async ({ page }) => {
@@ -721,7 +747,7 @@ test.describe('seção ativa (35%, Contato no fim, nenhuma sobre o hero)', () =>
     // Reavaliada após trocar o idioma e ao redimensionar. A troca preserva o bloco em leitura, no
     // fim do header (P4, 10.5I.3); 300px a mais em inglês entre ele e o topo de work, no fim de
     // experience, levam esse topo para baixo da linha, sem depender do comprimento dos textos.
-    await page.addStyleTag({ content: 'html[lang="en-US"] #experience { padding-bottom: 300px; } html { overflow-anchor: none; }' });
+    await addStyle(page, 'html[lang="en-US"] #experience { padding-bottom: 300px; } html { overflow-anchor: none; }');
     await page.evaluate((y) => window.scrollTo(0, y - 900 * 0.35 + 100), await top('work'));
     await expect.poll(current).toEqual(['#work']);
     await page.locator('[data-lang-option="en"]').click();

@@ -1,6 +1,7 @@
 // 10.5B.3: pipeline do hero, A1 e decorações (DESIGN.md 2, 5, 6 e 9; CONTENT_ARCHITECTURE 7.2;
 // decisões 1A a 5A de 2026-12-20).
 import { test, expect } from '@playwright/test';
+import { addStyle } from '../helpers/page-tools.mjs';
 
 const ORIGIN = 'http://127.0.0.1:4178';
 // As 7 larguras e os limites de troca de layout (760/761 e 1279/1280).
@@ -342,7 +343,7 @@ test.describe('movimento (motion.hero, decisões 3A e 4A)', () => {
   test('se as animações falharem (desligadas), o diagrama aparece completo e o pulso fica oculto', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await open(page);
-    await page.addStyleTag({ content: '*, *::before, *::after { animation: none !important; }' });
+    await addStyle(page, '*, *::before, *::after { animation: none !important; }');
     const m = await page.evaluate(() => ({
       opacity: [...document.querySelectorAll('.pipeline__svg--full .pipe-in:not(.pipe-halo)')].map((el) => getComputedStyle(el).opacity),
       halo: getComputedStyle(document.querySelector('.pipeline__svg--full .pipe-halo')).opacity,

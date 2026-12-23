@@ -30,11 +30,11 @@ Estado atual de trabalho.
 
 ## Bloqueios e pendências
 
-- **Plano e checklist até a 10.9.H: `docs/PLANO_PUBLICACAO.md`** (aprovado em 2026-12-22, com as decisões de licença, endereço, deploy, vulnerabilidades e auditoria do histórico; da 10.7, só a 10.7.1 foi implementada).
+- **Plano e checklist até a 10.9.H: `docs/PLANO_PUBLICACAO.md`** (aprovado em 2026-12-22, com as decisões de licença, endereço, deploy, vulnerabilidades e auditoria do histórico; da 10.7, foram implementadas e aceitas a 10.7.1 e a 10.7.2; o plano da 10.7.3 está lá, não iniciado).
 - **Lista única, com natureza, prioridade, etapa e critério de aceite: `docs/PENDENCIAS.md`.** Os itens abaixo são contexto; em divergência, vale a lista.
 - Pages com fonte Actions e sem publicação; workflow de deploy só na 10.7. Licença: MIT só para o código próprio, aplicada e aceita na 10.7.1.
 - Homologações transferidas da 10.5B.H (não homologadas): A1 (HV.04 e HV.08), A9 (HV.03 e HV.13), A13 com a decisão definitiva dos 40px (HV.02), conferência do A5 (HV.02 e HV.09); A7 na HV.04, na HV.08 e na HV.13 (transferido da 10.5H.H em 2026-12-21). Lista de refinamentos estéticos a avaliar em `docs/HOMOLOGACAO_VISUAL_FINAL.md` ("Pendências trazidas da 10.5B"); não iniciar refinamentos estéticos antes da HV.
-- Pendências da arquitetura nas etapas previstas: P5 (CSP na 10.7, com hash dos três scripts embutidos: head, header e chegada aos cases; estratégia em `docs/SEGURANCA_E_PUBLICACAO.md`). P4 resolvida na 10.5I.3.
+- Pendências da arquitetura nas etapas previstas: P5 (CSP) implementada na 10.7.2, com hash dos três scripts embutidos (head, header e chegada aos cases), aceita em 2026-12-23 (`docs/SEGURANCA_E_PUBLICACAO.md`). P4 resolvida na 10.5I.3.
 - Critério de aceite da 10.5D cumprido: os links da Experiência (`#work-real-estate`, `#work-healthcare`) abrem os cases sob o header; o antigo `test.fixme` de `sections.spec.mjs` está ativo e cobre os dois links e o teclado (0 skipped no `make validate`). P3 decidida (opção A, `DECISIONS.md`).
 - Transbordamento com texto a 200%: corrigido na 10.5G e coberto por `tests/e2e/text-resize.spec.mjs`; aguarda homologação na HV.
 - Carga direta de `#contact` no mobile: resolvida na 10.5I.5 pela fonte de reserva; conferir em aparelho real (V-01).
@@ -43,5 +43,5 @@ Estado atual de trabalho.
 - Pendências da 10.5D (transferidas da 10.5D.H) para a HV, a 10.5I.H e o A7: `docs/HOMOLOGACAO_VISUAL_FINAL.md` ("Pendências trazidas da 10.5D").
 - Pendências da 10.5C para a HV e o A7: `docs/HOMOLOGACAO_VISUAL_FINAL.md` ("Pendências trazidas da 10.5C").
 - Contratos internos para as próximas seções: usar `Section.astro` (já inclui o `FocusFrame`) e `data-reveal` para a revelação; contratos da 10.5B: toda seção com `tabindex="-1"` inclui `<FocusFrame />` como último filho; textos só aprovados em `src/i18n/<idioma>/<seção>.json` com paridade; `--header-cover` para a área coberta pelo header.
-- Rodada editorial: ED.1 a ED.4 aplicadas em 2026-12-22 (showcase e LinkedIn); ED-05 a ED-09 também, com o showcase em `5348dd3`. **ED.H concedida em 2026-12-22**: rodada editorial encerrada. 10.7.1 (licença) implementada e aceita na mesma data; P-09 aprovada para a 10.7.3; P-10 em aberto. Próximo: 10.7.2, só com autorização.
+- Rodada editorial: ED.1 a ED.4 aplicadas em 2026-12-22 (showcase e LinkedIn); ED-05 a ED-09 também, com o showcase em `5348dd3`. **ED.H concedida em 2026-12-22**: rodada editorial encerrada. 10.7.1 (licença) implementada e aceita na mesma data; P-09 aprovada para a 10.7.3; P-10 encerrada em 2026-12-23, com a autorização das seis telas ilustrativas. 10.7.1 no commit local `478b070`. **10.7.2 (CSP) aceita em 2026-12-23, com as rodadas complementares que resolveram a L-17 e, na 10.7.2.R2, a L-16 e a L-18, em commit local único (sem push).** Próximo, só com autorização: a 10.7.3, com quatro decisões do proprietário em aberto (`docs/PLANO_PUBLICACAO.md`).
 - Homologações humanas futuras: 10.7.H, 10.9.H. **HV.01 a HV.15 encerradas em 2026-12-22 (HV.H)**, com a composição atual: superam toda menção acima a item "não homologado" ou pendente na HV. As dispensas da 10.6 continuam não testadas.

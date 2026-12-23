@@ -42,11 +42,11 @@ const langs = ['pt', 'en'] as const;
             ))
           }
         </h1>
-        <p class="hero__positioning type-lead hero__in" style="--in: 4"><T k="hero.positioning" lang="en" /></p>
-        <p class="hero__role hero__in" style="--in: 5"><T k="hero.role" /></p>
-        <p class="hero__lead hero__in" style="--in: 6"><T k="hero.lead" /></p>
-        <p class="hero__stack type-label hero__in" style="--in: 7"><T k="hero.stack" /></p>
-        <div class="hero__actions hero__in" style="--in: 8">
+        <p class="hero__positioning type-lead hero__in" data-in="4"><T k="hero.positioning" lang="en" /></p>
+        <p class="hero__role hero__in" data-in="5"><T k="hero.role" /></p>
+        <p class="hero__lead hero__in" data-in="6"><T k="hero.lead" /></p>
+        <p class="hero__stack type-label hero__in" data-in="7"><T k="hero.stack" /></p>
+        <div class="hero__actions hero__in" data-in="8">
           <a class="btn btn--primary" href="#work" data-smooth-anchor>
             <T k="hero.cta.projects" />
             <ArrowUpRight class="btn__icon btn__icon--up-right" size={18} aria-hidden="true" />
@@ -282,6 +282,23 @@ const langs = ['pt', 'en'] as const;
     .hero__actions .btn {
       width: 100%;
     }
+  }
+
+  /* Ordem de entrada dos textos: regras, e não atributos style, que a CSP bloqueia (10.7.2). */
+  .hero__in[data-in='4'] {
+    --in: 4;
+  }
+  .hero__in[data-in='5'] {
+    --in: 5;
+  }
+  .hero__in[data-in='6'] {
+    --in: 6;
+  }
+  .hero__in[data-in='7'] {
+    --in: 7;
+  }
+  .hero__in[data-in='8'] {
+    --in: 8;
   }
 
   /*

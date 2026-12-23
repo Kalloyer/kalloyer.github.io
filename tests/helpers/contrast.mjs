@@ -3,6 +3,8 @@
 // os gradientes, as camadas, o clip-path e o canvas, que o axe declara não conseguir resolver.
 // A razão é a do pior pixel do fundo sob cada texto ou ícone, e não uma média.
 
+import { addStyle } from './page-tools.mjs';
+
 const HIDE = `*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important;
   text-shadow: none !important; caret-color: transparent !important; transition: none !important; }
   svg { visibility: hidden !important; } svg * { visibility: hidden !important; }`;
@@ -69,7 +71,7 @@ export async function measureContrast(page, { scope = 'body', fullPage = true } 
     }
     return out;
   }, [scope, fullPage]);
-  const style = await page.addStyleTag({ content: HIDE });
+  const unhide = await addStyle(page, HIDE);
   // Em trechos, porque a página com tudo aberto passa do limite de altura de uma captura única.
   const [width, height] = await page.evaluate((whole) => (whole ? [document.documentElement.clientWidth, document.documentElement.scrollHeight] : [innerWidth, innerHeight]), fullPage);
   const pngs = [];
@@ -77,17 +79,13 @@ export async function measureContrast(page, { scope = 'body', fullPage = true } 
     const clip = { x: 0, y, width, height: Math.min(STEP, height - y) };
     pngs.push((await page.screenshot({ fullPage, clip, animations: 'allow', scale: 'css' })).toString('base64'));
   }
-  await style.evaluate((e) => e.remove());
+  await unhide();
   return page.evaluate(async ([list, parts, step]) => {
     const canvas = document.createElement('canvas');
-    const images = await Promise.all(parts.map(async (data) => {
-      const image = new Image();
-      image.src = `data:image/png;base64,${data}`;
-      await image.decode();
-      return image;
-    }));
-    canvas.width = images[0].naturalWidth;
-    canvas.height = images.reduce((sum, i) => sum + i.naturalHeight, 0);
+    // Sem endereço data:, que a CSP bloqueia.
+    const images = await Promise.all(parts.map((data) => createImageBitmap(new Blob([Uint8Array.from(atob(data), (x) => x.charCodeAt(0))], { type: 'image/png' }))));
+    canvas.width = images[0].width;
+    canvas.height = images.reduce((sum, i) => sum + i.height, 0);
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     images.forEach((image, i) => ctx.drawImage(image, 0, i * step));
     const one = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
@@ -129,19 +127,17 @@ export async function measureFocusRing(page, locator) {
   await locator.evaluate((e) => { e.blur(); e.scrollIntoView({ block: 'center', behavior: 'instant' }); });
   const shot = async () => (await page.screenshot({ scale: 'css' })).toString('base64');
   // Sem o texto e os ícones do próprio controle: o fundo do anel é a superfície.
-  const style = await page.addStyleTag({ content: HIDE });
+  const unhide = await addStyle(page, HIDE);
   const before = await shot();
-  await style.evaluate((e) => e.remove());
+  await unhide();
   await locator.evaluate((e) => e.focus({ preventScroll: true, focusVisible: true }));
   await page.waitForTimeout(250);
   const after = await shot();
   return locator.evaluate(async (e, [b, a]) => {
     const load = async (d) => {
-      const i = new Image();
-      i.src = `data:image/png;base64,${d}`;
-      await i.decode();
+      const i = await createImageBitmap(new Blob([Uint8Array.from(atob(d), (x) => x.charCodeAt(0))], { type: 'image/png' }));
       const c = document.createElement('canvas');
-      c.width = i.naturalWidth; c.height = i.naturalHeight;
+      c.width = i.width; c.height = i.height;
       const x = c.getContext('2d', { willReadFrequently: true });
       x.drawImage(i, 0, 0);
       return x;

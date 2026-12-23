@@ -5,6 +5,7 @@
 // nova entrada no histórico e sem mexer no resto da URL. A precedência ?lang > salvo > PT e o
 // AC-I8 seguem em header.spec.mjs.
 import { test, expect } from '../helpers/font-size.mjs';
+import { addStyle } from '../helpers/page-tools.mjs';
 
 const ORIGIN = 'http://127.0.0.1:4178';
 const tab = (browserName) => (browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
@@ -58,7 +59,7 @@ const frames = (page) => page.evaluate(() => new Promise((done) => requestAnimat
 
 // Sem a ancoragem do navegador: a do WebKit devolve a página ao lugar na própria troca e esconderia
 // a falta da correção do site.
-const noAnchoring = (page) => page.addStyleTag({ content: 'html { overflow-anchor: none !important; }' });
+const noAnchoring = (page) => addStyle(page, 'html { overflow-anchor: none !important; }');
 
 /**
  * Troca o idioma pelo botão (com o foco nele, como pelo teclado) e mede, na mesma tarefa, onde o
@@ -416,7 +417,7 @@ test.describe('P4: posição de leitura ao trocar o idioma', () => {
 
   test('sem nenhum texto na janela: vale a seção, pela fração', async ({ page }) => {
     await prepare(page, { width: 390, height: 844 });
-    await page.addStyleTag({ content: '#skills > * { display: none !important; } #skills { height: 4000px; } html[data-lang="en"] #skills { height: 3000px; }' });
+    await addStyle(page, '#skills > * { display: none !important; } #skills { height: 4000px; } html[data-lang="en"] #skills { height: 3000px; }');
     const fraction = () => page.evaluate(() => { const r = document.querySelector('#skills').getBoundingClientRect(); return { at: r.top + r.height * 0.4 - document.querySelector('.site-header').getBoundingClientRect().bottom, h: r.height }; });
     await page.evaluate((y) => window.scrollBy({ top: Math.round(y), behavior: 'instant' }), (await fraction()).at);
     await frames(page);
