@@ -667,3 +667,10 @@ Impacto: `package.json`, `package-lock.json`, `AGENTS.md`. Não integra o `dist/
 - **Fidelidade:** os PDFs anteriores, regenerados das fontes antigas, saíram idênticos pixel a pixel aos publicados; no arquivo, só mudam a data e os metadados. Assim a comparação dos novos mede apenas o texto.
 - **Resultado:** duas páginas por idioma; página 2 idêntica; na página 1 só mudam as linhas das duas frases autorizadas. Fontes, tamanhos, links e papel iguais. Hashes atualizados em `tests/fixtures/assets.sha256`.
 - **ED-09:** o proprietário confirmou que "execução com dbt e Orchest" é rodar os pipelines com o time. Site (`re.contrib.shared.3`): "Execução dos pipelines com dbt e Orchest, em conjunto com o time" / "Running data pipelines with dbt and Orchest, together with the team". A modelagem segue como executada pelo autor, sob orientação. Showcase, caso 1, grupo "Shared with the team": "running data pipelines with dbt and Orchest", publicado em `5348dd3` com o diff aprovado e conferido no GitHub.
+
+## 2026-12-22: ED.H, aceite da rodada editorial
+
+- **Concessão do proprietário:** ED.H concedida, com base no parecer consolidado. Encerra a rodada editorial (ED.1 a ED.5 e ED-05 a ED-09).
+- **Evidências:** portfólio em `4a37b8f` (local, sem push) e showcase em `5348dd3` (publicado, conteúdo servido idêntico ao commit); links do site para o GitHub e links internos do showcase válidos; 39 hashes de assets conferidos; nenhum termo restrito nos commits locais, no showcase nem no texto dos PDFs; 60 unitários e 546 testes no Chrome aprovados (3 processos), Firefox e WebKit sem falhas.
+- **Limite:** o LinkedIn não foi reaberto nesta conferência; vale a da ED.4 e da ED-05 a ED-08.
+- **O que a concessão não muda:** L-16 segue em monitoramento (a falha não se repetiu; causa não identificada); ED-04e e ED-10 ficam para as datas indicadas em `PENDENCIAS.md`; os textos da 404 ainda aguardam aprovação. Não autoriza iniciar a 10.7, enviar a `main` nem publicar.

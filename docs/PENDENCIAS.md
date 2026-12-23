@@ -55,7 +55,7 @@ O proprietário dispensou em 2026-12-22 os aparelhos físicos, os testes extensi
 
 ## Editoriais
 
-ED-01 a ED-03 (autoria e contribuições dos cases 1 a 3 no showcase) resolvidas em 2026-12-22, no commit `323f039` do `data-engineering-showcase`, publicado e conferido. ED-04a a ED-04d (redação do Healthcare, contribuições no Analytics Assistant, nomes dos quatro cases e conferência dos seis projetos) aplicadas no LinkedIn em 2026-12-22, com autorização, e conferidas ao reabrir; antes e depois em `docs/agent-memory/DECISIONS.md`. LinkedIn e currículos só mudam pela mão ou com autorização do proprietário. ED-06 (modelagem executada sob orientação do time, confirmada pelo proprietário), ED-07 (Real Estate em três grupos) e ED-08 (contribuições coletivas do Healthcare) aplicadas em 2026-12-22. ED-05 resolvida em 2026-12-22: PDFs dos currículos regenerados e comparados com os anteriores. ED-09 (execução dos pipelines com o time) resolvida no site e no showcase (`5348dd3`). A **ED.H segue aberta**.
+ED-01 a ED-03 (autoria e contribuições dos cases 1 a 3 no showcase) resolvidas em 2026-12-22, no commit `323f039` do `data-engineering-showcase`, publicado e conferido. ED-04a a ED-04d (redação do Healthcare, contribuições no Analytics Assistant, nomes dos quatro cases e conferência dos seis projetos) aplicadas no LinkedIn em 2026-12-22, com autorização, e conferidas ao reabrir; antes e depois em `docs/agent-memory/DECISIONS.md`. LinkedIn e currículos só mudam pela mão ou com autorização do proprietário. ED-06 (modelagem executada sob orientação do time, confirmada pelo proprietário), ED-07 (Real Estate em três grupos) e ED-08 (contribuições coletivas do Healthcare) aplicadas em 2026-12-22. ED-05 resolvida em 2026-12-22: PDFs dos currículos regenerados e comparados com os anteriores. ED-09 (execução dos pipelines com o time) resolvida no site e no showcase (`5348dd3`). **ED.H concedida pelo proprietário em 2026-12-22**: rodada editorial encerrada; os itens abaixo ficam para as datas indicadas.
 
 | Id | Descrição | Prioridade | Etapa | Critério de aceite |
 |---|---|---|---|---|
@@ -81,7 +81,7 @@ ED-01 a ED-03 (autoria e contribuições dos cases 1 a 3 no showcase) resolvidas
 
 | Id | O que homologar | Evidência e impacto | Etapa | Depende de |
 |---|---|---|---|---|
-| H-15 | Publicação e, depois dela, o site publicado | Confirmam no endereço real o que foi aprovado aqui | 10.7.H e 10.9.H | ED.H e P-01 a P-08 |
+| H-15 | Publicação e, depois dela, o site publicado | Confirmam no endereço real o que foi aprovado aqui | 10.7.H e 10.9.H | P-01 a P-08 |
 
 ## Refinamentos estéticos
 

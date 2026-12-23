@@ -27,7 +27,7 @@ Não invente fatos, números, datas, resultados ou responsabilidades. Diferencie
 
 ## Homologações humanas obrigatórias
 
-O proprietário aprova cada item antes de a próxima fase depender dele. **Em aberto:** ED.H, 10.7.H e 10.9.H. **Concedidas:** 10.3A.1.H, 10.3B.H, 10.3.Z.1.H, 10.5I.H (aceite técnico), 10.6.H (com as dispensas de `docs/ROTEIRO_10_6.md`, não testadas) e HV.01 a HV.15, encerradas em 2026-12-22 (HV.H) com a composição atual, o que inclui os itens transferidos da 10.5B.H, da 10.5D.H e da 10.5H.H. O visual está congelado: nenhuma mudança de aparência sem autorização. Nunca declare uma homologação como concedida sem registro do proprietário.
+O proprietário aprova cada item antes de a próxima fase depender dele. **Em aberto:** 10.7.H e 10.9.H. **Concedidas:** 10.3A.1.H, 10.3B.H, 10.3.Z.1.H, 10.5I.H (aceite técnico), 10.6.H (com as dispensas de `docs/ROTEIRO_10_6.md`, não testadas) e HV.01 a HV.15, encerradas em 2026-12-22 (HV.H) com a composição atual, o que inclui os itens transferidos da 10.5B.H, da 10.5D.H e da 10.5H.H; e ED.H (rodada editorial), em 2026-12-22. O visual está congelado: nenhuma mudança de aparência sem autorização. Nunca declare uma homologação como concedida sem registro do proprietário.
 
 ## Privacidade
 

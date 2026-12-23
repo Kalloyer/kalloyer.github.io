@@ -14,7 +14,7 @@ Escrito em 2026-12-22, depois do encerramento da HV.R (`9d393b4`). **O roteiro e
 - [x] ED-05: PDFs dos currículos regenerados e comparados
 - [x] ED-09 no site: "execução dos pipelines com dbt e Orchest, em conjunto com o time"
 - [x] ED-09 no showcase: publicado e conferido (`5348dd3`)
-- [ ] ED.H: aceite da rodada editorial
+- [x] ED.H: rodada editorial aceita pelo proprietário em 2026-12-22
 - [ ] 10.7.1: licença (decisões já tomadas)
 - [ ] 10.7.2: segurança de conteúdo
 - [ ] 10.7.3: metadados e página 404
@@ -34,7 +34,7 @@ Concedido pelo proprietário em 2026-12-22 para HV.01 a HV.15, com a composiçã
 
 Antes da publicação, porque o site aponta para o showcase e para o LinkedIn. O showcase é outro repositório, e o LinkedIn só muda pela mão ou com autorização do proprietário. **Currículos: só a redação do Healthcare e da modelagem, autorizada em 2026-12-22.**
 
-**Situação em 2026-12-22:** ED.1 a ED.3 aplicadas; ED.4 com os refinamentos aprovados aplicados; ED-05 a ED-09 aplicadas. **Falta só a ED.H.** A tabela traz o levantamento inicial.
+**Situação em 2026-12-22:** ED.1 a ED.3 aplicadas; ED.4 com os refinamentos aprovados aplicados; ED-05 a ED-09 aplicadas. **ED.H concedida pelo proprietário na mesma data: rodada editorial encerrada.** A tabela traz o levantamento inicial.
 
 | Id | Item | Situação conferida (só leitura) | Trabalho |
 |---|---|---|---|
@@ -121,4 +121,4 @@ Aprovadas em 2026-12-22. HV.H e a rodada editorial já foram aplicadas; as da 10
 | 11 | Auditoria integral do histórico antes de qualquer push do portfólio | 10.7.6, ou antes, se a CI exigir push |
 | 12 | Escopo da 10.8 como descrito acima | 10.8 |
 
-Em aberto: ED.H e os textos PT e EN da página 404 (proposta na seção 10.7).
+Em aberto: os textos PT e EN da página 404 (proposta na seção 10.7).
