@@ -81,4 +81,4 @@ Testes a acrescentar na 10.7:
 | `sitemap` | Ausente | Uma URL; arquivo estático basta, sem dependência | Nenhuma |
 | Página 404 | Ausente; vale a do GitHub | `404.html` própria, com caminho de volta, os dois idiomas e a mesma política | Textos PT e EN aprovados |
 
-Decidido em 2026-12-22 (`PLANO_PUBLICACAO.md`): endereço `https://kalloyer.github.io/`, gerador próprio sem dependência nova, deploy manual, bloqueio por vulnerabilidade alta ou crítica e licença. Falta aprovar os textos da 404.
+Decidido em 2026-12-22 (`PLANO_PUBLICACAO.md`): endereço `https://kalloyer.github.io/`, gerador próprio sem dependência nova, deploy manual, bloqueio por vulnerabilidade alta ou crítica e licença. Os textos da 404 foram aprovados na mesma data (`PLANO_PUBLICACAO.md`), ainda não implementados.

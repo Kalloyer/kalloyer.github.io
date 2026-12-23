@@ -69,11 +69,14 @@ ED-01 a ED-03 (autoria e contribuições dos cases 1 a 3 no showcase) resolvidas
 | P-01 | Política de segurança de conteúdo (P5) | Estratégia e testes em [`SEGURANCA_E_PUBLICACAO.md`](SEGURANCA_E_PUBLICACAO.md); nada aplicado | Alta | 10.7 | Os critérios daquele documento | Gerador: integração própria pequena, sem dependência (aprovado em 2026-12-22) |
 | P-02 | Cinco atributos `style` no hero | Violam `style-src 'self'`; sem eles a política fica sem exceção | Alta | 10.7, antes de P-01 | Entrada do hero idêntica, atrasos de 0,62 a 0,82 s | P-01 |
 | P-03 | Retirar o `noindex` | Preservado até a publicação | Alta | 10.7 | Página indexável só no site publicado | Autorização de publicação |
-| P-04 | Canonical, `robots.txt`, `sitemap` e página 404 | Ausentes. Sem 404 própria, vale a do GitHub Pages, sem idioma nem tema | Média | 10.7 | Ver `SEGURANCA_E_PUBLICACAO.md` | Endereço definitivo aprovado: `https://kalloyer.github.io/`. **Falta aprovar** os textos PT e EN da 404 |
+| P-04 | Canonical, `robots.txt`, `sitemap` e página 404 | Ausentes. Sem 404 própria, vale a do GitHub Pages, sem idioma nem tema | Média | 10.7 | Ver `SEGURANCA_E_PUBLICACAO.md` | Endereço definitivo aprovado: `https://kalloyer.github.io/`. Textos PT e EN da 404 aprovados em 2026-12-22 (`PLANO_PUBLICACAO.md`), ainda não implementados |
 | P-05 | CI e workflow de deploy | Sem workflow no repositório; os testes o proíbem hoje | Alta | 10.7 | Publicação reproduzível a partir da `main`, com a validação antes | Aprovado em 2026-12-22: deploy manual, depois da validação completa; vulnerabilidade alta ou crítica bloqueia |
-| P-06 | Licença do código e do conteúdo | Decidido em 2026-12-22: MIT só para o código próprio; textos, imagens, currículos e identidade visual com direitos reservados; licenças de terceiros preservadas. **Ainda não aplicado** | Média | 10.7.1 | Registrada no README, no `THIRD_PARTY_NOTICES.md` e em `LICENSE` | Nenhuma |
 | P-07 | Escopo da 10.8 | Proposta em `PLANO_PUBLICACAO.md`, aprovada em 2026-12-22 | Baixa | Antes da 10.8 | Escopo registrado | Nenhuma |
 | P-08 | Auditoria integral do histórico antes de qualquer push | O repositório é público: o push expõe todos os commits locais, mesmo sem deploy | Alta | Antes do primeiro push | Nenhum dado pessoal, termo restrito ou material privado em nenhum commit a enviar | Decisão de 2026-12-22 |
+| P-09 | Avisos de licença de terceiros no site publicado | O `dist/` distribui ícones do Lucide (ISC, parte derivada do Feather, MIT) e o CSS de base do Tailwind (MIT) sem os avisos que essas licenças pedem; as fontes levam o `OFL.txt`. Achado da 10.7.1; o site ainda não foi publicado | Alta | 10.7.3 | Avisos acessíveis no site publicado, conferidos no build | Aprovado pelo proprietário em 2026-12-22: arquivo de texto próprio no site, sem mudança visual. **Ainda não implementado** |
+| P-10 | Direito de publicar cinco das seis telas ilustrativas | Origem das seis esclarecida (`design/IMAGE_INVENTORY.md`, seção 7): cinco são reconstruções próprias com dados fictícios, e o proprietário confirmou em 2026-12-22 que criou a imagem-base do mockup do Analytics Assistant. Falta a confirmação explícita do direito de publicar as cinco reconstruções, em especial o Data App executivo | Média | Antes da 10.7.7 | Confirmação explícita do proprietário para as cinco | **Decisão do proprietário** |
+
+P-06 (licença) resolvida em 2026-12-22: MIT só para o código próprio, com o escopo do `LICENSE`, aceita pelo proprietário (`agent-memory/DECISIONS.md`).
 
 ## Homologações
 
@@ -81,7 +84,7 @@ ED-01 a ED-03 (autoria e contribuições dos cases 1 a 3 no showcase) resolvidas
 
 | Id | O que homologar | Evidência e impacto | Etapa | Depende de |
 |---|---|---|---|---|
-| H-15 | Publicação e, depois dela, o site publicado | Confirmam no endereço real o que foi aprovado aqui | 10.7.H e 10.9.H | P-01 a P-08 |
+| H-15 | Publicação e, depois dela, o site publicado | Confirmam no endereço real o que foi aprovado aqui | 10.7.H e 10.9.H | P-01 a P-10 |
 
 ## Refinamentos estéticos
 

@@ -44,7 +44,7 @@ O proprietário aprova cada item antes de a próxima fase depender dele. **Em ab
 - Sem CDN, sem fontes remotas, sem scripts de terceiros. Ícones e fontes auto-hospedados (`DESIGN.md` seções 3.1 e 11.1).
 - Não atualizar Node nem ferramentas globais. Sem Quarto, LaTeX ou instalações para renderizar os currículos sem autorização.
 - Manter `THIRD_PARTY_NOTICES.md` em dia a cada material de terceiros. Etiquetas de tecnologia só com ícones genéricos do Lucide (10.5E.R1); logotipo de marca só com nova decisão do proprietário.
-- Não escolher licença do código autoral nem publicar no GitHub Pages, criar deploy ou workflows sem aprovação (a fonte do Pages está em GitHub Actions, sem publicação, até a 10.7).
+- Licença (10.7.1): MIT só para o código próprio, com o escopo do `LICENSE`; textos, imagens, currículos, logo e identidade visual reservados. Não mudar licença nem escopo, nem publicar no GitHub Pages, criar deploy ou workflows sem aprovação (a fonte do Pages está em GitHub Actions, sem publicação, até a 10.7).
 
 ## Git
 

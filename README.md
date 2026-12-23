@@ -24,6 +24,7 @@ scripts/devctl.sh         controle seguro dos servidores de dev e preview
 Makefile                  comandos de operação local
 .nvmrc                    versão do Node
 CLAUDE.md                 integração com Claude Code (aponta para AGENTS.md)
+LICENSE                   MIT só para o código próprio, com o escopo e o que fica reservado
 THIRD_PARTY_NOTICES.md    origem e licenças de materiais de terceiros
 docs/
   DESIGN.md               design system: marca, cor, tipografia, layout, movimento, ícones, ajustes
@@ -131,4 +132,15 @@ O conteúdo editorial aprovado, o protótipo e as evidências de desenvolvimento
 
 ## Licenças
 
-Decisão do autor: sem licença de reutilização por enquanto. O código e o conteúdo autorais ficam com todos os direitos reservados até nova decisão; o repositório público não concede permissão de reuso. Materiais de terceiros mantêm suas licenças; veja [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). O logo e os currículos são do autor, sem licença de reuso.
+Só o código é aberto. O texto que vale é o do [`LICENSE`](LICENSE); este é o resumo:
+
+| Material | Onde | Condição |
+|---|---|---|
+| Código próprio | `src/` (componentes, scripts e CSS), `scripts/`, `tests/`, `Makefile` e configurações da raiz | MIT, © 2026 Kalleu Ribeiro |
+| Textos | valores de `src/i18n/`, metadados da página, `docs/` e demais documentos, e trechos deles no código e nos testes | Todos os direitos reservados |
+| Imagens, diagramas, ilustrações e mockups | `public/images/` e desenhos SVG dos componentes | Todos os direitos reservados |
+| Currículos | `public/resume/` e `docs/resume-src/` | Todos os direitos reservados |
+| Nome, logo e identidade visual | `public/brand/`, geometria em `src/components/Logo.astro`, `docs/DESIGN.md` e `docs/design/` | Todos os direitos reservados |
+| Fontes, ícones e pacotes de terceiros | `public/fonts/`, Lucide e dependências | Licenças próprias, em [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
+
+Quem reutilizar o código deve trocar nome, textos, imagens, currículos, logo e identidade visual pelos seus. O CSS e os valores que ele contém são MIT, sem condição adicional, mas a licença não autoriza sugerir vínculo com o autor. O que não estiver claramente coberto pela MIT fica reservado.

@@ -1,0 +1,64 @@
+SCOPE OF THIS LICENSE
+
+This repository contains material under different terms. The MIT License below
+applies ONLY to the original source code written for this project ("the
+Software"):
+
+  - code in src/ (Astro components, TypeScript, JavaScript and CSS), except the
+    material listed as excluded below;
+  - scripts/ and tests/;
+  - Makefile and the build, test and tooling configuration files in the
+    repository root.
+
+The MIT License does NOT apply to the following material, which is not part of
+"the Software" nor of its "associated documentation files". Copyright (c) 2026
+Kalleu Ribeiro, to the extent of the author's rights. All rights reserved:
+
+  - written content: the website texts in every language (including the text
+    values in src/i18n/ and page metadata) and the project documentation
+    (docs/, README.md, AGENTS.md, CLAUDE.md and other prose), including any
+    excerpt of it embedded in code or tests;
+  - images, diagrams, illustrations and mockups, including public/images/ and
+    the drawings embedded as SVG in the components;
+  - resumes: public/resume/ and docs/resume-src/;
+  - the "K Pipeline" logo in every form, including public/brand/ and the
+    geometry embedded in src/components/Logo.astro;
+  - the visual identity: the author's name, the logo and the design system
+    documents and data (docs/DESIGN.md and docs/design/).
+
+Apart from the material excluded above, the CSS and component code, including
+its color, size and motion values, is under the MIT License without additional
+conditions. That license grants no right to the author's name, logo or visual
+identity, nor to imply affiliation or endorsement.
+
+Third-party material (fonts, icons, packages) is covered neither by the MIT
+License below nor by the reservation above, and remains under its own license:
+see THIRD_PARTY_NOTICES.md. Product names and trademarks belong to their
+respective owners. No rights are claimed over third-party products or
+interfaces that the images illustrate.
+
+Material not clearly covered by the MIT License is reserved.
+
+------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Kalleu Ribeiro
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

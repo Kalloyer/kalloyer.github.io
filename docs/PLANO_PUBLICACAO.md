@@ -15,9 +15,9 @@ Escrito em 2026-12-22, depois do encerramento da HV.R (`9d393b4`). **O roteiro e
 - [x] ED-09 no site: "execução dos pipelines com dbt e Orchest, em conjunto com o time"
 - [x] ED-09 no showcase: publicado e conferido (`5348dd3`)
 - [x] ED.H: rodada editorial aceita pelo proprietário em 2026-12-22
-- [ ] 10.7.1: licença (decisões já tomadas)
+- [x] 10.7.1: licença, implementada e aceita pelo proprietário em 2026-12-22
 - [ ] 10.7.2: segurança de conteúdo
-- [ ] 10.7.3: metadados e página 404
+- [ ] 10.7.3: metadados, página 404 e arquivo de avisos de terceiros (P-09)
 - [ ] 10.7.4: integração contínua
 - [ ] 10.7.5: workflow de deploy, sem publicar
 - [ ] 10.7.6: auditoria final antes de publicar
@@ -62,21 +62,21 @@ Ordem: diff proposto, aprovação, edição autorizada, conferência cruzada, ED
 |---|---|---|---|
 | 10.7.1 Decisões e licença | Registrar as decisões abaixo; licença no README, no `THIRD_PARTY_NOTICES.md` e, se houver, em `LICENSE` | Todas registradas; código, textos, imagens e marca tratados em separado | P-06 |
 | 10.7.2 Segurança de conteúdo | Trocar os cinco `style` do hero por regras de CSS; gerar a política e verificá-la no build | Zero violação nos três navegadores; build falha com hash errado; hero idêntico | P-02, depois P-01 |
-| 10.7.3 Metadados | Canonical, `robots.txt`, `sitemap`, `404.html`; o `noindex` fica | Uma URL canônica; 404 nos dois idiomas e temas, com a mesma política | P-04 |
+| 10.7.3 Metadados | Canonical, `robots.txt`, `sitemap`, `404.html`, arquivo de texto com os avisos de terceiros (P-09); o `noindex` fica | Uma URL canônica; 404 nos dois idiomas e temas, com a mesma política | P-04 e P-09 |
 | 10.7.4 Integração contínua | Workflow de validação, sem deploy: permissões só de leitura, actions fixadas por SHA; ajustar o teste que hoje proíbe workflows | `make validate` e os três navegadores verdes no GitHub; falha proposital barrada | P-05 |
 | 10.7.5 Deploy | Workflow manual, só da `main`, com o ambiente `github-pages`, usando o mesmo build validado; plano de retorno | Ensaio sem publicar; retorno documentado | P-05 |
 | 10.7.6 Auditoria final | Privacidade do diff **e do histórico inteiro a enviar**, assets, dependências, suítes, revisão independente | Nenhum achado aberto | Todas |
-| 10.7.7 Publicação | Retirar o `noindex`, enviar a `main`, publicar | Página servida igual ao build aprovado | P-03 |
+| 10.7.7 Publicação | Retirar o `noindex`, enviar a `main`, publicar | Página servida igual ao build aprovado | P-03, P-09 e P-10 |
 | 10.7.H | O proprietário confere o site no endereço real | Aprovação explícita | H-15 |
 
-**Ordem proposta (aguarda autorização; nada iniciado):**
+**Ordem proposta (só a 10.7.1 foi autorizada e implementada, em 2026-12-22; o resto aguarda autorização):**
 1. 10.7.1, 10.7.2 e 10.7.3 em commits locais, sem push. Na 10.7.2, primeiro os cinco `style` do hero, depois a política.
 2. 10.7.4 e 10.7.5 escritas e conferidas localmente.
 3. Auditoria integral do histórico (parte da 10.7.6), antecipada, porque a CI só roda no GitHub depois de um push.
 4. Primeiro push, com autorização própria e ainda com `noindex`; não publica o site, porque o deploy é manual. CI verde.
 5. Restante da 10.7.6; autorização de publicação; 10.7.7; 10.7.H.
 
-**Textos propostos para a 404, a aprovar:**
+**Textos da 404, aprovados pelo proprietário em 2026-12-22 (a implementar na 10.7.3):**
 
 | | PT | EN |
 |---|---|---|
@@ -104,7 +104,7 @@ Leitura final do proprietário no endereço real, no computador e, se quiser, no
 
 ## Decisões do proprietário
 
-Aprovadas em 2026-12-22. HV.H e a rodada editorial já foram aplicadas; as da 10.7 em diante, ainda não.
+Aprovadas em 2026-12-22. HV.H e a rodada editorial já foram aplicadas; da 10.7, só a licença (10.7.1, aceita).
 
 | # | Decisão | Aplicação |
 |---|---|---|
@@ -121,4 +121,4 @@ Aprovadas em 2026-12-22. HV.H e a rodada editorial já foram aplicadas; as da 10
 | 11 | Auditoria integral do histórico antes de qualquer push do portfólio | 10.7.6, ou antes, se a CI exigir push |
 | 12 | Escopo da 10.8 como descrito acima | 10.8 |
 
-Em aberto: os textos PT e EN da página 404 (proposta na seção 10.7).
+Os textos PT e EN da página 404 foram aprovados em 2026-12-22 (seção 10.7), ainda não implementados. A P-09 (arquivo de avisos de terceiros no site) foi aprovada na mesma data, para a 10.7.3. Em aberto: P-10 (direito de publicar cinco das seis telas ilustrativas), em `PENDENCIAS.md`.

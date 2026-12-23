@@ -1,6 +1,6 @@
 # Avisos de terceiros
 
-Materiais de terceiros versionados neste repositório. O código e o conteúdo autorais não têm licença escolhida (todos os direitos reservados). Marcas pertencem aos seus titulares; o uso identifica a tecnologia e não sugere endosso.
+Materiais de terceiros versionados neste repositório ou usados por ele. Cada um segue a própria licença: nem a MIT do código próprio nem a reserva de direitos do conteúdo autoral, ambas no [`LICENSE`](LICENSE), valem para eles. Marcas pertencem aos seus titulares; o uso identifica a tecnologia e não sugere endosso.
 
 ## Ícones de tecnologia
 
@@ -20,15 +20,15 @@ Os ícones do Kubernetes, do Helm e do Bash nunca foram versionados ou foram rem
 
 ### Aviso MIT: modelcontextprotocol/docs
 
-Copyright (c) Anthropic, PBC e colaboradores.
+Copyright (c) 2024–2025 Anthropic, PBC and contributors
 
 ### Aviso MIT: tiangolo/fastapi
 
-Copyright (c) 2018 Sebastián Ramírez.
+Copyright (c) 2018 Sebastián Ramírez
 
 ## Texto da licença MIT
 
-Aplicável aos avisos MIT deste arquivo: modelcontextprotocol/docs e tiangolo/fastapi (histórico acima) e os ícones do Lucide derivados do Feather (seção Lucide abaixo).
+Aplicável aos avisos MIT de terceiros deste arquivo (o código próprio tem a sua no `LICENSE`): modelcontextprotocol/docs e tiangolo/fastapi (histórico acima), os ícones do Lucide derivados do Feather (seção Lucide abaixo) e o CSS de base do Tailwind (última seção).
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
@@ -50,6 +50,10 @@ Copiadas sem alteração, em WOFF2, dos repositórios oficiais. Licença SIL Ope
 
 Avisos de copyright (iguais aos dos `OFL.txt`): "Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)" e "Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)". O zip `JetBrainsMono-2.304.zip` tem SHA-256 `6f6376c6ed2960ea8a963cd7387ec9d76e3f629125bc33d1fdcd7eb7012f7bbf`. O JetBrains Mono oficial só distribui WOFF2 estático; as variantes variáveis oficiais são TTF.
 
+### Fonte embutida nos currículos
+
+Os PDFs de `public/resume/` embutem subconjuntos da Liberation Sans e da Liberation Sans Bold 2.1.5 (SIL Open Font License 1.1). A OFL não se estende aos documentos criados com a fonte, que seguem com direitos reservados. Os arquivos da fonte não são versionados nem distribuídos à parte. Avisos: "Digitized data copyright (c) 2010 Google Corporation." e "Copyright (c) 2012 Red Hat, Inc."; Liberation é marca da Red Hat, Inc.
+
 ## Lucide (`@lucide/astro` 1.88.0)
 
 Ícones genéricos da interface, embutidos no build como SVG local (sem CDN). Licença ISC:
@@ -60,8 +64,10 @@ Permission to use, copy, modify, and/or distribute this software for any purpose
 
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
-Alguns ícones do Lucide derivam do projeto Feather (MIT, Copyright (c) 2013-present Cole Bemis; texto em "Texto da licença MIT", acima). Entre os ícones usados hoje, estão nessa lista `arrow-up-right`, `chevron-down`, `chevron-up`, `minimize-2`, `moon` e `x` (interface) e `code`, `database` e `server` (etiquetas de tecnologia, desde a 10.5E.R1); `sun` não. Lista conferida na 10.5E.R1 contra o `LICENSE` do pacote 1.88.0. Ao incluir novos ícones, conferir a lista do `LICENSE` do pacote.
+Alguns ícones do Lucide derivam do projeto Feather (MIT, Copyright (c) 2013-present Cole Bemis; texto em "Texto da licença MIT", acima). Entre os ícones usados hoje, estão nessa lista `arrow-up-right`, `chevron-down`, `chevron-up`, `minimize-2`, `moon` e `x` (interface) e `code`, `database` e `server` (etiquetas de tecnologia, desde a 10.5E.R1); `sun` não. Também deriva do Feather o `panels-top-left` (pipeline), que o pacote lista pelo nome antigo, `layout`. Lista conferida na 10.5E.R1 contra o `LICENSE` do pacote 1.88.0. Ao incluir novos ícones, conferir a lista do `LICENSE` do pacote.
 
 ## Dependências de desenvolvimento e build
 
-Não são redistribuídas no site gerado (`dist/`): astro 7.4.14 (MIT), typescript 6.0.3 (Apache-2.0), @astrojs/check 0.9.12 (MIT), tailwindcss e @tailwindcss/vite 4.3.5 (MIT) e, só nos testes, @axe-core/playwright e axe-core 4.14.1 (MPL-2.0). Entre as transitivas instaladas há pacotes sob LGPL-3.0-or-later (binários nativos opcionais do `sharp`) e MPL-2.0 (`lightningcss`), usados só no build. O CSS gerado mantém o aviso MIT do Tailwind. `npm audit`: 0 vulnerabilidades em 2026-12-21.
+Os pacotes não são redistribuídos no site gerado (`dist/`), salvo o CSS de base do Tailwind (abaixo) e os ícones do Lucide (acima): astro 7.4.14 (MIT), typescript 6.0.3 (Apache-2.0), @astrojs/check 0.9.12 (MIT), tailwindcss e @tailwindcss/vite 4.3.5 (MIT) e, só nos testes, @playwright/test 1.65.2 (Apache-2.0), @axe-core/playwright e axe-core 4.14.1 (MPL-2.0). Entre as transitivas instaladas há pacotes sob LGPL-3.0-or-later (binários nativos opcionais do `sharp`) e MPL-2.0 (`lightningcss`), usados só no build. As demais transitivas são MIT, ISC, Apache-2.0, BSD-2-Clause, BSD-3-Clause, 0BSD, BlueOak-1.0.0 e CC0-1.0, pelo `package-lock.json`; os pacotes não são versionados aqui. `npm audit`: 0 vulnerabilidades em 2026-12-22.
+
+**Tailwind CSS no site gerado:** o CSS de base do Tailwind entra no arquivo de `dist/_astro/`. Licença MIT (texto acima), Copyright (c) Tailwind Labs, Inc. A compilação atual **não** mantém esse aviso no arquivo, nem os do Lucide e do Feather no HTML: um arquivo de texto com esses avisos entra no site na 10.7.3, antes da publicação (P-09 em `docs/PENDENCIAS.md`).

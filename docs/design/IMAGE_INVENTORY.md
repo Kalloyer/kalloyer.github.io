@@ -97,3 +97,16 @@ Não há arquivos-fonte adicionais neste projeto: o necessário para reproduzir 
 - Os textos dentro das telas (rótulos e avisos de "dados sintéticos") continuam em dois idiomas porque cada versão foi gerada de forma independente.
 - Sem a fonte `Hanken Grotesk` instalada, a renderização dos SVG como imagem usa Arial ou `Liberation Sans`, de largura próxima; o desenho tem folga de largura nos cartões.
 - Legibilidade em celular depende da rolagem horizontal descrita na seção 5.
+
+## 7. Origem das telas ilustrativas (2026-12-22)
+
+Seis telas, cada uma em PT-BR e EN-US (12 WebP), com dados, nomes e marcas fictícios. Nenhuma é captura de produto.
+
+| Tela | Origem | Situação |
+|---|---|---|
+| Real Estate, painel da unidade | Reconstrução própria | Falta confirmar o direito de publicar (P-10) |
+| Real Estate, Data App executivo | Reconstrução própria | Falta confirmar o direito de publicar (P-10) |
+| Healthcare, explorador de estabelecimentos | Reconstrução própria | Falta confirmar o direito de publicar (P-10) |
+| Healthcare, explorador de profissionais | Reconstrução própria | Falta confirmar o direito de publicar (P-10) |
+| Healthcare, consulta de profissional | Reconstrução própria | Falta confirmar o direito de publicar (P-10) |
+| Analytics Assistant, mockup conceitual | Imagem-base criada pelo proprietário, confirmado por ele em 2026-12-22 | Resolvida |
