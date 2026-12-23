@@ -652,3 +652,18 @@ Impacto: `package.json`, `package-lock.json`, `AGENTS.md`. Não integra o `dist/
 - **Healthcare:** "developed predominantly by me" → "project I developed"; "I was the primary developer" → "I developed the project" (projeto e Sobre EN); "Primary developer" → "Developed the project" (experiência EN); "responsável predominante pelo desenvolvimento" → "desenvolvi o projeto" (Sobre e experiência PT).
 - **Analytics Assistant:** "individually, I implemented and evolved" e "Collectively, the components were integrated".
 - **Conferência:** seções reabertas nos dois idiomas; só esses trechos mudaram. Revisão independente sem achado fora do aprovado; divergências anteriores em `PENDENCIAS.md` (ED-05 a ED-08).
+
+## 2026-12-22: refinamento editorial final (ED-05 a ED-08)
+
+- **Modelagem (ED-06):** o proprietário confirmou que executou a modelagem em camadas do Real Estate sob orientação técnica do time. Migração e demais entregas coletivas seguem como coletivas. Site: `re.contrib.guided.1` e `exp.dadosfera.data.1`, em PT e EN. O showcase já dizia isso e não mudou.
+- **Real Estate no LinkedIn (ED-07):** o projeto passou a ter três grupos (individual, sob orientação técnica, compartilhado); no Sobre e na experiência, o Data App ficou restrito ao filtro por usuário, e a integração de APIs e o DAG, como participação.
+- **Healthcare no LinkedIn (ED-08):** acrescentadas a validação do CFM, a migração dos pipelines e a capacitação do cliente como contribuições coletivas.
+- **Currículos (ED-05):** autorizadas só as frases do Healthcare e da modelagem. Fontes e PDFs atualizados (abaixo).
+- Conferido ao reabrir as seções nos dois idiomas; nenhuma publicação, mensagem ou aviso à rede. Navegador isolado encerrado e perfil temporário removido.
+
+## 2026-12-22: PDFs dos currículos (ED-05) e execução dos pipelines (ED-09)
+
+- **Ferramenta (download autorizado pelo proprietário para esta geração):** Quarto 1.11.9 (Typst 0.15.1, a mesma versão dos PDFs anteriores), baixado do GitHub oficial para uma pasta temporária, com SHA-256 conferido, sem instalação nem dependência nova, e removido ao final.
+- **Fidelidade:** os PDFs anteriores, regenerados das fontes antigas, saíram idênticos pixel a pixel aos publicados; no arquivo, só mudam a data e os metadados. Assim a comparação dos novos mede apenas o texto.
+- **Resultado:** duas páginas por idioma; página 2 idêntica; na página 1 só mudam as linhas das duas frases autorizadas. Fontes, tamanhos, links e papel iguais. Hashes atualizados em `tests/fixtures/assets.sha256`.
+- **ED-09:** o proprietário confirmou que "execução com dbt e Orchest" é rodar os pipelines com o time. Site (`re.contrib.shared.3`): "Execução dos pipelines com dbt e Orchest, em conjunto com o time" / "Running data pipelines with dbt and Orchest, together with the team". A modelagem segue como executada pelo autor, sob orientação. Showcase, caso 1, grupo "Shared with the team": "running data pipelines with dbt and Orchest", publicado em `5348dd3` com o diff aprovado e conferido no GitHub.

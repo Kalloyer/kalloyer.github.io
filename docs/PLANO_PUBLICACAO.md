@@ -10,7 +10,10 @@ Escrito em 2026-12-22, depois do encerramento da HV.R (`9d393b4`). **O roteiro e
 - [x] HV.H: HV.01 a HV.15 encerradas em 2026-12-22, com a composição atual
 - [x] ED.1 a ED.3: showcase alinhado e publicado (`323f039`)
 - [x] ED.4: refinamentos aprovados aplicados no LinkedIn e conferidos
-- [ ] ED-05 a ED-08: decisões de redação do proprietário (`PENDENCIAS.md`)
+- [x] ED-06 a ED-08: modelagem, Real Estate e Healthcare alinhados no site e no LinkedIn
+- [x] ED-05: PDFs dos currículos regenerados e comparados
+- [x] ED-09 no site: "execução dos pipelines com dbt e Orchest, em conjunto com o time"
+- [x] ED-09 no showcase: publicado e conferido (`5348dd3`)
 - [ ] ED.H: aceite da rodada editorial
 - [ ] 10.7.1: licença (decisões já tomadas)
 - [ ] 10.7.2: segurança de conteúdo
@@ -29,17 +32,17 @@ Concedido pelo proprietário em 2026-12-22 para HV.01 a HV.15, com a composiçã
 
 ## ED: rodada editorial
 
-Antes da publicação, porque o site aponta para o showcase e para o LinkedIn. O showcase é outro repositório, e o LinkedIn só o proprietário edita. **Currículos preservados.**
+Antes da publicação, porque o site aponta para o showcase e para o LinkedIn. O showcase é outro repositório, e o LinkedIn só muda pela mão ou com autorização do proprietário. **Currículos: só a redação do Healthcare e da modelagem, autorizada em 2026-12-22.**
 
-**Situação em 2026-12-22:** ED.1 a ED.3 aplicadas; ED.4 com os refinamentos aprovados aplicados; a comparação dos quatro materiais deixou as decisões ED-05 a ED-08. A tabela traz o levantamento inicial.
+**Situação em 2026-12-22:** ED.1 a ED.3 aplicadas; ED.4 com os refinamentos aprovados aplicados; ED-05 a ED-09 aplicadas. **Falta só a ED.H.** A tabela traz o levantamento inicial.
 
 | Id | Item | Situação conferida (só leitura) | Trabalho |
 |---|---|---|---|
 | ED.1 | Healthcare Data Product | O showcase diz "predominantly my development"; o site, "Project I developed" e "Projeto autoral" | Alinhar tipo e abertura ao site, mantendo a participação na coleta do CFM, na migração e na capacitação |
 | ED.2 | Real Estate Data Platform | O showcase lista a modelagem em camadas como individual; o site, sob orientação do time. O site junta o compartilhado e o feito com a equipe num só grupo | Definir uma separação única (individual, orientada, compartilhada) e aplicá-la ao showcase; mudar o site só se a definição exigir |
 | ED.3 | Analytics Assistant | O site já separa componentes individuais e integração coletiva; o showcase diz só que foram integrados | Explicitar no showcase |
-| ED.4 | LinkedIn | Falta o PDF do perfil | Comparar com o site e com os currículos e entregar as divergências; o proprietário edita |
-| ED.5 | Currículos | Usam "responsável predominante" (PT) e "primary developer" (EN) no case de saúde, diferente do site | Nenhuma mudança sem autorização |
+| ED.4 | LinkedIn | Faltava o PDF do perfil | Comparar com o site e com os currículos e entregar as divergências; o proprietário edita |
+| ED.5 | Currículos | Usam "responsável predominante" (PT) e "primary developer" (EN) no case de saúde, diferente do site | Alinhados em 2026-12-22 (ED-05), com autorização |
 
 Ordem: diff proposto, aprovação, edição autorizada, conferência cruzada, ED.H.
 
@@ -50,7 +53,7 @@ Ordem: diff proposto, aprovação, edição autorizada, conferência cruzada, ED
 4. Os links do site para os três cases continuam válidos, com os mesmos nomes de arquivo.
 5. Nenhum nome de cliente, termo restrito ou dado pessoal.
 6. LinkedIn comparado por inteiro com o site e os currículos, com as divergências entregues ao proprietário.
-7. Currículos sem alteração.
+7. Currículos: só as frases autorizadas do Healthcare e da modelagem.
 8. ED.H concedida pelo proprietário; commit e push do showcase com autorização própria.
 
 ## 10.7: publicação
@@ -65,6 +68,21 @@ Ordem: diff proposto, aprovação, edição autorizada, conferência cruzada, ED
 | 10.7.6 Auditoria final | Privacidade do diff **e do histórico inteiro a enviar**, assets, dependências, suítes, revisão independente | Nenhum achado aberto | Todas |
 | 10.7.7 Publicação | Retirar o `noindex`, enviar a `main`, publicar | Página servida igual ao build aprovado | P-03 |
 | 10.7.H | O proprietário confere o site no endereço real | Aprovação explícita | H-15 |
+
+**Ordem proposta (aguarda autorização; nada iniciado):**
+1. 10.7.1, 10.7.2 e 10.7.3 em commits locais, sem push. Na 10.7.2, primeiro os cinco `style` do hero, depois a política.
+2. 10.7.4 e 10.7.5 escritas e conferidas localmente.
+3. Auditoria integral do histórico (parte da 10.7.6), antecipada, porque a CI só roda no GitHub depois de um push.
+4. Primeiro push, com autorização própria e ainda com `noindex`; não publica o site, porque o deploy é manual. CI verde.
+5. Restante da 10.7.6; autorização de publicação; 10.7.7; 10.7.H.
+
+**Textos propostos para a 404, a aprovar:**
+
+| | PT | EN |
+|---|---|---|
+| Título | Página não encontrada | Page not found |
+| Texto | O endereço pode ter mudado ou não existir. | The address may have changed or may not exist. |
+| Link | Voltar ao início | Back to home |
 
 Três cuidados:
 - **O repositório é público.** O primeiro push expõe todos os commits locais, mesmo sem deploy. A auditoria do histórico vem antes dele; se a 10.7.4 exigir push para testar a CI, essa parte da 10.7.6 é antecipada.
@@ -86,7 +104,7 @@ Leitura final do proprietário no endereço real, no computador e, se quiser, no
 
 ## Decisões do proprietário
 
-Aprovadas em 2026-12-22. Nenhuma foi implementada ainda.
+Aprovadas em 2026-12-22. HV.H e a rodada editorial já foram aplicadas; as da 10.7 em diante, ainda não.
 
 | # | Decisão | Aplicação |
 |---|---|---|
@@ -94,7 +112,7 @@ Aprovadas em 2026-12-22. Nenhuma foi implementada ainda.
 | 2 | Showcase, Healthcare: "Implementation — project I developed", com o contexto profissional e as contribuições coletivas preservados | ED.1 |
 | 3 | Real Estate: contribuições individuais, sob orientação técnica e compartilhadas com o time | ED.2 |
 | 4 | Analytics Assistant: componentes gráficos individuais, integração coletiva | ED.3 |
-| 5 | Currículos preservados; a divergência no case de saúde se reavalia depois do LinkedIn | ED.5 |
+| 5 | Currículos preservados; a divergência no case de saúde se reavalia depois do LinkedIn (reavaliada e resolvida na ED-05) | ED.5 |
 | 6 | MIT só para o código próprio; textos, imagens, currículos e identidade visual reservados; licenças de terceiros preservadas | 10.7.1 |
 | 7 | Endereço definitivo: `https://kalloyer.github.io/` | 10.7.3 |
 | 8 | Política gerada por integração própria pequena, sem dependência | 10.7.2 |
@@ -103,4 +121,4 @@ Aprovadas em 2026-12-22. Nenhuma foi implementada ainda.
 | 11 | Auditoria integral do histórico antes de qualquer push do portfólio | 10.7.6, ou antes, se a CI exigir push |
 | 12 | Escopo da 10.8 como descrito acima | 10.8 |
 
-Em aberto: decisões ED-05 a ED-08 e os textos PT e EN da página 404.
+Em aberto: ED.H e os textos PT e EN da página 404 (proposta na seção 10.7).

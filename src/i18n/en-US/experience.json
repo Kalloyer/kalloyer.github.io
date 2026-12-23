@@ -7,7 +7,7 @@
   "exp.dadosfera.period": "Nov 2025 to present",
   "exp.dadosfera.start": "2025-11",
   "exp.dadosfera.data.title": "Data engineering",
-  "exp.dadosfera.data.1": "Layered modeling (Bronze, Silver and Gold) with Python, SQL, Snowflake, dbt and Orchest, as part of a team and under its technical guidance, in a real estate operation.",
+  "exp.dadosfera.data.1": "Layered modeling (Bronze, Silver and Gold) with Python, SQL, Snowflake, dbt and Orchest, carried out under the team's technical guidance, in a real estate operation.",
   "exp.dadosfera.data.2": "Two dashboards developed individually and four remodeled in the same operation, plus a rewrite of the CSV load routine.",
   "exp.dadosfera.data.3": "Took part in integrating APIs and files, with collection, attribution and deduplication rules, and in auditing the source spreadsheets, with a data quality history stored idempotently.",
   "exp.dadosfera.data.4": "Healthcare data product in production: I developed the project, from ingestion to the application (FastAPI, React and TypeScript), with versioned snapshots in S3.",

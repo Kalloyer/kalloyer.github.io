@@ -35,6 +35,7 @@ T-01 (salto na troca das fontes) e T-02 (salto do header na inicialização) for
 | L-10 | Com o header em falha e o arquivo da aplicação lento, a volta ao layout sem JavaScript espera esse arquivo | Só em falha dupla; a lista de links fica visível o tempo todo | Baixa | Nenhuma | Links acessíveis durante a espera (testado) | Nenhuma |
 | L-12 | Caneta não aciona a grade do hero | A grade responde só a mouse; é decoração, sem perda de conteúdo | Baixa | HV.04 | Aceite, ou suporte pedido pelo proprietário | Nenhuma |
 | L-13 | CLS sem folga em `#fig-hc-lookup` a 390 px, no Windows | 0,098 em 16 de 16 cargas (0,075 no Linux): os botões de ampliar surgem com a aplicação e empurram a legenda. Abaixo da meta de 0,1 | Baixa | HV.12 | Mantido em monitoramento por decisão do proprietário (HV.R4, 2026-12-22): voltar a ele se passar de 0,1 | Nenhuma |
+| L-16 | Foco no menu recolhido, falha intermitente no teste (`sections.spec.mjs:572`, Chrome) | 1 falha em uma execução completa de 546 testes: `#experience` não recebeu o foco em 5 s. Não se repetiu em 10 execuções isoladas nem em 25 sob carga de CPU; causa não identificada | Baixa | 10.7 | Mantido em monitoramento: investigar `header.ts` se voltar a falhar | Nenhuma |
 | L-14 | WebKit: 1 px depois da troca de idioma | A 320 px com texto a 200%, na posição 3/6 do teste, ao trocar para EN, o WebKit automatizado reposiciona a página 1 px, uma vez, sem mudança de layout; igual na versão `a905afb` (9992 para 9991). O acúmulo de 1 px por ida e volta, no empate de meio pixel, era do site e foi corrigido | Baixa | Se o navegador mudar | Resíduo de até 1 px, sem repetição | **Aceito pelo proprietário (2026-12-22)**, só nesse cenário |
 | L-15 | Override `domutils` 4.1.2 | Corrige cinco advisories da cadeia do svgo. O `css-select` 6 sozinho, sem o adaptador do svgo, não funciona com ele; o projeto não o usa assim | Baixa | A cada atualização do Astro | Remover quando a versão nativa for segura | Critério em `DECISIONS.md` |
 | L-11 | Override `css-what` 8.1.0 | Corrige advisories da cadeia do svgo | Baixa | A cada atualização do Astro | Remover quando a versão nativa for segura | Critério em `DECISIONS.md` |
@@ -54,15 +55,12 @@ O proprietário dispensou em 2026-12-22 os aparelhos físicos, os testes extensi
 
 ## Editoriais
 
-ED-01 a ED-03 (autoria e contribuições dos cases 1 a 3 no showcase) resolvidas em 2026-12-22, no commit `323f039` do `data-engineering-showcase`, publicado e conferido. ED-04a a ED-04d (redação do Healthcare, contribuições no Analytics Assistant, nomes dos quatro cases e conferência dos seis projetos) aplicadas no LinkedIn em 2026-12-22, com autorização, e conferidas ao reabrir; antes e depois em `docs/agent-memory/DECISIONS.md`. LinkedIn e currículos só mudam pela mão ou com autorização do proprietário. A **ED.H segue aberta**.
+ED-01 a ED-03 (autoria e contribuições dos cases 1 a 3 no showcase) resolvidas em 2026-12-22, no commit `323f039` do `data-engineering-showcase`, publicado e conferido. ED-04a a ED-04d (redação do Healthcare, contribuições no Analytics Assistant, nomes dos quatro cases e conferência dos seis projetos) aplicadas no LinkedIn em 2026-12-22, com autorização, e conferidas ao reabrir; antes e depois em `docs/agent-memory/DECISIONS.md`. LinkedIn e currículos só mudam pela mão ou com autorização do proprietário. ED-06 (modelagem executada sob orientação do time, confirmada pelo proprietário), ED-07 (Real Estate em três grupos) e ED-08 (contribuições coletivas do Healthcare) aplicadas em 2026-12-22. ED-05 resolvida em 2026-12-22: PDFs dos currículos regenerados e comparados com os anteriores. ED-09 (execução dos pipelines com o time) resolvida no site e no showcase (`5348dd3`). A **ED.H segue aberta**.
 
 | Id | Descrição | Prioridade | Etapa | Critério de aceite |
 |---|---|---|---|---|
 | ED-04e | Site na seção Em destaque | Baixa | Depois do deploy (10.8) | Link para `https://kalloyer.github.io/` |
-| ED-05 | Healthcare: os currículos dizem "responsável predominante" e "primary developer"; site, showcase e LinkedIn dizem "desenvolvi o projeto" | Média | ED.H | Manter, ou autorizar a mudança e gerar os PDFs de novo: decisão do proprietário |
-| ED-06 | Modelagem em camadas no Real Estate: showcase e LinkedIn dizem que o autor a executou sob orientação do time; site e currículos, que contribuiu com ela. O acervo privado registra "executei", com confirmação do autor | Média | ED.H | Formulação confirmada pelo proprietário e igual nos quatro materiais |
-| ED-07 | Real Estate no LinkedIn (projeto, Sobre e experiência): DAG, planilhas, regras de leads e componentes do Data App aparecem como individuais; site, showcase e currículos os tratam como compartilhados | Alta | ED.H | Redação aprovada e aplicada em PT e EN |
-| ED-08 | Healthcare no LinkedIn: não cita as contribuições coletivas (validação do CFM, migração e capacitação) | Baixa | ED.H | Acrescentar ou aceitar: decisão do proprietário |
+| ED-10 | Certificação CPA-20 com validade informada até janeiro de 2027 no LinkedIn | Baixa | Janeiro de 2027 | O proprietário renova ou decide como exibir; nada foi alterado |
 
 ## Publicação
 

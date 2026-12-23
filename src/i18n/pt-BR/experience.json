@@ -7,7 +7,7 @@
   "exp.dadosfera.period": "nov/2025 a atual",
   "exp.dadosfera.start": "2025-11",
   "exp.dadosfera.data.title": "Engenharia de dados",
-  "exp.dadosfera.data.1": "Modelagem em camadas (Bronze, Silver e Gold) com Python, SQL, Snowflake, dbt e Orchest, em equipe e sob orientação técnica, em uma operação imobiliária.",
+  "exp.dadosfera.data.1": "Modelagem em camadas (Bronze, Silver e Gold) com Python, SQL, Snowflake, dbt e Orchest, executada sob orientação técnica do time, em uma operação imobiliária.",
   "exp.dadosfera.data.2": "Dois dashboards desenvolvidos individualmente e quatro remodelados na mesma operação, além da reescrita da rotina de carga de CSV.",
   "exp.dadosfera.data.3": "Participação na integração de APIs e arquivos, com regras de coleta, atribuição e deduplicação, e na auditoria das planilhas de origem, com histórico de qualidade persistido de forma idempotente.",
   "exp.dadosfera.data.4": "Produto de dados de saúde em produção: desenvolvi o projeto, da ingestão à aplicação (FastAPI, React e TypeScript), com snapshots versionados no S3.",
