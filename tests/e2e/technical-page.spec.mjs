@@ -87,11 +87,11 @@ test.describe('carregamento e recursos locais', () => {
   test('o HTML não referencia hosts externos (fontes, ícones, scripts, estilos)', async ({ page }) => {
     await openPage(page);
     const html = await page.content();
-    // Recursos externos: nenhum. Links de navegação externos: só os quatro cases do showcase
+    // Recursos externos: nenhum (o canonical, da 10.7.3, é um endereço, não um recurso). Links de navegação externos: só os quatro cases do showcase
     // público aprovados no conteúdo (CONTENT_ARCHITECTURE 4.4) e os três links do Contato
     // (LinkedIn, GitHub e o showcase; 10.5F), abertos pelo usuário.
     const resources = await page.evaluate(() =>
-      [...document.querySelectorAll('[src], link[href], script[src], img[srcset], source[srcset]')]
+      [...document.querySelectorAll('[src], link[href]:not([rel="canonical"]), script[src], img[srcset], source[srcset]')]
         .map((el) => el.getAttribute('src') ?? el.getAttribute('href') ?? el.getAttribute('srcset'))
         .filter((u) => /^(https?:)?\/\//.test(u)),
     );
@@ -99,6 +99,7 @@ test.describe('carregamento e recursos locais', () => {
     const showcase = 'https://github.com/Kalloyer/data-engineering-showcase/blob/main/cases/';
     const links = [...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
     expect(links).toEqual([
+      'https://kalloyer.github.io/',
       ...['01-real-estate-data-platform.md', '02-healthcare-data-product.md', '03-analytics-assistant.md', '04-data-automation-architecture.md'].map((f) => showcase + f),
       'https://www.linkedin.com/in/kalleu-ribeiro/',
       'https://github.com/Kalloyer',

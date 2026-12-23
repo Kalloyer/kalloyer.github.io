@@ -70,4 +70,8 @@ Alguns ícones do Lucide derivam do projeto Feather (MIT, Copyright (c) 2013-pre
 
 Os pacotes não são redistribuídos no site gerado (`dist/`), salvo o CSS de base do Tailwind (abaixo) e os ícones do Lucide (acima): astro 7.4.14 (MIT), typescript 6.0.3 (Apache-2.0), @astrojs/check 0.9.12 (MIT), tailwindcss e @tailwindcss/vite 4.3.5 (MIT) e, só nos testes, @playwright/test 1.65.2 (Apache-2.0), @axe-core/playwright e axe-core 4.14.1 (MPL-2.0). Entre as transitivas instaladas há pacotes sob LGPL-3.0-or-later (binários nativos opcionais do `sharp`) e MPL-2.0 (`lightningcss`), usados só no build. As demais transitivas são MIT, ISC, Apache-2.0, BSD-2-Clause, BSD-3-Clause, 0BSD, BlueOak-1.0.0 e CC0-1.0, pelo `package-lock.json`; os pacotes não são versionados aqui. `npm audit`: 0 vulnerabilidades em 2026-12-22.
 
-**Tailwind CSS no site gerado:** o CSS de base do Tailwind entra no arquivo de `dist/_astro/`. Licença MIT (texto acima), Copyright (c) Tailwind Labs, Inc. A compilação atual **não** mantém esse aviso no arquivo, nem os do Lucide e do Feather no HTML: um arquivo de texto com esses avisos entra no site na 10.7.3, antes da publicação (P-09 em `docs/PENDENCIAS.md`).
+**Tailwind CSS no site gerado:** o CSS de base do Tailwind entra no arquivo de `dist/_astro/`. Licença MIT (texto acima), Copyright (c) Tailwind Labs, Inc. A compilação não mantém esse aviso no arquivo, nem os do Lucide e do Feather no HTML: por isso o site distribui os avisos à parte (seção seguinte).
+
+## Avisos distribuídos com o site
+
+O build gera `/third-party-notices.txt` (`src/pages/third-party-notices.txt.ts`) com as licenças por inteiro do Lucide, com a parte do Feather, do Tailwind e das duas fontes, copiadas dos pacotes instalados e dos `OFL.txt`. As duas páginas citam o arquivo num comentário do HTML. Ao distribuir material novo de terceiros, incluí-lo ali e aqui.

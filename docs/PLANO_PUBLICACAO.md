@@ -18,7 +18,7 @@ Escrito em 2026-12-22, depois do encerramento da HV.R (`9d393b4`). **O roteiro e
 - [x] 10.7.1: licença, implementada e aceita pelo proprietário em 2026-12-22
 - [x] 10.7.2: segurança de conteúdo, com as rodadas complementares da L-17 e da L-16 (10.7.2.R2), aceita pelo proprietário em 2026-12-23
 - [x] P-10: publicação das seis telas ilustrativas autorizada pelo proprietário em 2026-12-23
-- [ ] 10.7.3: metadados, página 404 e arquivo de avisos de terceiros (P-09)
+- [x] 10.7.3: metadados, página 404 e arquivo de avisos de terceiros (P-09), aceita pelo proprietário em 2026-12-23
 - [ ] 10.7.4: integração contínua
 - [ ] 10.7.5: workflow de deploy, sem publicar
 - [ ] 10.7.6: auditoria final antes de publicar
@@ -70,14 +70,14 @@ Ordem: diff proposto, aprovação, edição autorizada, conferência cruzada, ED
 | 10.7.7 Publicação | Retirar o `noindex`, enviar a `main`, publicar | Página servida igual ao build aprovado | P-03 e P-09 |
 | 10.7.H | O proprietário confere o site no endereço real | Aprovação explícita | H-15 |
 
-**Ordem proposta (10.7.1 e 10.7.2 aceitas; o resto aguarda autorização):**
+**Ordem proposta (10.7.1 a 10.7.3 aceitas; o resto aguarda autorização):**
 1. 10.7.1, 10.7.2 e 10.7.3 em commits locais, sem push. Na 10.7.2, primeiro os cinco `style` do hero, depois a política.
 2. 10.7.4 e 10.7.5 escritas e conferidas localmente.
 3. Auditoria integral do histórico (parte da 10.7.6), antecipada, porque a CI só roda no GitHub depois de um push.
 4. Primeiro push, com autorização própria e ainda com `noindex`; não publica o site, porque o deploy é manual. CI verde.
 5. Restante da 10.7.6; autorização de publicação; 10.7.7; 10.7.H.
 
-**Textos da 404, aprovados pelo proprietário em 2026-12-22 (a implementar na 10.7.3):**
+**Textos da 404, aprovados pelo proprietário em 2026-12-22 e aplicados na 10.7.3:**
 
 | | PT | EN |
 |---|---|---|
@@ -90,7 +90,7 @@ Três cuidados:
 - **A lista de termos restritos é privada** e não vai para o GitHub. A varredura continua local, obrigatória antes de cada push.
 - **Alertas novos do `npm audit` surgem sem mudança no projeto**, como os do `domutils`. Os de gravidade alta ou crítica bloqueiam o deploy.
 
-### Plano detalhado da 10.7.3 (proposta de 2026-12-23, não iniciada)
+### Plano detalhado da 10.7.3 (aprovado, implementado e aceito em 2026-12-23)
 
 **Fora do escopo:** retirar o `noindex` (10.7.7), workflows (10.7.4 e 10.7.5), dependências, currículos, imagens e a aparência da página principal.
 
@@ -99,7 +99,7 @@ Três cuidados:
 | A. Canonical | `<link rel="canonical">` para `https://kalloyer.github.io/`, sem `?lang`, só na página principal; igual ao `og:url` | `src/pages/index.astro` |
 | B. `robots.txt` e `sitemap.xml` | Estáticos, sem dependência. O primeiro permite tudo, para que o `noindex` possa ser lido, e aponta o segundo, que tem uma só URL, sem data | `public/` |
 | C. Página 404 | Textos aprovados, nos dois idiomas e temas, com logo, título, texto e link para `/`. Caminhos absolutos, porque o GitHub Pages a serve em qualquer endereço. Mantém o `noindex` depois da publicação; sem canonical e fora do `sitemap`. A política entra sozinha no build | `src/pages/404.astro`, `src/i18n/*/404.json` |
-| D. Avisos de terceiros (P-09) | Texto puro, em `/third-party-notices.txt`: Lucide (ISC), Feather (MIT) e Tailwind (MIT), com copyright e licença completos, e a indicação dos `OFL.txt` das fontes | `public/`, `THIRD_PARTY_NOTICES.md` |
+| D. Avisos de terceiros (P-09) | Texto puro, em `/third-party-notices.txt`: Lucide (ISC), Feather (MIT) e Tailwind (MIT), com copyright e licença completos, e a indicação dos `OFL.txt` das fontes | `src/pages/third-party-notices.txt.ts` (gerado no build, e não um arquivo fixo em `public/`, para nunca diferir dos pacotes), `THIRD_PARTY_NOTICES.md` |
 | E. Servidor de teste | Responder com a `404.html` e o status 404, como o GitHub Pages, e servir `.xml` | `tests/helpers/serve-dist.mjs` |
 
 **Cuidados já identificados:**
@@ -118,7 +118,7 @@ Três cuidados:
 
 **Ordem:** E, A e B; depois D; depois C, com as capturas para aprovação; por fim, validação, documentos e pedido de homologação.
 
-**Decisões do proprietário antes de começar:**
+**Decisões do proprietário, as quatro aprovadas como recomendado em 2026-12-23:**
 
 | # | Decisão | Recomendação | Alternativa |
 |---|---|---|---|
@@ -142,7 +142,7 @@ Leitura final do proprietário no endereço real, no computador e, se quiser, no
 
 ## Decisões do proprietário
 
-Aprovadas em 2026-12-22. HV.H e a rodada editorial já foram aplicadas; da 10.7, a licença (10.7.1) e a política de segurança (10.7.2), ambas aceitas.
+Aprovadas em 2026-12-22. HV.H e a rodada editorial já foram aplicadas; da 10.7, a licença (10.7.1), a política de segurança (10.7.2) e os metadados com a página 404 (10.7.3), todas aceitas.
 
 | # | Decisão | Aplicação |
 |---|---|---|
@@ -159,4 +159,4 @@ Aprovadas em 2026-12-22. HV.H e a rodada editorial já foram aplicadas; da 10.7,
 | 11 | Auditoria integral do histórico antes de qualquer push do portfólio | 10.7.6, ou antes, se a CI exigir push |
 | 12 | Escopo da 10.8 como descrito acima | 10.8 |
 
-Os textos PT e EN da página 404 (seção 10.7) e a P-09 (arquivo de avisos de terceiros no site) foram aprovados em 2026-12-22, para a 10.7.3, ainda não implementados. P-10 encerrada em 2026-12-23, com a autorização das seis telas ilustrativas.
+Os textos PT e EN da página 404 (seção 10.7) e a P-09 (arquivo de avisos de terceiros no site) foram aprovados em 2026-12-22 e implementados na 10.7.3, aceita em 2026-12-23. P-10 encerrada em 2026-12-23, com a autorização das seis telas ilustrativas.

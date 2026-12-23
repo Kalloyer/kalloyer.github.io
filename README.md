@@ -16,7 +16,7 @@ Etapas 10.4B a 10.5A: stack técnica, operação local (Makefile, porta 5177) e 
 AGENTS.md                 regras permanentes para agentes de código
 package.json              dependências (versões exatas) e scripts; package-lock.json versionado
 astro.config.mjs          Astro estático, site https://kalloyer.github.io/, base /
-src/                      página (src/pages), componentes (src/components), textos bilíngues (src/i18n),
+src/                      página principal, 404 e avisos de terceiros (src/pages), componentes (src/components), textos bilíngues (src/i18n),
                           links (src/data), scripts (src/scripts) e src/styles/global.css (tokens)
 scripts/check-tokens.mjs  confere global.css contra design-tokens.json
 scripts/csp-integration.mjs  insere e confere a política de segurança de conteúdo no fim do build
@@ -91,6 +91,7 @@ Cobertura atual (fundação, 10.5B, 10.5C, 10.5D, 10.5E, 10.5F e 10.5G):
 - HV.R1 a HV.R4: controle das animações no rodapé e preferência do sistema (`pipeline`, `motion`), variantes claras dos diagramas (`images` em `tests/unit/`, `work`), ampliação que sempre aumenta, impressão e contraste forçado (`work`, `accessibility`).
 - 10.5I.5: carregamento (`loading` em `tests/e2e/` e `inline-script` em `tests/unit/`): fontes de reserva iguais ao JSON e só do aparelho, seções paradas na troca das fontes, header pronto e com a mesma altura desde a primeira pintura, também com texto a 200%, CLS abaixo de 0,1 no Chrome com rede e CPU limitadas; HTML interrompido antes e depois do script do header (`integration`);
 - 10.7.2: política de segurança de conteúdo (`csp` em `tests/unit/` e `tests/e2e/`): política exata, hash novo quando o script muda, build que falha com violação; nenhuma violação nos fluxos do site, nos dois idiomas e temas; script, estilo, imagem, fonte, conexão, quadro, base e formulário estranhos bloqueados, com controle sem a política; hash errado em cada script embutido;
+- 10.7.3: página 404 (`not-found` em `tests/e2e/`): status 404 em cinco endereços, textos aprovados, preferências, sem JavaScript, axe, contraste, foco, contraste forçado, 12 larguras, texto a 200% e política própria; indexação e avisos (`publication`): canonical, `og:url`, `sitemap`, `robots.txt` e `noindex` coerentes, licenças iguais às dos pacotes instalados;
 - 10.5I.4: regras tipográficas das listas e fundo do botão de ampliar, lidos dos tokens, nos dois temas (`work` em `tests/e2e/`).
 - navegador: carga 200, só requisições locais (hosts externos abortados e contados), sem falhas, 4xx ou erros de console, fontes locais, ícones Lucide, tokens e contraste nos dois temas, sete larguras do `DESIGN.md` sem rolagem horizontal, `prefers-reduced-motion` (a página técnica não tem animações; o teste confirma que nenhuma roda).
 

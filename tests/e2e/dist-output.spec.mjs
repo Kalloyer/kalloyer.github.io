@@ -1,9 +1,9 @@
-// O build estático contém só o esperado: uma página, só JavaScript próprio e sem rotas extras.
+// O build estático contém só o esperado: a página principal, a 404, só JavaScript próprio e sem rotas extras.
 import { test, expect } from '@playwright/test';
 
-test('o dist expõe só a página técnica (sem rotas extras) e os assets públicos', async ({ request }) => {
+test('o dist expõe só a página principal e a 404 (sem rotas extras) e os assets públicos', async ({ request }) => {
   expect((await request.get('/')).status()).toBe(200);
-  for (const path of ['/brand/favicon.svg', '/resume/kalleu-ribeiro-pt-br.pdf', '/fonts/hanken-grotesk/OFL.txt']) {
+  for (const path of ['/brand/favicon.svg', '/resume/kalleu-ribeiro-pt-br.pdf', '/fonts/hanken-grotesk/OFL.txt', '/robots.txt', '/sitemap.xml', '/third-party-notices.txt']) {
     expect((await request.get(path)).status(), path).toBe(200);
   }
   for (const path of ['/en/', '/pt/', '/index-en.html', '/icons/tech/kubernetes.svg', '/icons/tech/helm.svg', '/icons/tech/gnubash.svg', '/icons/tech/fastapi.svg', '/icons/tech/typescript.svg', '/icons/tech/modelcontextprotocol.svg']) {

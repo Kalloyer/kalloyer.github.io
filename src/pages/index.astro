@@ -1,5 +1,5 @@
 ---
-// Página única do site: header (10.5B), hero (10.5B), Sobre e Experiência (10.5C), Projetos e cases (10.5D),
+// Página principal (a outra é a 404): header (10.5B), hero (10.5B), Sobre e Experiência (10.5C), Projetos e cases (10.5D),
 // Competências (10.5E), Contato e rodapé (10.5F).
 import HeadPreferences from '../components/HeadPreferences.astro';
 import SiteHeader from '../components/SiteHeader.astro';
@@ -30,6 +30,7 @@ const themeColor = { dark: tokens.color.dark.background.$value, light: tokens.co
     <HeadPreferences />
     <meta name="robots" content="noindex" />
     <title>{t('pt', 'seo.title')}</title>
+    <link rel="canonical" href={String(Astro.site)} />
     {/* Metadados estáticos em PT-BR (CONTENT_ARCHITECTURE 5.8): uma só URL, sem hreflang. */}
     <meta name="description" content={t('pt', 'seo.description')} />
     <meta name="author" content={t('pt', 'seo.author')} />
@@ -47,6 +48,7 @@ const themeColor = { dark: tokens.color.dark.background.$value, light: tokens.co
     <link rel="icon" href="/brand/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <!-- Third-party notices: /third-party-notices.txt -->
   </head>
   <body class="min-h-screen bg-background text-text">
     <a class="skip-link" href="#main"><T k="a11y.skip" /></a>

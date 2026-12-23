@@ -1,6 +1,6 @@
 # Segurança de conteúdo e metadados de publicação
 
-Estratégia definida na 10.5I.5 (2026-12-22), a aplicar na **10.7**. **As seções 1 a 5 (política) foram implementadas na 10.7.2 e aceitas pelo proprietário em 2026-12-23**; o Safari real segue não testado; a seção 6 fica para a 10.7.3. Pendências correspondentes: P-03 a P-05 em [`PENDENCIAS.md`](PENDENCIAS.md).
+Estratégia definida na 10.5I.5 (2026-12-22), a aplicar na **10.7**. **As seções 1 a 5 (política) foram implementadas na 10.7.2 e aceitas pelo proprietário em 2026-12-23**; o Safari real segue não testado; a seção 6 foi implementada na 10.7.3, aceita na mesma data. Pendências correspondentes: P-03 a P-05 em [`PENDENCIAS.md`](PENDENCIAS.md).
 
 ## 1. O que o build tem
 
@@ -35,7 +35,7 @@ O texto dos scripts do header e dos cases é determinístico (`src/scripts/lib/i
 
 **Implementação (10.7.2):**
 - `scripts/lib/csp.mjs`: funções puras que calculam os hashes, montam a política, inserem o `<meta>` e conferem o HTML e o CSS.
-- `scripts/csp-integration.mjs`: integração do Astro no fim do build (`astro:build:done`), aplicada a todo HTML de `dist/`, inclusive a futura `404.html`. Relê os arquivos do disco e falha o build com a lista dos problemas. Precisa continuar a última em `integrations`.
+- `scripts/csp-integration.mjs`: integração do Astro no fim do build (`astro:build:done`), aplicada a todo HTML de `dist/`, inclusive a `404.html`. Relê os arquivos do disco e falha o build com a lista dos problemas. Precisa continuar a última em `integrations`.
 - Os hashes não ficam escritos em lugar nenhum do código: mudar um script embutido basta para o próximo build gerar o hash novo.
 - Recurso de um tipo novo (vídeo, `fetch`, manifesto, página em quadro) faz o verificador ou os testes falharem. Ampliar a política é decisão do proprietário.
 - A política existe só no build: `make up` não a aplica; `make preview` e os testes, sim.
@@ -81,14 +81,19 @@ Testes (os itens 1 a 4 em `tests/unit/csp.test.mjs` e `tests/e2e/csp.spec.mjs`; 
 5. Suítes completas com a política ligada, e conferência no Safari real.
 6. Depois da publicação: a página servida tem o mesmo `<meta>` do build.
 
-## 6. Metadados reservados para a 10.7
+## 6. Metadados de publicação (10.7.3)
 
-| Item | Hoje | A fazer | Decisão |
-|---|---|---|---|
-| `noindex` | Presente, **preservado** | Retirar só na publicação autorizada | Autorização |
-| Canonical | Ausente | Um só endereço, sem `?lang`, porque PT e EN são a mesma página | `https://kalloyer.github.io/` (aprovado) |
-| `robots.txt` | Ausente | Permitir tudo e apontar o `sitemap` | Nenhuma |
-| `sitemap` | Ausente | Uma URL; arquivo estático basta, sem dependência | Nenhuma |
-| Página 404 | Ausente; vale a do GitHub | `404.html` própria, com caminho de volta, os dois idiomas e a mesma política | Textos PT e EN aprovados |
+Implementados e aceitos pelo proprietário em 2026-12-23; só o `noindex` muda depois.
 
-Decidido em 2026-12-22 (`PLANO_PUBLICACAO.md`): endereço `https://kalloyer.github.io/`, gerador próprio sem dependência nova, deploy manual, bloqueio por vulnerabilidade alta ou crítica e licença. Os textos da 404 foram aprovados na mesma data (`PLANO_PUBLICACAO.md`), ainda não implementados.
+| Item | Como está | Observação |
+|---|---|---|
+| `noindex` | Nas duas páginas | Na publicação autorizada (10.7.7), sai só da principal |
+| Canonical | `https://kalloyer.github.io/`, só na página principal | Sem `?lang`, porque PT e EN são a mesma página; igual ao `og:url` e ao `sitemap` |
+| `robots.txt` | Permite tudo e aponta o `sitemap` | Bloquear impediria a leitura do `noindex` |
+| `sitemap.xml` | Uma URL, sem data | Até a publicação, aponta uma página com `noindex`: sem efeito, porque nada está no ar |
+| `404.html` | Página própria, com a mesma política e o hash do script do `<head>` | Fora do `sitemap` e sem canonical |
+| `/third-party-notices.txt` | Gerado no build | Citado num comentário do HTML das duas páginas |
+
+As duas páginas usam uma só folha de estilo (`cssCodeSplit: false`): separadas, o Astro embutiria no HTML a folha pequena da 404, que a política bloqueia, e a principal pediria um arquivo a mais.
+
+Decisões em `PLANO_PUBLICACAO.md`: endereço, gerador próprio sem dependência nova, deploy manual, bloqueio por vulnerabilidade alta ou crítica e licença.

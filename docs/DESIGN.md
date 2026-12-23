@@ -318,6 +318,10 @@ Regras de conteúdo (ver também `AGENTS.md`):
 - Nomes de clientes e produtos restritos ficam generalizados; sem código corporativo privado, dados reais ou capturas internas.
 - Diferenciar contribuição individual, trabalho em equipe e resultado coletivo.
 
+### 8.2 Página 404 (10.7.3, aprovada pelo proprietário em 2026-12-23)
+
+Composição do hero sem o pipeline: logo, divisor, título em `h2`, texto em `lead` e botão primário para o início, no centro da altura da janela, sobre a grade pontilhada e a faixa diagonal, estáticas. Até 760 px, em pilha, com o logo compacto, sem divisor e com o botão na largura toda. Sem header, controles nem animação; usa os tokens existentes.
+
 ## 9. Idiomas e tema
 
 PT-BR é o padrão; EN-US na mesma URL, sem novas rotas. Estratégia adotada em 2026-12-20 (opção A da arquitetura de conteúdo): cada texto traduzível é renderizado em par, um por idioma, com o próprio `lang`; um atributo no `<html>` seleciona o par visível, e o par inativo fica fora da árvore de acessibilidade, da busca na página e da ordem de foco. Requisitos: `lang` correto no `<html>` e nos trechos alternados, seletor com `aria-pressed`, conteúdo PT no HTML inicial, fragmentos de navegação (`#about`, `#work-...`) preservados. Limitação conhecida da URL única: mecanismos de busca tendem a indexar apenas o idioma inicial. Os textos PT-BR e EN-US estão homologados e mantidos fora deste repositório, e as imagens por idioma estão em `public/images/cases/`; as imagens e telas demonstrativas conservam as cores e a composição originais, sem recolorir pela paleta do site.

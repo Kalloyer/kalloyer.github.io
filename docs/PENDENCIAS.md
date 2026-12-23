@@ -66,14 +66,14 @@ ED-01 a ED-03 (autoria e contribuições dos cases 1 a 3 no showcase) resolvidas
 
 | Id | Descrição | Evidência e impacto | Prioridade | Etapa | Critério de aceite | Dependências e decisões |
 |---|---|---|---|---|---|---|
-| P-03 | Retirar o `noindex` | Preservado até a publicação | Alta | 10.7 | Página indexável só no site publicado | Autorização de publicação |
-| P-04 | Canonical, `robots.txt`, `sitemap` e página 404 | Ausentes. Sem 404 própria, vale a do GitHub Pages, sem idioma nem tema | Média | 10.7 | Ver `SEGURANCA_E_PUBLICACAO.md` | Endereço definitivo aprovado: `https://kalloyer.github.io/`. Textos PT e EN da 404 aprovados em 2026-12-22 (`PLANO_PUBLICACAO.md`), ainda não implementados |
+| P-03 | Retirar o `noindex` | Preservado nas duas páginas até a publicação | Alta | 10.7.7 | Sai só da página principal; na 404, fica | Autorização de publicação |
 | P-05 | CI e workflow de deploy | Sem workflow no repositório; os testes o proíbem hoje | Alta | 10.7 | Publicação reproduzível a partir da `main`, com a validação antes | Aprovado em 2026-12-22: deploy manual, depois da validação completa; vulnerabilidade alta ou crítica bloqueia |
 | P-07 | Escopo da 10.8 | Proposta em `PLANO_PUBLICACAO.md`, aprovada em 2026-12-22 | Baixa | Antes da 10.8 | Escopo registrado | Nenhuma |
 | P-08 | Auditoria integral do histórico antes de qualquer push | O repositório é público: o push expõe todos os commits locais, mesmo sem deploy | Alta | Antes do primeiro push | Nenhum dado pessoal, termo restrito ou material privado em nenhum commit a enviar | Decisão de 2026-12-22 |
-| P-09 | Avisos de licença de terceiros no site publicado | O `dist/` distribui ícones do Lucide (ISC, parte derivada do Feather, MIT) e o CSS de base do Tailwind (MIT) sem os avisos que essas licenças pedem; as fontes levam o `OFL.txt`. Achado da 10.7.1; o site ainda não foi publicado | Alta | 10.7.3 | Avisos acessíveis no site publicado, conferidos no build | Aprovado pelo proprietário em 2026-12-22: arquivo de texto próprio no site, sem mudança visual. **Ainda não implementado** |
 
 P-01 (política de segurança de conteúdo) e P-02 (atributos `style` do hero) resolvidas na 10.7.2, aceita pelo proprietário em 2026-12-23. Seguem não testados com a política o Safari real (V-02, a conferir na H-15) e o leitor de tela real (V-03).
+
+P-04 (canonical, `robots.txt`, `sitemap` e página 404) e P-09 (avisos de licença de terceiros) resolvidas na 10.7.3, aceita pelo proprietário em 2026-12-23, com a aparência da 404 nos dois idiomas e temas. O comportamento no GitHub Pages real só se confere depois da publicação (10.8). Limitação mantida: num endereço inexistente com `?lang`, a volta ao início usa a preferência salva, e não o parâmetro.
 
 P-10 (direito de publicar as telas ilustrativas) encerrada em 2026-12-23: o proprietário confirmou expressamente que as seis imagens demonstrativas dos projetos estão autorizadas para publicação no GitHub, no showcase e no portfólio. O bloqueio de push por esse motivo deixa de existir; a auditoria do histórico (P-08) e a autorização própria de cada push continuam obrigatórias.
 
@@ -89,7 +89,7 @@ P-06 (licença) resolvida em 2026-12-22: MIT só para o código próprio, com o 
 
 | Id | O que homologar | Evidência e impacto | Etapa | Depende de |
 |---|---|---|---|---|
-| H-15 | Publicação e, depois dela, o site publicado | Confirmam no endereço real o que foi aprovado aqui | 10.7.H e 10.9.H | P-03 a P-05, P-08 e P-09 |
+| H-15 | Publicação e, depois dela, o site publicado | Confirmam no endereço real o que foi aprovado aqui | 10.7.H e 10.9.H | P-03, P-05 e P-08 |
 
 ## Refinamentos estéticos
 

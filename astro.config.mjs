@@ -12,6 +12,9 @@ export default defineConfig({
   server: { port: 5177, host: '127.0.0.1' },
   vite: {
     plugins: [tailwindcss()],
+    // Uma só folha para as duas páginas (10.7.3): separadas, a principal pediria um arquivo a mais, com as regras em
+    // outra ordem, e o Astro embutiria no HTML a folha pequena da 404, que a política de segurança bloqueia.
+    build: { cssCodeSplit: false },
     server: { strictPort: true },
   },
 });

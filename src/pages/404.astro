@@ -1,0 +1,119 @@
+---
+// Página não encontrada (10.7.3). O GitHub Pages a entrega, com status 404, em qualquer endereço inexistente,
+// inclusive aninhado: todo caminho aqui é absoluto. Sem header, sem controles e sem script além do <head>: vale a
+// preferência já salva de tema e idioma; sem ela, tema escuro e português. O noindex fica também depois da
+// publicação; sem canonical, porque não há um endereço único.
+import HeadPreferences from '../components/HeadPreferences.astro';
+import Logo from '../components/Logo.astro';
+import T from '../components/T.astro';
+import { t } from '../i18n';
+import tokens from '../../docs/design/design-tokens.json';
+import '../styles/global.css';
+
+const themeColor = { dark: tokens.color.dark.background.$value, light: tokens.color.light.background.$value };
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={themeColor.dark} data-dark={themeColor.dark} data-light={themeColor.light} />
+    <HeadPreferences />
+    <meta name="robots" content="noindex" />
+    <title>{t('pt', '404.seo.title')}</title>
+    <link rel="icon" href="/brand/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <!-- Third-party notices: /third-party-notices.txt -->
+  </head>
+  <body class="min-h-screen bg-background text-text">
+    <main class="missing">
+      <div class="missing__inner container-page">
+        {/* O id e o data-title-en são o contrato do script do <head>, que troca o título para o inglês. */}
+        <div id="site-header" class="missing__logo" data-title-en={t('en', '404.seo.title')} aria-hidden="true">
+          <Logo class="missing__mark" />
+        </div>
+        <div class="missing__divider" aria-hidden="true"></div>
+        <div class="missing__text">
+          <h1 class="missing__title type-h2"><T k="404.title" /></h1>
+          <p class="missing__lead type-lead"><T k="404.text" /></p>
+          <a class="btn btn--primary" href="/"><T k="404.link" /></a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  /* Composição do hero, sem o pipeline: logo, divisor e texto sobre a grade pontilhada e a faixa diagonal. */
+  .missing {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: grid;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-block: var(--space-hero-padding-top-compact);
+  }
+  .missing::before,
+  .missing::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .missing::before {
+    inset: 0;
+    background-image: radial-gradient(circle at center, var(--c-dots) 1px, transparent 1.5px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 62% 66% at 76% 40%, #000 0, rgb(0 0 0 / 0.55) 45%, transparent 100%);
+  }
+  .missing::after {
+    top: 0;
+    bottom: 0;
+    left: 73%;
+    width: 26%;
+    background: linear-gradient(90deg, var(--c-sheen), transparent);
+    transform: skewX(-18deg);
+    transform-origin: top left;
+    mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+  }
+  .missing__inner {
+    display: grid;
+    grid-template-columns: var(--hero-logo-width) 1px minmax(0, 1fr);
+    column-gap: var(--space-hero-column-gap-compact);
+    align-items: center;
+  }
+  .missing__logo :global(.missing__mark) {
+    width: var(--hero-logo-width);
+    height: auto;
+  }
+  .missing__divider {
+    align-self: stretch;
+    background: var(--c-borderStrong);
+  }
+  .missing__title {
+    margin: 0;
+  }
+  .missing__lead {
+    max-width: var(--measure-highlight-max);
+    margin: var(--space-16) 0 var(--space-32);
+  }
+  @media (max-width: 47.5em) {
+    .missing__inner {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-24);
+    }
+    .missing__logo :global(.missing__mark) {
+      width: var(--hero-logo-width-compact);
+    }
+    .missing__divider {
+      display: none;
+    }
+    .missing__text .btn {
+      width: 100%;
+    }
+  }
+</style>

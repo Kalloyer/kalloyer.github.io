@@ -11,7 +11,7 @@
 ## Não executado de propósito
 
 - CI; workflow de deploy (10.7).
-- 10.7.3 (plano em `docs/PLANO_PUBLICACAO.md`, com quatro decisões do proprietário); push (exige a auditoria P-08 e autorização própria).
+- 10.7.4 (só o plano foi apresentado, aguarda autorização); push (exige a auditoria P-08 e autorização própria).
 
 ## Próximos passos
 

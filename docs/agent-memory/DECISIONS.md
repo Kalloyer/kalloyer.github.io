@@ -733,3 +733,26 @@ Impacto: `package.json`, `package-lock.json`, `AGENTS.md`. Não integra o `dist/
 - **Limitação conhecida:** reabrir o menu e alargar a janela durante a navegação (L-19 em `PENDENCIAS.md`), sem correção nem reprodução em navegador.
 - **Não testado:** Safari real e leitor de tela real.
 - **Autorizado:** um único commit local, sem push nem deploy. A 10.7.3 não foi iniciada: só o plano, com quatro decisões em aberto, em `docs/PLANO_PUBLICACAO.md`.
+
+## 2026-12-23: 10.7.3, metadados, página 404 e avisos de terceiros
+
+- **Autorização:** implementar a 10.7.3 com as quatro recomendações do plano (português por padrão, títulos com o nome, sem controles, avisos citados em comentário), sem commit, push nem deploy e sem iniciar a 10.7.4.
+- **Indexação:** canonical só na página principal, igual ao `og:url` e à única URL do `sitemap`; `robots.txt` permite a leitura; `noindex` nas duas páginas até a publicação e, na 404, também depois.
+- **404:** os textos aprovados, a composição do hero sem o pipeline e os tokens existentes. Endereços absolutos, um link e nenhum script além do que já existia no `<head>`. O título em inglês usa o contrato que o script já tinha (`#site-header` com `data-title-en`), então o hash dele não mudou.
+- **Avisos (P-09):** gerados no build a partir das licenças dos pacotes instalados e dos `OFL.txt`. O plano previa um arquivo fixo; gerado, ele nunca difere do que é distribuído. O texto de abertura e os rótulos, em inglês, são novos.
+- **Uma só folha de estilo:** com duas páginas, o Astro dividiria o CSS e embutiria um `<style>` na 404, que a política recusa. Com `cssCodeSplit: false`, a página principal segue com um só arquivo; a ordem das regras mudou, sem empate de cascata que a afete.
+- **Servidor de teste:** entrega a `404.html` com status 404 no endereço pedido, como o GitHub Pages.
+- **Testes ajustados:** a conferência de recursos externos deixa de contar o canonical, que é um endereço, e a lista de links passa a exigi-lo; o manifesto de `public/` ganhou os dois arquivos novos.
+- **Limitação:** num endereço inexistente com `?lang`, a volta ao início usa a preferência salva, e não o parâmetro, que por regra não é gravado.
+- **Página principal preservada:** geometria e pixels iguais em 12 combinações por navegador, nos três; no Chrome, estilos calculados de todos os elementos e pseudo-elementos iguais em três larguras, com e sem JavaScript, com movimento reduzido, impressão e contraste forçado. O arquivo JavaScript é idêntico.
+- **Regressões simuladas:** 16, todas acusadas (15 pelos testes, uma pelo build). Trocar o script do `<head>` muda o hash sozinho, e a política continua válida.
+- **Revisão independente:** aprovada com ressalvas, todas aplicadas: a preferência do teste era regravada a cada página e escondia a perda dela na volta; um nome de teste prometia o divisor; um aviso desatualizado em `THIRD_PARTY_NOTICES.md`. Em contraste forçado, o divisor decorativo pode sumir, como no hero.
+- **Validação final, sobre a mesma versão do começo ao fim:** `make validate` aprovado, com 601 no Chrome, 69 unitários com a varredura de termos restritos e nenhuma vulnerabilidade; `make validate-browsers` sem falha: Firefox com 588 aprovados e 13 não aplicáveis, WebKit com 588 e 13. Não testados: Safari real, leitor de tela real e o GitHub Pages real.
+
+### Aceite da 10.7.3 e encerramento da P-04 e da P-09 (2026-12-23)
+
+- **Aceite do proprietário:** 10.7.3 homologada, com a página 404 nas quatro combinações de idioma e tema, os metadados e a resolução da P-09. As quatro capturas foram revistas e aprovadas, sem ajustes.
+- **Evidências:** valem as da validação final registrada acima, feita sobre a versão aceita. Depois dela só mudaram documentos, e o build refeito tem os mesmos arquivos, byte a byte.
+- **Limitações mantidas:** a volta ao início a partir de um endereço inexistente com `?lang` usa a preferência salva; o divisor decorativo pode sumir em contraste forçado; o `noindex` fica nas duas páginas até a publicação autorizada.
+- **Não testado:** GitHub Pages real (10.8), Safari real e leitor de tela real.
+- **Autorizado:** um único commit local, sem push nem deploy. A 10.7.4 não foi iniciada: só o planejamento, a apresentar ao proprietário.

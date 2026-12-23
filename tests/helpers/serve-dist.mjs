@@ -21,6 +21,7 @@ const types = {
   '.woff2': 'font/woff2',
   '.pdf': 'application/pdf',
   '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
 };
 
 createServer(async (req, res) => {
@@ -36,7 +37,9 @@ createServer(async (req, res) => {
     res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream', ...cache });
     res.end(body);
   } catch {
-    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
-    res.end('não encontrado');
+    // Como o GitHub Pages: a 404.html do site, com status 404 e no endereço pedido, sem redirecionar.
+    const body = await readFile(join(root, '404.html')).catch(() => null);
+    res.writeHead(404, { 'content-type': body ? types['.html'] : 'text/plain; charset=utf-8' });
+    res.end(body ?? 'não encontrado');
   }
 }).listen(port, '127.0.0.1');
