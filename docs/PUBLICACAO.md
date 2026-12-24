@@ -1,6 +1,6 @@
 # Publicação e recuperação
 
-Workflow `.github/workflows/publicacao.yml` (10.7.5). **Nada foi publicado.** Rodou três vezes no GitHub em 2026-12-24, sempre em ensaio: as duas primeiras pararam na validação, e a terceira terminou em "Conferir", aprovada. O ensaio e a publicação têm autorizações separadas do proprietário.
+Workflow `.github/workflows/publicacao.yml` (10.7.5). **Primeira publicação em 2026-12-24** (`4dbf6e7`, execução 51643691990), depois de três ensaios na mesma data, o último aprovado. O ensaio e a publicação têm autorizações separadas do proprietário.
 
 ## O que o workflow faz
 
@@ -70,4 +70,4 @@ Rodapé: o ano é o do momento do build, em UTC. A partir das 21h de 31/12, hor�
 
 ## A confirmar no GitHub
 
-"Publicar" e "Verificar" nunca rodaram lá. Faltam conferir a reexecução só de "Publicar", o status de `/404.html` e o tempo até o site atualizar.
+Só a reexecução isolada de "Publicar". Na primeira publicação, "Verificar" passou 16 segundos depois de "Publicar", com os 48 endereços iguais ao artefato, inclusive `/404.html`.

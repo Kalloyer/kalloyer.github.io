@@ -1,6 +1,6 @@
 # Segurança de conteúdo e metadados de publicação
 
-Estratégia definida na 10.5I.5 (2026-12-22), a aplicar na **10.7**. **As seções 1 a 5 (política) foram implementadas na 10.7.2 e aceitas pelo proprietário em 2026-12-23**; o Safari real segue não testado; a seção 6 foi implementada na 10.7.3, aceita na mesma data. Pendência correspondente: P-03, em [`PENDENCIAS.md`](PENDENCIAS.md).
+Estratégia definida na 10.5I.5 (2026-12-22), a aplicar na **10.7**. **As seções 1 a 5 (política) foram implementadas na 10.7.2 e aceitas pelo proprietário em 2026-12-23**; o Safari real segue não testado; a seção 6 foi implementada na 10.7.3, aceita na mesma data. Site publicado em 2026-12-24.
 
 ## 1. O que o build tem
 

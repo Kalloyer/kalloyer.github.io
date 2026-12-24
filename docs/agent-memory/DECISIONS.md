@@ -874,3 +874,21 @@ Impacto: `package.json`, `package-lock.json`, `AGENTS.md`. Não integra o `dist/
 - **Chrome, L-22:** com a página já carregada, a figura de um case fechado parava em 79,484 px, e não em 80,484 px, porque a entrada dele (600 ms) pode terminar depois do último ajuste da rolagem (500 ms). Diferença de até 2 px aceita só nessa asserção, medida com a página já parada. A correção no site (terminar a entrada antes de medir) foi provada em cópia e não adotada, porque mudaria o hash.
 - **WebKit:** a auditoria do axe começava depois de uma espera fixa, e o texto ainda semitransparente reprova o contraste: a 50% de opacidade aparecem os mesmos 16 elementos da CI. Com a entrada alongada em cópia, o teste antigo reprova do mesmo jeito e o novo passa. Agora a auditoria espera, por até 10 s, o fim das animações finitas que o navegador informa (`getAnimations()`, que não inclui a expansão do case; ela segue com a espera fixa que já tinha); as regras e os critérios não mudaram.
 - **Validação direcionada:** os dois arquivos de teste aprovados nos três navegadores; o caso da L-22, 60 em 60 no Chrome sob carga; contraste ruim de verdade e case a 4,5 px do ponto continuam reprovando. Revisão independente sem achado material. Mesmo hash.
+
+## 2026-12-24: publicação (10.7.7) e validação no ar (10.8)
+
+- **Publicação:** `4dbf6e7`, com CI aprovada e o hash homologado em todos os jobs; aprovada pelo proprietário no GitHub. "Verificar" confirmou 48 endereços iguais ao artefato, e a repetição de fora do GitHub deu o mesmo.
+- **Escopo da 10.8 reduzido pelo proprietário:** verificações objetivas no Chrome do Windows, sem repetir as suítes. Feito no Chrome 160, sem janela, com perfil temporário já removido; celular por emulação (390x844).
+- **Aprovado em 1440 e 390 px:** temas, idiomas e a lembrança deles, animações e pausa, menu, links das seções, links diretos (posição certa, CLS de até 0,016), ampliação, 9 imagens, download dos dois currículos, 404 e console sem erro. HTTPS obrigatório, com redirecionamento; metadados, `robots.txt` e `sitemap.xml` certos.
+- **Comparação com o build homologado, no mesmo navegador:** 88 capturas; 86 idênticas de primeira e 2 depois de dar tempo às imagens.
+- **L-13:** 0,000 em uma abertura a 390 px, bem abaixo dos 0,098 de antes; uma medida só não encerra o monitoramento.
+- **Não testado:** aparelho físico, Safari real e a prévia de compartilhamento fora do LinkedIn. O LinkedIn recusa conferência automática do link do perfil (999).
+- **10.7.H concedida pelo proprietário em 2026-12-24**, com a inclusão do site no LinkedIn autorizada; título e descrição definidos na autorização.
+- **ED-04e, LinkedIn:** portfólio salvo na seção Em destaque com o título, a descrição e a ordem definidos pelo proprietário (portfólio, Healthcare data product, Executive Data App), e com a composição aprovada antes de salvar. Os dois itens anteriores não foram editados. Imagem do `og:image`; o clique no perfil abre o site. A primeira tentativa de prévia do LinkedIn falhou, e a segunda carregou.
+
+## 2026-12-24: homologação definitiva e encerramento (10.9.H)
+
+- **Decisão do proprietário:** 10.8 homologada, 10.9.H concedida e projeto encerrado. Código, design, conteúdo, currículos, assets e LinkedIn preservados; nenhum deploy novo.
+- **Executado:** suítes nos três navegadores, local e no GitHub; publicação com "Verificar"; conferência no Chrome do Windows; LinkedIn.
+- **Dispensado, e não testado:** aparelhos físicos, Safari real, macOS, iOS, Android e Edge, leitor de tela real, temas de contraste do Windows, bateria e aquecimento, falha proposital na CI e suítes contra o endereço público. A prévia de compartilhamento fora do LinkedIn também não foi testada.
+- **Limitações aceitas:** as linhas L de `docs/PENDENCIAS.md`. A L-13 e a P-08 valem para mudanças futuras.

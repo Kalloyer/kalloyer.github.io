@@ -17,7 +17,7 @@ Não invente fatos, números, datas, resultados ou responsabilidades. Diferencie
 
 ## Fluxo de implementação e validação
 
-- Uma rodada por vez, na ordem de `docs/PLANO_PUBLICACAO.md`. Não avance sem pedido explícito.
+- Projeto encerrado em 2026-12-24, em manutenção (README, "Manutenção"). Uma rodada por vez, só com pedido explícito; não reabrir etapas homologadas.
 - Antes de editar, mapear só a área da tarefa. Alterações pequenas, validação mínima relevante após cada uma.
 - Antes de cada rodada ou subrodada: consultar mockups, protótipos, notas, tokens, conteúdo aprovado e decisões, começando pelos materiais locais fora deste checkout (repositório local `kalloyer-identidade-visual`); não pedir de novo o que já está documentado; apresentar dúvidas, divergências e decisões numeradas, com contexto, alternativas, impactos e recomendação, e aguardar aprovação explícita das relevantes. Não inventar textos, traduções, medidas, componentes ou comportamentos contrários às referências aprovadas. Decisões técnicas rotineiras que não alteram contratos não interrompem o trabalho.
 - Operação local por `make` (`make help`): `make up` (dev em 127.0.0.1:5177), `make check`, `make build`, `make test`, `make validate`, `make validate-browsers` (Firefox e WebKit), `make preview` (127.0.0.1:4177). Nunca encerre processos de terceiros pela porta; use `make down`.
@@ -28,7 +28,7 @@ Não invente fatos, números, datas, resultados ou responsabilidades. Diferencie
 
 ## Homologações humanas obrigatórias
 
-O proprietário aprova cada item antes de a próxima fase depender dele. **Em aberto:** 10.7.H e 10.9.H. **Concedidas:** 10.3A.1.H, 10.3B.H, 10.3.Z.1.H, 10.5I.H (aceite técnico), 10.6.H (com as dispensas de `docs/ROTEIRO_10_6.md`, não testadas) e HV.01 a HV.15, encerradas em 2026-12-22 (HV.H) com a composição atual, o que inclui os itens transferidos da 10.5B.H, da 10.5D.H e da 10.5H.H; ED.H (rodada editorial), em 2026-12-22; e 10.7.6 (auditoria final), em 2026-12-23. O visual está congelado: nenhuma mudança de aparência sem autorização. Nunca declare uma homologação como concedida sem registro do proprietário.
+O proprietário aprova cada item antes de a próxima fase depender dele. **Em aberto:** nenhuma; o projeto foi encerrado em 2026-12-24. **Concedidas:** 10.7.H, 10.8 e 10.9.H, em 2026-12-24; 10.3A.1.H, 10.3B.H, 10.3.Z.1.H, 10.5I.H (aceite técnico), 10.6.H (com as dispensas de `docs/ROTEIRO_10_6.md`, não testadas) e HV.01 a HV.15, encerradas em 2026-12-22 (HV.H) com a composição atual, o que inclui os itens transferidos da 10.5B.H, da 10.5D.H e da 10.5H.H; ED.H (rodada editorial), em 2026-12-22; e 10.7.6 (auditoria final), em 2026-12-23. O visual está congelado: nenhuma mudança de aparência sem autorização. Nunca declare uma homologação como concedida sem registro do proprietário.
 
 ## Privacidade
 
@@ -45,7 +45,7 @@ O proprietário aprova cada item antes de a próxima fase depender dele. **Em ab
 - Sem CDN, sem fontes remotas, sem scripts de terceiros. Ícones e fontes auto-hospedados (`DESIGN.md` seções 3.1 e 11.1).
 - Não atualizar Node nem ferramentas globais. Sem Quarto, LaTeX ou instalações para renderizar os currículos sem autorização.
 - Manter `THIRD_PARTY_NOTICES.md` em dia a cada material de terceiros. Etiquetas de tecnologia só com ícones genéricos do Lucide (10.5E.R1); logotipo de marca só com nova decisão do proprietário.
-- Licença (10.7.1): MIT só para o código próprio, com o escopo do `LICENSE`; textos, imagens, currículos, logo e identidade visual reservados. Não mudar licença nem escopo, nem publicar no GitHub Pages, criar deploy nem criar ou mudar workflows sem aprovação (existem o de validação, da 10.7.4, e o de publicação manual, da 10.7.5, que só rodou em ensaio; a fonte do Pages está em GitHub Actions, sem publicação, até a 10.7).
+- Licença (10.7.1): MIT só para o código próprio, com o escopo do `LICENSE`; textos, imagens, currículos, logo e identidade visual reservados. Não mudar licença nem escopo, nem publicar no GitHub Pages, criar deploy nem criar ou mudar workflows sem aprovação (existem o de validação, da 10.7.4, e o de publicação manual, da 10.7.5; o site está no ar desde 2026-12-24, com a fonte do Pages em GitHub Actions).
 
 ## Git
 
@@ -56,7 +56,7 @@ O proprietário aprova cada item antes de a próxima fase depender dele. **Em ab
 - Mensagem: `PREFIXO: Descrição objetiva em português` (FEAT, FIX, PERF, REFACTOR, DOCS, TEST, CHORE, CI, BUILD, STYLE, REVERT). Sem trailers (`Co-Authored-By`, sessão ou URL), por decisão do proprietário; os que já existem no histórico ficam.
 - Identidade local: e-mail noreply do GitHub da conta, sem alterar configuração global.
 - Adicionar por caminho explícito (nunca `git add .`) e revisar o diff staged.
-- Commit e push têm autorizações separadas: a rodada pode terminar só com commit local, ou sem commit. O histórico não é reescrito. Todo push autorizado termina com a auditoria pós-push: SHA local igual ao remoto, árvore limpa, visibilidade, identidade noreply, conteúdo remoto no escopo, nenhum material privado no histórico, só os workflows esperados iniciados e o site sem publicação até a 10.7.7.
+- Commit e push têm autorizações separadas: a rodada pode terminar só com commit local, ou sem commit. O histórico não é reescrito. Todo push autorizado termina com a auditoria pós-push: SHA local igual ao remoto, árvore limpa, visibilidade, identidade noreply, conteúdo remoto no escopo, nenhum material privado no histórico, só a "Validação" iniciada e nenhuma publicação disparada.
 
 ## Auditoria e limpeza
 

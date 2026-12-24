@@ -1,6 +1,6 @@
 # Plano até a homologação definitiva
 
-Escrito em 2026-12-22, depois do encerramento da HV.R (`9d393b4`). **O roteiro e as recomendações foram aprovados na mesma data; cada etapa ainda depende de autorização própria para começar.** As pendências, com critério de aceite, estão em [`PENDENCIAS.md`](PENDENCIAS.md); a política de segurança, em [`SEGURANCA_E_PUBLICACAO.md`](SEGURANCA_E_PUBLICACAO.md). Este é o roadmap consolidado das etapas restantes.
+Escrito em 2026-12-22, depois do encerramento da HV.R (`9d393b4`). **Concluído em 2026-12-24, com a 10.9.H; fica como registro.** Manutenção no [`README.md`](../README.md#manutenção). As pendências, com critério de aceite, estão em [`PENDENCIAS.md`](PENDENCIAS.md); a política de segurança, em [`SEGURANCA_E_PUBLICACAO.md`](SEGURANCA_E_PUBLICACAO.md). Este é o roadmap consolidado das etapas restantes.
 
 ## Checklist
 
@@ -29,10 +29,12 @@ Escrito em 2026-12-22, depois do encerramento da HV.R (`9d393b4`). **O roteiro e
 - [x] P-05 encerrada pelo proprietário em 2026-12-24; ensaio sobre o commit final da 10.7.7 dispensado
 - [x] 10.7.7, preparação local: `noindex` retirado só da principal
 - [x] 10.7.7, hash homologado e ambiente `github-pages` protegido em 2026-12-24
-- [ ] 10.7.7, publicação: aprovação do proprietário no GitHub e "Verificar" aprovado
-- [ ] 10.7.H: aceite do site publicado
-- [ ] 10.8: validação depois do deploy
-- [ ] 10.9 e 10.9.H: homologação definitiva
+- [x] 10.7.7, publicação: `4dbf6e7` no ar em 2026-12-24, aprovada pelo proprietário no GitHub, com "Verificar" aprovado
+- [x] 10.7.H: site publicado homologado pelo proprietário em 2026-12-24
+- [x] 10.8, site: conferido no ar em 2026-12-24, no Chrome do Windows, sem repetir as suítes, por decisão do proprietário
+- [x] 10.8, LinkedIn: portfólio em primeiro na seção Em destaque (ED-04e), conferido em 2026-12-24
+- [x] 10.8: homologada pelo proprietário em 2026-12-24
+- [x] 10.9 e 10.9.H: homologação definitiva concedida em 2026-12-24. **Projeto encerrado**
 
 ## HV.H: encerramento da homologação visual
 
@@ -137,7 +139,7 @@ Leitura final do proprietário no endereço real, no computador e, se quiser, no
 
 ## Decisões do proprietário
 
-Aprovadas em 2026-12-22. Todas já aplicadas, menos o escopo da 10.8, que depende da publicação.
+Aprovadas em 2026-12-22 e todas aplicadas; o escopo da 10.8 foi reduzido pelo proprietário em 2026-12-24 (`agent-memory/DECISIONS.md`).
 
 | # | Decisão | Aplicação |
 |---|---|---|

@@ -4,8 +4,8 @@ Memória estável do projeto. Atualize só com informação durável e confirmad
 
 ## Projeto
 
-- Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), página única, Astro estático, sem backend. Implementado por inteiro e homologado visualmente; não publicado.
-- Repositório público `Kalloyer/kalloyer.github.io`, branch `main`. Pages: o serviço foi habilitado automaticamente pelo GitHub e não pode ser desativado; está configurado para a fonte GitHub Actions e a publicação inicial foi retirada. Publicação definitiva só na 10.7.7, com autorização própria, pelo workflow manual.
+- Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), página única, Astro estático, sem backend. Implementado por inteiro, homologado visualmente e publicado em 2026-12-24. Projeto encerrado na mesma data (10.9.H), em manutenção: README, "Manutenção".
+- Repositório público `Kalloyer/kalloyer.github.io`, branch `main`. Pages: o serviço foi habilitado automaticamente pelo GitHub e não pode ser desativado; está configurado para a fonte GitHub Actions e a publicação inicial foi retirada. Publicação só pelo workflow manual, com autorização própria e aprovação do proprietário no GitHub.
 - Política de segurança de conteúdo (10.7.2): gerada e conferida no build por `scripts/csp-integration.mjs`, sem dependência; não usar atributo `style`, `on*`, `<style>` embutido nem recurso externo. Nos testes, estilos entram por `addStyle` (`tests/helpers/page-tools.mjs`), sem desligar a política.
 - As seis telas ilustrativas estão autorizadas para publicação no GitHub, no showcase e no portfólio (P-10 encerrada em 2026-12-23). Imagem nova ou alterada exige nova confirmação.
 - Páginas (10.7.3): a principal e a 404, com uma só folha de estilo (`cssCodeSplit: false`; separar quebra o build pela política). Na 404, `#site-header` com `data-title-en` é o contrato do script do `<head>`, que troca o título. Material de terceiros distribuído entra em `src/pages/third-party-notices.txt.ts`.
@@ -34,7 +34,7 @@ Memória estável do projeto. Atualize só com informação durável e confirmad
 - Container fluido de até 1280 px; tema escuro padrão.
 - Git: só `main`, sem reescrever o histórico; commits sem trailers; commit, push, ensaio e publicação com autorizações separadas (`AGENTS.md`).
 - Autoria: contribuição individual, sob orientação técnica e coletiva sempre distinguidas, com o mesmo sentido no site, no showcase, no LinkedIn e nos currículos (ED.H).
-- Homologação visual final HV.01 a HV.15 encerrada em 2026-12-22 (HV.H); testes não substituem a homologação humana. Etapas restantes em `docs/PLANO_PUBLICACAO.md`. Breakpoints em `em` (10.5G): novos `@media` seguem a mesma unidade.
+- Homologação visual final HV.01 a HV.15 encerrada em 2026-12-22 (HV.H); testes não substituem a homologação humana. Etapas, todas concluídas, em `docs/PLANO_PUBLICACAO.md`. Breakpoints em `em` (10.5G): novos `@media` seguem a mesma unidade.
 
 ## Regras críticas
 

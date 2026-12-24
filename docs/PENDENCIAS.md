@@ -1,6 +1,6 @@
 # Inventário de pendências
 
-Lista única do que falta até a publicação, consolidada na 10.5I.5 e atualizada na 10.6 (2026-12-22). A validação local e as dispensas estão em [`ROTEIRO_10_6.md`](ROTEIRO_10_6.md); o percurso da homologação visual, em [`ROTEIRO_HV.md`](ROTEIRO_HV.md). Os detalhes de medida e de comparação com as capturas continuam em [`HOMOLOGACAO_VISUAL_FINAL.md`](HOMOLOGACAO_VISUAL_FINAL.md); as decisões, em [`agent-memory/DECISIONS.md`](agent-memory/DECISIONS.md). Aqui ficam só as situações em aberto: ao resolver uma, registre a decisão, retire a linha e cite o identificador.
+**Projeto encerrado em 2026-12-24 (10.9.H): nenhum defeito, homologação ou etapa em aberto.** Ficam as limitações aceitas e as validações dispensadas, que **não foram testadas**. Lista consolidada na 10.5I.5 e atualizada até o encerramento. A validação local e as dispensas estão em [`ROTEIRO_10_6.md`](ROTEIRO_10_6.md); o percurso da homologação visual, em [`ROTEIRO_HV.md`](ROTEIRO_HV.md). Os detalhes de medida e de comparação com as capturas continuam em [`HOMOLOGACAO_VISUAL_FINAL.md`](HOMOLOGACAO_VISUAL_FINAL.md); as decisões, em [`agent-memory/DECISIONS.md`](agent-memory/DECISIONS.md). Aqui ficam só as situações em aberto: ao resolver uma, registre a decisão, retire a linha e cite o identificador.
 
 **Naturezas**, que não se misturam:
 - **T, defeito técnico:** o site faz algo errado, com reprodução conhecida.
@@ -57,29 +57,25 @@ O proprietário dispensou em 2026-12-22 os aparelhos físicos, os testes extensi
 
 ## Editoriais
 
-Rodada editorial encerrada em 2026-12-22 (**ED.H**): ED-01 a ED-09 resolvidas, salvo a ED-04e, no site, no showcase (`323f039` e `5348dd3`), no LinkedIn e nos currículos, com autorização e conferência; decisões em `agent-memory/DECISIONS.md`. LinkedIn e currículos só mudam com autorização do proprietário.
-
-| Id | Descrição | Prioridade | Etapa | Critério de aceite |
-|---|---|---|---|---|
-| ED-04e | Site na seção Em destaque | Baixa | Depois do deploy (10.8) | Link para `https://kalloyer.github.io/` |
+Rodada editorial encerrada em 2026-12-22 (**ED.H**): ED-01 a ED-09 resolvidas no site, no showcase (`323f039` e `5348dd3`), no LinkedIn e nos currículos, com autorização e conferência; decisões em `agent-memory/DECISIONS.md`. LinkedIn e currículos só mudam com autorização do proprietário. ED-04e (site na seção Em destaque do LinkedIn) resolvida em 2026-12-24. Nenhuma em aberto.
 
 ## Publicação
 
 | Id | Descrição | Evidência e impacto | Prioridade | Etapa | Critério de aceite | Dependências e decisões |
 |---|---|---|---|---|---|---|
-| P-03 | Retirar o `noindex` e publicar | Retirado da principal em 2026-12-24, na preparação da 10.7.7; na 404, fica. Ambiente `github-pages` configurado na mesma data (`PUBLICACAO.md`) | Alta | 10.7.7 | Página servida igual ao build homologado, só a principal indexável | Autorização de publicação |
-| P-07 | Escopo da 10.8 | Proposta em `PLANO_PUBLICACAO.md`, aprovada em 2026-12-22 | Baixa | Antes da 10.8 | Escopo registrado | Nenhuma |
 | P-08 | Auditoria do que cada push acrescenta (a integral foi feita antes do primeiro) | O repositório é público: o push expõe todos os commits locais, mesmo sem deploy | Alta | Antes de cada push | Nenhum dado pessoal, termo restrito ou material privado em nenhum commit a enviar | Executada em 2026-12-23 até `0c163a5`, sem achado desse tipo; e nas mudanças de documentação do encerramento. Commit posterior exige auditoria do que acrescenta |
 
-P-01 (política de segurança de conteúdo) e P-02 (atributos `style` do hero) resolvidas na 10.7.2, aceita pelo proprietário em 2026-12-23. Seguem não testados com a política o Safari real (V-02, a conferir na H-15) e o leitor de tela real (V-03).
+P-01 (política de segurança de conteúdo) e P-02 (atributos `style` do hero) resolvidas na 10.7.2, aceita pelo proprietário em 2026-12-23. Seguem não testados com a política o Safari real (V-02) e o leitor de tela real (V-03).
 
-P-04 (canonical, `robots.txt`, `sitemap` e página 404) e P-09 (avisos de licença de terceiros) resolvidas na 10.7.3, aceita pelo proprietário em 2026-12-23, com a aparência da 404 nos dois idiomas e temas. O comportamento no GitHub Pages real só se confere depois da publicação (10.8). Limitação mantida: num endereço inexistente com `?lang`, a volta ao início usa a preferência salva, e não o parâmetro.
+P-04 (canonical, `robots.txt`, `sitemap` e página 404) e P-09 (avisos de licença de terceiros) resolvidas na 10.7.3, aceita pelo proprietário em 2026-12-23, com a aparência da 404 nos dois idiomas e temas. O comportamento no GitHub Pages real foi conferido na 10.8. Limitação mantida: num endereço inexistente com `?lang`, a volta ao início usa a preferência salva, e não o parâmetro.
 
 P-11 (acelerar o `make validate`) resolvida em 2026-12-23: scripts aprovados pelo proprietário e aplicados, com os mesmos testes (`agent-memory/DECISIONS.md`).
 
 L-20 (falha intermitente no teste de rolagem, WebKit em máquina lenta) resolvida em 2026-12-24, só no teste, com causa demonstrada (`agent-memory/DECISIONS.md`).
 
-P-05 (CI e workflow de publicação) encerrada pelo proprietário em 2026-12-24, com o terceiro ensaio aprovado no GitHub (`1914dd7`). A falha proposital foi dispensada, e não testada; dois ensaios reprovados por falhas reais (L-20 e L-21, corrigidas) mostraram que a validação bloqueia a publicação. As configurações do ambiente `github-pages` passam para a P-03.
+P-03 (retirar o `noindex` e publicar) e P-07 (escopo da 10.8) resolvidas em 2026-12-24: site no ar, igual ao build homologado, com só a principal indexável (`agent-memory/DECISIONS.md`).
+
+P-05 (CI e workflow de publicação) encerrada pelo proprietário em 2026-12-24, com o terceiro ensaio aprovado no GitHub (`1914dd7`). A falha proposital foi dispensada, e não testada; dois ensaios reprovados por falhas reais (L-20 e L-21, corrigidas) mostraram que a validação bloqueia a publicação.
 
 P-10 (direito de publicar as telas ilustrativas) encerrada em 2026-12-23: o proprietário confirmou expressamente que as seis imagens demonstrativas dos projetos estão autorizadas para publicação no GitHub, no showcase e no portfólio. O bloqueio de push por esse motivo deixa de existir; a auditoria do histórico (P-08) e a autorização própria de cada push continuam obrigatórias.
 
@@ -91,11 +87,7 @@ P-06 (licença) resolvida em 2026-12-22: MIT só para o código próprio, com o 
 
 ## Homologações
 
-**HV.01 a HV.15 encerradas pelo proprietário em 2026-12-22 (HV.H)**, com a composição atual, inclusive A1, A5, A7, A9 e A13; com isso saem as linhas H-01 a H-14. O encerramento não declara testado o que foi dispensado: ver "Validações da 10.6". Critério de aceite da que resta: aprovação explícita do proprietário.
-
-| Id | O que homologar | Evidência e impacto | Etapa | Depende de |
-|---|---|---|---|---|
-| H-15 | Publicação e, depois dela, o site publicado | Confirmam no endereço real o que foi aprovado aqui | 10.7.H e 10.9.H | P-03 e P-08 |
+**HV.01 a HV.15 encerradas pelo proprietário em 2026-12-22 (HV.H)**, com a composição atual, inclusive A1, A5, A7, A9 e A13; com isso saem as linhas H-01 a H-14. O encerramento não declara testado o que foi dispensado: ver "Validações da 10.6". **H-15 encerrada em 2026-12-24**, com a 10.7.H, a 10.8 e a 10.9.H concedidas: nenhuma homologação em aberto.
 
 ## Refinamentos estéticos
 

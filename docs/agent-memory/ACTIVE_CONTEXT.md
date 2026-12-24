@@ -4,10 +4,9 @@ Estado atual de trabalho.
 
 ## Branch e fase
 
-- `main` no remoto, com CI e ensaio de publicação aprovados em `1914dd7` (2026-12-24). A 10.7.7 está em `91b3f60`, cuja CI reprovou por dois testes intermitentes; a correção, só nos testes, vem no commit seguinte (`DECISIONS.md`).
-- 10.4 a 10.6, HV.R, HV.H e ED.H encerradas: site completo, composição visual e textos homologados e congelados.
-- 10.7.1 a 10.7.5 aceitas (a 10.7.4 e a 10.7.5, como implementação local). **10.7.6 homologada em 2026-12-23, com o primeiro push da `main` autorizado.** 10.7.7 homologada em 2026-12-24 e autorizada até a espera da aprovação no GitHub; publicar depende da aprovação do proprietário lá.
-- Homologações humanas em aberto: 10.7.H e 10.9.H. As dispensas da 10.6 continuam não testadas.
+- **Projeto encerrado em 2026-12-24, com a 10.9.H.** Nenhuma tarefa em andamento. Trabalho novo só a pedido do proprietário.
+- **Site no ar** em `https://kalloyer.github.io/`, publicado a partir do commit `4dbf6e7`. O commit de encerramento só muda documentação e não foi publicado: o build é o mesmo.
+- Site, composição visual, textos, currículos e LinkedIn homologados e congelados. As dispensas continuam não testadas (`docs/PENDENCIAS.md`).
 
 ## Arquivos relevantes
 
@@ -26,7 +25,7 @@ Estado atual de trabalho.
 
 ## Bloqueios e pendências
 
-- Plano e checklist até a 10.9.H: `docs/PLANO_PUBLICACAO.md`. Lista única de pendências: `docs/PENDENCIAS.md`; em divergência, vale a lista.
-- Em aberto para publicar: P-03 (`noindex` já retirado da principal; ambiente `github-pages` configurado; falta a publicação) e P-08 (auditoria do que cada novo commit acrescenta, antes do push).
-- Pages com fonte Actions e sem publicação; o workflow de publicação é manual e só rodou em ensaio, aprovado em 2026-12-24.
+- Sem bloqueios. Limitações aceitas e validações dispensadas: `docs/PENDENCIAS.md`. Manutenção: README.
+- Em aberto a cada push: P-08 (auditoria do que cada novo commit acrescenta, antes do push).
+- Pages com fonte Actions; publicação só pelo workflow manual, com aprovação do proprietário no GitHub.
 - Contratos internos: seções usam `Section.astro` (já inclui o `FocusFrame`) e `data-reveal`; toda seção com `tabindex="-1"` inclui `<FocusFrame />` como último filho; textos só aprovados, em `src/i18n/<idioma>/<seção>.json`, com paridade; `--header-cover` para a área coberta pelo header.

@@ -6,9 +6,9 @@ Site pessoal bilíngue (PT-BR padrão, EN-US na mesma URL), página única, em A
 
 ## Estado
 
-O site está completo e com a composição visual homologada: header, hero com o pipeline, Sobre, Experiência, Projetos com quatro cases, Competências, Contato e rodapé, mais a página 404 bilíngue. Tem política de segurança de conteúdo, metadados de indexação e avisos de licenças de terceiros. **Ainda não foi publicado:** a página principal já está sem `noindex`, que fica só na 404, e a publicação depende de autorização própria. Etapas e checklist em [`docs/PLANO_PUBLICACAO.md`](docs/PLANO_PUBLICACAO.md).
+O site está completo e com a composição visual homologada: header, hero com o pipeline, Sobre, Experiência, Projetos com quatro cases, Competências, Contato e rodapé, mais a página 404 bilíngue. Tem política de segurança de conteúdo, metadados de indexação e avisos de licenças de terceiros. **No ar desde 2026-12-24**, em <https://kalloyer.github.io/>; o `noindex` fica só na 404, e cada publicação depende de autorização própria. **Projeto encerrado em 2026-12-24**, em manutenção. Etapas e checklist em [`docs/PLANO_PUBLICACAO.md`](docs/PLANO_PUBLICACAO.md).
 
-**GitHub Pages:** o GitHub habilitou o serviço automaticamente ao primeiro push (repositórios `usuário.github.io`) e não permite desativá-lo. A configuração foi corrigida para a fonte **GitHub Actions** e a publicação inicial foi retirada (Unpublish site); o domínio não serve conteúdo. O serviço continua existente. O workflow de publicação é só manual e nunca publicou; a publicação definitiva é a etapa 10.7.7.
+**GitHub Pages:** o GitHub habilitou o serviço automaticamente ao primeiro push (repositórios `usuário.github.io`) e não permite desativá-lo. A configuração foi corrigida para a fonte **GitHub Actions** e a publicação inicial foi retirada (Unpublish site). A publicação é só pelo workflow manual, com aprovação do proprietário; HTTPS é obrigatório.
 
 ## Estrutura
 
@@ -144,8 +144,20 @@ Limitações verificadas: TypeScript 7 ainda não é aceito pelo `@astrojs/check
 - Ícones: Lucide (`@lucide/astro`, importação por ícone) para a interface, também para as etiquetas de tecnologia (ícones genéricos, desde a 10.5E.R1); nenhum logotipo de marca é versionado; SVGs locais e monocromáticos.
 - Detalhes em [`docs/DESIGN.md`](docs/DESIGN.md).
 - Validação local da 10.6 e dispensas em [`docs/ROTEIRO_10_6.md`](docs/ROTEIRO_10_6.md); percurso da homologação visual em [`docs/ROTEIRO_HV.md`](docs/ROTEIRO_HV.md).
-- Pendências até a publicação em [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md); segurança de conteúdo e metadados da 10.7 em [`docs/SEGURANCA_E_PUBLICACAO.md`](docs/SEGURANCA_E_PUBLICACAO.md).
-- Plano e checklist das etapas restantes em [`docs/PLANO_PUBLICACAO.md`](docs/PLANO_PUBLICACAO.md).
+- Limitações aceitas e validações dispensadas em [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md); segurança de conteúdo e metadados da 10.7 em [`docs/SEGURANCA_E_PUBLICACAO.md`](docs/SEGURANCA_E_PUBLICACAO.md).
+- Plano e checklist concluídos em [`docs/PLANO_PUBLICACAO.md`](docs/PLANO_PUBLICACAO.md).
+
+## Manutenção
+
+O site no ar não depende de manutenção para continuar funcionando. Ao mudar algo:
+
+1. **Push não publica.** Publicar é sempre pelo workflow manual, com o hash homologado e a aprovação do proprietário no GitHub: [`docs/PUBLICACAO.md`](docs/PUBLICACAO.md), que traz também a recuperação.
+2. **O hash muda na virada do ano**, por causa do rodapé, a partir das 21h de 31/12 (Brasília). O site no ar segue com o ano da última publicação; a próxima exige homologar o hash novo.
+3. **Mudar um texto, mesmo em `docs/`, pode mudar o CSS**, porque o Tailwind lê o repositório: compare o hash do `dist/` depois de cada mudança.
+4. **Alertas do `npm audit` surgem sem mudança no projeto** e reprovam a validação. Ao atualizar o Astro, reveja os overrides `css-what` e `domutils` (L-11 e L-15).
+5. **Falha intermitente de teste:** ler o registro e achar a causa. Não reexecutar até passar nem afrouxar a verificação.
+6. **Textos, imagens, currículos e LinkedIn** só mudam com autorização do proprietário; imagem nova exige confirmação do direito de uso.
+7. **Antes de cada push:** auditar o que ele acrescenta (P-08), porque o repositório é público.
 
 ## Conteúdo e privacidade
 
