@@ -40,6 +40,10 @@ for (const theme of THEMES) for (const lang of ['pt', 'en']) for (const width of
     test.setTimeout(60000);
     await open(page, { theme, lang, width, motion: 'no-preference' });
     const audit = async (state) => {
+      // Numa máquina lenta a entrada pode passar da espera fixa, e o texto semitransparente reprova o
+      // contraste. As contínuas e as pausadas não terminam e ficam de fora; em 10 s sem fim, falha.
+      await expect.poll(() => page.evaluate(() => document.getAnimations()
+        .filter((a) => a.playState === 'running' && Number.isFinite(a.effect.getComputedTiming().endTime)).length), { message: `${state}: animações por terminar`, timeout: 10000 }).toBe(0);
       const r = await new AxeBuilder({ page }).withTags(TAGS).analyze();
       const unique = await new AxeBuilder({ page }).withRules(['landmark-unique']).analyze();
       expect(unique.violations.map((v) => v.nodes.map((n) => n.target).join(' | ')), `${state}: regiões com o mesmo nome`).toEqual([]);

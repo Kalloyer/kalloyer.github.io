@@ -867,3 +867,10 @@ Impacto: `package.json`, `package-lock.json`, `AGENTS.md`. Não integra o `dist/
 - **Revisão independente:** nenhum bloqueante. Corrigidos o teste da trava, que não acusava a falta do `noindex` na 404, e as instruções de envio e publicação em `docs/PUBLICACAO.md`, incompletas e com referências superadas.
 - **Ambiente `github-pages`:** configurado e conferido antes do push, com autorização. Revisor obrigatório: o proprietário; administradores não ignoram as regras; autoaprovação permitida; só a `main` publica.
 - **Autorização:** commit, push e workflow em modo publicar até a espera da aprovação. A aprovação no GitHub é só do proprietário.
+
+## 2026-12-24: CI de `91b3f60` reprovada por dois testes intermitentes
+
+- **Publicação não iniciada.** As duas falhas são anteriores à 10.7.7 e não têm relação com o `noindex`. O proprietário autorizou corrigir só os testes, com o site e o hash homologado preservados.
+- **Chrome, L-22:** com a página já carregada, a figura de um case fechado parava em 79,484 px, e não em 80,484 px, porque a entrada dele (600 ms) pode terminar depois do último ajuste da rolagem (500 ms). Diferença de até 2 px aceita só nessa asserção, medida com a página já parada. A correção no site (terminar a entrada antes de medir) foi provada em cópia e não adotada, porque mudaria o hash.
+- **WebKit:** a auditoria do axe começava depois de uma espera fixa, e o texto ainda semitransparente reprova o contraste: a 50% de opacidade aparecem os mesmos 16 elementos da CI. Com a entrada alongada em cópia, o teste antigo reprova do mesmo jeito e o novo passa. Agora a auditoria espera, por até 10 s, o fim das animações finitas que o navegador informa (`getAnimations()`, que não inclui a expansão do case; ela segue com a espera fixa que já tinha); as regras e os critérios não mudaram.
+- **Validação direcionada:** os dois arquivos de teste aprovados nos três navegadores; o caso da L-22, 60 em 60 no Chrome sob carga; contraste ruim de verdade e case a 4,5 px do ponto continuam reprovando. Revisão independente sem achado material. Mesmo hash.

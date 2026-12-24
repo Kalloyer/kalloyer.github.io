@@ -12,6 +12,22 @@ const SIZES = [[390, 844], [1440, 900]];
 const CUT_SIZES = [[390, 844], [900, 1000], [1440, 900]];
 
 const top = (page, id) => page.evaluate((i) => Math.round(document.getElementById(i).getBoundingClientRect().top), id);
+/** Posição final, exata: depois de 300 ms em que nem ela nem a altura da página mudam; passados 5 s, falha. */
+const settledTop = (page, id) => page.evaluate((i) => new Promise((done, fail) => {
+  const start = performance.now();
+  let last = '';
+  let since = start;
+  const sample = () => {
+    const now = performance.now();
+    const y = document.getElementById(i).getBoundingClientRect().top;
+    const state = `${y} ${document.documentElement.scrollHeight}`;
+    if (state !== last) [last, since] = [state, now];
+    if (now - since >= 300) done(y);
+    else if (now - start > 5000) fail(new Error(`#${i} não parou em 5 s: ${state}`));
+    else requestAnimationFrame(sample);
+  };
+  sample();
+}), id);
 const isOpen = (page, id) => page.evaluate((i) => document.getElementById(i).querySelector('[data-case-details]').open, id);
 const frames = (page, n = 4) => page.evaluate(async (k) => { for (let i = 0; i < k; i += 1) await new Promise((r) => requestAnimationFrame(r)); }, n);
 const expandMs = (page, id) => page.evaluate((i) => {
@@ -220,7 +236,8 @@ test('recarregar, voltar e avançar: o case da URL abre sob o header', async ({ 
   expect(await page.evaluate(() => history.length)).toBe(entries);
   await page.evaluate(() => { location.hash = '#fig-re-app'; });
   await expect.poll(() => isOpen(page, 'work-real-estate')).toBe(true);
-  await expect.poll(() => top(page, 'fig-re-app')).toBe(80);
+  // L-22, aceita: a entrada do case pode terminar depois do último ajuste da rolagem. Até 2 px, só aqui.
+  expect(Math.abs(await settledTop(page, 'fig-re-app') - 80)).toBeLessThanOrEqual(2);
   await page.goBack();
   expect(new URL(page.url()).hash).toBe('#work-healthcare');
   await expect.poll(() => top(page, 'work-healthcare')).toBe(80);

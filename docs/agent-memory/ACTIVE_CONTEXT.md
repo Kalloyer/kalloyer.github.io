@@ -4,7 +4,7 @@ Estado atual de trabalho.
 
 ## Branch e fase
 
-- `main` no remoto, com CI e ensaio de publicação aprovados em `1914dd7` (2026-12-24). A 10.7.7 vem no commit seguinte.
+- `main` no remoto, com CI e ensaio de publicação aprovados em `1914dd7` (2026-12-24). A 10.7.7 está em `91b3f60`, cuja CI reprovou por dois testes intermitentes; a correção, só nos testes, vem no commit seguinte (`DECISIONS.md`).
 - 10.4 a 10.6, HV.R, HV.H e ED.H encerradas: site completo, composição visual e textos homologados e congelados.
 - 10.7.1 a 10.7.5 aceitas (a 10.7.4 e a 10.7.5, como implementação local). **10.7.6 homologada em 2026-12-23, com o primeiro push da `main` autorizado.** 10.7.7 homologada em 2026-12-24 e autorizada até a espera da aprovação no GitHub; publicar depende da aprovação do proprietário lá.
 - Homologações humanas em aberto: 10.7.H e 10.9.H. As dispensas da 10.6 continuam não testadas.
