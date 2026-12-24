@@ -779,3 +779,17 @@ Impacto: `package.json`, `package-lock.json`, `AGENTS.md`. Não integra o `dist/
 - **Versão definitiva com quatro núcleos**, em clone limpo, pelos passos do workflow, três execuções seguidas: 11 min 44 s, 11 min 02 s e 10 min 35 s, contra 16 min 56 s com um processo só; 601 aprovados em todas. O teste comum mais lento levou 26 s, com limite de 90 s. A mesma configuração serve à CI, sem ajuste; não mudou o workflow.
 - **Limitações:** a máquina do GitHub pode ser mais lenta que esta com quatro núcleos; falha do `npm audit`, inclusive de rede, agora aparece antes e impede os testes de rodar; com `test.only`, a reprovação leva cerca de 3 min, porque o segundo grupo ainda roda.
 - **Encerramento local (2026-12-23):** o proprietário homologou a implementação local da 10.7.4 e a otimização definitiva, com um único commit local, sem push. As evidências e as limitações acima continuam valendo, e a P-05 segue pendente. A 10.7.5 não foi iniciada: só o planejamento, a aprovar.
+
+## 2026-12-23: 10.7.5, workflow de publicação manual
+
+- **Autorização:** plano e sete recomendações aprovados; implementação local, sem commit, push, deploy, mudança de configuração remota nem 10.7.6. Primeiro push só depois da 10.7.6 e da auditoria do histórico; validação remota separada da autorização de publicar.
+- **Sete decisões:** validação inteira no próprio deploy; qualquer vulnerabilidade reprova, e exceção só com autorização; hash homologado obrigatório; trava enquanto a principal tiver `noindex`; ambiente com revisor e sem desvio por administradores, a configurar com autorização própria; artefato guardado por 30 dias; sem atestado de procedência.
+- **Fluxo:** pedido, validação (o workflow da 10.7.4, agora também chamável), conferência do artefato, publicação e verificação no ar. O ensaio, que é o padrão, para antes de publicar. Só o job de publicação tem escrita, e nele não entra código do projeto.
+- **Mesmo artefato:** o build testado no Chrome é guardado uma vez, baixado, comparado com o hash dos dois jobs e com o homologado, e entregue sem novo build. Depois, cada arquivo servido é comparado com ele.
+- **Além do plano:** `actions/download-artifact` v8.0.2, por SHA, para conferir o próprio arquivo que seria publicado.
+- **Proteções do GitHub:** revisor obrigatório, restrição de branch e bloqueio do desvio por administradores existem para repositório público em qualquer plano atual (documentação oficial). Hoje só a restrição à `main` está ativa.
+- **Provas locais:** ensaio com o build real aceito; publicar com `noindex` e hash errado recusados; um site de teste sem `noindex` liberado; 48 endereços servidos localmente iguais ao artefato; arquivo trocado, ausente, 404 errada e redirecionamento acusados. 45 defeitos simulados nos dois workflows, todos acusados pela regra esperada.
+- **Revisão independente:** nenhum caminho de publicação indevida; três achados médios e seis baixos, todos corrigidos (fila separada da CI, artefatos a apagar em caso de vazamento, teste do sinal de liberação e outros).
+- **Site preservado:** `dist/` igual ao da 10.7.3, byte a byte; testes de navegador e scripts de validação sem mudança, por isso as suítes completas não foram repetidas.
+- **Não conferido:** nada rodou no GitHub; lista em `docs/PUBLICACAO.md`, "A confirmar no GitHub".
+- **Aceite (2026-12-23):** o proprietário homologou a implementação local, com um único commit local, sem push, e autorizou a 10.7.6 em modo de leitura, sem novo commit durante a auditoria. A P-05 segue pendente até a CI e o ensaio rodarem no GitHub.

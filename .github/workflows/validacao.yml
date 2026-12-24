@@ -1,4 +1,5 @@
-# Validação do site (10.7.4). Só confere: nada é publicado nem gravado no repositório.
+# Validação do site (10.7.4). Só confere: nada é publicado nem gravado no repositório. Chamado pelo
+# publicacao.yml (10.7.5), também guarda o build testado e informa o hash dele.
 # Mudou algo aqui? As regras estão em tests/helpers/workflow-policy.mjs.
 name: Validação
 
@@ -7,12 +8,26 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      guardar:
+        description: Guardar o build testado como artefato
+        type: boolean
+        default: false
+    outputs:
+      chrome:
+        description: Hash do build testado no Chrome
+        value: ${{ jobs.chrome.outputs.build }}
+      navegadores:
+        description: Hash do build testado no Firefox e no WebKit
+        value: ${{ jobs.navegadores.outputs.build }}
 
 permissions:
   contents: read
 
 concurrency:
-  group: validacao-${{ github.ref }}
+  # Chamado pela publicação, github.workflow é o dela: uma não ocupa a fila da outra.
+  group: validacao-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 defaults:
@@ -24,6 +39,8 @@ jobs:
     name: Chrome e verificações
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    outputs:
+      build: ${{ steps.build.outputs.hash }}
     steps:
       - name: Baixar o código
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -54,11 +71,25 @@ jobs:
           "$CHROME_PATH" --version
           export CHROME_PATH
           make validate
+      - name: Registrar o hash do build
+        id: build
+        run: |
+          ./scripts/with-node.sh node scripts/artefato.mjs lista dist
+          HASH="$(./scripts/with-node.sh node scripts/artefato.mjs hash dist)"
+          echo "hash=$HASH" | tee -a "$GITHUB_OUTPUT"
+      - name: Guardar o build testado
+        if: inputs.guardar
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+          retention-days: 30
 
   navegadores:
     name: Firefox e WebKit
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    outputs:
+      build: ${{ steps.build.outputs.hash }}
     steps:
       - name: Baixar o código
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -82,3 +113,9 @@ jobs:
           ./scripts/with-node.sh npx --no-install playwright install --list
       - name: Validar
         run: make validate-browsers
+      - name: Registrar o hash do build
+        id: build
+        run: |
+          ./scripts/with-node.sh node scripts/artefato.mjs lista dist
+          HASH="$(./scripts/with-node.sh node scripts/artefato.mjs hash dist)"
+          echo "hash=$HASH" | tee -a "$GITHUB_OUTPUT"

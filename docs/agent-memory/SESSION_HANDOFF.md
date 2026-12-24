@@ -10,8 +10,8 @@
 
 ## Não executado de propósito
 
-- Workflow de deploy (10.7.5).
-- Execução da CI no GitHub (P-05); 10.7.5 (só o plano, a aprovar); push (exige a auditoria P-08 e autorização própria).
+- Ensaio e publicação no GitHub; configurações do ambiente `github-pages`.
+- Execução da CI no GitHub (P-05); conclusão da 10.7.6; push (exige a auditoria P-08 e autorização própria).
 
 ## Próximos passos
 

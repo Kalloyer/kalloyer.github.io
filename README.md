@@ -8,7 +8,7 @@ Site pessoal bilíngue (PT-BR padrão, EN-US na mesma URL), página única, prev
 
 Etapas 10.4B a 10.5A: stack técnica, operação local (Makefile, porta 5177) e infraestrutura de testes e validação configuradas (Astro, TypeScript, Tailwind CSS 4, Lucide e fontes auto-hospedadas); a 10.5A acrescentou a fundação visual em `src/styles/global.css` (variáveis de espaçamento e de leitura, estilos `.type-*` e primitivas de layout, todos gerados a partir de `design-tokens.json`; A13 implementada e homologada), com uma página técnica mínima que valida o build. A 10.5B implementou o header, o hero e o pipeline (homologados) a 10.5C, Sobre e Experiência, a 10.5D, Projetos e cases, a 10.5E, Competências técnicas, e a 10.5F, Contato e rodapé (homologadas). Todas as seções da página estão implementadas.
 
-**GitHub Pages:** o GitHub habilitou o serviço automaticamente ao primeiro push (repositórios `usuário.github.io`) e não permite desativá-lo. A configuração foi corrigida para a fonte **GitHub Actions** e a publicação inicial foi retirada (Unpublish site); o domínio não serve conteúdo. O serviço continua existente. Não há workflow de deploy; a publicação definitiva fica condicionada à etapa 10.7.
+**GitHub Pages:** o GitHub habilitou o serviço automaticamente ao primeiro push (repositórios `usuário.github.io`) e não permite desativá-lo. A configuração foi corrigida para a fonte **GitHub Actions** e a publicação inicial foi retirada (Unpublish site); o domínio não serve conteúdo. O serviço continua existente. O workflow de publicação (10.7.5) é só manual e ainda não rodou; a publicação definitiva fica condicionada à etapa 10.7.
 
 ## Estrutura
 
@@ -78,7 +78,7 @@ Cobertura atual (fundação, 10.5B, 10.5C, 10.5D, 10.5E, 10.5F e 10.5G):
 - tokens: `global.css` e as tabelas 2.1 e 2.2 do `DESIGN.md` iguais a `design-tokens.json`;
 - assets: manifesto SHA-256 (`tests/fixtures/assets.sha256`), hashes do inventário de imagens e de fontes, ausência dos ícones de marca retirados e de referências a eles, avisos do Feather em dia;
 - 10.5E.R1: toda etiqueta de tecnologia com o ícone genérico do inventário, o mesmo nos cases e em Competências, nos dois temas; mapa de `src/data/tech.ts` sem tecnologia faltando ou sobrando (`tech-icons` em `tests/unit/`);
-- política: Astro estático sem adapter, versões exatas, só o workflow de validação em `.github/`, sem material privado, caminhos locais, e-mails ou credenciais versionados;
+- política: Astro estático sem adapter, versões exatas, só os workflows de validação e de publicação manual em `.github/`, sem material privado, caminhos locais, e-mails ou credenciais versionados;
 - `devctl.sh`: estados parado, obsoleto, terceiro, sem posse da porta, comprovado, com o diretório de estado e as portas injetados para nunca tocar o servidor real;
 - fundação (10.5A): `global.css` e a tabela 3.2 do `DESIGN.md` iguais ao JSON (a verificação falha em divergência, provado por mutação), mapeamento A13, fontes só locais; no navegador, os 12 estilos tipográficos em 320 e 1440 px, as variáveis e as primitivas, e as três faces carregadas de `/fonts/`;
 - 10.5B: header (navegação, idiomas, tema, menu, A9 e recuperação da inicialização), hero, pipeline (A1, animações, estado estático), integração em 12 larguras nos dois temas e idiomas, foco dos contêineres (`FocusFrame`), teclado, ausência de JavaScript e HTML interrompido (`header`, `hero`, `pipeline` e `integration` em `tests/e2e/`);
@@ -103,6 +103,7 @@ Cobertura atual (fundação, 10.5B, 10.5C, 10.5D, 10.5E, 10.5F e 10.5G):
 
 - **Ambiente:** Ubuntu 24.04; Node da `.nvmrc`; dependências do lockfile; navegadores da versão do Playwright (o Chrome é o "Chrome for Testing", e não o do sistema); fontes Liberation e DejaVu. A imagem do GitHub, o nvm e as fontes do sistema não têm versão fixa.
 - **Mudar o workflow:** `tests/helpers/workflow-policy.mjs` compara o arquivo inteiro com o aprovado. Revise o diff antes de trocar o hash: as regras nomeadas explicam o defeito, mas não substituem a revisão.
+- **Publicação (10.7.5):** `.github/workflows/publicacao.yml`, só manual e em modo de ensaio por padrão, chama esta validação e só publica o build testado e homologado. Uso, travas e recuperação em [`docs/PUBLICACAO.md`](docs/PUBLICACAO.md); conferências em `scripts/artefato.mjs`.
 - **O que não cobre:** a varredura de termos restritos, cuja lista é privada, e o `git diff --check`, que num checkout limpo não tem o que conferir. Os dois seguem obrigatórios localmente.
 
 ### Firefox e WebKit (10.5I.1)

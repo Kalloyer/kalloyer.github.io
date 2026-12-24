@@ -45,12 +45,13 @@ O proprietário aprova cada item antes de a próxima fase depender dele. **Em ab
 - Sem CDN, sem fontes remotas, sem scripts de terceiros. Ícones e fontes auto-hospedados (`DESIGN.md` seções 3.1 e 11.1).
 - Não atualizar Node nem ferramentas globais. Sem Quarto, LaTeX ou instalações para renderizar os currículos sem autorização.
 - Manter `THIRD_PARTY_NOTICES.md` em dia a cada material de terceiros. Etiquetas de tecnologia só com ícones genéricos do Lucide (10.5E.R1); logotipo de marca só com nova decisão do proprietário.
-- Licença (10.7.1): MIT só para o código próprio, com o escopo do `LICENSE`; textos, imagens, currículos, logo e identidade visual reservados. Não mudar licença nem escopo, nem publicar no GitHub Pages, criar deploy nem criar ou mudar workflows sem aprovação (só existe o de validação, da 10.7.4; a fonte do Pages está em GitHub Actions, sem publicação, até a 10.7).
+- Licença (10.7.1): MIT só para o código próprio, com o escopo do `LICENSE`; textos, imagens, currículos, logo e identidade visual reservados. Não mudar licença nem escopo, nem publicar no GitHub Pages, criar deploy nem criar ou mudar workflows sem aprovação (existem o de validação, da 10.7.4, e o de publicação manual, da 10.7.5, que ainda não rodou; a fonte do Pages está em GitHub Actions, sem publicação, até a 10.7).
 
 ## Git
 
 - Somente `main`. Sem branches auxiliares, WIPs, stashes, worktrees, `.bak`, logs ou `tmp` no projeto.
 - Publicação das seis telas ilustrativas autorizada pelo proprietário em 2026-12-23 (P-10 encerrada). Todo push da `main` continua a exigir a auditoria do histórico (P-08) e autorização própria.
+- Primeiro push só depois da 10.7.6 e da auditoria integral do histórico (decisão de 2026-12-23). Autorizar push ou ensaio no GitHub não autoriza publicar: são decisões separadas do proprietário (`docs/PUBLICACAO.md`).
 - Commit, push, PR e merge somente com pedido ou autorização explícita da rodada. Sem force push e sem contornar hooks.
 - Mensagem: `PREFIXO: Descrição objetiva em português` (FEAT, FIX, PERF, REFACTOR, DOCS, TEST, CHORE, CI, BUILD, STYLE, REVERT). Quando autorizado por agente, terminar com a linha `Co-Authored-By` do modelo usado.
 - Identidade local: e-mail noreply do GitHub da conta, sem alterar configuração global.

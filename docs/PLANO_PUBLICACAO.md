@@ -21,7 +21,8 @@ Escrito em 2026-12-22, depois do encerramento da HV.R (`9d393b4`). **O roteiro e
 - [x] 10.7.3: metadados, página 404 e arquivo de avisos de terceiros (P-09), aceita pelo proprietário em 2026-12-23
 - [x] 10.7.4, implementação local: workflow de validação e validação mais rápida, homologados pelo proprietário e encerrados em 2026-12-23
 - [ ] 10.7.4, no GitHub (P-05): CI verde nos três navegadores e falha proposital barrada, depois do primeiro push autorizado
-- [ ] 10.7.5: workflow de deploy, sem publicar
+- [x] 10.7.5, implementação local: workflow de publicação manual, homologado pelo proprietário e encerrado em 2026-12-23
+- [ ] 10.7.5, no GitHub (P-05): ensaio completo sem publicar, depois do primeiro push autorizado
 - [ ] 10.7.6: auditoria final antes de publicar
 - [ ] 10.7.7: publicação
 - [ ] 10.7.H: aceite do site publicado
@@ -75,8 +76,8 @@ Ordem: diff proposto, aprovação, edição autorizada, conferência cruzada, ED
 1. 10.7.1, 10.7.2 e 10.7.3 em commits locais, sem push. Na 10.7.2, primeiro os cinco `style` do hero, depois a política.
 2. 10.7.4 e 10.7.5 escritas e conferidas localmente.
 3. Auditoria integral do histórico (parte da 10.7.6), antecipada, porque a CI só roda no GitHub depois de um push.
-4. Primeiro push, com autorização própria e ainda com `noindex`; não publica o site, porque o deploy é manual. CI verde.
-5. Restante da 10.7.6; autorização de publicação; 10.7.7; 10.7.H.
+4. Primeiro push, com autorização própria e ainda com `noindex`, só depois de concluída a 10.7.6 (decisão de 2026-12-23); não publica o site, porque o deploy é manual. CI verde e ensaio do deploy, separados da autorização de publicar.
+5. Autorização de publicação; 10.7.7; 10.7.H.
 
 **Textos da 404, aprovados pelo proprietário em 2026-12-22 e aplicados na 10.7.3:**
 

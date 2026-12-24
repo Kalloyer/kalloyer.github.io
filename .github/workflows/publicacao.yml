@@ -1,0 +1,127 @@
+# Publicação do site (10.7.5). Só manual, e o padrão é o ensaio, que faz tudo menos publicar.
+# Como usar, travas e recuperação: docs/PUBLICACAO.md. Regras: tests/helpers/workflow-policy.mjs.
+name: Publicação
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: ensaio não publica nada
+        type: choice
+        options: [ensaio, publicar]
+        default: ensaio
+        required: true
+      hash:
+        description: Hash do build homologado (node scripts/artefato.mjs hash dist)
+        type: string
+        required: true
+      confirmacao:
+        description: Só para publicar, digite "publicar kalloyer.github.io"
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicacao
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  pedido:
+    name: Conferir o pedido
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Conferir modo, branch, hash e confirmação
+        env:
+          MODO: ${{ inputs.modo }}
+          REF: ${{ github.ref }}
+          CONFIRMACAO: ${{ inputs.confirmacao }}
+          ESPERADO: ${{ inputs.hash }}
+        run: node scripts/artefato.mjs pedido
+
+  validar:
+    name: Validar
+    needs: pedido
+    uses: ./.github/workflows/validacao.yml
+    with:
+      guardar: true
+
+  conferir:
+    name: Conferir o artefato e as travas
+    needs: validar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      liberado: ${{ steps.travas.outputs.liberado }}
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Baixar o artefato que seria publicado
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: github-pages
+          path: artefato
+      - name: Comparar com o build testado e o homologado
+        id: travas
+        env:
+          MODO: ${{ inputs.modo }}
+          REF: ${{ github.ref }}
+          CONFIRMACAO: ${{ inputs.confirmacao }}
+          ESPERADO: ${{ inputs.hash }}
+          CHROME: ${{ needs.validar.outputs.chrome }}
+          NAVEGADORES: ${{ needs.validar.outputs.navegadores }}
+        run: |
+          mkdir artefato/site
+          tar -xf artefato/artifact.tar -C artefato/site
+          node scripts/artefato.mjs conferir artefato/site
+
+  # Único job com escrita. Não baixa nem executa código do projeto: só entrega o artefato conferido.
+  publicar:
+    name: Publicar
+    needs: conferir
+    if: inputs.modo == 'publicar' && github.ref == 'refs/heads/main' && needs.conferir.outputs.liberado == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Publicar o artefato
+        id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verificar:
+    name: Verificar o site no ar
+    needs: publicar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Baixar o artefato publicado
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: github-pages
+          path: artefato
+      - name: Comparar cada arquivo servido
+        run: |
+          mkdir artefato/site
+          tar -xf artefato/artifact.tar -C artefato/site
+          node scripts/artefato.mjs verificar artefato/site https://kalloyer.github.io/

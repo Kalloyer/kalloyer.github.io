@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { WORKFLOW } from '../helpers/workflow-policy.mjs';
+import { PUBLICATION, VALIDATION } from '../helpers/workflow-policy.mjs';
 
 const tracked = () =>
   execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' }).split('\0').filter(Boolean);
@@ -32,8 +32,8 @@ test('dependências diretas com versão exata (sem ^ nem ~)', () => {
   }
 });
 
-test('no .github só existe o workflow de validação, sem deploy', () => {
-  assert.deepEqual(tracked().filter((f) => f.startsWith('.github/')), [WORKFLOW]);
+test('no .github só existem os workflows de validação e de publicação manual', () => {
+  assert.deepEqual(tracked().filter((f) => f.startsWith('.github/')).sort(), [PUBLICATION, VALIDATION]);
 });
 
 test('materiais privados e resíduos operacionais não estão versionados', () => {
