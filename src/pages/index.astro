@@ -28,7 +28,6 @@ const themeColor = { dark: tokens.color.dark.background.$value, light: tokens.co
     {/* Antes do script do head, que troca para a cor clara quando o tema salvo é o claro. */}
     <meta name="theme-color" content={themeColor.dark} data-dark={themeColor.dark} data-light={themeColor.light} />
     <HeadPreferences />
-    <meta name="robots" content="noindex" />
     <title>{t('pt', 'seo.title')}</title>
     <link rel="canonical" href={String(Astro.site)} />
     {/* Metadados estáticos em PT-BR (CONTENT_ARCHITECTURE 5.8): uma só URL, sem hreflang. */}

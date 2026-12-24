@@ -48,13 +48,13 @@ const contrast = (a, b) => {
 };
 
 test.describe('carregamento e recursos locais', () => {
-  test('a página responde 200, com idioma, título, h1 e robots noindex', async ({ page }) => {
+  test('a página responde 200, com idioma, título, h1 e sem noindex', async ({ page }) => {
     const { response } = await openPage(page);
     expect(response?.status()).toBe(200);
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
     await expect(page).toHaveTitle('Kalleu Ribeiro | Engenharia de Dados e Engenharia de Soluções');
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     // Metadados aprovados (10.5G), em PT-BR no HTML estático; sem hreflang (AC-I7).
     const seo = JSON.parse(readFileSync('src/i18n/pt-BR/global.json', 'utf8'));
     const head = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('meta[name], meta[property]')].map((m) => [m.name || m.getAttribute('property'), m.content])));

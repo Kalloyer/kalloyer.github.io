@@ -6,7 +6,7 @@ Site pessoal bilíngue (PT-BR padrão, EN-US na mesma URL), página única, em A
 
 ## Estado
 
-O site está completo e com a composição visual homologada: header, hero com o pipeline, Sobre, Experiência, Projetos com quatro cases, Competências, Contato e rodapé, mais a página 404 bilíngue. Tem política de segurança de conteúdo, metadados de indexação e avisos de licenças de terceiros. **Ainda não foi publicado:** as duas páginas têm `noindex`, e a publicação depende de autorização própria. Etapas e checklist em [`docs/PLANO_PUBLICACAO.md`](docs/PLANO_PUBLICACAO.md).
+O site está completo e com a composição visual homologada: header, hero com o pipeline, Sobre, Experiência, Projetos com quatro cases, Competências, Contato e rodapé, mais a página 404 bilíngue. Tem política de segurança de conteúdo, metadados de indexação e avisos de licenças de terceiros. **Ainda não foi publicado:** a página principal já está sem `noindex`, que fica só na 404, e a publicação depende de autorização própria. Etapas e checklist em [`docs/PLANO_PUBLICACAO.md`](docs/PLANO_PUBLICACAO.md).
 
 **GitHub Pages:** o GitHub habilitou o serviço automaticamente ao primeiro push (repositórios `usuário.github.io`) e não permite desativá-lo. A configuração foi corrigida para a fonte **GitHub Actions** e a publicação inicial foi retirada (Unpublish site); o domínio não serve conteúdo. O serviço continua existente. O workflow de publicação é só manual e nunca publicou; a publicação definitiva é a etapa 10.7.7.
 

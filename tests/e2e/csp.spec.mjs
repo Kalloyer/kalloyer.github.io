@@ -51,7 +51,7 @@ test('a página servida traz uma política, a do próprio HTML, antes de qualque
   expect(policy.replace(/'sha256-[A-Za-z0-9+/]{43}='/g, 'HASH')).toBe(
     "default-src 'none'; script-src 'self' HASH HASH HASH; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'",
   );
-  expect(html).toContain('<meta name="robots" content="noindex">');
+  expect(html).not.toMatch(/noindex/i);
 });
 
 for (const [lang, theme, width, height] of [['pt', 'dark', 1440, 900], ['en', 'light', 1440, 900], ['pt', 'light', 390, 844], ['en', 'dark', 390, 844]]) {

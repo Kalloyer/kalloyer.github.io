@@ -1,6 +1,6 @@
 # Publicação e recuperação
 
-Workflow `.github/workflows/publicacao.yml` (10.7.5). **Nada foi publicado.** Rodou duas vezes no GitHub, em ensaio, em 2026-12-24, e parou na validação nas duas; "Conferir" ainda não rodou lá. O ensaio e a publicação têm autorizações separadas do proprietário.
+Workflow `.github/workflows/publicacao.yml` (10.7.5). **Nada foi publicado.** Rodou três vezes no GitHub em 2026-12-24, sempre em ensaio: as duas primeiras pararam na validação, e a terceira terminou em "Conferir", aprovada. O ensaio e a publicação têm autorizações separadas do proprietário.
 
 ## O que o workflow faz
 
@@ -12,20 +12,16 @@ Workflow `.github/workflows/publicacao.yml` (10.7.5). **Nada foi publicado.** Ro
 | Publicar | Só no modo publicar, com tudo acima aprovado. Entrega o artefato conferido, sem novo build e sem código do projeto | O site anterior continua no ar |
 | Verificar | Cada arquivo servido é igual ao do artefato; o início e um endereço inexistente respondem como devem | Fica vermelho; ver "Recuperação" |
 
-O ensaio, que é o padrão, termina em "Conferir". **Trava do `noindex`:** enquanto a página principal o tiver, o modo publicar é recusado. Ele só sai na 10.7.7.
+O ensaio, que é o padrão, termina em "Conferir". **Trava do `noindex`:** enquanto a página principal o tiver, o modo publicar é recusado. Saiu da principal na 10.7.7; a trava continua valendo se ele voltar.
 
-## Primeiro push
+## Enviar um commit
 
-**Situação:** itens 1 a 4 cumpridos em 2026-12-23 (`6b32c63`); item 5 dispensado pelo proprietário em 2026-12-24; ensaio reprovado na mesma data, sem publicar, por um teste no WebKit (L-20), já corrigido; a repetição, também em 2026-12-24, reprovada por um defeito do header no Chrome (L-21), já corrigido; um terceiro ensaio está autorizado.
+Cada push exige autorização própria, que não autoriza publicar. O primeiro foi em 2026-12-23 (`6b32c63`); o ensaio foi aprovado em 2026-12-24 (`1914dd7`). O histórico está em `agent-memory/DECISIONS.md`.
 
-Exige autorização própria, que não autoriza publicar. Expõe todos os commits locais e inicia a "Validação"; não publica o site.
-
-1. **Antes:** árvore limpa; `git ls-remote origin` ainda em `e8955f20`; Pages com a fonte GitHub Actions; hash do `dist/` igual ao homologado (registrado na 10.7.6, em `agent-memory/DECISIONS.md`). Commit criado depois da auditoria de 2026-12-23: auditar o que ele acrescenta (termos restritos, segredos, dados pessoais).
+1. **Antes:** hash do `dist/` igual ao último homologado (o mais recente em `agent-memory/DECISIONS.md`) e auditoria do que o commit acrescenta: termos restritos, segredos e dados pessoais (P-08).
 2. **Enviar:** `git push origin main`, sem force. Se for recusado, parar e investigar.
-3. **Conferir:** SHA remoto igual ao local; só a "Validação" iniciada; endereço do site ainda em 404; nenhum alerta de segredo.
+3. **Conferir:** SHA remoto igual ao local; só a "Validação" iniciada; nenhum alerta de segredo.
 4. **CI:** os dois jobs verdes, com o mesmo hash homologado nos dois. Falhou: ler o registro e corrigir em commit novo, autorizado. Não reexecutar até passar.
-5. **Falha proposital:** dispensada. O ensaio reprovado de 2026-12-24 mostrou que uma falha na validação impede "Conferir", "Publicar" e "Verificar".
-6. **Ensaio**, conforme a seção seguinte: deve terminar em "Conferir", com "Publicar" e "Verificar" ignorados e o site ainda em 404.
 
 ## Ensaiar
 
@@ -37,14 +33,26 @@ Exige autorização própria, que não autoriza publicar. Expõe todos os commit
 
 Exige autorização própria do proprietário (10.7.7). Configurações do ambiente `github-pages`, disponíveis em repositório público em qualquer plano atual do GitHub:
 
-| Configuração | Hoje (lido em 2026-12-23) | Aprovado |
-|---|---|---|
-| Branches que publicam | Só a `main` | Manter |
-| Revisor obrigatório | Nenhum | O proprietário |
-| Impedir que a pessoa aprove a própria execução | Desligado | Manter desligado: há um só responsável |
-| Administradores ignoram as regras | Sim | Não |
+| Configuração | Aplicada e conferida em 2026-12-24 |
+|---|---|
+| Branches que publicam | Só a `main` |
+| Revisor obrigatório | O proprietário |
+| Impedir que a pessoa aprove a própria execução | Desligado: há um só responsável |
+| Administradores ignoram as regras | Não |
 
-Depois: ensaio aprovado sobre o mesmo commit, modo `publicar`, hash, a frase de confirmação e a aprovação no GitHub.
+Onde: Settings, Environments, `github-pages`. **Confira o revisor antes de publicar: sem ele, o job "Publicar" segue sem pedir aprovação.**
+
+## Publicar
+
+Exige autorização própria do proprietário. Na primeira publicação, o ensaio sobre o commit final foi dispensado em 2026-12-24: o modo publicar repete a mesma validação e a mesma conferência antes de pedir a aprovação.
+
+1. "Validação" verde no commit a publicar, com o hash homologado nos dois jobs, e o ambiente configurado como na tabela acima.
+2. Em Actions, "Publicação", "Run workflow": branch `main`, modo `publicar`, o hash homologado e a confirmação `publicar kalloyer.github.io`. A validação leva cerca de 20 minutos.
+3. Com "Conferir" verde, a execução para à espera do revisor. Confira o SHA do commit e, em "Conferir", o hash e a "trava do noindex: inativa".
+4. "Review deployments", marcar `github-pages`, "Approve and deploy". Rejeitar encerra sem publicar.
+5. "Verificar" verde confirma cada arquivo no endereço real. Depois, o aceite do proprietário (10.7.H).
+
+Rodapé: o ano é o do momento do build, em UTC. A partir das 21h de 31/12, horário de Brasília, o hash muda e "Conferir" recusa o antigo.
 
 ## Recuperação
 
@@ -62,4 +70,4 @@ Depois: ensaio aprovado sobre o mesmo commit, modo `publicar`, hash, a frase de 
 
 ## A confirmar no GitHub
 
-O hash do build gerado lá, a troca de dados entre os workflows, a reexecução só de "Publicar", o status de `/404.html` e o tempo até o site atualizar.
+"Publicar" e "Verificar" nunca rodaram lá. Faltam conferir a reexecução só de "Publicar", o status de `/404.html` e o tempo até o site atualizar.

@@ -848,3 +848,22 @@ Impacto: `package.json`, `package-lock.json`, `AGENTS.md`. Não integra o `dist/
 - **Hash homologado do `dist/`, com `noindex` e rodapé em 2026:** `41a497418dcc61a1b815b4a866bda6fc668422fe6ee452728e34a6522fcad82f`. Substitui o da 10.7.6, e os hashes previstos lá para a 10.7.7 deixam de valer.
 - **Validação completa local, sobre o texto final da correção:** Chrome com 602 testes, Firefox e WebKit com 589 aprovados e 13 não aplicáveis cada, 126 unitários, 0 vulnerabilidades.
 - **Hashes previstos para a 10.7.7, simulados em cópia:** sem o `noindex` da principal, `87eebc7024eef9c6145ed77a5bbd9fe349c1bc322d87d012384bc3e3dca05825`; o mesmo com o rodapé em 2027, `d497ef472a221fea5925c308a8c02da7dc304a4d6c074bcc6f892e8c3b64dd0b`. São previsões: o hash é homologado na 10.7.7.
+
+## 2026-12-24: terceiro ensaio aprovado
+
+- **Commit e CI:** `1914dd7`. "Validação" 51618729793 aprovada nos três navegadores, com o hash homologado nos dois jobs.
+- **Ensaio (execução 51621985154, sobre `1914dd7`):** aprovado. Chrome com 602 testes; Firefox e WebKit com 589 aprovados e 13 não aplicáveis cada; "Conferir" recebeu os dois hashes, iguais ao homologado e ao do artefato, e informou a trava do `noindex` ativa. "Publicar" e "Verificar" ignorados.
+- **Artefato:** baixado do GitHub, com os 46 arquivos iguais ao `dist/` local. Conferido localmente em modo publicar: recusado pela trava do `noindex`.
+- **Remoto:** nenhum deployment, nenhum alerta de segredo, site em 404, configurações inalteradas.
+
+## 2026-12-24: preparação da 10.7.7
+
+- **Decisões do proprietário:** ensaio homologado, P-05 encerrada e ensaio adicional sobre o commit final dispensado. A preparação não autoriza commit, push, configurações remotas nem publicação.
+- **`noindex`:** retirado só da página principal; na 404, fica. A trava do workflow não mudou e continua recusando a publicação se ele voltar à principal.
+- **Artefato:** dos 46 arquivos, só o `index.html` mudou, e só pela marcação retirada (38 bytes). Sem ela, o arquivo anterior é igual ao novo, byte a byte; logo, a política de segurança, os scripts e os textos são os mesmos.
+- **Hash homologado pelo proprietário em 2026-12-24, com rodapé em 2026:** `87eebc7024eef9c6145ed77a5bbd9fe349c1bc322d87d012384bc3e3dca05825`, igual ao previsto. Vale para builds até as 21h de 31/12, horário de Brasília; depois, o ano do rodapé muda o hash.
+- **Testes:** os quatro que exigiam o `noindex` na principal agora exigem a ausência dele, e a presença na 404. O da trava prova os dois lados: as páginas atuais podem ser publicadas, e com o `noindex` de volta a publicação é recusada.
+- **Validação completa local:** Chrome com 602 testes, Firefox e WebKit com 589 aprovados e 13 não aplicáveis cada, 126 unitários, 0 vulnerabilidades. Depois dela só mudaram um teste unitário e textos, com os unitários repetidos e o mesmo hash.
+- **Revisão independente:** nenhum bloqueante. Corrigidos o teste da trava, que não acusava a falta do `noindex` na 404, e as instruções de envio e publicação em `docs/PUBLICACAO.md`, incompletas e com referências superadas.
+- **Ambiente `github-pages`:** configurado e conferido antes do push, com autorização. Revisor obrigatório: o proprietário; administradores não ignoram as regras; autoaprovação permitida; só a `main` publica.
+- **Autorização:** commit, push e workflow em modo publicar até a espera da aprovação. A aprovação no GitHub é só do proprietário.

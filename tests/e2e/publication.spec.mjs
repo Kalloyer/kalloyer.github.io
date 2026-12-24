@@ -26,15 +26,16 @@ test('uma só URL: canonical, og:url e sitemap dizem o mesmo, com ou sem ?lang',
   expect(doc).toEqual({ error: null, root: 'urlset', ns: 'http://www.sitemaps.org/schemas/sitemap/0.9', urls: [SITE] });
 });
 
-test('robots.txt permite a leitura, para o noindex valer, e aponta o sitemap existente', async ({ request }) => {
+test('robots.txt permite a leitura, para o noindex da 404 valer, e aponta o sitemap existente', async ({ request }) => {
   const robots = await text(request, '/robots.txt', 'text/plain');
   expect(robots.split('\n').map((l) => l.trim()).filter(Boolean)).toEqual(['User-agent: *', 'Allow: /', `Sitemap: ${SITE}sitemap.xml`]);
 });
 
-test('noindex nas duas páginas até a publicação; a 404 sem canonical nem og:url', async ({ page }) => {
-  for (const path of ['/', '/nao-existe']) {
+test('noindex só na 404, e ela sem canonical nem og:url', async ({ page, request }) => {
+  for (const [path, expected] of [['/', []], ['/?lang=en', []], ['/nao-existe', ['noindex']]]) {
+    expect((await request.get(path)).headers()['x-robots-tag'], path).toBeUndefined();
     await page.goto(path);
-    expect(await page.locator('meta[name="robots"]').evaluateAll((els) => els.map((m) => m.content)), path).toEqual(['noindex']);
+    expect(await page.locator('meta[name="robots" i], meta[name="googlebot" i]').evaluateAll((els) => els.map((m) => m.content)), path).toEqual(expected);
   }
   expect(await canonical(page)).toEqual([]);
   await expect(page.locator('meta[property="og:url"]')).toHaveCount(0);

@@ -1,6 +1,6 @@
 # Segurança de conteúdo e metadados de publicação
 
-Estratégia definida na 10.5I.5 (2026-12-22), a aplicar na **10.7**. **As seções 1 a 5 (política) foram implementadas na 10.7.2 e aceitas pelo proprietário em 2026-12-23**; o Safari real segue não testado; a seção 6 foi implementada na 10.7.3, aceita na mesma data. Pendências correspondentes: P-03 a P-05 em [`PENDENCIAS.md`](PENDENCIAS.md).
+Estratégia definida na 10.5I.5 (2026-12-22), a aplicar na **10.7**. **As seções 1 a 5 (política) foram implementadas na 10.7.2 e aceitas pelo proprietário em 2026-12-23**; o Safari real segue não testado; a seção 6 foi implementada na 10.7.3, aceita na mesma data. Pendência correspondente: P-03, em [`PENDENCIAS.md`](PENDENCIAS.md).
 
 ## 1. O que o build tem
 
@@ -83,14 +83,14 @@ Testes (os itens 1 a 4 em `tests/unit/csp.test.mjs` e `tests/e2e/csp.spec.mjs`; 
 
 ## 6. Metadados de publicação (10.7.3)
 
-Implementados e aceitos pelo proprietário em 2026-12-23; só o `noindex` muda depois.
+Implementados e aceitos pelo proprietário em 2026-12-23; o `noindex` da principal saiu na preparação da 10.7.7, em 2026-12-24.
 
 | Item | Como está | Observação |
 |---|---|---|
-| `noindex` | Nas duas páginas | Na publicação autorizada (10.7.7), sai só da principal |
+| `noindex` | Só na 404 | Saiu da principal na 10.7.7; na 404, fica |
 | Canonical | `https://kalloyer.github.io/`, só na página principal | Sem `?lang`, porque PT e EN são a mesma página; igual ao `og:url` e ao `sitemap` |
 | `robots.txt` | Permite tudo e aponta o `sitemap` | Bloquear impediria a leitura do `noindex` |
-| `sitemap.xml` | Uma URL, sem data | Até a publicação, aponta uma página com `noindex`: sem efeito, porque nada está no ar |
+| `sitemap.xml` | Uma URL, sem data | Aponta a página principal, a única indexável |
 | `404.html` | Página própria, com a mesma política e o hash do script do `<head>` | Fora do `sitemap` e sem canonical |
 | `/third-party-notices.txt` | Gerado no build | Citado num comentário do HTML das duas páginas |
 

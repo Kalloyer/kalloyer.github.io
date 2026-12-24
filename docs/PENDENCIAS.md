@@ -39,8 +39,7 @@ T-01 (salto na troca das fontes) e T-02 (salto do header na inicialização) for
 | L-15 | Override `domutils` 4.1.2 | Corrige cinco advisories da cadeia do svgo. O `css-select` 6 sozinho, sem o adaptador do svgo, não funciona com ele; o projeto não o usa assim | Baixa | A cada atualização do Astro | Remover quando a versão nativa for segura | Critério em `DECISIONS.md` |
 | L-11 | Override `css-what` 8.1.0 | Corrige advisories da cadeia do svgo | Baixa | A cada atualização do Astro | Remover quando a versão nativa for segura | Critério em `DECISIONS.md` |
 | L-19 | Menu reaberto e janela alargada além de 860 px antes do fim da navegação anterior | O foco do link vai para a seção. Exige navegar pelo menu recolhido, reabri-lo e alargar a janela antes de o navegador entregar o `hashchange`, um intervalo de milissegundos. Anterior à 10.7.2; identificado na leitura do código, na revisão independente, sem reprodução em navegador. O menu não se fecha sobre a pessoa, porque nessa largura não há painel | Baixa | Nenhuma | Rever se o header mudar ou se houver relato | **Limitação conhecida, registrada a pedido do proprietário (2026-12-23)** |
-| L-20 | Tab logo depois de um link do menu, no WebKit com a máquina lenta | O WebKit às vezes termina a rolagem no destino do link, e não no do foco; o site então a completa, e o controle fica inteiro na tela, perto da borda de baixo (0,97 da altura, e não 0,53). O teste "A10 com rolagem suave" tomava isso por rolagem interrompida e reprovava às vezes. Reprovou o ensaio de 2026-12-24 | Alta | Antes de repetir o ensaio | O teste acusa a interrupção de verdade, e não essa diferença do navegador | **Corrigida em 2026-12-24**, só no teste; prova em `DECISIONS.md` |
-| L-21 | Header pintado por um quadro no layout de recuperação, no Chrome até 860 px, com a máquina ocupada | Um lampejo na abertura da página: o header aparece mais alto e encolhe. O teste "o header já nasce pronto" o acusa às vezes; reprovou o segundo ensaio, em 2026-12-24 | Alta | Antes de repetir o ensaio | Altura final em todo quadro e nenhum controle inoperante à vista, com o teste estável sob carga (critério aprovado em 2026-12-24) | **Corrigida em 2026-12-24** com uma espera curta (`data-header-wait`), aprovada pelo proprietário. Limitação aceita: se o script do header demorar mais de 300 ms depois do CSS, o salto ainda pode ocorrer. Provas em `DECISIONS.md` |
+| L-21 | Header pintado por um quadro no layout de recuperação, no Chrome até 860 px | Corrigida em 2026-12-24 com uma espera curta. Resta um caso: se o script do header demorar mais de 300 ms depois do CSS, o header ainda pode aparecer mais alto e encolher | Baixa | Nenhuma | Aceita pelo proprietário em 2026-12-24 | Nenhuma |
 
 ## Validações da 10.6
 
@@ -67,8 +66,7 @@ Rodada editorial encerrada em 2026-12-22 (**ED.H**): ED-01 a ED-09 resolvidas, s
 
 | Id | Descrição | Evidência e impacto | Prioridade | Etapa | Critério de aceite | Dependências e decisões |
 |---|---|---|---|---|---|---|
-| P-03 | Retirar o `noindex` | Preservado nas duas páginas até a publicação | Alta | 10.7.7 | Sai só da página principal; na 404, fica | Autorização de publicação |
-| P-05 | CI e workflow de deploy | CI implementada na 10.7.4 e aceita como implementação local em 2026-12-23. No GitHub, os dois jobs passaram no primeiro push, em 2026-12-23, com o hash homologado. A falha proposital foi dispensada pelo proprietário em 2026-12-24; o ensaio reprovado mostrou, com uma falha real, que a validação bloqueia a publicação. Workflow de publicação implementado na 10.7.5 e aceito como implementação local na mesma data; **o ensaio de 2026-12-24 foi reprovado pela L-20**, já corrigida, e a repetição, na mesma data, pela L-21, também corrigida; **um terceiro ensaio está autorizado**; antes de publicar, as configurações do ambiente `github-pages` em `PUBLICACAO.md` | Alta | 10.7 | Publicação reproduzível a partir da `main`, com a validação antes | Aprovado em 2026-12-22: deploy manual, depois da validação completa; qualquer vulnerabilidade do `npm audit` reprova a validação e bloqueia o deploy |
+| P-03 | Retirar o `noindex` e publicar | Retirado da principal em 2026-12-24, na preparação da 10.7.7; na 404, fica. Ambiente `github-pages` configurado na mesma data (`PUBLICACAO.md`) | Alta | 10.7.7 | Página servida igual ao build homologado, só a principal indexável | Autorização de publicação |
 | P-07 | Escopo da 10.8 | Proposta em `PLANO_PUBLICACAO.md`, aprovada em 2026-12-22 | Baixa | Antes da 10.8 | Escopo registrado | Nenhuma |
 | P-08 | Auditoria do que cada push acrescenta (a integral foi feita antes do primeiro) | O repositório é público: o push expõe todos os commits locais, mesmo sem deploy | Alta | Antes de cada push | Nenhum dado pessoal, termo restrito ou material privado em nenhum commit a enviar | Executada em 2026-12-23 até `0c163a5`, sem achado desse tipo; e nas mudanças de documentação do encerramento. Commit posterior exige auditoria do que acrescenta |
 
@@ -77,6 +75,10 @@ P-01 (política de segurança de conteúdo) e P-02 (atributos `style` do hero) r
 P-04 (canonical, `robots.txt`, `sitemap` e página 404) e P-09 (avisos de licença de terceiros) resolvidas na 10.7.3, aceita pelo proprietário em 2026-12-23, com a aparência da 404 nos dois idiomas e temas. O comportamento no GitHub Pages real só se confere depois da publicação (10.8). Limitação mantida: num endereço inexistente com `?lang`, a volta ao início usa a preferência salva, e não o parâmetro.
 
 P-11 (acelerar o `make validate`) resolvida em 2026-12-23: scripts aprovados pelo proprietário e aplicados, com os mesmos testes (`agent-memory/DECISIONS.md`).
+
+L-20 (falha intermitente no teste de rolagem, WebKit em máquina lenta) resolvida em 2026-12-24, só no teste, com causa demonstrada (`agent-memory/DECISIONS.md`).
+
+P-05 (CI e workflow de publicação) encerrada pelo proprietário em 2026-12-24, com o terceiro ensaio aprovado no GitHub (`1914dd7`). A falha proposital foi dispensada, e não testada; dois ensaios reprovados por falhas reais (L-20 e L-21, corrigidas) mostraram que a validação bloqueia a publicação. As configurações do ambiente `github-pages` passam para a P-03.
 
 P-10 (direito de publicar as telas ilustrativas) encerrada em 2026-12-23: o proprietário confirmou expressamente que as seis imagens demonstrativas dos projetos estão autorizadas para publicação no GitHub, no showcase e no portfólio. O bloqueio de push por esse motivo deixa de existir; a auditoria do histórico (P-08) e a autorização própria de cada push continuam obrigatórias.
 
@@ -92,7 +94,7 @@ P-06 (licença) resolvida em 2026-12-22: MIT só para o código próprio, com o 
 
 | Id | O que homologar | Evidência e impacto | Etapa | Depende de |
 |---|---|---|---|---|
-| H-15 | Publicação e, depois dela, o site publicado | Confirmam no endereço real o que foi aprovado aqui | 10.7.H e 10.9.H | P-03, P-05 e P-08 |
+| H-15 | Publicação e, depois dela, o site publicado | Confirmam no endereço real o que foi aprovado aqui | 10.7.H e 10.9.H | P-03 e P-08 |
 
 ## Refinamentos estéticos
 

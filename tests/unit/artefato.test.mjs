@@ -71,16 +71,27 @@ test('conferir: só libera com o artefato testado e homologado, no modo publicar
   assert.match(conferir(semNoindex, dados(hash(semNoindex))).erros.join(), /404 está sem noindex/);
 });
 
-test('o site atual está travado: publicar é recusado enquanto a principal tiver noindex', (t) => {
-  const dir = site(t, { index: readFileSync('src/pages/index.astro', 'utf8') });
-  const h = hash(dir);
-  const rodar = (modo, confirmacao) => spawnSync(process.execPath, ['scripts/artefato.mjs', 'conferir', dir], {
-    encoding: 'utf8', env: { ...process.env, GITHUB_OUTPUT: '', MODO: modo, REF: 'refs/heads/main', CONFIRMACAO: confirmacao, ESPERADO: h, CHROME: h, NAVEGADORES: h },
-  });
-  const publicar = rodar('publicar', CONFIRMACAO);
+test('as páginas atuais podem ser publicadas; se o noindex voltar à principal, publicar é recusado', (t) => {
+  // Só a marcação: o comentário do início da 404 cita o noindex e esconderia a falta dele.
+  const pagina = (nome) => readFileSync(`src/pages/${nome}.astro`, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
+  const [index, notFound] = [pagina('index'), pagina('404')];
+  const rodar = (dir, modo, confirmacao) => {
+    const h = hash(dir);
+    return spawnSync(process.execPath, ['scripts/artefato.mjs', 'conferir', dir], {
+      encoding: 'utf8', env: { ...process.env, GITHUB_OUTPUT: '', MODO: modo, REF: 'refs/heads/main', CONFIRMACAO: confirmacao, ESPERADO: h, CHROME: h, NAVEGADORES: h },
+    });
+  };
+  const atual = rodar(site(t, { index, notFound }), 'publicar', CONFIRMACAO);
+  assert.equal(atual.status, 0, atual.stderr);
+  assert.match(atual.stdout, /trava do noindex: inativa/);
+  const travado = site(t, { index: index.replace('<title>', `${META}<title>`), notFound });
+  const publicar = rodar(travado, 'publicar', CONFIRMACAO);
   assert.equal(publicar.status, 1);
   assert.match(publicar.stderr, /trava: a página principal ainda tem noindex/);
-  assert.equal(rodar('ensaio', '').status, 0);
+  assert.equal(rodar(travado, 'ensaio', '').status, 0);
+  const semMarca = notFound.replace('<meta name="robots" content="noindex" />', '');
+  assert.notEqual(semMarca, notFound);
+  assert.match(rodar(site(t, { index, notFound: semMarca }), 'publicar', CONFIRMACAO).stderr, /404 está sem noindex/);
 });
 
 test('conferir pela linha de comando informa ao workflow se a publicação está liberada', (t) => {
