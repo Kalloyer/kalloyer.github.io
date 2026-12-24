@@ -23,7 +23,7 @@ Escrito em 2026-12-22, depois do encerramento da HV.R (`9d393b4`). **O roteiro e
 - [ ] 10.7.4, no GitHub (P-05): CI verde nos três navegadores e falha proposital barrada, depois do primeiro push autorizado
 - [x] 10.7.5, implementação local: workflow de publicação manual, homologado pelo proprietário e encerrado em 2026-12-23
 - [ ] 10.7.5, no GitHub (P-05): ensaio completo sem publicar, depois do primeiro push autorizado
-- [ ] 10.7.6: auditoria final antes de publicar
+- [x] 10.7.6: auditoria final, com parecer GO COM LIMITAÇÕES para o primeiro push, homologada pelo proprietário em 2026-12-23, com as limitações aceitas
 - [ ] 10.7.7: publicação
 - [ ] 10.7.H: aceite do site publicado
 - [ ] 10.8: validação depois do deploy
@@ -35,29 +35,17 @@ Concedido pelo proprietário em 2026-12-22 para HV.01 a HV.15, com a composiçã
 
 ## ED: rodada editorial
 
-Antes da publicação, porque o site aponta para o showcase e para o LinkedIn. O showcase é outro repositório, e o LinkedIn só muda pela mão ou com autorização do proprietário. **Currículos: só a redação do Healthcare e da modelagem, autorizada em 2026-12-22.**
+**Encerrada em 2026-12-22, com a ED.H concedida pelo proprietário.** Alinhou site, showcase, LinkedIn e currículos quanto ao tipo e à autoria de cada case:
 
-**Situação em 2026-12-22:** ED.1 a ED.3 aplicadas; ED.4 com os refinamentos aprovados aplicados; ED-05 a ED-09 aplicadas. **ED.H concedida pelo proprietário na mesma data: rodada editorial encerrada.** A tabela traz o levantamento inicial.
+| Id | Item | Resultado |
+|---|---|---|
+| ED.1 | Healthcare Data Product | Projeto desenvolvido pelo autor, em contexto profissional; validação da coleta do CFM, migração e capacitação como contribuições coletivas |
+| ED.2 | Real Estate Data Platform | Três grupos: individual, sob orientação técnica e compartilhado com o time |
+| ED.3 | Analytics Assistant | Componentes gráficos individuais; integração coletiva |
+| ED.4 | LinkedIn | Comparado com o site e os currículos, e alinhado |
+| ED.5 | Currículos | Só as frases autorizadas do Healthcare e da modelagem |
 
-| Id | Item | Situação conferida (só leitura) | Trabalho |
-|---|---|---|---|
-| ED.1 | Healthcare Data Product | O showcase diz "predominantly my development"; o site, "Project I developed" e "Projeto autoral" | Alinhar tipo e abertura ao site, mantendo a participação na coleta do CFM, na migração e na capacitação |
-| ED.2 | Real Estate Data Platform | O showcase lista a modelagem em camadas como individual; o site, sob orientação do time. O site junta o compartilhado e o feito com a equipe num só grupo | Definir uma separação única (individual, orientada, compartilhada) e aplicá-la ao showcase; mudar o site só se a definição exigir |
-| ED.3 | Analytics Assistant | O site já separa componentes individuais e integração coletiva; o showcase diz só que foram integrados | Explicitar no showcase |
-| ED.4 | LinkedIn | Faltava o PDF do perfil | Comparar com o site e com os currículos e entregar as divergências; o proprietário edita |
-| ED.5 | Currículos | Usam "responsável predominante" (PT) e "primary developer" (EN) no case de saúde, diferente do site | Alinhados em 2026-12-22 (ED-05), com autorização |
-
-Ordem: diff proposto, aprovação, edição autorizada, conferência cruzada, ED.H.
-
-**Critérios de aceite da ED:**
-1. O showcase só muda nos arquivos e nas linhas do diff aprovado; imagens, tecnologias, entregas, arquitetura e contexto ficam iguais.
-2. Nenhum fato acrescentado, retirado ou reatribuído além da separação aprovada; as contribuições coletivas continuam declaradas.
-3. Tipo e autoria de cada case dizem o mesmo no site, no caso do showcase e na tabela do README dele.
-4. Os links do site para os três cases continuam válidos, com os mesmos nomes de arquivo.
-5. Nenhum nome de cliente, termo restrito ou dado pessoal.
-6. LinkedIn comparado por inteiro com o site e os currículos, com as divergências entregues ao proprietário.
-7. Currículos: só as frases autorizadas do Healthcare e da modelagem.
-8. ED.H concedida pelo proprietário; commit e push do showcase com autorização própria.
+Os links do site dependem dos nomes dos arquivos dos cases no showcase, que é outro repositório. Ele, o LinkedIn e os currículos só mudam com autorização do proprietário. Decisões em `agent-memory/DECISIONS.md`.
 
 ## 10.7: publicação
 
@@ -72,11 +60,11 @@ Ordem: diff proposto, aprovação, edição autorizada, conferência cruzada, ED
 | 10.7.7 Publicação | Retirar o `noindex`, enviar a `main`, publicar | Página servida igual ao build aprovado | P-03 e P-09 |
 | 10.7.H | O proprietário confere o site no endereço real | Aprovação explícita | H-15 |
 
-**Ordem proposta (10.7.1 a 10.7.3 aceitas; o resto aguarda autorização):**
+**Ordem (10.7.1 a 10.7.5 aceitas, a 10.7.4 e a 10.7.5 como implementação local):**
 1. 10.7.1, 10.7.2 e 10.7.3 em commits locais, sem push. Na 10.7.2, primeiro os cinco `style` do hero, depois a política.
 2. 10.7.4 e 10.7.5 escritas e conferidas localmente.
 3. Auditoria integral do histórico (parte da 10.7.6), antecipada, porque a CI só roda no GitHub depois de um push.
-4. Primeiro push, com autorização própria e ainda com `noindex`, só depois de concluída a 10.7.6 (decisão de 2026-12-23); não publica o site, porque o deploy é manual. CI verde e ensaio do deploy, separados da autorização de publicar.
+4. Primeiro push, com autorização própria e ainda com `noindex`, só depois de homologada a 10.7.6 (decisão de 2026-12-23); não publica o site, porque o deploy é manual. CI verde e ensaio do deploy, separados da autorização de publicar.
 5. Autorização de publicação; 10.7.7; 10.7.H.
 
 **Textos da 404, aprovados pelo proprietário em 2026-12-22 e aplicados na 10.7.3:**
@@ -90,7 +78,7 @@ Ordem: diff proposto, aprovação, edição autorizada, conferência cruzada, ED
 Três cuidados:
 - **O repositório é público.** O primeiro push expõe todos os commits locais, mesmo sem deploy. A auditoria do histórico vem antes dele; se a 10.7.4 exigir push para testar a CI, essa parte da 10.7.6 é antecipada.
 - **A lista de termos restritos é privada** e não vai para o GitHub. A varredura continua local, obrigatória antes de cada push.
-- **Alertas novos do `npm audit` surgem sem mudança no projeto**, como os do `domutils`. Os de gravidade alta ou crítica bloqueiam o deploy.
+- **Alertas novos do `npm audit` surgem sem mudança no projeto**, como os do `domutils`. Qualquer um, de qualquer gravidade, reprova a validação e bloqueia o deploy; exceção só com autorização.
 
 ### Plano detalhado da 10.7.3 (aprovado, implementado e aceito em 2026-12-23)
 
@@ -144,7 +132,7 @@ Leitura final do proprietário no endereço real, no computador e, se quiser, no
 
 ## Decisões do proprietário
 
-Aprovadas em 2026-12-22. HV.H e a rodada editorial já foram aplicadas; da 10.7, a licença (10.7.1), a política de segurança (10.7.2) e os metadados com a página 404 (10.7.3), todas aceitas.
+Aprovadas em 2026-12-22. Todas já aplicadas, menos o escopo da 10.8, que depende da publicação.
 
 | # | Decisão | Aplicação |
 |---|---|---|
@@ -152,12 +140,12 @@ Aprovadas em 2026-12-22. HV.H e a rodada editorial já foram aplicadas; da 10.7,
 | 2 | Showcase, Healthcare: "Implementation — project I developed", com o contexto profissional e as contribuições coletivas preservados | ED.1 |
 | 3 | Real Estate: contribuições individuais, sob orientação técnica e compartilhadas com o time | ED.2 |
 | 4 | Analytics Assistant: componentes gráficos individuais, integração coletiva | ED.3 |
-| 5 | Currículos preservados; a divergência no case de saúde se reavalia depois do LinkedIn (reavaliada e resolvida na ED-05) | ED.5 |
+| 5 | Currículos preservados, salvo as frases autorizadas do Healthcare e da modelagem | ED.5 |
 | 6 | MIT só para o código próprio; textos, imagens, currículos e identidade visual reservados; licenças de terceiros preservadas | 10.7.1 |
 | 7 | Endereço definitivo: `https://kalloyer.github.io/` | 10.7.3 |
 | 8 | Política gerada por integração própria pequena, sem dependência | 10.7.2 |
 | 9 | Deploy manual, depois da validação completa | 10.7.5 |
-| 10 | Vulnerabilidade alta ou crítica bloqueia o deploy | 10.7.4 e 10.7.5 |
+| 10 | Qualquer vulnerabilidade do `npm audit` bloqueia o deploy (2026-12-22: alta ou crítica; ampliada na 10.7.5) | 10.7.4 e 10.7.5 |
 | 11 | Auditoria integral do histórico antes de qualquer push do portfólio | 10.7.6, ou antes, se a CI exigir push |
 | 12 | Escopo da 10.8 como descrito acima | 10.8 |
 

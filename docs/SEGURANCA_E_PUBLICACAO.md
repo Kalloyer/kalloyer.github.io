@@ -96,4 +96,4 @@ Implementados e aceitos pelo proprietário em 2026-12-23; só o `noindex` muda d
 
 As duas páginas usam uma só folha de estilo (`cssCodeSplit: false`): separadas, o Astro embutiria no HTML a folha pequena da 404, que a política bloqueia, e a principal pediria um arquivo a mais.
 
-Decisões em `PLANO_PUBLICACAO.md`: endereço, gerador próprio sem dependência nova, deploy manual, bloqueio por vulnerabilidade alta ou crítica e licença.
+Decisões em `PLANO_PUBLICACAO.md`: endereço, gerador próprio sem dependência nova, deploy manual, bloqueio por qualquer vulnerabilidade do `npm audit` e licença.

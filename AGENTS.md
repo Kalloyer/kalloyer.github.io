@@ -4,7 +4,7 @@ Regras permanentes para agentes de código neste repositório. Contexto dinâmic
 
 ## Objetivo e escopo
 
-Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), com foco em Engenharia de Dados e Engenharia de Soluções. Página única, Astro estático, Tailwind e componentes próprios, sem backend. Até a 10.5A o repositório tem documentação, assets, a stack configurada, a infraestrutura de testes, a fundação visual (tokens, tipografia e primitivas de layout) e uma página técnica de validação. A 10.5B.1 acrescentou o header definitivo (navegação, idiomas, tema, menu e A9) a 10.5B.2, o hero, a 10.5B.3, o pipeline e as decorações do hero, e a 10.5B.4 integrou os três (10.5B encerrada em 2026-12-20); a 10.5C acrescentou Sobre e Experiência; a 10.5D, Projetos e cases; a 10.5E, Competências técnicas; e a 10.5F, Contato e rodapé; não há publicação.
+Site profissional bilíngue de Kalleu Ribeiro (PT-BR padrão, EN-US na mesma URL), com foco em Engenharia de Dados e Engenharia de Soluções. Página única, Astro estático, Tailwind e componentes próprios, sem backend. O site está implementado por inteiro, com a composição visual homologada, e não foi publicado. Estado e próximas etapas em `docs/agent-memory/ACTIVE_CONTEXT.md` e `docs/PLANO_PUBLICACAO.md`.
 
 ## Fontes de verdade
 
@@ -17,18 +17,18 @@ Não invente fatos, números, datas, resultados ou responsabilidades. Diferencie
 
 ## Fluxo de implementação e validação
 
-- Uma rodada por vez, na ordem do roadmap do proprietário (10.4B em diante). Não avance sem pedido explícito.
+- Uma rodada por vez, na ordem de `docs/PLANO_PUBLICACAO.md`. Não avance sem pedido explícito.
 - Antes de editar, mapear só a área da tarefa. Alterações pequenas, validação mínima relevante após cada uma.
 - Antes de cada rodada ou subrodada: consultar mockups, protótipos, notas, tokens, conteúdo aprovado e decisões, começando pelos materiais locais fora deste checkout (repositório local `kalloyer-identidade-visual`); não pedir de novo o que já está documentado; apresentar dúvidas, divergências e decisões numeradas, com contexto, alternativas, impactos e recomendação, e aguardar aprovação explícita das relevantes. Não inventar textos, traduções, medidas, componentes ou comportamentos contrários às referências aprovadas. Decisões técnicas rotineiras que não alteram contratos não interrompem o trabalho.
 - Operação local por `make` (`make help`): `make up` (dev em 127.0.0.1:5177), `make check`, `make build`, `make test`, `make validate`, `make validate-browsers` (Firefox e WebKit), `make preview` (127.0.0.1:4177). Nunca encerre processos de terceiros pela porta; use `make down`.
 - Validar sempre: `git diff --check`, referências locais, valores de `design-tokens.json` iguais ao `DESIGN.md`, SHA-256 dos assets inalterados, e (com a implementação) build, acessibilidade, `prefers-reduced-motion` e as sete larguras de `DESIGN.md` seção 5.2, nos dois temas e idiomas.
-- `make validate` antes de versionar; para a varredura de termos restritos, `RESTRICTED_TERMS_FILE=<lista privada> make test`. Testes usam o Chrome do sistema, porta 4178 e diretório de estado temporário; não toque o servidor real nem baixe navegadores. Ao fim de cada subrodada da 10.5I, rode também `make validate-browsers` (README, "Firefox e WebKit"); relate as falhas reais conhecidas, que não são aprovações.
+- `make validate` antes de versionar; para a varredura de termos restritos, `RESTRICTED_TERMS_FILE=<lista privada> make test`. Testes usam o Chrome do sistema, porta 4178 e diretório de estado temporário; não toque o servidor real nem baixe navegadores. Nos marcos, rode também `make validate-browsers`, nunca ao mesmo tempo (README, "Firefox e WebKit"); relate as falhas reais conhecidas, que não são aprovações.
 - Validação proporcional (aprovada em 2026-12-23): durante o trabalho, só as suítes ligadas à mudança; na dúvida, ou com CSS global, tokens, dependências, configuração ou ajudantes de teste, a completa. Nos marcos (fim de subrodada, commit de código, publicação), a completa é obrigatória e só não se repete quando os hashes do `dist/` e dos testes são iguais aos já validados. Resultados parciais saem assim que existirem, marcados como parciais.
 - A validação automatizada não substitui a homologação humana.
 
 ## Homologações humanas obrigatórias
 
-O proprietário aprova cada item antes de a próxima fase depender dele. **Em aberto:** 10.7.H e 10.9.H. **Concedidas:** 10.3A.1.H, 10.3B.H, 10.3.Z.1.H, 10.5I.H (aceite técnico), 10.6.H (com as dispensas de `docs/ROTEIRO_10_6.md`, não testadas) e HV.01 a HV.15, encerradas em 2026-12-22 (HV.H) com a composição atual, o que inclui os itens transferidos da 10.5B.H, da 10.5D.H e da 10.5H.H; e ED.H (rodada editorial), em 2026-12-22. O visual está congelado: nenhuma mudança de aparência sem autorização. Nunca declare uma homologação como concedida sem registro do proprietário.
+O proprietário aprova cada item antes de a próxima fase depender dele. **Em aberto:** 10.7.H e 10.9.H. **Concedidas:** 10.3A.1.H, 10.3B.H, 10.3.Z.1.H, 10.5I.H (aceite técnico), 10.6.H (com as dispensas de `docs/ROTEIRO_10_6.md`, não testadas) e HV.01 a HV.15, encerradas em 2026-12-22 (HV.H) com a composição atual, o que inclui os itens transferidos da 10.5B.H, da 10.5D.H e da 10.5H.H; ED.H (rodada editorial), em 2026-12-22; e 10.7.6 (auditoria final), em 2026-12-23. O visual está congelado: nenhuma mudança de aparência sem autorização. Nunca declare uma homologação como concedida sem registro do proprietário.
 
 ## Privacidade
 
@@ -49,14 +49,14 @@ O proprietário aprova cada item antes de a próxima fase depender dele. **Em ab
 
 ## Git
 
-- Somente `main`. Sem branches auxiliares, WIPs, stashes, worktrees, `.bak`, logs ou `tmp` no projeto.
+- Somente `main`, salvo a branch temporária da falha proposital da CI (P-05), com autorização própria e apagada em seguida. Sem outras branches auxiliares, WIPs, stashes, worktrees, `.bak`, logs ou `tmp` no projeto.
 - Publicação das seis telas ilustrativas autorizada pelo proprietário em 2026-12-23 (P-10 encerrada). Todo push da `main` continua a exigir a auditoria do histórico (P-08) e autorização própria.
-- Primeiro push só depois da 10.7.6 e da auditoria integral do histórico (decisão de 2026-12-23). Autorizar push ou ensaio no GitHub não autoriza publicar: são decisões separadas do proprietário (`docs/PUBLICACAO.md`).
+- A 10.7.6 foi homologada e o primeiro push, autorizado, em 2026-12-23. A auditoria do histórico vai até `0c163a5`, e todo commit posterior exige auditar o que acrescenta. Procedimento em `docs/PUBLICACAO.md`. Autorizar push ou ensaio no GitHub não autoriza publicar: são decisões separadas do proprietário.
 - Commit, push, PR e merge somente com pedido ou autorização explícita da rodada. Sem force push e sem contornar hooks.
-- Mensagem: `PREFIXO: Descrição objetiva em português` (FEAT, FIX, PERF, REFACTOR, DOCS, TEST, CHORE, CI, BUILD, STYLE, REVERT). Quando autorizado por agente, terminar com a linha `Co-Authored-By` do modelo usado.
+- Mensagem: `PREFIXO: Descrição objetiva em português` (FEAT, FIX, PERF, REFACTOR, DOCS, TEST, CHORE, CI, BUILD, STYLE, REVERT). Sem trailers (`Co-Authored-By`, sessão ou URL), por decisão do proprietário; os que já existem no histórico ficam.
 - Identidade local: e-mail noreply do GitHub da conta, sem alterar configuração global.
 - Adicionar por caminho explícito (nunca `git add .`) e revisar o diff staged.
-- Cada rodada autorizada termina com commit, push normal e auditoria pós-push: SHA local igual ao remoto, árvore limpa, `main` sincronizada, visibilidade, identidade noreply, conteúdo remoto no escopo, nenhum material privado no histórico e Pages desabilitado até autorização.
+- Commit e push têm autorizações separadas: a rodada pode terminar só com commit local, ou sem commit. O histórico não é reescrito. Todo push autorizado termina com a auditoria pós-push: SHA local igual ao remoto, árvore limpa, visibilidade, identidade noreply, conteúdo remoto no escopo, nenhum material privado no histórico, só os workflows esperados iniciados e o site sem publicação até a 10.7.7.
 
 ## Auditoria e limpeza
 

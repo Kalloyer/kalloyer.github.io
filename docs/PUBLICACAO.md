@@ -14,6 +14,17 @@ Workflow `.github/workflows/publicacao.yml` (10.7.5). **Nada foi publicado, e el
 
 O ensaio, que é o padrão, termina em "Conferir". **Trava do `noindex`:** enquanto a página principal o tiver, o modo publicar é recusado. Ele só sai na 10.7.7.
 
+## Primeiro push
+
+Exige autorização própria, que não autoriza publicar. Expõe todos os commits locais e inicia a "Validação"; não publica o site.
+
+1. **Antes:** árvore limpa; `git ls-remote origin` ainda em `e8955f20`; Pages com a fonte GitHub Actions; hash do `dist/` igual ao homologado (registrado na 10.7.6, em `agent-memory/DECISIONS.md`). Commit criado depois da auditoria de 2026-12-23: auditar o que ele acrescenta (termos restritos, segredos, dados pessoais).
+2. **Enviar:** `git push origin main`, sem force. Se for recusado, parar e investigar.
+3. **Conferir:** SHA remoto igual ao local; só a "Validação" iniciada; endereço do site ainda em 404; nenhum alerta de segredo.
+4. **CI:** os dois jobs verdes, com o mesmo hash homologado nos dois. Falhou: ler o registro e corrigir em commit novo, autorizado. Não reexecutar até passar.
+5. **Falha proposital, com autorização própria:** branch temporária com um teste quebrado, "Run workflow" da "Validação" nessa branch, conferir a reprovação e apagar a branch.
+6. **Ensaio**, conforme a seção seguinte: deve terminar em "Conferir", com "Publicar" e "Verificar" ignorados e o site ainda em 404.
+
 ## Ensaiar
 
 1. Gere o build homologado e anote o hash: `make build` e `./scripts/with-node.sh node scripts/artefato.mjs hash dist`.

@@ -2,13 +2,13 @@
 
 Professional portfolio of Kalleu Ribeiro, focused on Data Engineering and Solutions Engineering.
 
-Site pessoal bilíngue (PT-BR padrão, EN-US na mesma URL), página única, previsto em Astro estático com Tailwind e componentes próprios, sem backend.
+Site pessoal bilíngue (PT-BR padrão, EN-US na mesma URL), página única, em Astro estático com Tailwind e componentes próprios, sem backend.
 
 ## Estado
 
-Etapas 10.4B a 10.5A: stack técnica, operação local (Makefile, porta 5177) e infraestrutura de testes e validação configuradas (Astro, TypeScript, Tailwind CSS 4, Lucide e fontes auto-hospedadas); a 10.5A acrescentou a fundação visual em `src/styles/global.css` (variáveis de espaçamento e de leitura, estilos `.type-*` e primitivas de layout, todos gerados a partir de `design-tokens.json`; A13 implementada e homologada), com uma página técnica mínima que valida o build. A 10.5B implementou o header, o hero e o pipeline (homologados) a 10.5C, Sobre e Experiência, a 10.5D, Projetos e cases, a 10.5E, Competências técnicas, e a 10.5F, Contato e rodapé (homologadas). Todas as seções da página estão implementadas.
+O site está completo e com a composição visual homologada: header, hero com o pipeline, Sobre, Experiência, Projetos com quatro cases, Competências, Contato e rodapé, mais a página 404 bilíngue. Tem política de segurança de conteúdo, metadados de indexação e avisos de licenças de terceiros. **Ainda não foi publicado:** as duas páginas têm `noindex`, e a publicação depende de autorização própria. Etapas e checklist em [`docs/PLANO_PUBLICACAO.md`](docs/PLANO_PUBLICACAO.md).
 
-**GitHub Pages:** o GitHub habilitou o serviço automaticamente ao primeiro push (repositórios `usuário.github.io`) e não permite desativá-lo. A configuração foi corrigida para a fonte **GitHub Actions** e a publicação inicial foi retirada (Unpublish site); o domínio não serve conteúdo. O serviço continua existente. O workflow de publicação (10.7.5) é só manual e ainda não rodou; a publicação definitiva fica condicionada à etapa 10.7.
+**GitHub Pages:** o GitHub habilitou o serviço automaticamente ao primeiro push (repositórios `usuário.github.io`) e não permite desativá-lo. A configuração foi corrigida para a fonte **GitHub Actions** e a publicação inicial foi retirada (Unpublish site); o domínio não serve conteúdo. O serviço continua existente. O workflow de publicação é só manual e ainda não rodou; a publicação definitiva é a etapa 10.7.7.
 
 ## Estrutura
 
@@ -18,6 +18,7 @@ package.json              dependências (versões exatas) e scripts; package-loc
 astro.config.mjs          Astro estático, site https://kalloyer.github.io/, base /
 src/                      página principal, 404 e avisos de terceiros (src/pages), componentes (src/components), textos bilíngues (src/i18n),
                           links (src/data), scripts (src/scripts) e src/styles/global.css (tokens)
+scripts/artefato.mjs      hash do build e conferências da publicação
 scripts/check-tokens.mjs  confere global.css contra design-tokens.json
 scripts/csp-integration.mjs  insere e confere a política de segurança de conteúdo no fim do build
 scripts/lib/csp.mjs       hashes, política e verificadores usados pela integração
@@ -25,10 +26,15 @@ scripts/with-node.sh      executa comandos com o Node da .nvmrc (telemetria desl
 scripts/devctl.sh         controle seguro dos servidores de dev e preview
 Makefile                  comandos de operação local
 .nvmrc                    versão do Node
+.github/workflows/        validação e publicação manual
 CLAUDE.md                 integração com Claude Code (aponta para AGENTS.md)
 LICENSE                   MIT só para o código próprio, com o escopo e o que fica reservado
 THIRD_PARTY_NOTICES.md    origem e licenças de materiais de terceiros
 docs/
+  PLANO_PUBLICACAO.md     etapas, checklist e decisões
+  PENDENCIAS.md           lista única de pendências, limitações e validações não feitas
+  PUBLICACAO.md           primeiro push, ensaio, publicação e recuperação
+  SEGURANCA_E_PUBLICACAO.md  política de segurança e metadados
   DESIGN.md               design system: marca, cor, tipografia, layout, movimento, ícones, ajustes
   design/
     design-tokens.json    tokens (fonte de verdade dos valores)
@@ -73,7 +79,7 @@ make validate-browsers  # build e a mesma suíte em Firefox e WebKit (cerca de 1
 
 No Chrome, a suíte roda em dois grupos (`npm run test:chrome`): os testes comuns com três processos e, depois, os de deslocamento de layout, que limitam a CPU, com um só. Os dois sempre rodam, e a falha de qualquer um reprova. Teste novo que limite a CPU ou a rede entra no segundo grupo, pelo nome do `describe`; `tests/unit/validation.test.mjs` acusa se não entrar. `test.only` e novas tentativas são recusados. Para um arquivo só: `./scripts/with-node.sh npm run test:e2e -- <arquivo>`.
 
-Cobertura atual (fundação, 10.5B, 10.5C, 10.5D, 10.5E, 10.5F e 10.5G):
+Cobertura atual, com a etapa em que cada parte entrou:
 
 - tokens: `global.css` e as tabelas 2.1 e 2.2 do `DESIGN.md` iguais a `design-tokens.json`;
 - assets: manifesto SHA-256 (`tests/fixtures/assets.sha256`), hashes do inventário de imagens e de fontes, ausência dos ícones de marca retirados e de referências a eles, avisos do Feather em dia;
@@ -108,7 +114,7 @@ Cobertura atual (fundação, 10.5B, 10.5C, 10.5D, 10.5E, 10.5F e 10.5G):
 
 ### Firefox e WebKit (10.5I.1)
 
-`make validate-browsers` roda a mesma suíte de navegador em Firefox e WebKit (`playwright.browsers.config.mjs`). É separado do `make validate`, que continua só no Chrome, e obrigatório ao fim de cada subrodada da 10.5I. Não rode os dois ao mesmo tempo: usam a porta 4178.
+`make validate-browsers` roda a mesma suíte de navegador em Firefox e WebKit (`playwright.browsers.config.mjs`). É separado do `make validate`, que continua só no Chrome, e obrigatório nos marcos, conforme a validação proporcional do [`AGENTS.md`](AGENTS.md). Não rode os dois ao mesmo tempo: usam a porta 4178.
 
 - **Pré-requisito:** os navegadores do Playwright (Firefox e WebKit) já instalados no computador, e, no Linux, as bibliotecas de sistema do WebKit. O comando não baixa nada; avisa se faltar um navegador e, sem as bibliotecas, os testes do WebKit falham ao abrir; instalar exige autorização do proprietário.
 - **Resultado:** o resumo separa aprovados, falhas novas, falhas reais conhecidas (`knownFailure`: só o sintoma registrado é aceito, e o teste acusa se ele sumir), não aplicáveis e resultados por simulação. O comando só falha com falha nova; falha conhecida não é aprovação.

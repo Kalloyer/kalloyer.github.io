@@ -642,24 +642,17 @@ Impacto: `package.json`, `package-lock.json`, `AGENTS.md`. Não integra o `dist/
 
 - **HV.H:** o proprietário encerrou HV.01 a HV.15 com a composição atual; L-02, L-03, L-04 (619 px nas galerias), A1, A13 e E-01 a E-08 ficam como estão. Dispensas continuam não testadas.
 - **Publicação, decidido e não implementado:** MIT só para o código próprio, com textos, imagens, currículos e identidade visual reservados e as licenças de terceiros preservadas; endereço `https://kalloyer.github.io/`; deploy manual depois da validação completa; vulnerabilidade alta ou crítica bloqueia o deploy; auditoria integral do histórico antes de qualquer push; CSP por gerador próprio, sem dependência nova (confirmado); escopo da 10.8 como em `PLANO_PUBLICACAO.md` (confirmado).
-- **ED.1 a ED.3:** textos aprovados, aplicados e publicados no showcase (`323f039`), com revisão independente: três grupos de contribuição no Real Estate, "Implementation — project I developed" no Healthcare e individual contra coletivo no Analytics Assistant. "Project I developed" descreve o desenvolvimento, não propriedade intelectual exclusiva.
-- **ED.4:** o proprietário revisou os PDFs do LinkedIn em PT e EN e confirmou a coerência de cargos, períodos, formação, idiomas e experiências principais. O que falta está em `PENDENCIAS.md` (ED-04). O perfil só é alterado com autorização explícita da rodada.
+- **ED.1 a ED.3:** textos aprovados, aplicados e publicados no showcase (`323f039`), com revisão independente: três grupos de contribuição no Real Estate, projeto desenvolvido pelo autor no Healthcare e individual contra coletivo no Analytics Assistant. "Project I developed" descreve o desenvolvimento, não propriedade intelectual exclusiva.
+- **ED.4:** o proprietário revisou os PDFs do perfil do LinkedIn em PT e EN e confirmou a coerência de cargos, períodos, formação, idiomas e experiências principais. O perfil só muda com autorização explícita.
 
-## 2026-12-22: ED.4, refinamentos no LinkedIn
+## 2026-12-22: alinhamento editorial (ED.4 e ED-05 a ED-08)
 
-- **Autorização:** o proprietário autorizou a edição direta de três pontos, fez o login pessoalmente e aprovou o controle local de uma janela isolada do Chrome. Nada foi publicado no feed; o aviso à rede estava desligado.
-- **Projetos (versão única, em inglês, por limitação da plataforma), nome antes e depois:** "Data platform for a real estate operation" → "Real Estate Data Platform"; "Healthcare data product (public CNES and CFM data)" → "Healthcare Data Product"; "Charts in an analytics assistant" → "Analytics Assistant"; "Automation proposal for heterogeneous data sources" → "Data Automation Architecture" (a descrição segue declarando "architecture proposal, not implemented").
-- **Healthcare:** "developed predominantly by me" → "project I developed"; "I was the primary developer" → "I developed the project" (projeto e Sobre EN); "Primary developer" → "Developed the project" (experiência EN); "responsável predominante pelo desenvolvimento" → "desenvolvi o projeto" (Sobre e experiência PT).
-- **Analytics Assistant:** "individually, I implemented and evolved" e "Collectively, the components were integrated".
-- **Conferência:** seções reabertas nos dois idiomas; só esses trechos mudaram. Revisão independente sem achado fora do aprovado; divergências anteriores em `PENDENCIAS.md` (ED-05 a ED-08).
-
-## 2026-12-22: refinamento editorial final (ED-05 a ED-08)
-
-- **Modelagem (ED-06):** o proprietário confirmou que executou a modelagem em camadas do Real Estate sob orientação técnica do time. Migração e demais entregas coletivas seguem como coletivas. Site: `re.contrib.guided.1` e `exp.dadosfera.data.1`, em PT e EN. O showcase já dizia isso e não mudou.
-- **Real Estate no LinkedIn (ED-07):** o projeto passou a ter três grupos (individual, sob orientação técnica, compartilhado); no Sobre e na experiência, o Data App ficou restrito ao filtro por usuário, e a integração de APIs e o DAG, como participação.
-- **Healthcare no LinkedIn (ED-08):** acrescentadas a validação do CFM, a migração dos pipelines e a capacitação do cliente como contribuições coletivas.
+- **Resultado:** a redação sobre tipo de projeto e autoria foi revisada e alinhada no site, no showcase, no LinkedIn e nos currículos, com autorização do proprietário e conferência nos dois idiomas. Revisão independente sem achado fora do aprovado; nada foi publicado no feed nem avisado à rede. Registro resumido em 2026-12-23.
+- **Healthcare:** projeto desenvolvido pelo autor, em contexto profissional. Validação da coleta do CFM, migração dos pipelines e capacitação do cliente são contribuições coletivas.
+- **Real Estate:** o proprietário confirmou que executou a modelagem em camadas sob orientação técnica do time. No Data App, são individuais o filtro visual por usuário e a cobertura de testes e CI; os componentes de interface e a integração são compartilhados. Migração, integração de APIs e reorganização do DAG são participação ou entrega coletiva.
+- **Analytics Assistant:** componentes gráficos individuais; integração coletiva.
+- **Data Automation Architecture:** proposta de arquitetura, não implementada.
 - **Currículos (ED-05):** autorizadas só as frases do Healthcare e da modelagem. Fontes e PDFs atualizados (abaixo).
-- Conferido ao reabrir as seções nos dois idiomas; nenhuma publicação, mensagem ou aviso à rede. Navegador isolado encerrado e perfil temporário removido.
 
 ## 2026-12-22: PDFs dos currículos (ED-05) e execução dos pipelines (ED-09)
 
@@ -673,7 +666,7 @@ Impacto: `package.json`, `package-lock.json`, `AGENTS.md`. Não integra o `dist/
 - **Concessão do proprietário:** ED.H concedida, com base no parecer consolidado. Encerra a rodada editorial (ED.1 a ED.5 e ED-05 a ED-09).
 - **Evidências:** portfólio em `4a37b8f` (local, sem push) e showcase em `5348dd3` (publicado, conteúdo servido idêntico ao commit); links do site para o GitHub e links internos do showcase válidos; 39 hashes de assets conferidos; nenhum termo restrito nos commits locais, no showcase nem no texto dos PDFs; 60 unitários e 546 testes no Chrome aprovados (3 processos), Firefox e WebKit sem falhas.
 - **Limite:** o LinkedIn não foi reaberto nesta conferência; vale a da ED.4 e da ED-05 a ED-08.
-- **O que a concessão não muda:** L-16 segue em monitoramento (a falha não se repetiu; causa não identificada); ED-04e e ED-10 ficam para as datas indicadas em `PENDENCIAS.md`; os textos da 404 ainda aguardam aprovação. Não autoriza iniciar a 10.7, enviar a `main` nem publicar.
+- **O que a concessão não muda:** L-16 segue em monitoramento (a falha não se repetiu; causa não identificada); ED-04e fica para depois da publicação (`PENDENCIAS.md`); os textos da 404 ainda aguardam aprovação. Não autoriza iniciar a 10.7, enviar a `main` nem publicar.
 
 ## 2026-12-22: 10.7.1, licença, e textos da 404
 
@@ -793,3 +786,19 @@ Impacto: `package.json`, `package-lock.json`, `AGENTS.md`. Não integra o `dist/
 - **Site preservado:** `dist/` igual ao da 10.7.3, byte a byte; testes de navegador e scripts de validação sem mudança, por isso as suítes completas não foram repetidas.
 - **Não conferido:** nada rodou no GitHub; lista em `docs/PUBLICACAO.md`, "A confirmar no GitHub".
 - **Aceite (2026-12-23):** o proprietário homologou a implementação local, com um único commit local, sem push, e autorizou a 10.7.6 em modo de leitura, sem novo commit durante a auditoria. A P-05 segue pendente até a CI e o ensaio rodarem no GitHub.
+
+## 2026-12-23: 10.7.6, auditoria final
+
+- **Alcance:** os 36 commits da `main` até `0c163a5` (29 a enviar), com os 695 arquivos em todas as versões, inclusive os removidos, mensagens, autoria e metadados de imagens e PDFs. Só leitura no GitHub.
+- **Sem achado:** termos restritos, segredos, e-mails, telefones, documentos e caminhos pessoais; identidade noreply em todos os commits. Os dois avisos do gitleaks são falsos positivos (nome de chave de tradução). As seis telas foram vistas nos dois idiomas: só dados fictícios, com aviso, e os mesmos valores em PT e EN. Diferenças sem risco, mantidas porque os assets estão congelados: no mockup do assistente, o menu diz "NPL" em PT e "NLP" em EN, e a versão EN mostra a bandeira do Brasil no seletor; "Parque Horizonte" aparece abaixo da meta no painel da unidade e acima dela no Data App executivo, nos dois idiomas.
+- **Correspondência:** clone limpo do commit, com instalação nova, gerou o `dist/` homologado; o preview serve os mesmos 46 arquivos. Suítes completas não repetidas: site, testes de navegador e dependências não mudaram desde a última validação.
+- **Parecer:** GO COM LIMITAÇÕES para o primeiro push; publicação bloqueada. Limitações: nada rodou no GitHub (P-05) e as dispensas da 10.6 continuam não testadas.
+- **Mudanças de documentação do encerramento:** auditadas antes do commit, sem termo restrito, segredo, dado pessoal nem caminho local; 126 testes unitários aprovados; `npm audit` com 0 vulnerabilidades. Duas revisões independentes, a do histórico e a destes documentos: nenhum bloqueante, e os achados de documentação corrigidos.
+- **Hash homologado do `dist/`, com `noindex` e rodapé em 2026:** `8d59042f3e425c35cf537b4805da3a6d6ffeceb2f75f7ea696bc692995053baf`.
+- **Hash na 10.7.7:** retirar o `noindex` só da principal muda uma linha do HTML e leva a `a6012e4c692d9327387ec4280ef9fab341c846d74f6c101fc1ec66a496973c36`; com o rodapé em 2027, `9f822cf49a1018f42260a5334f4ad4e2814be4eb5ac6d8e3d20d9db5448228ae`. São simulações: vale o hash homologado na etapa. Os runners usam UTC, e o ano vira às 21h de 31 de dezembro em Brasília. Ajustar na mesma etapa os testes que exigem o `noindex`.
+- **Ambiente `github-pages`:** com o proprietário como revisor e o impedimento de autoaprovação desligado, ele aprova a própria execução. Hoje não há revisor; não afeta push nem ensaio.
+- **Decisões do proprietário (2026-12-23):** preservar o histórico, sem reescrita, ciente de que as versões anteriores dos documentos continuam nele; atualizar os documentos de apresentação e a memória; resumir os registros editoriais; ver as telas em inglês. Feito, com o mesmo hash do `dist/`.
+- **Governança consolidada no `AGENTS.md`:** commits sem trailers; commit, push, ensaio e publicação com autorizações separadas.
+- **Não verificado:** comportamento real no GitHub (P-05).
+- **Aceite (2026-12-23):** o proprietário homologou a 10.7.6, aceitou as limitações, manteve as imagens como estão e autorizou um único commit local e o primeiro push da `main`, com acompanhamento da CI. Não autorizou branch temporária, ensaio, mudança remota, retirada do `noindex` nem a 10.7.7.
+- **Vulnerabilidades:** os documentos passam a descrever a regra implementada desde a 10.7.4 e decidida na 10.7.5: qualquer vulnerabilidade reprova. O comportamento não mudou.

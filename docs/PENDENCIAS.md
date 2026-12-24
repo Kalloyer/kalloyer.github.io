@@ -55,21 +55,20 @@ O proprietário dispensou em 2026-12-22 os aparelhos físicos, os testes extensi
 
 ## Editoriais
 
-ED-01 a ED-03 (autoria e contribuições dos cases 1 a 3 no showcase) resolvidas em 2026-12-22, no commit `323f039` do `data-engineering-showcase`, publicado e conferido. ED-04a a ED-04d (redação do Healthcare, contribuições no Analytics Assistant, nomes dos quatro cases e conferência dos seis projetos) aplicadas no LinkedIn em 2026-12-22, com autorização, e conferidas ao reabrir; antes e depois em `docs/agent-memory/DECISIONS.md`. LinkedIn e currículos só mudam pela mão ou com autorização do proprietário. ED-06 (modelagem executada sob orientação do time, confirmada pelo proprietário), ED-07 (Real Estate em três grupos) e ED-08 (contribuições coletivas do Healthcare) aplicadas em 2026-12-22. ED-05 resolvida em 2026-12-22: PDFs dos currículos regenerados e comparados com os anteriores. ED-09 (execução dos pipelines com o time) resolvida no site e no showcase (`5348dd3`). **ED.H concedida pelo proprietário em 2026-12-22**: rodada editorial encerrada; os itens abaixo ficam para as datas indicadas.
+Rodada editorial encerrada em 2026-12-22 (**ED.H**): ED-01 a ED-09 resolvidas, salvo a ED-04e, no site, no showcase (`323f039` e `5348dd3`), no LinkedIn e nos currículos, com autorização e conferência; decisões em `agent-memory/DECISIONS.md`. LinkedIn e currículos só mudam com autorização do proprietário.
 
 | Id | Descrição | Prioridade | Etapa | Critério de aceite |
 |---|---|---|---|---|
 | ED-04e | Site na seção Em destaque | Baixa | Depois do deploy (10.8) | Link para `https://kalloyer.github.io/` |
-| ED-10 | Certificação CPA-20 com validade informada até janeiro de 2027 no LinkedIn | Baixa | Janeiro de 2027 | O proprietário renova ou decide como exibir; nada foi alterado |
 
 ## Publicação
 
 | Id | Descrição | Evidência e impacto | Prioridade | Etapa | Critério de aceite | Dependências e decisões |
 |---|---|---|---|---|---|---|
 | P-03 | Retirar o `noindex` | Preservado nas duas páginas até a publicação | Alta | 10.7.7 | Sai só da página principal; na 404, fica | Autorização de publicação |
-| P-05 | CI e workflow de deploy | CI implementada na 10.7.4 e aceita como implementação local em 2026-12-23. **Validação no GitHub pendente, não aprovada**: depende do primeiro push, com a auditoria do histórico (P-08), e de uma branch temporária autorizada para a falha proposital. Workflow de publicação implementado na 10.7.5 e aceito como implementação local na mesma data; o ensaio no GitHub vem depois do primeiro push, com as configurações do ambiente `github-pages` em `PUBLICACAO.md` | Alta | 10.7 | Publicação reproduzível a partir da `main`, com a validação antes | Aprovado em 2026-12-22: deploy manual, depois da validação completa; vulnerabilidade alta ou crítica bloqueia |
+| P-05 | CI e workflow de deploy | CI implementada na 10.7.4 e aceita como implementação local em 2026-12-23. **Validação no GitHub pendente, não aprovada**: depende do primeiro push, com a auditoria do histórico (P-08), e de uma branch temporária autorizada para a falha proposital. Workflow de publicação implementado na 10.7.5 e aceito como implementação local na mesma data; o ensaio no GitHub vem depois do primeiro push, com as configurações do ambiente `github-pages` em `PUBLICACAO.md` | Alta | 10.7 | Publicação reproduzível a partir da `main`, com a validação antes | Aprovado em 2026-12-22: deploy manual, depois da validação completa; qualquer vulnerabilidade do `npm audit` reprova a validação e bloqueia o deploy |
 | P-07 | Escopo da 10.8 | Proposta em `PLANO_PUBLICACAO.md`, aprovada em 2026-12-22 | Baixa | Antes da 10.8 | Escopo registrado | Nenhuma |
-| P-08 | Auditoria integral do histórico antes de qualquer push | O repositório é público: o push expõe todos os commits locais, mesmo sem deploy | Alta | Antes do primeiro push | Nenhum dado pessoal, termo restrito ou material privado em nenhum commit a enviar | Decisão de 2026-12-22 |
+| P-08 | Auditoria integral do histórico antes de qualquer push | O repositório é público: o push expõe todos os commits locais, mesmo sem deploy | Alta | Antes do primeiro push | Nenhum dado pessoal, termo restrito ou material privado em nenhum commit a enviar | Executada em 2026-12-23 até `0c163a5`, sem achado desse tipo; e nas mudanças de documentação do encerramento. Commit posterior exige auditoria do que acrescenta |
 
 P-01 (política de segurança de conteúdo) e P-02 (atributos `style` do hero) resolvidas na 10.7.2, aceita pelo proprietário em 2026-12-23. Seguem não testados com a política o Safari real (V-02, a conferir na H-15) e o leitor de tela real (V-03).
 
