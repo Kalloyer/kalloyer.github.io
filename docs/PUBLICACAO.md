@@ -1,6 +1,6 @@
 # Publicação e recuperação
 
-Workflow `.github/workflows/publicacao.yml` (10.7.5). **Nada foi publicado, e ele ainda não rodou no GitHub**: isso depende do primeiro push, depois da 10.7.6. O ensaio e a publicação têm autorizações separadas do proprietário.
+Workflow `.github/workflows/publicacao.yml` (10.7.5). **Nada foi publicado.** Rodou uma vez no GitHub, em ensaio, em 2026-12-24, e parou na validação; "Conferir" ainda não rodou lá. O ensaio e a publicação têm autorizações separadas do proprietário.
 
 ## O que o workflow faz
 
@@ -16,13 +16,15 @@ O ensaio, que é o padrão, termina em "Conferir". **Trava do `noindex`:** enqua
 
 ## Primeiro push
 
+**Situação:** itens 1 a 4 cumpridos em 2026-12-23 (`6b32c63`); item 5 dispensado pelo proprietário em 2026-12-24; ensaio reprovado na mesma data, sem publicar, por um teste no WebKit (L-20), já corrigido; repetição autorizada.
+
 Exige autorização própria, que não autoriza publicar. Expõe todos os commits locais e inicia a "Validação"; não publica o site.
 
 1. **Antes:** árvore limpa; `git ls-remote origin` ainda em `e8955f20`; Pages com a fonte GitHub Actions; hash do `dist/` igual ao homologado (registrado na 10.7.6, em `agent-memory/DECISIONS.md`). Commit criado depois da auditoria de 2026-12-23: auditar o que ele acrescenta (termos restritos, segredos, dados pessoais).
 2. **Enviar:** `git push origin main`, sem force. Se for recusado, parar e investigar.
 3. **Conferir:** SHA remoto igual ao local; só a "Validação" iniciada; endereço do site ainda em 404; nenhum alerta de segredo.
 4. **CI:** os dois jobs verdes, com o mesmo hash homologado nos dois. Falhou: ler o registro e corrigir em commit novo, autorizado. Não reexecutar até passar.
-5. **Falha proposital, com autorização própria:** branch temporária com um teste quebrado, "Run workflow" da "Validação" nessa branch, conferir a reprovação e apagar a branch.
+5. **Falha proposital:** dispensada. O ensaio reprovado de 2026-12-24 mostrou que uma falha na validação impede "Conferir", "Publicar" e "Verificar".
 6. **Ensaio**, conforme a seção seguinte: deve terminar em "Conferir", com "Publicar" e "Verificar" ignorados e o site ainda em 404.
 
 ## Ensaiar

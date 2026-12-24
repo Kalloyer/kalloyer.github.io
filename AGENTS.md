@@ -49,7 +49,7 @@ O proprietário aprova cada item antes de a próxima fase depender dele. **Em ab
 
 ## Git
 
-- Somente `main`, salvo a branch temporária da falha proposital da CI (P-05), com autorização própria e apagada em seguida. Sem outras branches auxiliares, WIPs, stashes, worktrees, `.bak`, logs ou `tmp` no projeto.
+- Somente `main`. Sem branches auxiliares, WIPs, stashes, worktrees, `.bak`, logs ou `tmp` no projeto.
 - Publicação das seis telas ilustrativas autorizada pelo proprietário em 2026-12-23 (P-10 encerrada). Todo push da `main` continua a exigir a auditoria do histórico (P-08) e autorização própria.
 - A 10.7.6 foi homologada e o primeiro push, autorizado, em 2026-12-23. A auditoria do histórico vai até `0c163a5`, e todo commit posterior exige auditar o que acrescenta. Procedimento em `docs/PUBLICACAO.md`. Autorizar push ou ensaio no GitHub não autoriza publicar: são decisões separadas do proprietário.
 - Commit, push, PR e merge somente com pedido ou autorização explícita da rodada. Sem force push e sem contornar hooks.

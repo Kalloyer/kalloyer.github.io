@@ -288,22 +288,46 @@ for (const back of [false, true]) {
 
 // Tab logo depois de um link do menu, com rolagem suave: a correção de A10 espera a rolagem do
 // navegador terminar e não a interrompe (antes, o controle acabava na borda de baixo).
+// A interrupção é medida diretamente: o site rolar antes do scrollend. Só a posição não basta, porque o
+// WebKit, com a máquina lenta, às vezes termina no destino do link e ignora a rolagem do foco; o site então
+// completa o que falta, e o controle fica inteiro, mas perto da borda de baixo (L-20). O registro só vê
+// window.scroll, scrollTo e scrollBy, que é o que a correção de A10 usa.
 for (const width of [1440, 390]) {
   test(`A10 com rolagem suave: Tab logo depois do menu deixa o controle onde o navegador o pôs, ${width}px`, async ({ page, browserName }) => {
+    await page.addInitScript(() => {
+      window.__scrolls = [];
+      for (const name of ['scroll', 'scrollTo', 'scrollBy']) {
+        const native = window[name];
+        window[name] = function (...args) { window.__scrolls.push({ by: 'site' }); return native.apply(this, args); };
+      }
+      window.addEventListener('scrollend', (e) => {
+        if (e.target !== document) return;
+        const section = document.getElementById('skills');
+        const start = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + parseFloat(getComputedStyle(section).scrollMarginTop);
+        window.__scrolls.push({ by: 'scrollend', atLink: Math.abs(section.getBoundingClientRect().top - start) <= 1 });
+      }, true);
+      // Só interessa o que vem depois do Tab.
+      window.addEventListener('keydown', (e) => { if (e.key === 'Tab') window.__scrolls = []; }, true);
+    });
     await open(page, { width, height: 900, motion: 'no-preference' });
     if (width <= 860) await page.locator('[data-menu-toggle]').press('Enter');
     const link = page.locator('.site-nav__link[href="#skills"]');
     await link.focus();
     await link.press('Enter');
     await page.keyboard.press(`${browserName === 'webkit' ? 'Alt+' : ''}Tab`);
+    await page.waitForFunction(() => window.__scrolls.length > 0);
     await page.waitForFunction(() => new Promise((done) => { let y = scrollY; let still = 0; const f = () => { still = scrollY === y ? still + 1 : 0; y = scrollY; if (still >= 20) done(true); else requestAnimationFrame(f); }; requestAnimationFrame(f); }));
-    const r = await page.evaluate(() => { const b = document.activeElement.getBoundingClientRect(); return { top: b.top, bottom: b.bottom, middle: (b.top + b.bottom) / 2 / innerHeight }; });
+    const r = await page.evaluate(() => { const b = document.activeElement.getBoundingClientRect(); const c = getComputedStyle(document.activeElement); return { ring: parseFloat(c.outlineWidth) + parseFloat(c.outlineOffset), top: b.top, bottom: b.bottom, middle: (b.top + b.bottom) / 2 / innerHeight }; });
     expect(r.top).toBeGreaterThan(64);
     expect(r.bottom).toBeLessThan(900);
+    const scrolls = await page.evaluate(() => window.__scrolls);
+    expect(scrolls[0], `o site não rola antes de a rolagem do navegador terminar: ${JSON.stringify(scrolls)}`).toMatchObject({ by: 'scrollend' });
     // Sem interrupção, o navegador põe o controle entre 0,48 e 0,70 da altura da janela; a rolagem
-    // interrompida o deixava rente à borda de baixo (0,96).
+    // interrompida o deixava rente à borda de baixo (0,96). Exceção só no WebKit: terminou no destino do link, e o site completou.
     expect(r.middle).toBeGreaterThan(0.3);
-    expect(r.middle).toBeLessThan(0.8);
+    const completed = browserName === 'webkit' && scrolls[0].atLink && scrolls.some((e) => e.by === 'site');
+    if (completed) expect(r.bottom + r.ring, 'controle e anel inteiros').toBeLessThanOrEqual(900.5);
+    else expect(r.middle).toBeLessThan(0.8);
   });
 }
 

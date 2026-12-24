@@ -802,3 +802,27 @@ Impacto: `package.json`, `package-lock.json`, `AGENTS.md`. Não integra o `dist/
 - **Não verificado:** comportamento real no GitHub (P-05).
 - **Aceite (2026-12-23):** o proprietário homologou a 10.7.6, aceitou as limitações, manteve as imagens como estão e autorizou um único commit local e o primeiro push da `main`, com acompanhamento da CI. Não autorizou branch temporária, ensaio, mudança remota, retirada do `noindex` nem a 10.7.7.
 - **Vulnerabilidades:** os documentos passam a descrever a regra implementada desde a 10.7.4 e decidida na 10.7.5: qualquer vulnerabilidade reprova. O comportamento não mudou.
+
+## 2026-12-23: primeiro push e CI no GitHub
+
+- **Push:** `git push origin main`, sem force, de `e8955f20` a `6b32c63` (30 commits); SHA local e remoto iguais; todos os commits remotos com identidade noreply. Antes dele, Pages com fonte Actions e nenhum gatilho de publicação automática.
+- **CI (execução 51493100068), os dois jobs aprovados na primeira tentativa:**
+  - Chrome: 601 de 601 (593 e 8), em 10 min 36 s; 125 unitários aprovados e 1 ignorado, a varredura de termos restritos, cuja lista é privada e que passou localmente antes do commit.
+  - Firefox e WebKit: 588 aprovados e 13 não aplicáveis em cada um, sem falha, em 19 min 31 s.
+  - `npm audit` com 0 vulnerabilidades.
+- **Build:** nos dois jobs, o hash homologado `8d59042f3e425c35cf537b4805da3a6d6ffeceb2f75f7ea696bc692995053baf`, com os 46 arquivos iguais aos locais. Fica confirmado que o GitHub reproduz o build.
+- **Sem publicação:** só a "Validação" rodou; nenhum deployment nem artefato; site em 404; nenhum alerta de segredo.
+- **Ainda não feito:** falha proposital e ensaio (P-05), que dependem de autorização própria.
+
+## 2026-12-24: falha proposital dispensada e ensaio de publicação reprovado
+
+- **Dispensa:** o proprietário dispensou a falha proposital no GitHub e aceitou como suficientes as evidências locais. Não é um teste executado.
+- **Ensaio (execução 51591640874, sobre `6b32c63`):** autorizado só o modo ensaio. "Conferir o pedido" aprovado; Chrome aprovado, com 601 testes e o hash homologado; Firefox com 588 aprovados; **WebKit com 1 falha em 588**. Com isso, "Conferir", "Publicar" e "Verificar" não rodaram.
+- **O que ficou demonstrado:** o workflow de publicação chama o de validação e recebe o resultado; uma validação reprovada impede as etapas seguintes; o artefato guardado tem os 46 arquivos do build homologado, byte a byte. Conferido localmente sobre esse artefato: o ensaio é aceito, e publicar é recusado pela trava do `noindex`. Nenhum deployment; site em 404.
+- **O que não ficou:** a passagem dos dois hashes entre os workflows e o job "Conferir", no GitHub.
+- **Causa (L-20):** teste "A10 com rolagem suave", 390 px. Com a máquina lenta, o WebKit às vezes conclui a rolagem no destino do link do menu e ignora a do foco. O site completa a rolagem depois de ela terminar, e o controle fica inteiro à vista, a 0,97 da altura. O teste supunha que essa posição só ocorria com a rolagem interrompida. Reproduzido localmente sob carga em cerca de 4% das execuções; em todas as falhas, a rolagem havia terminado no destino do link. Não é efeito do GitHub nem das mudanças recentes: site e teste são os mesmos da execução aprovada em 2026-12-23.
+- **Descartado:** esperar a rolagem começar antes do Tab não resolve (4 falhas em 39).
+- **Correção aplicada, só no teste (autorizada em 2026-12-24):** o teste observa o próprio defeito, isto é, se o site rola antes de a rolagem do navegador terminar. Continua exigindo o controle inteiro à vista e a posição de antes. A única exceção à posição é no WebKit, quando a rolagem terminou exatamente no destino do link e o site a completou; aí exige também o anel de foco inteiro. Sem retries, sem espera por tempo fixo e sem mudar o site; o hash do `dist/` continua o homologado.
+- **Prova, na versão final do teste e com a máquina sobrecarregada:** WebKit, 90 aprovados em 90, 3 deles no caso que a asserção antiga reprovava; Chrome e Firefox, 6 em 6 cada. Com o defeito original reposto em cópia: Chrome, 6 acusados em 6; WebKit, 93 em 100, e nas outras 7 o site não chegou a rolar e o controle ficou no lugar certo, o que a asserção antiga também aprovaria. O Firefox não manifesta o defeito.
+- **Revisão independente:** nenhum bloqueante. Incorporados o anel de foco, a ordem das esperas e o filtro de eventos de outros elementos. Limite aceito: o registro só vê `window.scroll`, `scrollTo` e `scrollBy`, que é o que a correção de A10 usa.
+- **Falha proposital:** continua formalmente dispensada. O ensaio reprovado demonstrou no GitHub, com uma falha real, que a validação reprovada bloqueia a publicação.

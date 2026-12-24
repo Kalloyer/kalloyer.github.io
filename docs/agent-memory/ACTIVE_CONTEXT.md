@@ -4,7 +4,7 @@ Estado atual de trabalho.
 
 ## Branch e fase
 
-- `main`, com 29 commits locais auditados até `0c163a5`, mais o de encerramento da 10.7.6; antes do primeiro push, remoto em `e8955f20`.
+- `main`, sincronizada com o remoto no primeiro push, em `6b32c63` (2026-12-23). CI verde no GitHub; site fora do ar.
 - 10.4 a 10.6, HV.R, HV.H e ED.H encerradas: site completo, composição visual e textos homologados e congelados.
 - 10.7.1 a 10.7.5 aceitas (a 10.7.4 e a 10.7.5, como implementação local). **10.7.6 homologada em 2026-12-23, com o primeiro push da `main` autorizado.** A 10.7.7 não está autorizada.
 - Homologações humanas em aberto: 10.7.H e 10.9.H. As dispensas da 10.6 continuam não testadas.
@@ -27,6 +27,6 @@ Estado atual de trabalho.
 ## Bloqueios e pendências
 
 - Plano e checklist até a 10.9.H: `docs/PLANO_PUBLICACAO.md`. Lista única de pendências: `docs/PENDENCIAS.md`; em divergência, vale a lista.
-- Em aberto para publicar: P-03 (`noindex`), P-05 (CI e ensaio no GitHub) e P-08 (auditoria do que cada novo commit acrescenta, antes do push).
-- Pages com fonte Actions e sem publicação; o workflow de publicação é manual e ainda não rodou.
+- Em aberto para publicar: P-03 (`noindex`), P-05 (repetir o ensaio, reprovado em 2026-12-24 pela L-20, já corrigida) e P-08 (auditoria do que cada novo commit acrescenta, antes do push).
+- Pages com fonte Actions e sem publicação; o workflow de publicação é manual e só rodou em ensaio, reprovado na validação.
 - Contratos internos: seções usam `Section.astro` (já inclui o `FocusFrame`) e `data-reveal`; toda seção com `tabindex="-1"` inclui `<FocusFrame />` como último filho; textos só aprovados, em `src/i18n/<idioma>/<seção>.json`, com paridade; `--header-cover` para a área coberta pelo header.

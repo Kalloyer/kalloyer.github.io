@@ -20,10 +20,12 @@ Escrito em 2026-12-22, depois do encerramento da HV.R (`9d393b4`). **O roteiro e
 - [x] P-10: publicação das seis telas ilustrativas autorizada pelo proprietário em 2026-12-23
 - [x] 10.7.3: metadados, página 404 e arquivo de avisos de terceiros (P-09), aceita pelo proprietário em 2026-12-23
 - [x] 10.7.4, implementação local: workflow de validação e validação mais rápida, homologados pelo proprietário e encerrados em 2026-12-23
-- [ ] 10.7.4, no GitHub (P-05): CI verde nos três navegadores e falha proposital barrada, depois do primeiro push autorizado
+- [x] 10.7.4, no GitHub (P-05): CI verde nos três navegadores, com o hash homologado, em 2026-12-23 (`6b32c63`)
+- [x] 10.7.4, no GitHub (P-05): falha proposital **dispensada** pelo proprietário em 2026-12-24, com base nas evidências locais. O ensaio reprovado do mesmo dia demonstrou o bloqueio por falha na validação
 - [x] 10.7.5, implementação local: workflow de publicação manual, homologado pelo proprietário e encerrado em 2026-12-23
-- [ ] 10.7.5, no GitHub (P-05): ensaio completo sem publicar, depois do primeiro push autorizado
+- [ ] 10.7.5, no GitHub (P-05): ensaio completo sem publicar. **Primeira execução reprovada em 2026-12-24**, por um teste no WebKit (L-20); nada foi publicado. Teste corrigido na mesma data; repetição autorizada
 - [x] 10.7.6: auditoria final, com parecer GO COM LIMITAÇÕES para o primeiro push, homologada pelo proprietário em 2026-12-23, com as limitações aceitas
+- [x] Primeiro push da `main`, autorizado e conferido em 2026-12-23: 30 commits, sem force, site fora do ar
 - [ ] 10.7.7: publicação
 - [ ] 10.7.H: aceite do site publicado
 - [ ] 10.8: validação depois do deploy
@@ -54,7 +56,7 @@ Os links do site dependem dos nomes dos arquivos dos cases no showcase, que é o
 | 10.7.1 Decisões e licença | Registrar as decisões abaixo; licença no README, no `THIRD_PARTY_NOTICES.md` e, se houver, em `LICENSE` | Todas registradas; código, textos, imagens e marca tratados em separado | P-06 |
 | 10.7.2 Segurança de conteúdo | Trocar os cinco `style` do hero por regras de CSS; gerar a política e verificá-la no build | Zero violação nos três navegadores; build falha com hash errado; hero idêntico | P-02, depois P-01 |
 | 10.7.3 Metadados | Canonical, `robots.txt`, `sitemap`, `404.html`, arquivo de texto com os avisos de terceiros (P-09); o `noindex` fica | Uma URL canônica; 404 nos dois idiomas e temas, com a mesma política | P-04 e P-09 |
-| 10.7.4 Integração contínua | Workflow de validação, sem deploy: permissões só de leitura, actions fixadas por SHA; ajustar o teste que hoje proíbe workflows | `make validate` e os três navegadores verdes no GitHub; falha proposital barrada | P-05 |
+| 10.7.4 Integração contínua | Workflow de validação, sem deploy: permissões só de leitura, actions fixadas por SHA; ajustar o teste que hoje proíbe workflows | `make validate` e os três navegadores verdes no GitHub; falha proposital barrada (dispensada em 2026-12-24) | P-05 |
 | 10.7.5 Deploy | Workflow manual, só da `main`, com o ambiente `github-pages`, usando o mesmo build validado; plano de retorno | Ensaio sem publicar; retorno documentado | P-05 |
 | 10.7.6 Auditoria final | Privacidade do diff **e do histórico inteiro a enviar**, assets, dependências, suítes, revisão independente | Nenhum achado aberto | Todas |
 | 10.7.7 Publicação | Retirar o `noindex`, enviar a `main`, publicar | Página servida igual ao build aprovado | P-03 e P-09 |
