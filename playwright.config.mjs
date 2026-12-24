@@ -6,8 +6,11 @@ export default defineConfig({
   testDir: 'tests/e2e',
   testMatch: '**/*.spec.mjs',
   fullyParallel: false,
+  // Um processo ao rodar um arquivo só; a suíte inteira roda em dois grupos (npm run test:chrome).
   workers: 1,
   retries: 0,
+  // Um test.only esquecido reduziria a suíte sem aviso.
+  forbidOnly: true,
   reporter: [['list']],
   // Artefatos fora do projeto; nada é gravado no repositório.
   outputDir: '/tmp/kalloyer-playwright-results',

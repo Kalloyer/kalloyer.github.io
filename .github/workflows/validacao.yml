@@ -1,0 +1,84 @@
+# Validação do site (10.7.4). Só confere: nada é publicado nem gravado no repositório.
+# Mudou algo aqui? As regras estão em tests/helpers/workflow-policy.mjs.
+name: Validação
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validacao-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  chrome:
+    name: Chrome e verificações
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Instalar o Node da .nvmrc
+        run: |
+          . "$HOME/.nvm/nvm.sh" --no-use
+          nvm install "$(cat .nvmrc)"
+      - name: Instalar as dependências do lockfile
+        run: make setup
+      - name: Instalar o navegador e as fontes
+        run: |
+          ./scripts/with-node.sh npx --no-install playwright install --with-deps --no-shell chromium
+          sudo apt-get install -y --no-install-recommends fonts-liberation fonts-dejavu-core fonts-dejavu-mono
+      - name: Conferir e registrar o ambiente
+        run: |
+          test "$(fc-match -f '%{family}' 'Liberation Sans')" = 'Liberation Sans'
+          test "$(fc-match -f '%{family}' 'DejaVu Sans Mono')" = 'DejaVu Sans Mono'
+          test "$(./scripts/with-node.sh node --version)" = "v$(cat .nvmrc)"
+          shellcheck --version
+          ./scripts/with-node.sh npx --no-install playwright install --list
+      # O navegador da versão do Playwright, e não o da máquina, que muda a cada semana.
+      - name: Validar
+        run: |
+          CHROME_PATH="$(./scripts/with-node.sh node -p "require('@playwright/test').chromium.executablePath()")"
+          test -x "$CHROME_PATH"
+          "$CHROME_PATH" --version
+          export CHROME_PATH
+          make validate
+
+  navegadores:
+    name: Firefox e WebKit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Instalar o Node da .nvmrc
+        run: |
+          . "$HOME/.nvm/nvm.sh" --no-use
+          nvm install "$(cat .nvmrc)"
+      - name: Instalar as dependências do lockfile
+        run: make setup
+      - name: Instalar os navegadores e as fontes
+        run: |
+          ./scripts/with-node.sh npx --no-install playwright install --with-deps firefox webkit
+          sudo apt-get install -y --no-install-recommends fonts-liberation fonts-dejavu-core fonts-dejavu-mono
+      - name: Conferir e registrar o ambiente
+        run: |
+          test "$(fc-match -f '%{family}' 'Liberation Sans')" = 'Liberation Sans'
+          test "$(fc-match -f '%{family}' 'DejaVu Sans Mono')" = 'DejaVu Sans Mono'
+          test "$(./scripts/with-node.sh node --version)" = "v$(cat .nvmrc)"
+          ./scripts/with-node.sh npx --no-install playwright install --list
+      - name: Validar
+        run: make validate-browsers

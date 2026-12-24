@@ -14,8 +14,9 @@
     "check": "astro check && node scripts/check-tokens.mjs",
     "test:unit": "node --test tests/unit/",
     "test:e2e": "playwright test",
+    "test:chrome": "playwright test --workers=3 --grep-invert \"deslocamento acumulado no Chrome\"; comuns=$?; playwright test --workers=1 --grep \"deslocamento acumulado no Chrome\" && exit $comuns",
     "test:browsers": "playwright test --config playwright.browsers.config.mjs",
-    "test": "npm run test:unit && npm run test:e2e"
+    "test": "npm run test:unit && npm run test:chrome"
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",

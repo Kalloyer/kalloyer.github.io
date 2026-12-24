@@ -59,8 +59,8 @@ make build      # gera dist/ estático
 make preview    # build e dist/ em http://127.0.0.1:4177/ (segundo plano)
 make preview-down
 make test      # build e testes: unitários (node:test) e de navegador (Playwright, porta 4178)
-make validate  # check, build, testes, npm audit, bash -n/ShellCheck e git diff --check
-make validate-browsers  # build e a mesma suíte em Firefox e WebKit (cerca de 10 min)
+make validate  # git diff --check, bash -n/ShellCheck, npm audit, check, build e testes (cerca de 11 min)
+make validate-browsers  # build e a mesma suíte em Firefox e WebKit (cerca de 17 min)
 ```
 
 **Desenvolvimento (5177) e preview (4177) são independentes.** O dev serve `src/` com hot reload (o Astro recarrega a página ao salvar); o preview serve o `dist/` já gerado, sem hot reload: use-o para inspecionar o resultado do build. Os dois escutam só em `127.0.0.1` e rodam em segundo plano; os logs ficam em `.astro/dev.log` e `.astro/preview.log` (ignorados pelo Git). `npm run dev` e `npm run preview` continuam disponíveis em primeiro plano.
@@ -69,14 +69,16 @@ make validate-browsers  # build e a mesma suíte em Firefox e WebKit (cerca de 1
 
 ## Testes e validação (10.4D)
 
-`make test` gera o `dist/` e roda `npm test`: `node --test tests/unit/` (tokens, assets, política, `devctl`) e `playwright test` (specs em `tests/e2e/`, com servidor estático próprio em `127.0.0.1:4178`, distinto do dev e do preview). `make validate` encadeia check, build, testes, `npm audit`, `bash -n` e ShellCheck (se instalado) em `scripts/*.sh` e `git diff --check`; qualquer falha interrompe com código de saída diferente de zero e só uma execução completa imprime `validate: OK`.
+`make test` gera o `dist/` e roda `npm test`: `node --test tests/unit/` (tokens, assets, política, `devctl`) e `playwright test` (specs em `tests/e2e/`, com servidor estático próprio em `127.0.0.1:4178`, distinto do dev e do preview). `make validate` encadeia `git diff --check`, `bash -n` e ShellCheck (se instalado) em `scripts/*.sh`, `npm audit`, check, build e testes, com as verificações de segundos primeiro; qualquer falha interrompe com código de saída diferente de zero e só uma execução completa imprime `validate: OK`.
+
+No Chrome, a suíte roda em dois grupos (`npm run test:chrome`): os testes comuns com três processos e, depois, os de deslocamento de layout, que limitam a CPU, com um só. Os dois sempre rodam, e a falha de qualquer um reprova. Teste novo que limite a CPU ou a rede entra no segundo grupo, pelo nome do `describe`; `tests/unit/validation.test.mjs` acusa se não entrar. `test.only` e novas tentativas são recusados. Para um arquivo só: `./scripts/with-node.sh npm run test:e2e -- <arquivo>`.
 
 Cobertura atual (fundação, 10.5B, 10.5C, 10.5D, 10.5E, 10.5F e 10.5G):
 
 - tokens: `global.css` e as tabelas 2.1 e 2.2 do `DESIGN.md` iguais a `design-tokens.json`;
 - assets: manifesto SHA-256 (`tests/fixtures/assets.sha256`), hashes do inventário de imagens e de fontes, ausência dos ícones de marca retirados e de referências a eles, avisos do Feather em dia;
 - 10.5E.R1: toda etiqueta de tecnologia com o ícone genérico do inventário, o mesmo nos cases e em Competências, nos dois temas; mapa de `src/data/tech.ts` sem tecnologia faltando ou sobrando (`tech-icons` em `tests/unit/`);
-- política: Astro estático sem adapter, versões exatas, sem workflows, sem material privado, caminhos locais, e-mails ou credenciais versionados;
+- política: Astro estático sem adapter, versões exatas, só o workflow de validação em `.github/`, sem material privado, caminhos locais, e-mails ou credenciais versionados;
 - `devctl.sh`: estados parado, obsoleto, terceiro, sem posse da porta, comprovado, com o diretório de estado e as portas injetados para nunca tocar o servidor real;
 - fundação (10.5A): `global.css` e a tabela 3.2 do `DESIGN.md` iguais ao JSON (a verificação falha em divergência, provado por mutação), mapeamento A13, fontes só locais; no navegador, os 12 estilos tipográficos em 320 e 1440 px, as variáveis e as primitivas, e as três faces carregadas de `/fonts/`;
 - 10.5B: header (navegação, idiomas, tema, menu, A9 e recuperação da inicialização), hero, pipeline (A1, animações, estado estático), integração em 12 larguras nos dois temas e idiomas, foco dos contêineres (`FocusFrame`), teclado, ausência de JavaScript e HTML interrompido (`header`, `hero`, `pipeline` e `integration` em `tests/e2e/`);
@@ -94,6 +96,14 @@ Cobertura atual (fundação, 10.5B, 10.5C, 10.5D, 10.5E, 10.5F e 10.5G):
 - 10.7.3: página 404 (`not-found` em `tests/e2e/`): status 404 em cinco endereços, textos aprovados, preferências, sem JavaScript, axe, contraste, foco, contraste forçado, 12 larguras, texto a 200% e política própria; indexação e avisos (`publication`): canonical, `og:url`, `sitemap`, `robots.txt` e `noindex` coerentes, licenças iguais às dos pacotes instalados;
 - 10.5I.4: regras tipográficas das listas e fundo do botão de ampliar, lidos dos tokens, nos dois temas (`work` em `tests/e2e/`).
 - navegador: carga 200, só requisições locais (hosts externos abortados e contados), sem falhas, 4xx ou erros de console, fontes locais, ícones Lucide, tokens e contraste nos dois temas, sete larguras do `DESIGN.md` sem rolagem horizontal, `prefers-reduced-motion` (a página técnica não tem animações; o teste confirma que nenhuma roda).
+
+### Integração contínua (10.7.4)
+
+`.github/workflows/validacao.yml` roda no GitHub `make validate` e `make validate-browsers`, em duas máquinas, a cada push na `main`, em pull request e por acionamento manual. Só confere: não publica, não usa segredos e só lê o código.
+
+- **Ambiente:** Ubuntu 24.04; Node da `.nvmrc`; dependências do lockfile; navegadores da versão do Playwright (o Chrome é o "Chrome for Testing", e não o do sistema); fontes Liberation e DejaVu. A imagem do GitHub, o nvm e as fontes do sistema não têm versão fixa.
+- **Mudar o workflow:** `tests/helpers/workflow-policy.mjs` compara o arquivo inteiro com o aprovado. Revise o diff antes de trocar o hash: as regras nomeadas explicam o defeito, mas não substituem a revisão.
+- **O que não cobre:** a varredura de termos restritos, cuja lista é privada, e o `git diff --check`, que num checkout limpo não tem o que conferir. Os dois seguem obrigatórios localmente.
 
 ### Firefox e WebKit (10.5I.1)
 

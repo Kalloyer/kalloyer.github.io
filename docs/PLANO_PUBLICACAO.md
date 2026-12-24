@@ -19,7 +19,8 @@ Escrito em 2026-12-22, depois do encerramento da HV.R (`9d393b4`). **O roteiro e
 - [x] 10.7.2: segurança de conteúdo, com as rodadas complementares da L-17 e da L-16 (10.7.2.R2), aceita pelo proprietário em 2026-12-23
 - [x] P-10: publicação das seis telas ilustrativas autorizada pelo proprietário em 2026-12-23
 - [x] 10.7.3: metadados, página 404 e arquivo de avisos de terceiros (P-09), aceita pelo proprietário em 2026-12-23
-- [ ] 10.7.4: integração contínua
+- [x] 10.7.4, implementação local: workflow de validação e validação mais rápida, homologados pelo proprietário e encerrados em 2026-12-23
+- [ ] 10.7.4, no GitHub (P-05): CI verde nos três navegadores e falha proposital barrada, depois do primeiro push autorizado
 - [ ] 10.7.5: workflow de deploy, sem publicar
 - [ ] 10.7.6: auditoria final antes de publicar
 - [ ] 10.7.7: publicação

@@ -67,13 +67,15 @@ ED-01 a ED-03 (autoria e contribuições dos cases 1 a 3 no showcase) resolvidas
 | Id | Descrição | Evidência e impacto | Prioridade | Etapa | Critério de aceite | Dependências e decisões |
 |---|---|---|---|---|---|---|
 | P-03 | Retirar o `noindex` | Preservado nas duas páginas até a publicação | Alta | 10.7.7 | Sai só da página principal; na 404, fica | Autorização de publicação |
-| P-05 | CI e workflow de deploy | Sem workflow no repositório; os testes o proíbem hoje | Alta | 10.7 | Publicação reproduzível a partir da `main`, com a validação antes | Aprovado em 2026-12-22: deploy manual, depois da validação completa; vulnerabilidade alta ou crítica bloqueia |
+| P-05 | CI e workflow de deploy | CI implementada na 10.7.4 e aceita como implementação local em 2026-12-23. **Validação no GitHub pendente, não aprovada**: depende do primeiro push, com a auditoria do histórico (P-08), e de uma branch temporária autorizada para a falha proposital. Deploy não iniciado (10.7.5) | Alta | 10.7 | Publicação reproduzível a partir da `main`, com a validação antes | Aprovado em 2026-12-22: deploy manual, depois da validação completa; vulnerabilidade alta ou crítica bloqueia |
 | P-07 | Escopo da 10.8 | Proposta em `PLANO_PUBLICACAO.md`, aprovada em 2026-12-22 | Baixa | Antes da 10.8 | Escopo registrado | Nenhuma |
 | P-08 | Auditoria integral do histórico antes de qualquer push | O repositório é público: o push expõe todos os commits locais, mesmo sem deploy | Alta | Antes do primeiro push | Nenhum dado pessoal, termo restrito ou material privado em nenhum commit a enviar | Decisão de 2026-12-22 |
 
 P-01 (política de segurança de conteúdo) e P-02 (atributos `style` do hero) resolvidas na 10.7.2, aceita pelo proprietário em 2026-12-23. Seguem não testados com a política o Safari real (V-02, a conferir na H-15) e o leitor de tela real (V-03).
 
 P-04 (canonical, `robots.txt`, `sitemap` e página 404) e P-09 (avisos de licença de terceiros) resolvidas na 10.7.3, aceita pelo proprietário em 2026-12-23, com a aparência da 404 nos dois idiomas e temas. O comportamento no GitHub Pages real só se confere depois da publicação (10.8). Limitação mantida: num endereço inexistente com `?lang`, a volta ao início usa a preferência salva, e não o parâmetro.
+
+P-11 (acelerar o `make validate`) resolvida em 2026-12-23: scripts aprovados pelo proprietário e aplicados, com os mesmos testes (`agent-memory/DECISIONS.md`).
 
 P-10 (direito de publicar as telas ilustrativas) encerrada em 2026-12-23: o proprietário confirmou expressamente que as seis imagens demonstrativas dos projetos estão autorizadas para publicação no GitHub, no showcase e no portfólio. O bloqueio de push por esse motivo deixa de existir; a auditoria do histórico (P-08) e a autorização própria de cada push continuam obrigatórias.
 

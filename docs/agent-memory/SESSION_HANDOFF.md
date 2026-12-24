@@ -10,8 +10,8 @@
 
 ## Não executado de propósito
 
-- CI; workflow de deploy (10.7).
-- 10.7.4 (só o plano foi apresentado, aguarda autorização); push (exige a auditoria P-08 e autorização própria).
+- Workflow de deploy (10.7.5).
+- Execução da CI no GitHub (P-05); 10.7.5 (só o plano, a aprovar); push (exige a auditoria P-08 e autorização própria).
 
 ## Próximos passos
 

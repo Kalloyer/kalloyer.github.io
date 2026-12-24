@@ -23,6 +23,7 @@ Não invente fatos, números, datas, resultados ou responsabilidades. Diferencie
 - Operação local por `make` (`make help`): `make up` (dev em 127.0.0.1:5177), `make check`, `make build`, `make test`, `make validate`, `make validate-browsers` (Firefox e WebKit), `make preview` (127.0.0.1:4177). Nunca encerre processos de terceiros pela porta; use `make down`.
 - Validar sempre: `git diff --check`, referências locais, valores de `design-tokens.json` iguais ao `DESIGN.md`, SHA-256 dos assets inalterados, e (com a implementação) build, acessibilidade, `prefers-reduced-motion` e as sete larguras de `DESIGN.md` seção 5.2, nos dois temas e idiomas.
 - `make validate` antes de versionar; para a varredura de termos restritos, `RESTRICTED_TERMS_FILE=<lista privada> make test`. Testes usam o Chrome do sistema, porta 4178 e diretório de estado temporário; não toque o servidor real nem baixe navegadores. Ao fim de cada subrodada da 10.5I, rode também `make validate-browsers` (README, "Firefox e WebKit"); relate as falhas reais conhecidas, que não são aprovações.
+- Validação proporcional (aprovada em 2026-12-23): durante o trabalho, só as suítes ligadas à mudança; na dúvida, ou com CSS global, tokens, dependências, configuração ou ajudantes de teste, a completa. Nos marcos (fim de subrodada, commit de código, publicação), a completa é obrigatória e só não se repete quando os hashes do `dist/` e dos testes são iguais aos já validados. Resultados parciais saem assim que existirem, marcados como parciais.
 - A validação automatizada não substitui a homologação humana.
 
 ## Homologações humanas obrigatórias
@@ -44,7 +45,7 @@ O proprietário aprova cada item antes de a próxima fase depender dele. **Em ab
 - Sem CDN, sem fontes remotas, sem scripts de terceiros. Ícones e fontes auto-hospedados (`DESIGN.md` seções 3.1 e 11.1).
 - Não atualizar Node nem ferramentas globais. Sem Quarto, LaTeX ou instalações para renderizar os currículos sem autorização.
 - Manter `THIRD_PARTY_NOTICES.md` em dia a cada material de terceiros. Etiquetas de tecnologia só com ícones genéricos do Lucide (10.5E.R1); logotipo de marca só com nova decisão do proprietário.
-- Licença (10.7.1): MIT só para o código próprio, com o escopo do `LICENSE`; textos, imagens, currículos, logo e identidade visual reservados. Não mudar licença nem escopo, nem publicar no GitHub Pages, criar deploy ou workflows sem aprovação (a fonte do Pages está em GitHub Actions, sem publicação, até a 10.7).
+- Licença (10.7.1): MIT só para o código próprio, com o escopo do `LICENSE`; textos, imagens, currículos, logo e identidade visual reservados. Não mudar licença nem escopo, nem publicar no GitHub Pages, criar deploy nem criar ou mudar workflows sem aprovação (só existe o de validação, da 10.7.4; a fonte do Pages está em GitHub Actions, sem publicação, até a 10.7).
 
 ## Git
 

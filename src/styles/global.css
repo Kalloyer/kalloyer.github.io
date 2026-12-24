@@ -1,4 +1,8 @@
 @import 'tailwindcss';
+/* O Tailwind lê o repositório todo: sem isto, palavras do workflow da CI viram regras de CSS. */
+@source not '../../.github';
+@source not '../../tests/helpers/workflow-policy.mjs';
+@source not '../../tests/unit/workflow.test.mjs';
 
 /*
  * Tokens de docs/design/design-tokens.json (fonte de verdade). Não crie valores

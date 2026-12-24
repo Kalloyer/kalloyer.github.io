@@ -41,14 +41,15 @@ test: build ## Gera o build e roda os testes (unitários e de navegador, Chrome 
 test-run:
 	@$(NODE) npm test; rc=$$?; rm -rf -- /tmp/kalloyer-playwright-results; exit $$rc
 
-validate: ## Validação consolidada: check, build, testes, auditoria npm, shell e git diff --check
-	@echo "== 1/6 check"; $(NODE) npm run check
-	@echo "== 2/6 build"; $(NODE) npm run build
-	@echo "== 3/6 testes"; $(MAKE) --no-print-directory test-run
-	@echo "== 4/6 npm audit"; $(NODE) npm audit
-	@echo "== 5/6 shell (bash -n e ShellCheck, se disponível)"; for f in scripts/*.sh; do bash -n "$$f" || exit 1; done; \
+# As verificações de segundos vêm antes dos testes, para uma falha simples aparecer logo.
+validate: ## Validação consolidada: git diff --check, shell, auditoria npm, check, build e testes
+	@echo "== 1/6 git diff --check"; if git rev-parse --git-dir >/dev/null 2>&1; then git diff --check && git diff --cached --check; else echo "fora de um repositório Git: ignorado"; fi
+	@echo "== 2/6 shell (bash -n e ShellCheck, se disponível)"; for f in scripts/*.sh; do bash -n "$$f" || exit 1; done; \
 		if command -v shellcheck >/dev/null 2>&1; then shellcheck scripts/*.sh || exit 1; else echo "shellcheck ausente: apenas bash -n"; fi
-	@echo "== 6/6 git diff --check"; if git rev-parse --git-dir >/dev/null 2>&1; then git diff --check && git diff --cached --check; else echo "fora de um repositório Git: ignorado"; fi
+	@echo "== 3/6 npm audit"; $(NODE) npm audit
+	@echo "== 4/6 check"; $(NODE) npm run check
+	@echo "== 5/6 build"; $(NODE) npm run build
+	@echo "== 6/6 testes"; $(MAKE) --no-print-directory test-run
 	@if [ -n "$$RESTRICTED_TERMS_FILE" ]; then echo "validate: OK"; else echo "validate: OK (SEM varredura de termos restritos: defina RESTRICTED_TERMS_FILE antes de versionar)"; fi
 
 validate-browsers: build ## Gera o build e roda a suíte em Firefox e WebKit (ao fim de cada subrodada, além do validate)

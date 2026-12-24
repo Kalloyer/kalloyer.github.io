@@ -756,3 +756,26 @@ Impacto: `package.json`, `package-lock.json`, `AGENTS.md`. Não integra o `dist/
 - **Limitações mantidas:** a volta ao início a partir de um endereço inexistente com `?lang` usa a preferência salva; o divisor decorativo pode sumir em contraste forçado; o `noindex` fica nas duas páginas até a publicação autorizada.
 - **Não testado:** GitHub Pages real (10.8), Safari real e leitor de tela real.
 - **Autorizado:** um único commit local, sem push nem deploy. A 10.7.4 não foi iniciada: só o planejamento, a apresentar ao proprietário.
+
+## 2026-12-23: 10.7.4, integração contínua, e piloto da validação
+
+- **Autorização:** implementar a CI localmente e medir o piloto numa cópia, sem commit, push, deploy nem 10.7.5, e sem mudar os scripts oficiais antes da aprovação dos resultados. `actionlint` 1.7.12 usado uma vez, fora do projeto.
+- **Workflow:** push na `main`, pull request e manual; dois jobs, com `make validate` e `make validate-browsers`; só leitura; uma action, `actions/checkout` v7.0.1, fixada por SHA; limites de 45 e 60 minutos. Execução em andamento só é cancelada em pull request.
+- **Ambiente:** Node da `.nvmrc` pelo nvm da máquina; navegadores da versão do Playwright, porque o Chrome da máquina muda a cada semana; fontes Liberation e DejaVu, exigidas pelos testes de carregamento.
+- **Política:** a primeira versão, por linhas, foi reprovada na revisão independente (aceitava `if: false` com outro recuo). Agora o arquivo inteiro é comparado com o aprovado, com regras nomeadas para o diagnóstico; 20 defeitos simulados, todos acusados pela regra esperada. A nova revisão aprovou, com ressalvas baixas.
+- **CSS preservado:** o Tailwind leu o workflow e criou uma regra sem uso. Três linhas `@source not` em `global.css` tiram os arquivos da CI da leitura, e o `dist/` voltou a ser igual ao da 10.7.3, byte a byte.
+- **CI simulada** com os passos do próprio arquivo, em clone limpo, ambiente vazio, 4 núcleos, Node e dependências baixados do zero: 601 no Chrome em 17 min; Firefox e WebKit com 588 aprovados e 13 não aplicáveis cada, em 19 min. Um teste quebrado e um `test.only` reprovam os respectivos comandos. A simulação usou o CSS com a regra a mais; a versão final tem o `dist/` e os testes de navegador já validados na 10.7.3.
+- **Não conferido:** execução no GitHub, com a instalação dos navegadores e das fontes e o "Chrome for Testing"; a falha proposital lá, que exige uma branch temporária autorizada.
+- **GitHub Pages, conferido por leitura:** fonte em GitHub Actions, nenhum deploy por workflow próprio e endereço respondendo 404.
+- **Piloto, três execuções completas seguidas do `make validate`:** 11 min 19 s, 11 min 09 s e 10 min 38 s, contra 16 min 33 s (uma medição), com os mesmos 601 testes, nenhuma falha e o mesmo `dist/`. Três processos nos 593 testes comuns; um processo nos 8 de deslocamento de layout, com CPU limitada. Com as verificações rápidas primeiro, um espaço sobrando reprova em 4 ms, e não depois de 16 min. O `test.only`, que hoje passa com um teste só, é bloqueado.
+- **Validação proporcional adotada** (`AGENTS.md`).
+
+### Aceite local da 10.7.4 e scripts definitivos (2026-12-23)
+
+- **Aceite do proprietário:** implementação local da 10.7.4 e resultados do piloto aprovados, com a aplicação definitiva das melhorias. A validação no GitHub continua pendente na P-05 e não está aprovada. Todo push segue exigindo a auditoria integral do histórico (P-08).
+- **Aplicado:** dois grupos no Chrome, verificações rápidas primeiro e bloqueio de `test.only`. Diferença do piloto: os dois grupos sempre rodam, mesmo que o primeiro falhe, para não esconder resultados, e `test:e2e` continua servindo para um arquivo só.
+- **Guarda:** `tests/unit/validation.test.mjs` exige os grupos complementares, nenhuma nova tentativa, `test.only` bloqueado e todo teste que limita a CPU ou a rede no grupo isolado, também por ajudante ou subpasta (achado da revisão independente, corrigido).
+- **Cobertura:** a união dos grupos é a mesma lista de 601 testes, sem repetição; a lista do Firefox e do WebKit não mudou. Nenhum arquivo de `tests/e2e/` mudou, e o `dist/` é igual ao da 10.7.3, byte a byte. Por isso a suíte do Firefox e do WebKit não foi repetida.
+- **Versão definitiva com quatro núcleos**, em clone limpo, pelos passos do workflow, três execuções seguidas: 11 min 44 s, 11 min 02 s e 10 min 35 s, contra 16 min 56 s com um processo só; 601 aprovados em todas. O teste comum mais lento levou 26 s, com limite de 90 s. A mesma configuração serve à CI, sem ajuste; não mudou o workflow.
+- **Limitações:** a máquina do GitHub pode ser mais lenta que esta com quatro núcleos; falha do `npm audit`, inclusive de rede, agora aparece antes e impede os testes de rodar; com `test.only`, a reprovação leva cerca de 3 min, porque o segundo grupo ainda roda.
+- **Encerramento local (2026-12-23):** o proprietário homologou a implementação local da 10.7.4 e a otimização definitiva, com um único commit local, sem push. As evidências e as limitações acima continuam valendo, e a P-05 segue pendente. A 10.7.5 não foi iniciada: só o planejamento, a aprovar.
