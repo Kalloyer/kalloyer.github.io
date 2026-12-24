@@ -6,7 +6,8 @@
 // - sem data-js (sem script ou falha na inicialização): lista visível; PT/EN, tema e menu ocultos;
 // - data-js sem data-header-ready (HTML interrompido antes do script do header, ou falha dele):
 //   controles reservando espaço, invisíveis e fora do foco; até 860px, o layout sem JavaScript,
-//   com a lista visível (10.5B.4: a navegação nunca fica inacessível). Desde a 10.5I.5, o script
+//   com a lista visível depois de uma espera curta (data-header-wait, HeadPreferences; L-21), para a
+//   navegação não ficar inacessível (10.5B.4). Desde a 10.5I.5, o script
 //   roda logo depois do </header>: um HTML interrompido mais adiante já tem o header pronto;
 // - data-js com data-header-ready: tudo funcional, com o menu recolhido até 860px.
 import Logo from './Logo.astro';
@@ -121,7 +122,7 @@ const langs = [
     </div>
   </div>
 </header>
-{/* Bloqueante e logo depois do header: ele fica pronto antes da primeira pintura (10.5I.5). */}
+{/* Bloqueante e logo depois do header: ele fica pronto antes da primeira pintura ou logo depois, já na altura final (10.5I.5 e L-21). */}
 <script is:inline set:html={inlineScript(navSource, headerSource)} />
 
 <style>
@@ -378,24 +379,32 @@ const langs = [
       color: var(--c-accent);
     }
 
-    /* Sem header pronto (A9: sem JavaScript, falha ou inicialização pendente/interrompida;
+    /* Espera curta do header (L-21, HeadPreferences): altura final, lista ainda fora do layout. */
+    :global(html[data-header-wait]) .site-nav {
+      display: none;
+    }
+    :global(html[data-header-wait]) .menu-toggle {
+      display: inline-flex;
+    }
+
+    /* Sem header pronto, passada a espera (A9: sem JavaScript, falha ou inicialização pendente/interrompida;
        10.5B.4): header no fluxo, lista visível em linha própria, com quebra. */
-    :global(html:not([data-header-ready])) .site-header {
+    :global(html:not([data-header-ready], [data-header-wait])) .site-header {
       position: relative;
       height: auto;
     }
-    :global(html:not([data-header-ready])) .site-header__bar {
+    :global(html:not([data-header-ready], [data-header-wait])) .site-header__bar {
       grid-template-columns: auto 1fr;
       grid-template-areas:
         'logo tools'
         'nav nav';
       min-height: var(--header-height);
     }
-    :global(html:not([data-header-ready])) .site-nav {
+    :global(html:not([data-header-ready], [data-header-wait])) .site-nav {
       justify-self: start;
       padding-bottom: var(--space-8);
     }
-    :global(html:not([data-header-ready])) .site-nav__list {
+    :global(html:not([data-header-ready], [data-header-wait])) .site-nav__list {
       flex-wrap: wrap;
       column-gap: var(--space-24);
       row-gap: 0;

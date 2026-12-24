@@ -1,6 +1,6 @@
 # Publicação e recuperação
 
-Workflow `.github/workflows/publicacao.yml` (10.7.5). **Nada foi publicado.** Rodou uma vez no GitHub, em ensaio, em 2026-12-24, e parou na validação; "Conferir" ainda não rodou lá. O ensaio e a publicação têm autorizações separadas do proprietário.
+Workflow `.github/workflows/publicacao.yml` (10.7.5). **Nada foi publicado.** Rodou duas vezes no GitHub, em ensaio, em 2026-12-24, e parou na validação nas duas; "Conferir" ainda não rodou lá. O ensaio e a publicação têm autorizações separadas do proprietário.
 
 ## O que o workflow faz
 
@@ -16,7 +16,7 @@ O ensaio, que é o padrão, termina em "Conferir". **Trava do `noindex`:** enqua
 
 ## Primeiro push
 
-**Situação:** itens 1 a 4 cumpridos em 2026-12-23 (`6b32c63`); item 5 dispensado pelo proprietário em 2026-12-24; ensaio reprovado na mesma data, sem publicar, por um teste no WebKit (L-20), já corrigido; repetição autorizada.
+**Situação:** itens 1 a 4 cumpridos em 2026-12-23 (`6b32c63`); item 5 dispensado pelo proprietário em 2026-12-24; ensaio reprovado na mesma data, sem publicar, por um teste no WebKit (L-20), já corrigido; a repetição, também em 2026-12-24, reprovada por um defeito do header no Chrome (L-21), já corrigido; um terceiro ensaio está autorizado.
 
 Exige autorização própria, que não autoriza publicar. Expõe todos os commits locais e inicia a "Validação"; não publica o site.
 

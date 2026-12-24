@@ -10,12 +10,24 @@
 // header não estiver pronto (falha ao iniciar), data-js sai e a página
 // volta ao layout sem JavaScript (A9), com os rótulos e o título no idioma ativo (aplicados
 // já durante a análise do HTML; ver applyEn).
+//
+// data-header-wait (L-21): o Chrome pode pintar um quadro entre o CSS e o script do header. Até
+// 860px, nessa espera o header já tem a altura final, com lista e controles ocultos; o layout de
+// recuperação só entra se ele demorar mais de 300 ms. Conta da chegada do CSS, e não do primeiro
+// quadro, porque com o HTML parado o WebKit não pinta nada.
 ---
 
 <script is:inline>
   (function () {
     var root = document.documentElement;
     root.setAttribute('data-js', '');
+    root.setAttribute('data-header-wait', '');
+    var endWait = function () {
+      root.removeAttribute('data-header-wait');
+    };
+    document.addEventListener('load', function (event) {
+      if (event.target.rel === 'stylesheet') setTimeout(endWait, 300);
+    }, true);
     var read = function (key) {
       try {
         return localStorage.getItem(key);
@@ -55,6 +67,7 @@
       watcher.observe(root, { childList: true, subtree: true });
     }
     document.addEventListener('DOMContentLoaded', function () {
+      endWait();
       if (watcher) watcher.disconnect();
       if (root.hasAttribute('data-header-ready')) return;
       root.removeAttribute('data-js');

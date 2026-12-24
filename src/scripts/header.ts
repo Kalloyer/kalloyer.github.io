@@ -3,7 +3,8 @@
 // Roda embutido no HTML logo depois do </header>, como script comum e bloqueante (10.5I.5;
 // SiteHeader.astro): antes, como módulo, só rodava com o HTML inteiro lido, e um aparelho lento
 // pintava a página com o header ainda no layout de recuperação (141px) para depois encolher a
-// 64px. Aqui o header já está pronto na primeira pintura. O HTML pode parar em qualquer ponto
+// 64px. Aqui o header fica pronto na primeira pintura ou logo depois, sem mudar de altura (L-21:
+// data-header-wait, em HeadPreferences.astro). O HTML pode parar em qualquer ponto
 // depois dele: nada do que vem adiante na página pode ser lido ao iniciar.
 //
 // Vira script clássico no build (lib/inline-script.js), sem tipos nem comentários: aqui não

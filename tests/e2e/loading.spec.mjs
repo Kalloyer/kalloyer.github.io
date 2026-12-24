@@ -1,5 +1,5 @@
 // 10.5I.5: estabilidade no carregamento. Fontes de reserva com a largura das definitivas e header
-// pronto antes da primeira pintura. O deslocamento acumulado (CLS) só existe no Chrome; nos
+// na altura final desde a primeira pintura. O deslocamento acumulado (CLS) só existe no Chrome; nos
 // outros navegadores, compara-se a geometria antes e depois da troca das fontes.
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
@@ -82,7 +82,12 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
         const sample = () => {
           if (zoom && document.documentElement) document.documentElement.style.fontSize = '200%';
           const h = document.querySelector('.site-header');
-          if (h && document.styleSheets.length) window.__header.push([performance.now(), `${h.getBoundingClientRect().height},${getComputedStyle(h).position}`]);
+          if (h && document.styleSheets.length) {
+            window.__header.push([performance.now(), `${h.getBoundingClientRect().height},${getComputedStyle(h).position}`]);
+            // Pintado antes de pronto (L-21), o header não mostra controle nem lista que ainda não funcione.
+            const shown = (s) => [...h.querySelectorAll(s)].some((el) => el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+            if (!document.documentElement.hasAttribute('data-header-ready') && (shown('button') || (innerWidth <= 860 && shown('.site-nav__link')))) window.__inert = true;
+          }
           requestAnimationFrame(sample);
         };
         requestAnimationFrame(sample);
@@ -98,15 +103,20 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
       // (medição com o script atrasado de propósito, DECISIONS.md, 10.5I.5). Nele valem as amostras
       // desde a primeira pintura, e a ordem de execução é garantida pelo teste seguinte.
       await page.waitForFunction(() => performance.getEntriesByName('first-contentful-paint').length > 0);
-      const { seen, early } = await page.evaluate((skip) => {
+      const { seen, early, inert, ready } = await page.evaluate((skip) => {
         const paint = performance.getEntriesByName('first-contentful-paint')[0].startTime;
         return {
           early: paint - window.__ready,
+          ready: document.documentElement.hasAttribute('data-header-ready'),
+          inert: window.__inert ?? false,
           seen: [...new Set(window.__header.filter(([time]) => !skip || time >= paint).map(([, state]) => state))],
         };
       }, browserName === 'firefox');
-      // 1 ms: o Firefox arredonda os horários.
-      expect(early, 'primeira pintura antes do header pronto').toBeGreaterThanOrEqual(-1);
+      expect(ready, 'header pronto').toBe(true);
+      // O Chrome pode pintar antes de o header ficar pronto (L-21): vale a altura final em todo quadro.
+      // Nos outros, a pintura vem depois. 1 ms: o Firefox arredonda os horários.
+      if (browserName === 'chromium') expect(inert, 'controle ou lista à vista antes de o header funcionar').toBe(false);
+      else expect(early, 'primeira pintura antes do header pronto').toBeGreaterThanOrEqual(-1);
       expect(seen).toEqual([`${parseFloat(tokens.layout.header.height.$value)},fixed`]);
     });
   }

@@ -23,7 +23,7 @@ Escrito em 2026-12-22, depois do encerramento da HV.R (`9d393b4`). **O roteiro e
 - [x] 10.7.4, no GitHub (P-05): CI verde nos três navegadores, com o hash homologado, em 2026-12-23 (`6b32c63`)
 - [x] 10.7.4, no GitHub (P-05): falha proposital **dispensada** pelo proprietário em 2026-12-24, com base nas evidências locais. O ensaio reprovado do mesmo dia demonstrou o bloqueio por falha na validação
 - [x] 10.7.5, implementação local: workflow de publicação manual, homologado pelo proprietário e encerrado em 2026-12-23
-- [ ] 10.7.5, no GitHub (P-05): ensaio completo sem publicar. **Primeira execução reprovada em 2026-12-24**, por um teste no WebKit (L-20); nada foi publicado. Teste corrigido na mesma data; repetição autorizada
+- [ ] 10.7.5, no GitHub (P-05): ensaio completo sem publicar. **Primeira execução reprovada em 2026-12-24**, por um teste no WebKit (L-20); nada foi publicado. Teste corrigido na mesma data. **Segunda execução também reprovada**, por um defeito do header no Chrome (L-21), corrigido na mesma data; um terceiro ensaio está autorizado
 - [x] 10.7.6: auditoria final, com parecer GO COM LIMITAÇÕES para o primeiro push, homologada pelo proprietário em 2026-12-23, com as limitações aceitas
 - [x] Primeiro push da `main`, autorizado e conferido em 2026-12-23: 30 commits, sem force, site fora do ar
 - [ ] 10.7.7: publicação

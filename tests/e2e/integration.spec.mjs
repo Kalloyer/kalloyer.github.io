@@ -110,6 +110,36 @@ test.describe('pendência 1: navegação durante a inicialização do header', (
     }
   });
 
+  test('HTML interrompido (390px): o header espera na altura final e, em até 2 s, mostra a lista (L-21)', async ({ page }) => {
+    const server = await stallingServer();
+    try {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.addInitScript(() => {
+        window.__states = [];
+        document.addEventListener('load', (e) => {
+          if (e.target.rel !== 'stylesheet') return;
+          const start = performance.now();
+          const timer = setInterval(() => {
+            const h = document.querySelector('.site-header');
+            if (!h) return;
+            const state = `${getComputedStyle(h).position}, lista ${document.querySelector('.site-nav').getClientRects().length ? 'visível' : 'oculta'}, ${[...h.querySelectorAll('button')].filter((b) => b.getClientRects().length && getComputedStyle(b).visibility === 'visible').length} controles`;
+            if (window.__states.at(-1)?.state !== state) window.__states.push({ state, height: h.getBoundingClientRect().height, at: performance.now() - start });
+            if (state.startsWith('relative')) clearInterval(timer);
+          }, 10);
+        }, true);
+      });
+      page.goto(server.url).catch(() => {});
+      // Por tempo, e não por quadro: com o HTML parado, o WebKit não gera quadros.
+      await page.waitForFunction(() => window.__states?.at(-1)?.state.startsWith('relative'), null, { polling: 50 });
+      const states = await page.evaluate(() => window.__states);
+      expect(states.map((s) => s.state)).toEqual(['fixed, lista oculta, 0 controles', 'relative, lista visível, 0 controles']);
+      expect(states[0].height).toBe(64);
+      expect(states[1].at).toBeLessThan(2000);
+    } finally {
+      await server.close();
+    }
+  });
+
   test('inicialização atrasada (390px): links acessíveis durante o atraso; ao concluir, menu recolhido e funcional', async ({ page }) => {
     const server = await stallingServer({ resumeAfter: 2500 });
     try {

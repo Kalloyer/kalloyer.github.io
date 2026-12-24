@@ -27,6 +27,6 @@ Estado atual de trabalho.
 ## Bloqueios e pendências
 
 - Plano e checklist até a 10.9.H: `docs/PLANO_PUBLICACAO.md`. Lista única de pendências: `docs/PENDENCIAS.md`; em divergência, vale a lista.
-- Em aberto para publicar: P-03 (`noindex`), P-05 (repetir o ensaio, reprovado em 2026-12-24 pela L-20, já corrigida) e P-08 (auditoria do que cada novo commit acrescenta, antes do push).
+- Em aberto para publicar: P-03 (`noindex`), P-05 (repetir o ensaio, reprovado duas vezes em 2026-12-24 por L-20 e L-21, ambas corrigidas) e P-08 (auditoria do que cada novo commit acrescenta, antes do push).
 - Pages com fonte Actions e sem publicação; o workflow de publicação é manual e só rodou em ensaio, reprovado na validação.
 - Contratos internos: seções usam `Section.astro` (já inclui o `FocusFrame`) e `data-reveal`; toda seção com `tabindex="-1"` inclui `<FocusFrame />` como último filho; textos só aprovados, em `src/i18n/<idioma>/<seção>.json`, com paridade; `--header-cover` para a área coberta pelo header.

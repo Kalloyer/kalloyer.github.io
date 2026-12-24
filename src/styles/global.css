@@ -411,9 +411,9 @@
     --header-cover: var(--header-height);
     scroll-padding-top: calc(var(--header-cover) + var(--header-offset));
   }
-  /* Até 860px sem header pronto, o header fica no fluxo (layout de recuperação, 10.5B.4). */
+  /* Até 860px sem header pronto, passada a espera, o header fica no fluxo (layout de recuperação, 10.5B.4). */
   @media (max-width: 53.75em) {
-    html:not([data-header-ready]) {
+    html:not([data-header-ready], [data-header-wait]) {
       --header-cover: 0px;
     }
   }
