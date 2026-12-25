@@ -7,6 +7,7 @@ Estado atual de trabalho.
 - **Projeto encerrado em 2026-12-24, com a 10.9.H.** Nenhuma tarefa em andamento. Trabalho novo só a pedido do proprietário.
 - **Site no ar** em `https://kalloyer.github.io/`, publicado a partir do commit `4dbf6e7`. O commit de encerramento só muda documentação e não foi publicado: o build é o mesmo.
 - Site, composição visual, textos, currículos e LinkedIn homologados e congelados. As dispensas continuam não testadas (`docs/PENDENCIAS.md`).
+- 2026-12-25: materiais históricos da identidade visual guardados no repositório privado do proprietário (`DECISIONS.md`). Só documentação.
 
 ## Arquivos relevantes
 

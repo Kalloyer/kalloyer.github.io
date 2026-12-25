@@ -420,4 +420,4 @@ A9 a A13 foram identificados na consolidação e não constavam na lista de oito
 
 ## 13. Materiais fora deste repositório
 
-O conteúdo editorial bilíngue, os inventários de conteúdo, as notas e as capturas do protótipo, os mockups de referência e as evidências profissionais ficam fora do repositório público. A implementação consome o conteúdo aprovado como dados bilíngues fornecidos pelo proprietário; nada disso é versionado aqui.
+O conteúdo editorial bilíngue, os inventários de conteúdo, as notas e as capturas do protótipo, os mockups de referência e as evidências profissionais ficam fora do repositório público. A implementação consome o conteúdo aprovado como dados bilíngues fornecidos pelo proprietário; nada disso é versionado aqui. O material de identidade, conteúdo e protótipo está no repositório privado do proprietário desde 2026-12-25; a identidade vigente é a deste documento, dos tokens e de `public/brand/`.

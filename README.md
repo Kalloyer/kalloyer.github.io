@@ -161,7 +161,7 @@ O site no ar não depende de manutenção para continuar funcionando. Ao mudar a
 
 ## Conteúdo e privacidade
 
-O conteúdo editorial aprovado, o protótipo e as evidências de desenvolvimento são mantidos fora deste repositório. Os cases usam imagens sintéticas ou conceituais, sem dados reais, e clientes e produtos restritos são generalizados. Detalhes em [`AGENTS.md`](AGENTS.md).
+O conteúdo editorial aprovado, o protótipo e as evidências de desenvolvimento são mantidos fora deste repositório, em um repositório privado do proprietário. Os cases usam imagens sintéticas ou conceituais, sem dados reais, e clientes e produtos restritos são generalizados. Detalhes em [`AGENTS.md`](AGENTS.md).
 
 ## Licenças
 

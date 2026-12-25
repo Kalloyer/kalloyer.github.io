@@ -892,3 +892,10 @@ Impacto: `package.json`, `package-lock.json`, `AGENTS.md`. Não integra o `dist/
 - **Executado:** suítes nos três navegadores, local e no GitHub; publicação com "Verificar"; conferência no Chrome do Windows; LinkedIn.
 - **Dispensado, e não testado:** aparelhos físicos, Safari real, macOS, iOS, Android e Edge, leitor de tela real, temas de contraste do Windows, bateria e aquecimento, falha proposital na CI e suítes contra o endereço público. A prévia de compartilhamento fora do LinkedIn também não foi testada.
 - **Limitações aceitas:** as linhas L de `docs/PENDENCIAS.md`. A L-13 e a P-08 valem para mudanças futuras.
+
+## 2026-12-25: materiais da identidade visual consolidados
+
+- **Decisão do proprietário:** nada novo no repositório público. Os 39 arquivos sem cópia vigente aqui (conteúdo editorial, protótipo, mockups e versões antigas do design system) foram para `acervo/identidade-visual/`, no repositório privado do proprietário, com SHA-256.
+- **Motivo:** dispensar a pasta local `kalloyer-identidade-visual`, que não tinha histórico, sem expor decisões internas nem textos substituídos.
+- **Já estavam aqui:** logotipo, imagens dos cases e estilos dos currículos, idênticos; ícones e currículos antigos, no histórico do Git.
+- **Impacto:** só documentação. Mesmo hash de build e nenhum deploy. A exclusão da pasta local depende de confirmação própria.
