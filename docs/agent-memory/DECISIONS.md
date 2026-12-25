@@ -898,4 +898,7 @@ Impacto: `package.json`, `package-lock.json`, `AGENTS.md`. Não integra o `dist/
 - **Decisão do proprietário:** nada novo no repositório público. Os 39 arquivos sem cópia vigente aqui (conteúdo editorial, protótipo, mockups e versões antigas do design system) foram para `acervo/identidade-visual/`, no repositório privado do proprietário, com SHA-256.
 - **Motivo:** dispensar a pasta local `kalloyer-identidade-visual`, que não tinha histórico, sem expor decisões internas nem textos substituídos.
 - **Já estavam aqui:** logotipo, imagens dos cases e estilos dos currículos, idênticos; ícones e currículos antigos, no histórico do Git.
-- **Impacto:** só documentação. Mesmo hash de build e nenhum deploy. A exclusão da pasta local depende de confirmação própria.
+- **Impacto:** só documentação. Mesmo hash de build e nenhum deploy.
+- **Exclusão executada em 2026-12-25**, com autorização expressa do proprietário, depois de conferir os 78 arquivos e recuperar os 39 do acervo por um clone novo do GitHub, idênticos aos originais. Não pode ser desfeita: a pasta não era um repositório Git.
+- **Perda aceita, sem cópia exata:** `_quarto.yml` antigo (só um comentário diferente do atual) e os ícones `kubernetes.svg` e `helm.svg`, marcas de terceiros nunca versionadas aqui (origem em `DESIGN.md` 11.1).
+- **Limitações:** a ferramenta que criou os três mockups não está registrada, e a renderização Quarto pedida pelo repositório privado não foi executada, porque o Quarto não está instalado; os arquivos mudados lá não entram nela.
